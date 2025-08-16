@@ -1,10 +1,12 @@
 package logica;
 
-import logica.datatypes.enumerados.NivelPatrocinio;
+import logica.enums.NivelPatrocinio;
 import logica.datatypes.DTPatrocinio;
 
 import java.time.LocalDate;
 import java.util.Map;
+
+import logica.enums.NivelPatrocinio;
 
 public class Patrocinio {
 
