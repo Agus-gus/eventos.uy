@@ -1,11 +1,15 @@
 package logica;
 
+import java.util.Map;
+
 public class Institucion {
 
     private String nombre;
-
     private String desc;
     private String link;
+
+    private Map<String, Asistente> integrantes;
+    private Map<Integer, Patrocinio> patrocinios;
 
     public String getNombre() {
         return this.nombre;

@@ -17,7 +17,8 @@ public class Asistente extends Usuario {
     private String apellido;
     private LocalDate fechaNacimiento;
 
-    private Map<String, Registro> registros; // key nombre edicion de evento
+    // KEY: nombre edicion de evento
+    private Map<String, Registro> registros;
 	private Institucion institucion;
 
     // Creadores
@@ -39,7 +40,6 @@ public class Asistente extends Usuario {
 	}
 
     // Getters
-
     public String getApellido() {
 		return apellido;
     }
