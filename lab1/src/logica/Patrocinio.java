@@ -6,8 +6,6 @@ import logica.datatypes.DTPatrocinio;
 import java.time.LocalDate;
 import java.util.Map;
 
-import logica.enums.NivelPatrocinio;
-
 public class Patrocinio {
 
     private String codigo;

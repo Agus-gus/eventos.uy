@@ -68,4 +68,14 @@ public class TipoRegistro {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
+
+    public void addRegistro(Registro registro) {
+        String nickname = registro.getAsist().getNickname();
+        this.registros.put(nickname, registro);
+    }
+
+    public void addPatrocinio(Patrocinio patrocinio) {
+        String nombre = patrocinio.getInstitucion().getNombre();
+        this.patrocinios.put(nombre, patrocinio);
+    }
 }
