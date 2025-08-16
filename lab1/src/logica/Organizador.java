@@ -15,15 +15,8 @@ public class Organizador extends Usuario {
 
     // Creadores
 
-    public Organizador(String nickname, String email, String nombre, String descripcion, String link = null) {
-		super(nickname, nombre, email);
-		this.descripcion = descripcion;
-		this.link = link;
-		this.ediciones = new HashMap<String, Edicion>();
-    }
-
 	public Organizador(DTOrganizador dtOrganizador) {
-		super(dtOrganizador.getNickname(), dtOrganizador.getEmail(), dtOrganizador.getNombre());
+		super(dtOrganizador);
 		this.descripcion = dtOrganizador.getDescripcion();
 		this.link = dtOrganizador.getLink();
 		this.ediciones = new HashMap<String, Edicion>();
@@ -55,8 +48,9 @@ public class Organizador extends Usuario {
     }
 
     public DTOrganizador getDT() {
-		String nickname = this.nickname;
-		String email = this.email;
+		String nickname = this.getNickname();
+		String email = this.getEmail();
+		String nombre = this.getNombre();
 		String descripcion = this.descripcion;
 		String link = this.link;
 		Map<String, DTEdicion> ediciones = new HashMap<>();
