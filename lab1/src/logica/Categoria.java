@@ -27,7 +27,8 @@ public class Categoria {
     }
 
     public DTCategoria getDT() {
-        DTCategoria dt = new DTCategoria(this.nombre);
+        DTCategoria dt = new DTCategoria();
+        dt.setNombre(nombre);
 
         return dt;
     }

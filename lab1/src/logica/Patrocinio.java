@@ -2,21 +2,23 @@ package logica;
 
 import logica.enums.NivelPatrocinio;
 import logica.datatypes.DTPatrocinio;
+import logica.datatypes.DTRegistro;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Map;
 
 public class Patrocinio {
 
     private String codigo;
-    private LocalDate fecha;
+    private LocalDate fechaAlta;
     private float monto;
     private int cantidadRegistros;
-    private NivelPatrocinio nivel;
+    private NivelPatrocinio nivelPatrocinio;
     private Institucion institucion;
     private Edicion edicion;
     private Map<String, Registro> registros;
-    private TipoRegistro tiposRegistro;
+    private TipoRegistro tipoRegistro;
 
     public Map<String, Registro> getRegistros() {
         return this.registros;
@@ -24,7 +26,7 @@ public class Patrocinio {
 
 
     public TipoRegistro getTipoDeRegistro() {
-        return this.tiposRegistro;
+        return this.tipoRegistro;
     }
 
     public Edicion getEdicion() {
@@ -36,7 +38,7 @@ public class Patrocinio {
     }
 
     public NivelPatrocinio getNivel() {
-        return this.nivel;
+        return this.nivelPatrocinio;
     }
 
     public int getCant_reg() {
@@ -47,8 +49,8 @@ public class Patrocinio {
         return this.monto;
     }
 
-    public LocalDate getFecha() {
-        return this.fecha;
+    public LocalDate getFechaAlta() {
+        return this.fechaAlta;
     }
 
     public String getCodigo() {
@@ -59,8 +61,8 @@ public class Patrocinio {
         this.registros = registros;
     }
 
-    public void setTipoDeRegistro(TipoRegistro tiposRegistro) {
-        this.tiposRegistro = tiposRegistro;
+    public void setTipoDeRegistro(TipoRegistro tipoRegistro) {
+        this.tipoRegistro = tipoRegistro;
     }
 
     public void setEdicion(Edicion edicion) {
@@ -71,8 +73,8 @@ public class Patrocinio {
         this.institucion = institucion;
     }
 
-    public void setNivel(NivelPatrocinio nivel) {
-        this.nivel = nivel;
+    public void setNivel(NivelPatrocinio nivelPatrocinio) {
+        this.nivelPatrocinio = nivelPatrocinio;
     }
 
     public void setCant_reg(int cantidadRegistros) {
@@ -83,8 +85,8 @@ public class Patrocinio {
         this.monto = monto;
     }
 
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
+    public void setFechaAlta(LocalDate fechaAlta) {
+        this.fechaAlta = fechaAlta;
     }
 
     public void setCodigo(String codigo) {
@@ -92,5 +94,21 @@ public class Patrocinio {
     }
 
     public DTPatrocinio getDT() {
+    	DTPatrocinio ret = new DTPatrocinio();
+    	ret.setCodigo(codigo);
+    	ret.setFechaAlta(fechaAlta);
+    	ret.setMonto(monto);
+    	ret.setCantidadRegistros(cantidadRegistros);
+    	ret.setNivelPatrocinio(nivelPatrocinio);
+    	ret.setTipoRegistro(tipoRegistro.getDT());
+    	ret.setEdicion(edicion.getDT());
+    	ret.setInstitucion(institucion.getDT());
+		ArrayList<DTRegistro> listRegistros = new ArrayList<>();
+		for (Registro registro : this.registros.values()) {
+			listRegistros.add(registro.getDT());
+		}
+    	ret.setRegistros(listRegistros);
+    	
+    	return ret;
     }
 }

@@ -194,6 +194,8 @@ public class AltaDeUsuario extends JInternalFrame {
                     dateSpinner.setVisible(true);
                     lblInstitucion.setVisible(true);
                     comboBoxInstitucion.setVisible(true);
+                    
+                    btnAceptar.setVisible(true);
                 }
             }
         });
@@ -223,6 +225,8 @@ public class AltaDeUsuario extends JInternalFrame {
                     textFieldDescripcion.setVisible(true);
                     lblLink.setVisible(true);
                     textFieldLink.setVisible(true);
+
+                    btnAceptar.setVisible(true);
                 }
             }
         });
@@ -383,17 +387,29 @@ public class AltaDeUsuario extends JInternalFrame {
                     String apellido = this.textFieldApellido.getText();
                     Date dateNacimiento = (Date) this.dateSpinner.getValue();
                     LocalDate fechaNacimiento = dateNacimiento.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+					DTAsistente dt = new DTAsistente();
+					dt.setNickname(nickname);
+					dt.setEmail(email);
+					dt.setNombre(nombre);
+					dt.setApellido(apellido);
+					dt.setFechaNacimiento(fechaNacimiento);
                     if (this.comboBoxInstitucion.getSelectedIndex() > 0) {
                         String institucion = (String) this.comboBoxInstitucion.getSelectedItem();
-                        dtUsuario = new DTAsistente(nickname, email, nombre, apellido, fechaNacimiento, null, institucion);
-                    } else {
-                        dtUsuario = new DTAsistente(nickname, email, nombre, apellido, fechaNacimiento, null, null);
-                    }
-
+                        dt.setInstitucion(institucion);
+                    } 
+                    dtUsuario = dt;
                 } else {
                     String descripcion = this.textFieldDescripcion.getText();
                     String link = this.textFieldLink.getText();
-                    dtUsuario = new DTOrganizador(nickname, email, nombre, descripcion, link, null);
+                    DTOrganizador dt = new DTOrganizador();
+					dt.setNickname(nickname);
+					dt.setEmail(email);
+					dt.setNombre(nombre);
+					dt.setDescripcion(descripcion);
+					dt.setLink(link);
+                    
+                    dtUsuario = dt;
                 }
                 controlUsr.altaUsuario(dtUsuario);
 

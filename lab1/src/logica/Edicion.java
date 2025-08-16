@@ -119,15 +119,15 @@ public class Edicion {
     }
 
     public DTEdicion getDT() {
-        DTEdicion dt = new DTEdicion(
-                this.nombre,
-                this.sigla,
-                this.fechaInicio,
-                this.fechaFin,
-                this.fechaAlta,
-                this.ciudad,
-                this.pais,
-                this.organizador.getDT());
+        DTEdicion dt = new DTEdicion();
+        dt.setNombre(nombre);
+        dt.setSigla(sigla);
+        dt.setFechaInicio(fechaInicio);
+        dt.setFechaFin(fechaFin);
+        dt.setFechaAlta(fechaAlta);
+        dt.setCiudad(ciudad);
+        dt.setPais(pais);
+        dt.setOrganizador(organizador.getDT());
 
         return dt;
     }

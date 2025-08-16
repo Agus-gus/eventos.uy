@@ -8,7 +8,7 @@ public class DTTipoRegistro {
     private String nombre;
     private String descripcion;
     private float costo;
-    private int cupos;
+    private int cupo;
     private DTEdicion edicion;
     private ArrayList<DTPatrocinio> patrocinadores;
     private ArrayList<DTRegistro> registros;
@@ -32,7 +32,7 @@ public class DTTipoRegistro {
     }
 
     public int getCupos() {
-        return cupos;
+        return cupo;
     }
 
     public DTEdicion getEdicion() {
@@ -60,8 +60,8 @@ public class DTTipoRegistro {
         this.costo = costo;
     }
 
-    public void setCupos(int cupos) {
-        this.cupos = cupos;
+    public void setCupo(int cupo) {
+        this.cupo = cupo;
     }
 
     public void setEdicion(DTEdicion edicion) {

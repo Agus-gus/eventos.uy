@@ -3,7 +3,7 @@ package logica.datatypes;
 import java.time.LocalDate;
 
 public class DTRegistro{
-    private String fechaReg;
+    private String fechaAlta;
     private float costo;
     private String codigo;
     private String nombreInstitucion;
@@ -18,7 +18,7 @@ public class DTRegistro{
 
     // Getters
     public LocalDate getFechaReg() {
-        return LocalDate.parse(fechaReg);
+        return LocalDate.parse(fechaAlta);
     }
 
     public float getCosto() {
@@ -51,8 +51,8 @@ public class DTRegistro{
 
     // Setters
 
-    public void setFechaReg(LocalDate fechaReg) {
-        this.fechaReg = fechaReg.toString();
+    public void setFechaAlta(LocalDate fechaAlta) {
+        this.fechaAlta = fechaAlta.toString();
     }
 
     public void setCosto(float costo) {

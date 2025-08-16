@@ -2,7 +2,6 @@ package logica.datatypes;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Map;
 
 
 import logica.enums.NivelPatrocinio;
@@ -11,7 +10,7 @@ public class DTPatrocinio{
     private String codigo;
     private String fechaAlta;
     private float monto;
-    private int cupos;
+    private int cantidadRegistros;
     private NivelPatrocinio nivelPatrocinio;
     private DTTipoRegistro tipoRegistro;
     private DTEdicion edicion;
@@ -36,8 +35,8 @@ public class DTPatrocinio{
         return monto;
     }
 
-    public int getCupos() {
-        return cupos;
+    public int getCantidadRegistros() {
+        return cantidadRegistros;
     }
 
     public NivelPatrocinio getNivelPatrocinio() {
@@ -73,8 +72,8 @@ public class DTPatrocinio{
         this.monto = monto;
     }
 
-    public void setCupos(int cupos) {
-        this.cupos = cupos;
+    public void setCantidadRegistros(int cantidadRegistros) {
+        this.cantidadRegistros = cantidadRegistros;
     }
 
     public void setNivelPatrocinio(NivelPatrocinio nivelPatrocinio) {
