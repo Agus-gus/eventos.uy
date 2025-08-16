@@ -61,9 +61,9 @@ public class Asistente extends Usuario {
 	}
 
     public DTAsistente getDT() {
-		String nickname = this.nickname;
-		String email = this.email
-		String nombre = this.nombre;
+		String nickname = this.getNickname();
+		String email = this.getEmail();
+		String nombre = this.getNombre();
 		String apellido = this.apellido;
 		String institucion = this.institucion.getNombre();
 		LocalDate fechaNacimiento = this.fechaNacimiento;

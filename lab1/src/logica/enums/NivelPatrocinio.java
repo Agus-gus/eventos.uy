@@ -1,4 +1,4 @@
-package logica.datatypes.enumerados;
+package logica.enums;
 
 public enum NivelPatrocinio {
     Platino,
