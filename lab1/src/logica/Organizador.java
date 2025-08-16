@@ -57,7 +57,13 @@ public class Organizador extends Usuario {
         for (Edicion edicion : this.ediciones.values()) {
             ediciones.put(edicion.getNombre(), edicion.getDT());
         }
-        DTOrganizador ret = new DTOrganizador(nickname, email, nombre, descripcion, link, ediciones);
+        DTOrganizador ret = new DTOrganizador();
+        ret.setNickname(nickname);
+        ret.setEmail(email);
+        ret.setNombre(nombre);
+        ret.setDescripcion(descripcion);
+        ret.setLink(link);
+        ret.setEdiciones(ediciones);
         return ret;
     }
 

@@ -61,24 +61,21 @@ public class Evento {
     }
 
     public DTEvento getDT() {
-        ArrayList<DTCategoria> categorias = new ArrayList<DTCategoria>();
-        for (Categoria cat : this.categorias) {
-            categorias.add(cat.getDT());
+        DTEvento dt = new DTEvento();
+        dt.setNombre(nombre);
+        dt.setDescripcion(descripcion);
+        dt.setSigla(sigla);
+        dt.setFechaAlta(fechaAlta);
+        ArrayList<DTEdicion> listEdiciones = new ArrayList<>();
+        for (Edicion edicion : ediciones.values()) {
+        	listEdiciones.add(edicion.getDT());
         }
-
-        Map<String, DTEdicion> ediciones = new HashMap<String, DTEdicion>();
-        for (String nombre : this.ediciones.keySet()) {
-            DTEdicion dtEd = this.ediciones.get(nombre).getDT();
-            ediciones.put(nombre, dtEd);
+        dt.setEdiciones(listEdiciones);
+        ArrayList<DTCategoria> listCategorias = new ArrayList<>();
+        for (Categoria categoria : categorias) {
+        	listCategorias.add(categoria.getDT());
         }
-
-        DTEvento dt = new DTEvento(
-                this.nombre,
-                this.descripcion,
-                this.sigla,
-                this.fechaAlta,
-                ediciones,
-                categorias);
+        dt.setCategorias(listCategorias);
 
         return dt;
     }

@@ -54,11 +54,10 @@ public class Institucion {
     }
 
     public DTInstitucion getDT() {
-        DTInstitucion dt = new DTInstitucion(
-                this.nombre,
-                this.descripcion,
-                this.link);
-
+        DTInstitucion dt = new DTInstitucion();
+        dt.setNombre(nombre);
+        dt.setDescripcion(descripcion);
+        dt.setLink(link);
         return dt;
     }
 }

@@ -70,7 +70,14 @@ public class Asistente extends Usuario {
 		for (Registro registro : this.registros.values()) {
 			registros.put(registro.getNombreEdicion(), registro.getDT());
 		}
-		DTAsistente ret = new DTAsistente(nickname, nombre, email, apellido, fechaNacimiento, registros, institucion);
+		DTAsistente ret = new DTAsistente();
+		ret.setNickname(nickname);
+		ret.setEmail(email);
+		ret.setNombre(nombre);
+		ret.setApellido(apellido);
+		ret.setFechaNacimiento(fechaNacimiento);
+		ret.setInstitucion(institucion);
+		ret.setRegistros(registros);
 		return ret;
     }
 

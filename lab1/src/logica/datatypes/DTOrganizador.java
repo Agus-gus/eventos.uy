@@ -16,7 +16,6 @@ public class DTOrganizador extends DTUsuario {
         super();
     }
 
-
     // Getters
 
     public String getDescripcion() {

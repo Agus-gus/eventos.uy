@@ -36,12 +36,20 @@ public class DTEvento {
         return LocalDate.parse(fechaAlta);
     }
 
-    public ArrayList<DTEdicion> getEdiciones() {
-        return ediciones;
+    public Map<String, DTEdicion> getEdiciones() {
+    	Map<String, DTEdicion> mapEdiciones = new HashMap<>();
+        for (DTEdicion edicion : ediciones) {
+            mapEdiciones.put(edicion.getNombre(), edicion);
+        }
+	    return mapEdiciones;
     }
 
-    public ArrayList<DTCategoria> getCategorias() {
-        return categorias;
+    public Map<String, DTCategoria> getCategorias() {
+    	Map<String, DTCategoria> mapCategorias = new HashMap<>();
+        for (DTCategoria categoria: categorias) {
+            mapCategorias.put(categoria.getNombre(), categoria);
+        }
+	    return mapCategorias;
     }
 
     // Setters
