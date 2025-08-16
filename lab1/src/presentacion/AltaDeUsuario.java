@@ -1,0 +1,478 @@
+package presentacion;
+
+import javax.swing.JInternalFrame;
+
+import excepciones.UsuarioNicknameRepetido;
+import excepciones.UsuarioEmailRepetido;
+import logica.controladores.IControladorUsuarios;
+
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
+import javax.swing.JTextField;
+import javax.swing.JButton;
+import java.awt.GridBagLayout;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
+import javax.swing.JFrame;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import logica.datatypes.DTUsuario;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTOrganizador;
+
+
+@SuppressWarnings("serial")
+public class CrearUsuario extends JInternalFrame {
+
+    private IControladorUsuarios controlUsr;
+
+    private JTextField textFieldNickname;
+    private JTextField textFieldEmail;
+    private JTextField textFieldNombre;
+    private JLabel lblIngreseNickname;
+    private JLabel lblIngreseEmail;
+    private JLabel lblIngreseNombre;
+
+    private JLabel lblTipoUsuario;
+    private JButton btnAsistente;
+    private JButton btnOrganizador;
+    boolean creandoAsistente = true;
+
+    // Asistente    
+    private JLabel lblApellido;
+    private JLabel lblFechaNacimiento;
+    private JLabel lblInstitucion;
+    private JTextField textFieldApellido;
+    private JSpinner.DateEditor dateSpinner;
+    private JComboBox comboBoxInstitucion;
+    // Organizador
+    private JLabel lblDescripcion;
+    private JLabel lblLink;
+    private JTextField textFieldDescripcion;
+    private JTextField textFieldLink;
+
+    private JButton btnAceptar;
+    private JButton btnCancelar;
+
+    /**
+     * Create the frame.
+     */
+    public CrearUsuario(IControladorUsuario icu) {
+        // Se inicializa con el controlador de usuarios
+        controlUsr = icu;
+
+        // Propiedades del JInternalFrame como dimensión, posición dentro del frame,
+        // etc.
+        setResizable(true);
+        setIconifiable(true);
+        setMaximizable(true);
+        setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        setClosable(true);
+        setTitle("Alta de Usuario");
+        setBounds(10, 40, 360, 150);
+
+        // En este caso utilizaremos el GridBagLayout que permite armar una grilla
+        // en donde las filas y columnas no son uniformes.
+        // Conviene trabajar este componente desde la vista de diseño gráfico y sólo
+        // manipular los valores para ajustar alguna cosa.
+        GridBagLayout gridBagLayout = new GridBagLayout();
+        gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0 };
+        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 0, 0 };
+        gridBagLayout.columnWeights = new double[] { 0.0, 0.0, 0.0, Double.MIN_VALUE };
+        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
+        getContentPane().setLayout(gridBagLayout);
+
+        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse 
+        // el nickname del usuario. El texto está alineado horizontalmente a la derecha para
+        // que quede casi pegado al campo de texto.
+        lblIngreseNickname = new JLabel("Nickname:");
+        lblIngreseNickname.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseNickname = new GridBagConstraints();
+        gbc_lblIngreseNickname.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseNickname.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseNickname.gridx = 0;
+        gbc_lblIngreseNickname.gridy = 0;
+        getContentPane().add(lblIngreseNickname, gbc_lblIngreseNickname);
+
+        // Una campo de texto (JTextField) para ingresar el nickname del usuario. 
+        // Por defecto es posible ingresar cualquier string.
+        textFieldNickname = new JTextField();
+        GridBagConstraints gbc_textFieldNickname = new GridBagConstraints();
+        gbc_textFieldNickname.gridwidth = 2;
+        gbc_textFieldNickname.fill = GridBagConstraints.BOTH;
+        gbc_textFieldNickname.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldNickname.gridx = 1;
+        gbc_textFieldNickname.gridy = 0;
+        getContentPane().add(textFieldNickname, gbc_textFieldNickname);
+        textFieldNickname.setColumns(10);
+
+        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse 
+        // el nickname del usuario. El texto está alineado horizontalmente a la derecha para
+        // que quede casi pegado al campo de texto.
+        lblIngreseEmail = new JLabel("Email:");
+        lblIngreseEmail.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseEmail = new GridBagConstraints();
+        gbc_lblIngreseEmail.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseEmail.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseEmail.gridx = 0;
+        gbc_lblIngreseEmail.gridy = 1;
+        getContentPane().add(lblIngreseEmail, gbc_lblIngreseEmail);
+
+        // Una campo de texto (JTextField) para ingresar el email del usuario. 
+        // Por defecto es posible ingresar cualquier string.
+        textFieldEmail = new JTextField();
+        GridBagConstraints gbc_textFieldEmail = new GridBagConstraints();
+        gbc_textFieldEmail.gridwidth = 2;
+        gbc_textFieldEmail.fill = GridBagConstraints.BOTH;
+        gbc_textFieldEmail.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldEmail.gridx = 1;
+        gbc_textFieldEmail.gridy = 1;
+        getContentPane().add(textFieldEmail, gbc_textFieldEmail);
+        textFieldEmail.setColumns(10);
+
+        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse 
+        // el nombre del usuario. El texto está alineado horizontalmente a la derecha para
+        // que quede casi pegado al campo de texto.
+        lblIngreseNombre = new JLabel("Nombre:");
+        lblIngreseNombre.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseNombre = new GridBagConstraints();
+        gbc_lblIngreseNombre.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseNombre.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseNombre.gridx = 0;
+        gbc_lblIngreseNombre.gridy = 2;
+        getContentPane().add(lblIngreseNombre, gbc_lblIngreseNombre);
+
+        // Una campo de texto (JTextField) para ingresar el nombre del usuario. 
+        // Por defecto es posible ingresar cualquier string.
+        // Al campo se le incluye un Tooltip que, al pasar el mouse por encima, despliega un mensaje.
+        textFieldNombre = new JTextField();
+        //textFieldNombre.setToolTipText("Ingrese un número sin puntos ni guiones");
+        textFieldNombre.setColumns(10);
+        GridBagConstraints gbc_textFieldNombre = new GridBagConstraints();
+        gbc_textFieldNombre.gridwidth = 2;
+        gbc_textFieldNombre.fill = GridBagConstraints.BOTH;
+        gbc_textFieldNombre.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldNombre.gridx = 1;
+        gbc_textFieldNombre.gridy = 2;
+        getContentPane().add(textFieldNombre, gbc_textFieldNombre);
+
+        lblTipoUsuario = new JLabel("Tipo de Usuario:");
+        lblTipoUsuario.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblTipoUsuario = new GridBagConstraints();
+        gbc_lblTipoUsuario.fill = GridBagConstraints.BOTH;
+        gbc_lblTipoUsuario.insets = new Insets(0, 0, 5, 5);
+        gbc_lblTipoUsuario.gridx = 0;
+        gbc_lblTipoUsuario.gridy = 3;
+        getContentPane().add(lblTipoUsuario, gbc_lblTipoUsuario);
+
+        btnAsistente = new JButton("Asistente");
+        btnAsistente.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                if (!creandoAsistente) {
+                    lblDescripcion.setVisible(false);
+                    textFieldDescripcion.setVisible(false);
+                    textFieldDescripcion.setValue("");
+                    lblLink.setVisible(false);
+                    textFieldLink.setVisible(false);
+                    textFieldLink.setValue("");
+
+                    creandoAsistente = true;
+                    lblApellido.setVisible(true);
+                    textFieldApellido.setVisible(true);
+                    lblFechaNacimiento.setVisible(true);
+                    dateSpinner.setVisible(true);
+                    lblInstitucion.setVisible(true);
+                    comboBoxInstitucion.setVisible(true);
+                }
+            }
+        });
+        GridBagConstraints gbc_btnAsistente = new GridBagConstraints();
+        gbc_btnAsistente.fill = GridBagConstraints.BOTH;
+        gbc_btnAsistente.insets = new Insets(0, 0, 5, 5);
+        gbc_btnAsistente.gridx = 1;
+        gbc_btnAsistente.gridy = 3;
+        getContentPane().add(btnAsistente, gbc_btnAsistente);
+
+        btnOrganizador = new JButton("Organizador");
+        btnOrganizador.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                if (creandoAsistente) {
+                    lblApellido.setVisible(false);
+                    textFieldApellido.setVisible(false);
+                    textFieldApellido.setValue("");
+                    lblFechaNacimiento.setVisible(false);
+                    dateSpinner.setVisible(false);
+                    dateSpinner.setValue(new Date());
+                    lblInstitucion.setVisible(false);
+                    comboBoxInstitucion.setVisible(false);
+                    comboBoxInstitucion.setSelectedIndex(-1);
+
+                    creandoAsistente = false;
+                    lblDescripcion.setVisible(true);
+                    textFieldDescripcion.setVisible(true);
+                    lblLink.setVisible(true);
+                    textFieldLink.setVisible(true);
+                }
+            }
+        });
+        GridBagConstraints gbc_btnOrganizador = new GridBagConstraints();
+        gbc_btnOrganizador.fill = GridBagConstraints.BOTH;
+        gbc_btnOrganizador.insets = new Insets(0, 0, 5, 5);
+        gbc_btnOrganizador.gridx = 2;
+        gbc_btnOrganizador.gridy = 3;
+        getContentPane().add(btnOrganizador, gbc_btnOrganizador);
+
+        // CAMPOS ASISTENTE
+        lblApellido = new JLabel("Apellido:");
+        lblApellido.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblApellido.setVisible(false);
+        GridBagConstraints gbc_lblApellido = new GridBagConstraints();
+        gbc_lblApellido.fill = GridBagConstraints.BOTH;
+        gbc_lblApellido.insets = new Insets(0, 0, 5, 5);
+        gbc_lblApellido.gridx = 0;
+        gbc_lblApellido.gridy = 4;
+        getContentPane().add(lblApellido, gbc_lblApellido);
+
+        textFieldApellido = new JTextField();
+        textFieldApellido.setColumns(10);
+        textFieldApellido.setVisible(false);
+        GridBagConstraints gbc_textFieldApellido = new GridBagConstraints();
+        gbc_textFieldApellido.gridwidth = 2;
+        gbc_textFieldApellido.fill = GridBagConstraints.BOTH;
+        gbc_textFieldApellido.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldApellido.gridx = 1;
+        gbc_textFieldApellido.gridy = 4;
+        getContentPane().add(textFieldApellido, gbc_textFieldApellido);
+
+        lblfechanacimiento = new jlabel("fecha nacimiento:");
+        lblfechanacimiento.sethorizontalalignment(swingconstants.right);
+        lblfechanacimiento.setvisible(false);
+        gridbagconstraints gbc_lblfechanacimiento = new gridbagconstraints();
+        gbc_lblfechanacimiento.fill = gridbagconstraints.both;
+        gbc_lblfechanacimiento.insets = new insets(0, 0, 5, 5);
+        gbc_lblfechanacimiento.gridx = 0;
+        gbc_lblfechanacimiento.gridy = 5;
+        getcontentpane().add(lblfechanacimiento, gbc_lblfechanacimiento);
+
+        SpinnerDateModel model = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
+        JSpinner dateSpinner = new JSpinner(model);
+        JSpinner.DateEditor editor = new JSpinner.DateEditor(dateSpinner, "dd/MM/yyyy");
+        dateSpinner.setEditor(editor);
+
+        dateSpinner.setVisible(false);
+        GridBagConstraints gbc_dateSpinner = new GridBagConstraints();
+        gbc_dateSpinner.gridwidth = 2;
+        gbc_dateSpinner.fill = GridBagConstraints.BOTH;
+        gbc_dateSpinner.insets = new Insets(0, 0, 5, 0);
+        gbc_dateSpinner.gridx = 1;
+        gbc_dateSpinner.gridy = 5;
+        getContentPane().add(dateSpinner, gbc_dateSpinner);
+
+        lblInstitucion = new JLabel("Institución:");
+        lblInstitucion.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblInstitucion.setVisible(false);
+        GridBagConstraints gbc_lblInstitucion = new GridBagConstraints();
+        gbc_lblInstitucion.fill = GridBagConstraints.BOTH;
+        gbc_lblInstitucion.insets = new Insets(0, 0, 5, 5);
+        gbc_lblInstitucion.gridx = 0;
+        gbc_lblInstitucion.gridy = 6;
+        getContentPane().add(lblInstitucion, gbc_lblInstitucion);
+
+        comboBoxInstitucion = new JComboBox<>();
+        comboBoxInstitucion.setVisible(false);
+        gbc_comboBoxInstitucion = new GridBagConstraints();
+        gbc_comboBoxInstitucion.gridwidth = 2;
+        gbc_comboBoxInstitucion.fill = GridBagConstraints.BOTH;
+        gbc_comboBoxInstitucion.insets = new Insets(0, 0, 5, 0);
+        gbc_comboBoxInstitucion.gridx = 1;
+        gbc_comboBoxInstitucion.gridy = 6;
+        getContentPane().add(comboBoxInstitucion, gbc_comboBoxInstitucion);
+
+        // CAMPOS ORGANIZADOR
+        lblDescripcion = new JLabel("Descripción:");
+        lblDescripcion.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblDescripcion.setVisible(false);
+        GridBagConstraints gbc_lblDescripcion = new GridBagConstraints();
+        gbc_lblDescripcion.fill = GridBagConstraints.BOTH;
+        gbc_lblDescripcion.insets = new Insets(0, 0, 5, 5);
+        gbc_lblDescripcion.gridx = 0;
+        gbc_lblDescripcion.gridy = 4;
+        getContentPane().add(lblDescripcion, gbc_lblDescripcion);
+
+        textFieldDescripcion = new JTextField();
+        textFieldDescripcion.setColumns(10);
+        textFieldDescripcion.setVisible(false);
+        GridBagConstraints gbc_textFieldDescripcion = new GridBagConstraints();
+        gbc_textFieldDescripcion.gridwidth = 2;
+        gbc_textFieldDescripcion.fill = GridBagConstraints.BOTH;
+        gbc_textFieldDescripcion.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldDescripcion.gridx = 1;
+        gbc_textFieldDescripcion.gridy = 4;
+        getContentPane().add(textFieldDescripcion, gbc_textFieldDescripcion);
+
+        lblLink = new JLabel("Link:");
+        lblLink.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblLink.setVisible(false);
+        GridBagConstraints gbc_lblLink = new GridBagConstraints();
+        gbc_lblLink.fill = GridBagConstraints.BOTH;
+        gbc_lblLink.insets = new Insets(0, 0, 5, 5);
+        gbc_lblLink.gridx = 0;
+        gbc_lblLink.gridy = 5;
+        getContentPane().add(lblLink, gbc_lblLink);
+
+        textFieldLink = new JTextField();
+        textFieldLink.setColumns(10);
+        textFieldLink.setVisible(false);
+        GridBagConstraints gbc_textFieldLink = new GridBagConstraints();
+        gbc_textFieldLink.gridwidth = 2;
+        gbc_textFieldLink.fill = GridBagConstraints.BOTH;
+        gbc_textFieldLink.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldLink.gridx = 1;
+        gbc_textFieldLink.gridy = 5;
+        getContentPane().add(textFieldLink, gbc_textFieldLink);
+
+        btnAceptar = new JButton("Aceptar");
+        btnAceptar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent arg0) {
+                cmdRegistroUsuarioActionPerformed(arg0);
+            }
+        });
+        btnAceptar.setVisible(false); // Inicialmente oculto, se mostrara al seleccionar el tipo de usuario
+
+        GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
+        gbc_btnAceptar.fill = GridBagConstraints.BOTH;
+        gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
+        gbc_btnAceptar.gridx = 1;
+        gbc_btnAceptar.gridy = 7;
+        getContentPane().add(btnAceptar, gbc_btnAceptar);
+
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                limpiarFormulario();
+                setVisible(false);
+            }
+        });
+        GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
+        gbc_btnCancelar.fill = GridBagConstraints.BOTH;
+        gbc_btnCancelar.gridx = 2;
+        gbc_btnCancelar.gridy = 7;
+        getContentPane().add(btnCancelar, gbc_btnCancelar);
+    }
+
+    protected void cmdRegistroUsuarioActionPerformed(ActionEvent arg0) {
+        String nickname = this.textFieldNombre.getText();
+        String email = this.textFieldEmail.getText();
+        String nombre = this.textFieldNombre.getText();
+
+        if (checkFormulario()) {
+            try {
+                DTUsuario dtUsuario;
+                if (creandoAsistente) {
+                    String apellido = this.textFieldApellido.getText();
+                    if (this.comboBoxInstitucion.getSelectedIndex() > 0) {
+                        String institucion = (String) this.comboBoxInstitucion.getSelectedItem();
+                        dtUsuario = new DTAsistente(nickname, email, nombre, apellido, fechaNacimiento, null, institucion);
+                    } else {
+                        dtUsuario = new DTAsistente(nickname, email, nombre, apellido, fechaNacimiento, null, null);
+                    }
+
+                } else {
+                    String descripcion = this.textFieldDescripcion.getText();
+                    String link = this.textFieldLink.getText();
+                    dtUsuario = new DTOrganizador(nickname, email, nombre, descripcion, link, null);
+                }
+                controlUsr.altaUsuario(dtUsuario);
+
+                JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Alta Usuario",
+                        JOptionPane.INFORMATION_MESSAGE);
+
+                limpiarFormulario();
+                setVisible(false);
+
+            } catch (UsuarioNicknameRepetido e) {
+                JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
+            } catch (UsuarioEmailRepetido e) {
+                JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Error al registrar el usuario: " + e.getMessage(),
+                        "Alta Usuario", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
+    private boolean checkFormulario() {
+        String nickname = this.textFieldNickname.getText();
+        String email = this.textFieldEmail.getText();
+        String nombre = this.textFieldNombre.getText();
+        // Asistente
+        String apellido = this.textFieldApellido.getText();
+        //Organizador
+        String descripcion = this.textFieldDescripcion.getText();
+
+        String camposFaltantes = "";
+        if (nickname.equals("")) {
+            camposFaltantes += "Nickname, ";
+        }
+        if (email.equals("")) {
+            camposFaltantes += "Email, ";
+        }
+        if (nombre.equals("")) {
+            camposFaltantes += "Nombre, ";
+        }
+
+        if (creandoAsistente) {
+            if (apellido.equals("")) {
+                camposFaltantes += "Apellido.";
+            }
+        } else {
+            if (descripcion.equals("")) {
+                camposFaltantes += "Descripción.";
+            }
+        }
+        if (!camposFaltantes.equals("")) {
+            JOptionPane.showMessageDialog(this, "Los siguientes campos son requeridos: " + camposFaltantes, "Registrar Usuario",
+                    JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        /* type checking?
+        try {
+            Integer.parseInt(ciU);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "La CI debe ser un numero", "Registrar Usuario",
+                    JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        */
+
+        return true;
+    }
+
+    private void limpiarFormulario() {
+        textFieldNickname.setText("");
+        textFieldEmail.setText("");
+        textFieldNombre.setText("");
+        textFieldApellido.setText("");
+        dateSpinner.setValue(new Date());
+        textFieldDescripcion.setText("");
+        textFieldLink.setText("");
+        comboBoxInstitucion.setSelectedIndex(0);
+
+        textFieldApellido.setVisible(false);
+        textFieldDescripcion.setVisible(false);
+        dateSpinner.setVisible(false);
+        textFieldLink.setVisible(false);
+        comboBoxInstitucion.setVisible(false);
+        btnAceptar.setVisible(false);
+    }
+
+    public void cargarInstituciones() {
+		List<String> instituciones = controlUsr.listarInstituciones();
+		instituciones.add(0, "");
+		comboBoxInstitucion.setModel(new DefaultComboBoxModel<String>((instituciones.toArray(new String[0]))));
+    }
+
+    //TODO: add listening on closing pane to execute limpiarFormulario() ?
+}
