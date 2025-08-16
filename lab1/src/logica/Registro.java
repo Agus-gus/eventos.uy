@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class Registro {
 
-    private LocalDate fecha;
+    private LocalDate fechaAlta;
     private float costo;
 
     private Asistente asist;

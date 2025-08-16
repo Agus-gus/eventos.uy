@@ -18,7 +18,7 @@ public class Edicion {
     private String pais;
     private Map<String, Institucion> patrocinadores; // KEY: nombre de la institucion
     private Organizador organizador;
-    private Map<String, TipoRegistro> tipos_reg; // KEY: nombre del tipo de registro
+    private Map<String, TipoRegistro> tiposRegistro; // KEY: nombre del tipo de registro
     private Evento evento;
     private Map<String, Asistente> asistentes; // KEY: nickname del asistente
 
@@ -27,7 +27,7 @@ public class Edicion {
     }
 
     public Map<String, TipoRegistro> getTiposDeRegistro() {
-        return this.tipos_reg;
+        return this.tiposRegistro;
     }
 
     public Map<String, Asistente> getAsistentes() {
@@ -74,8 +74,8 @@ public class Edicion {
         this.fechaAlta = fechaAlta;
     }
 
-    public void setTiposDeRegegistros(Map<String, TipoRegistro> tipos_reg) {
-        this.tipos_reg = tipos_reg;
+    public void setTiposDeRegegistros(Map<String, TipoRegistro> tiposRegistro) {
+        this.tiposRegistro = tiposRegistro;
     }
 
     public void getAsistentes(Map<String, Asistente> asistentes) {

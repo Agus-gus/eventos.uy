@@ -10,15 +10,15 @@ import logica.enums.NivelPatrocinio;
 
 public class Patrocinio {
 
-    private int codigo;
+    private String codigo;
     private LocalDate fecha;
     private float monto;
-    private int cant_reg;
+    private int cantidadRegistros;
     private NivelPatrocinio nivel;
     private Institucion institucion;
     private Edicion edicion;
     private Map<String, Registro> registros;
-    private TipoRegistro tipo_reg;
+    private TipoRegistro tiposRegistro;
 
     public Map<String, Registro> getRegistros() {
         return this.registros;
@@ -26,7 +26,7 @@ public class Patrocinio {
 
 
     public TipoRegistro getTipoDeRegistro() {
-        return this.tipo_reg;
+        return this.tiposRegistro;
     }
 
     public Edicion getEdicion() {
@@ -42,7 +42,7 @@ public class Patrocinio {
     }
 
     public int getCant_reg() {
-        return this.cant_reg;
+        return this.cantidadRegistros;
     }
 
     public float getMonto() {
@@ -53,7 +53,7 @@ public class Patrocinio {
         return this.fecha;
     }
 
-    public int getCodigo() {
+    public String getCodigo() {
         return this.codigo;
     }
 
@@ -61,8 +61,8 @@ public class Patrocinio {
         this.registros = registros;
     }
 
-    public void setTipoDeRegistro(TipoRegistro tipo_reg) {
-        this.tipo_reg = tipo_reg;
+    public void setTipoDeRegistro(TipoRegistro tiposRegistro) {
+        this.tiposRegistro = tiposRegistro;
     }
 
     public void setEdicion(Edicion edicion) {
@@ -77,8 +77,8 @@ public class Patrocinio {
         this.nivel = nivel;
     }
 
-    public void setCant_reg(int cant_reg) {
-        this.cant_reg = cant_reg;
+    public void setCant_reg(int cantidadRegistros) {
+        this.cantidadRegistros = cantidadRegistros;
     }
 
     public void setMonto(float monto) {
@@ -89,7 +89,7 @@ public class Patrocinio {
         this.fecha = fecha;
     }
 
-    public void setCodigo(int codigo) {
+    public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
 

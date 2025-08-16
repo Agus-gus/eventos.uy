@@ -5,11 +5,67 @@ import java.util.Map;
 public class TipoRegistro {
 
     private String nombre;
-    private String desc;
+    private String descripcion;
     private float costo;
     private int cupo;
 
-    private Map<String, Registro> registros;     // KEY: ??
-    private Map<String, Edicion> ediciones;      // KEY: nombre edicion
-    private Map<String, Patrocinio> patrocinios; // KEY: ??
+    private Map<String, Registro> registros; // KEY: nickname del asistente
+    private Map<String, Patrocinio> patrocinios; // KEY: nombre de la institucion
+    private Edicion edicion;
+
+    public Map<String, Registro> getRegistros() {
+        return this.registros;
+    }
+
+    public Map<String, Patrocinio> getPatrocinios() {
+        return this.patrocinios;
+    }
+
+    public Edicion getEdicion() {
+        return this.edicion;
+    }
+
+    public int getCupo() {
+        return this.cupo;
+    }
+
+    public float getCosto() {
+        return this.costo;
+    }
+
+    public String getDescripcion() {
+        return this.descripcion;
+    }
+
+    public String getNombre() {
+        return this.nombre;
+    }
+
+    public void setRegistros(Map<String, Registro> registros) {
+        this.registros = registros;
+    }
+
+    public void setPatrocinios(Map<String, Patrocinio> patrocinios) {
+        this.patrocinios = patrocinios;
+    }
+
+    public void setEdicion(Edicion edicion) {
+        this.edicion = edicion;
+    }
+
+    public void setCupo(int cupo) {
+        this.cupo = cupo;
+    }
+
+    public void setCosto(float costo) {
+        this.costo = costo;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 }
