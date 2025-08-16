@@ -35,7 +35,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
     /**
      * Create the frame.
      */
-    public ConsultaDeUsuario(IControladorUsuarioss icu) {
+    public ConsultaDeUsuario(IControladorUsuarios icu) {
         // Se inicializa con el controlador de usuarios
         controlUsr = icu;
         
