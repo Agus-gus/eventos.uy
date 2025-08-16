@@ -19,19 +19,6 @@ public class DTEvento {
         // Constructor vacío
     }
 
-    public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta,
-            Map<String, DTEdicion> ediciones, ArrayList<DTCategoria> categorias) {
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.sigla = sigla;
-        this.fechaAlta = fechaAlta.toString();
-        for (String nombreEdicion : ediciones.keySet()) {
-            this.ediciones.add(ediciones.get(nombreEdicion)); // Estoy para pasarle por parametro un Map<String,
-                                                              // Edicion> y crear los DT en esta iteracion
-        }
-        this.categorias = categorias; // lo mismo con categorias
-    }
-
     // Getters
     public String getNombre() {
         return nombre;

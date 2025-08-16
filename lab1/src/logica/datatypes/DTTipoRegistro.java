@@ -18,21 +18,6 @@ public class DTTipoRegistro {
         // Constructor vacío
     }
 
-    public DTTipoRegistro(String nombre, String descripcion, float costo, int cupos, DTEdicion edicion,
-            Map<String, DTPatrocinio> patrocinadores, Map<String, DTRegistro> registros) {
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.costo = costo;
-        this.cupos = cupos;
-        this.edicion = edicion;
-        for (String codigoPatrocinio : patrocinadores.keySet()) {
-            this.patrocinadores.add(patrocinadores.get(codigoPatrocinio));
-        } 
-        for (String nicknameAsistente  : registros.keySet()){
-            this.registros.add(registros.get((nicknameAsistente)));
-        }
-    }
-
     // Getters
     public String getNombre() {
         return nombre;

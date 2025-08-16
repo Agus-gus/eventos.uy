@@ -17,18 +17,6 @@ public class DTEdicion {
         // Constructor vacío
     }
 
-    public DTEdicion(String nombre, String sigla, LocalDate fechaInicio, LocalDate fechaFin, LocalDate fechaAlta,
-            String ciudad, String pais, DTOrganizador organizador) {
-        this.nombre = nombre;
-        this.sigla = sigla;
-        this.fechaInicio = fechaInicio.toString();
-        this.fechaFin = fechaFin.toString();
-        this.fechaAlta = fechaAlta.toString();
-        this.Ciudad = ciudad;
-        this.pais = pais;
-        this.organizador = organizador;
-    }
-
     // Getters
     public String getNombre() {
         return nombre;

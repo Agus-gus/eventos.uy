@@ -2,6 +2,10 @@ package logica.datatypes;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Map;
+
+
+import logica.enums.NivelPatrocinio;
 
 public class DTPatrocinio{
     private String codigo;
@@ -17,21 +21,6 @@ public class DTPatrocinio{
     // Creadores
     public DTPatrocinio() {
         // Constructor vacío
-    }
-
-    public DTPatrocinio(String codigo, String fechaAlta, float monto, int cupos, NivelPatrocinio nivelPatrocinio,
-            DTTipoRegistro tipoRegistro, DTEdicion edicion, DTInstitucion institucion, Map<String, DTRegistro> registros) {
-        this.codigo = codigo;
-        this.fechaAlta = fechaAlta;
-        this.monto = monto;
-        this.cupos = cupos;
-        this.nivelPatrocinio = nivelPatrocinio;
-        this.tipoRegistro = tipoRegistro;
-        this.edicion = edicion;
-        this.institucion = institucion;
-        for (String nicknameAsistente : registros.keySet()) {
-            this.registros.add(registros.get(nicknameAsistente));
-        }
     }
 
     // Getters

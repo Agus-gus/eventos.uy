@@ -20,14 +20,6 @@ public class DTAsistente extends DTUsuario {
         super();
     }
 
-    public DTAsistente(String nickname, String email, String nombre, String apellido, LocalDate fechaNacimiento,  Map<String, DTRegistro> registros, String institucion) {
-        super(nickname, nombre, email);
-        this.apellido = apellido;
-        this.fechaNacimiento = fechaNacimiento.toString();
-        this.registros = new ArrayList<>(registros.values());
-        this.institucion = institucion;
-    }
-
     // Getters
 
     public String getApellido() {

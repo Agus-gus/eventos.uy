@@ -11,12 +11,6 @@ public class DTInstitucion {
         // Constructor vacío
     }
 
-    public DTInstitucion(String nombre, String descripcion, String link) {
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.link = link;
-    }
-
     // Getters
     public String getNombre() {
         return nombre;

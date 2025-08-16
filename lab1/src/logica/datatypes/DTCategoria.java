@@ -9,9 +9,6 @@ public class DTCategoria {
         // Constructor vacío
     }
 
-    public DTCategoria(String nombre) {
-        this.nombre = nombre;
-    }
 
     // Getters
     public String getNombre() {

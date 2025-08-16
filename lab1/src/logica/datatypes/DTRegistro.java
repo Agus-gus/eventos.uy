@@ -16,16 +16,6 @@ public class DTRegistro{
         // Constructor vacío
     }   
 
-    public DTRegistro(LocalDate fechaReg, float costo, String codigo, String nombreInstitucion, DTTipoRegistro tipoRegistro, DTAsistente asistente, DTEdicion edicion) {
-        this.fechaReg = fechaReg.toString();
-        this.costo = costo;
-        this.codigo = codigo;
-        this.nombreInstitucion = nombreInstitucion;
-        this.tipoRegistro = tipoRegistro;
-        this.asistente = asistente;
-        this.edicion = edicion;
-    }
-
     // Getters
     public LocalDate getFechaReg() {
         return LocalDate.parse(fechaReg);

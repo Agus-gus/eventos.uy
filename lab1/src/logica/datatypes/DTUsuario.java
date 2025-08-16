@@ -14,12 +14,6 @@ public abstract class DTUsuario{
     protected DTUsuario() {
     }
 
-    protected DTUsuario(String nickname, String email, String nombre) {
-        this.nickname = nickname;
-        this.email = email;
-        this.nombre = nombre;
-    }
-
     //Getters
 
     public String getNickname() {

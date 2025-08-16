@@ -18,16 +18,6 @@ public class DTOrganizador extends DTUsuario {
         super();
     }
 
-    public DTOrganizador(String nickname, String email, String nombre, String descripcion, String link,  Map<String, DTEdicion> ediciones) {
-        super(nickname, nombre, email);
-        this.descripcion = descripcion;
-        this.link = link.toString();
-        this.ediciones = new ArrayList<>();
-        for (DTEdicion edicion : ediciones.values()) {
-            this.ediciones.add(edicion);
-        }
-        this.institucion = institucion;
-    }
 
     // Getters
 
