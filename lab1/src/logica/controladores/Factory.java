@@ -4,11 +4,11 @@ package logica.controladores;
 public class Factory {
     private Factory() {};
 
-    public IControladorUsuarios getIControladorUsuarios() {
+    public static IControladorUsuarios getIControladorUsuarios() {
         return new ControladorUsuarios();
     }
 
-    public IControladorEventos getIControladorEventos() {
+    public static IControladorEventos getIControladorEventos() {
         return new ControladorEventos();
     }
 }

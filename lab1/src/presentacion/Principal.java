@@ -7,7 +7,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 
 import logica.controladores.Factory;
-import logica.IControladorUsuarios;
+import logica.controladores.IControladorUsuarios;
 
 import javax.swing.JMenu;
 import java.awt.event.ActionEvent;
@@ -43,15 +43,15 @@ public class Principal {
         initialize();
 
         // Inicialización
-        ICU = fabrica.getIControladorUsuario();
+        ICU = Factory.getIControladorUsuarios();
         
         // Se crean los InternalFrame y se incluyen al Frame principal ocultos.
         // De esta forma, no es necesario crear y destruir objetos lo que enlentece la ejecución.
         // Cada InternalFrame usa un layout diferente, simplemente para mostrar distintas opciones.
-        altaUsuarioInternalFrame = new CrearUsuario(ICU);
+        altaUsuarioInternalFrame = new AltaDeUsuario(ICU);
         altaUsuarioInternalFrame.setVisible(false);
 
-        consultaUsuarioInternalFrame = new ConsultarUsuario(ICU);
+        consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU);
         consultaUsuarioInternalFrame.setVisible(false);
 
         frmGestionDeUsuarios.getContentPane().setLayout(null);

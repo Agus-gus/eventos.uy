@@ -8,22 +8,34 @@ import logica.controladores.IControladorUsuarios;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
 import javax.swing.SwingConstants;
 import javax.swing.JTextField;
+import javax.swing.SpinnerDateModel;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
+
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JFrame;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
 import java.awt.event.ActionEvent;
 import logica.datatypes.DTUsuario;
 import logica.datatypes.DTAsistente;
 import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTRegistro;
+import logica.datatypes.DTEdicion;
 
 
 @SuppressWarnings("serial")
-public class CrearUsuario extends JInternalFrame {
+public class AltaDeUsuario extends JInternalFrame {
 
     private IControladorUsuarios controlUsr;
 
@@ -44,8 +56,8 @@ public class CrearUsuario extends JInternalFrame {
     private JLabel lblFechaNacimiento;
     private JLabel lblInstitucion;
     private JTextField textFieldApellido;
-    private JSpinner.DateEditor dateSpinner;
-    private JComboBox comboBoxInstitucion;
+    private JSpinner dateSpinner;
+    private JComboBox<String> comboBoxInstitucion;
     // Organizador
     private JLabel lblDescripcion;
     private JLabel lblLink;
@@ -58,7 +70,7 @@ public class CrearUsuario extends JInternalFrame {
     /**
      * Create the frame.
      */
-    public CrearUsuario(IControladorUsuario icu) {
+    public AltaDeUsuario(IControladorUsuarios icu) {
         // Se inicializa con el controlador de usuarios
         controlUsr = icu;
 
@@ -172,10 +184,10 @@ public class CrearUsuario extends JInternalFrame {
                 if (!creandoAsistente) {
                     lblDescripcion.setVisible(false);
                     textFieldDescripcion.setVisible(false);
-                    textFieldDescripcion.setValue("");
+                    textFieldDescripcion.setText("");
                     lblLink.setVisible(false);
                     textFieldLink.setVisible(false);
-                    textFieldLink.setValue("");
+                    textFieldLink.setText("");
 
                     creandoAsistente = true;
                     lblApellido.setVisible(true);
@@ -200,7 +212,7 @@ public class CrearUsuario extends JInternalFrame {
                 if (creandoAsistente) {
                     lblApellido.setVisible(false);
                     textFieldApellido.setVisible(false);
-                    textFieldApellido.setValue("");
+                    textFieldApellido.setText("");
                     lblFechaNacimiento.setVisible(false);
                     dateSpinner.setVisible(false);
                     dateSpinner.setValue(new Date());
@@ -245,15 +257,15 @@ public class CrearUsuario extends JInternalFrame {
         gbc_textFieldApellido.gridy = 4;
         getContentPane().add(textFieldApellido, gbc_textFieldApellido);
 
-        lblfechanacimiento = new jlabel("fecha nacimiento:");
-        lblfechanacimiento.sethorizontalalignment(swingconstants.right);
-        lblfechanacimiento.setvisible(false);
-        gridbagconstraints gbc_lblfechanacimiento = new gridbagconstraints();
-        gbc_lblfechanacimiento.fill = gridbagconstraints.both;
-        gbc_lblfechanacimiento.insets = new insets(0, 0, 5, 5);
+        lblFechaNacimiento = new JLabel("fecha nacimiento:");
+        lblFechaNacimiento.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblFechaNacimiento.setVisible(false);
+        GridBagConstraints gbc_lblfechanacimiento = new GridBagConstraints();
+        gbc_lblfechanacimiento.fill = GridBagConstraints.BOTH;
+        gbc_lblfechanacimiento.insets = new Insets(0, 0, 5, 5);
         gbc_lblfechanacimiento.gridx = 0;
         gbc_lblfechanacimiento.gridy = 5;
-        getcontentpane().add(lblfechanacimiento, gbc_lblfechanacimiento);
+        getContentPane().add(lblFechaNacimiento, gbc_lblfechanacimiento);
 
         SpinnerDateModel model = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
         JSpinner dateSpinner = new JSpinner(model);
@@ -281,7 +293,7 @@ public class CrearUsuario extends JInternalFrame {
 
         comboBoxInstitucion = new JComboBox<>();
         comboBoxInstitucion.setVisible(false);
-        gbc_comboBoxInstitucion = new GridBagConstraints();
+        GridBagConstraints gbc_comboBoxInstitucion = new GridBagConstraints();
         gbc_comboBoxInstitucion.gridwidth = 2;
         gbc_comboBoxInstitucion.fill = GridBagConstraints.BOTH;
         gbc_comboBoxInstitucion.insets = new Insets(0, 0, 5, 0);
@@ -371,6 +383,8 @@ public class CrearUsuario extends JInternalFrame {
                 DTUsuario dtUsuario;
                 if (creandoAsistente) {
                     String apellido = this.textFieldApellido.getText();
+                    Date dateNacimiento = (Date) this.dateSpinner.getValue();
+                    LocalDate fechaNacimiento = dateNacimiento.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
                     if (this.comboBoxInstitucion.getSelectedIndex() > 0) {
                         String institucion = (String) this.comboBoxInstitucion.getSelectedItem();
                         dtUsuario = new DTAsistente(nickname, email, nombre, apellido, fechaNacimiento, null, institucion);

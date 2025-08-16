@@ -19,4 +19,6 @@ public abstract interface IControladorUsuarios {
     public DTUsuario getUsuario(String nickname) throws UsuarioNoExiste;
     public List<String> listarUsuarios();
     public List<DTUsuario> getDTUsuarios();
+    
+    public List<String> listarInstituciones();
 }
