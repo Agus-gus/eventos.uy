@@ -10,7 +10,7 @@ public class DTEvento {
     private String nombre;
     private String descripcion;
     private String sigla;
-    private LocalDate fechaAlta;
+    private String fechaAlta;
     private ArrayList<DTEdicion> ediciones;
     private ArrayList<DTCategoria> categorias;
 
@@ -24,7 +24,7 @@ public class DTEvento {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.sigla = sigla;
-        this.fechaAlta = fechaAlta;
+        this.fechaAlta = fechaAlta.toString();
         for (String nombreEdicion : ediciones.keySet()) {
             this.ediciones.add(ediciones.get(nombreEdicion)); // Estoy para pasarle por parametro un Map<String,
                                                               // Edicion> y crear los DT en esta iteracion
@@ -46,7 +46,7 @@ public class DTEvento {
     }
 
     public LocalDate getFechaAlta() {
-        return fechaAlta;
+        return LocalDate.parse(fechaAlta);
     }
 
     public ArrayList<DTEdicion> getEdiciones() {
@@ -71,7 +71,7 @@ public class DTEvento {
     }
 
     public void setFechaAlta(LocalDate fechaAlta) {
-        this.fechaAlta = fechaAlta;
+        this.fechaAlta = fechaAlta.toString();
     }
 
     public void setEdiciones(ArrayList<DTEdicion> ediciones) {
