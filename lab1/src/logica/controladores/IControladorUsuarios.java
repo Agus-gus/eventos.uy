@@ -6,12 +6,11 @@ import java.util.List;
 import excepciones.UsuarioNoExiste;
 import excepciones.UsuarioNicknameRepetido;
 import excepciones.UsuarioEmailRepetido;
+import excepciones.InstitucionYaExiste;
+import excepciones.InstitucionNoExiste;
 
 import logica.datatypes.DTUsuario;
-import logica.datatypes.DTPaquete;
-import logica.datatypes.DTPasajero;
-import logica.datatypes.DTReserva;
-import logica.datatypes.DTUsuario;
+import logica.datatypes.DTInstitucion;
 
 public abstract interface IControladorUsuarios {
 
@@ -20,5 +19,7 @@ public abstract interface IControladorUsuarios {
     public List<String> listarUsuarios();
     public List<DTUsuario> getDTUsuarios();
     
+    public void altaInstitucion(DTInstitucion institucion) throws InstitucionYaExiste;
+    public DTInstitucion getInstitucion(String nombre) throws InstitucionNoExiste;
     public List<String> listarInstituciones();
 }

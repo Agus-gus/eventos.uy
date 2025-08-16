@@ -92,7 +92,7 @@ public class Principal {
         JMenu menuUsuarios = new JMenu("Usuarios");
         menuBar.add(menuUsuarios);
 
-        JMenuItem menuItemRegistrar = new JMenuItem("Alta de Usuario Usuario");
+        JMenuItem menuItemRegistrar = new JMenuItem("Alta de Usuario");
         menuItemRegistrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 altaUsuarioInternalFrame.cargarInstituciones();

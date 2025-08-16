@@ -181,7 +181,7 @@ public class AltaDeUsuario extends JInternalFrame {
         btnAsistente = new JButton("Asistente");
         btnAsistente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                if (!creandoAsistente) {
+                if (!creandoAsistente || !lblApellido.isVisible()) {
                     lblDescripcion.setVisible(false);
                     textFieldDescripcion.setVisible(false);
                     textFieldDescripcion.setText("");
@@ -241,7 +241,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblApellido.setVisible(false);
         GridBagConstraints gbc_lblApellido = new GridBagConstraints();
         gbc_lblApellido.fill = GridBagConstraints.BOTH;
-        gbc_lblApellido.insets = new Insets(0, 0, 5, 5);
+        gbc_lblApellido.insets = new Insets(0, 0, 5, 0);
         gbc_lblApellido.gridx = 0;
         gbc_lblApellido.gridy = 4;
         getContentPane().add(lblApellido, gbc_lblApellido);
@@ -252,12 +252,12 @@ public class AltaDeUsuario extends JInternalFrame {
         GridBagConstraints gbc_textFieldApellido = new GridBagConstraints();
         gbc_textFieldApellido.gridwidth = 2;
         gbc_textFieldApellido.fill = GridBagConstraints.BOTH;
-        gbc_textFieldApellido.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldApellido.insets = new Insets(0, 0, 5, 5);
         gbc_textFieldApellido.gridx = 1;
         gbc_textFieldApellido.gridy = 4;
         getContentPane().add(textFieldApellido, gbc_textFieldApellido);
 
-        lblFechaNacimiento = new JLabel("fecha nacimiento:");
+        lblFechaNacimiento = new JLabel("Fecha nacimiento:");
         lblFechaNacimiento.setHorizontalAlignment(SwingConstants.RIGHT);
         lblFechaNacimiento.setVisible(false);
         GridBagConstraints gbc_lblfechanacimiento = new GridBagConstraints();
@@ -268,7 +268,7 @@ public class AltaDeUsuario extends JInternalFrame {
         getContentPane().add(lblFechaNacimiento, gbc_lblfechanacimiento);
 
         SpinnerDateModel model = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
-        JSpinner dateSpinner = new JSpinner(model);
+        dateSpinner = new JSpinner(model);
         JSpinner.DateEditor editor = new JSpinner.DateEditor(dateSpinner, "dd/MM/yyyy");
         dateSpinner.setEditor(editor);
 

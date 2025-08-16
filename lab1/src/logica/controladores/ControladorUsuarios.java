@@ -8,6 +8,8 @@ import java.util.Map;
 import excepciones.UsuarioNoExiste;
 import excepciones.UsuarioNicknameRepetido;
 import excepciones.UsuarioEmailRepetido;
+import excepciones.InstitucionYaExiste;
+import excepciones.InstitucionNoExiste;
 
 import logica.ManejadorUsuarios;
 import logica.Usuario;
@@ -18,6 +20,7 @@ import logica.Institucion;
 import logica.datatypes.DTUsuario;
 import logica.datatypes.DTAsistente;
 import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTInstitucion;
 
 public class ControladorUsuarios implements IControladorUsuarios {
     public ControladorUsuarios() {
@@ -89,6 +92,14 @@ public class ControladorUsuarios implements IControladorUsuarios {
 
     public List<DTUsuario> getDTUsuarios() {
         //TODO
+    }
+    
+    public void altaDeInstitucion(DTInstitucion institucion) throws InstitucionYaExiste {
+    	
+    }
+    
+    public DTInstitucion getInstitucion(String nombre) throws InstitucionNoExiste {
+    	
     }
     
     public List<String> listarInstituciones() {
