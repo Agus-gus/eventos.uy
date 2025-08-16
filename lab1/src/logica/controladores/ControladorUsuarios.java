@@ -9,22 +9,31 @@ import excepciones.UsuarioNoExiste;
 import excepciones.UsuarioNicknameRepetido;
 import excepciones.UsuarioEmailRepetido;
 
+import logica.ManejadorUsuarios;
+import logica.Usuario;
+import logica.Asistente;
+import logica.Organizador;
+
+import logica.datatypes.DTUsuario;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTOrganizador;
+
 public class ControladorUsuarios implements IControladorUsuarios {
     public ControladorUsuarios() {
     }
 
     public void altaUsuario(DTUsuario usuario) throws UsuarioNicknameRepetido, UsuarioEmailRepetido {
-        ManejadorUsuarios manejadorUsuarios = new ManejadorUsuarios();
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         try {
-            Usuario nicknameRepetido = getUsuario(usuario.getNickname());
+            DTUsuario nicknameRepetido = getUsuario(usuario.getNickname());
             if (nicknameRepetido != null) {
-                throw new UsuarioNicknameRepetido();
+                throw new UsuarioNicknameRepetido(usuario.getNickname());
             }
         } catch (UsuarioNoExiste e) {}
         try {
-            Usuario emailRepetido = getUsuarioConEmail(usuario.getEmail());
+            DTUsuario emailRepetido = getUsuarioConEmail(usuario.getEmail());
             if (emailRepetido != null) {
-                throw new UsuarioEmailRepetido();
+                throw new UsuarioEmailRepetido(usuario.getEmail());
             }
         } catch (UsuarioNoExiste e) {}
         // Ni el nickname ni el email están en uso, podemos dar de alta al usuario
@@ -36,31 +45,31 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     public DTUsuario getUsuario(String nickname) throws UsuarioNoExiste {
-        ManejadorUsuarios manejadorUsuarios = new ManejadorUsuarios();
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Usuario usuario = manejadorUsuarios.getAsistente(nickname);
         if (usuario == null) {
             usuario = manejadorUsuarios.getOrganizador(nickname);
         }
         if (usuario == null) {
-            throw new UsuarioNoExiste();
+            throw new UsuarioNoExiste(nickname);
         }
         return usuario.getDT();
     }
 
     public DTUsuario getUsuarioConEmail(String email) throws UsuarioNoExiste {
-        ManejadorUsuarios manejadorUsuarios = new ManejadorUsuarios();
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Usuario usuario = manejadorUsuarios.getAsistenteConEmail(email);
         if (usuario == null) {
             usuario = manejadorUsuarios.getOrganizadorConEmail(email);
         }
         if (usuario == null) {
-            throw new UsuarioNoExiste();
+            throw new UsuarioNoExiste(email);
         }
         return usuario.getDT();
     }
 
     public List<String> listarUsuarios() {
-        ManejadorUsuarios manejadorUsuarios = new ManejadorUsuarios();
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Asistente[] usuarios = manejadorUsuarios.getAsistentes();
         List<String> ret = new ArrayList<>();
         if (usuarios == null) {

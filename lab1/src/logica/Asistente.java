@@ -9,8 +9,7 @@ import java.util.ArrayList;
 import logica.datatypes.DTAsistente;
 import logica.datatypes.DTPasajero;
 import logica.datatypes.DTReserva;
-import logica.datatypes.enumerados.TDocumento;
-import logica.datatypes.enumerados.TipoAsiento;
+import logica.ManejadorUsuarios;
 
 public class Asistente extends Usuario {
 
@@ -23,20 +22,14 @@ public class Asistente extends Usuario {
 
     // Creadores
 
-    public Asistente(String nickname, String email, String nombre, String apellido, LocalDate fechaNacimiento, Institucion institucion = null) {
-		super(nickname, nombre, email);
-		this.apellido = apellido;
-		this.fechaNacimiento = fechaNacimiento;
-		this.registros = new HashMap<String, Registro>();
-		this.institucion = institucion;
-    }
-
 	public Asistente(DTAsistente dtAsistente) {
-		super(dtAsistente.getNickname(), dtAsistente.getEmail(), dtAsistente.getNombre());
+		super(dtAsistente);
 		this.apellido = dtAsistente.getApellido();
 		this.fechaNacimiento = dtAsistente.getFechaNacimiento();
 		this.registros = new HashMap<String, Registro>();
-		this.institucion = dtAsistente.getInstitucion();
+		
+		ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+		this.institucion = manejadorUsuarios.getInstitucion(dtAsistente.getInstitucion());
 	}
 
     // Getters
