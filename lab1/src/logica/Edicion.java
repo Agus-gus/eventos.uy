@@ -3,21 +3,132 @@ package logica;
 import java.time.LocalDate;
 import java.util.Map;
 
+import logica.datatypes.DTEdicion;
+
 public class Edicion {
 
     private String nombre;
     private String sigla;
-    private LocalDate inicio;
-    private LocalDate fin;
+    private LocalDate fechaInicio;
+    private LocalDate fechaFin;
+    private LocalDate fechaAlta;
 
     // Strings de forma provicional, se deberia cambiar a un DT o algo de eso maybe?
     private String ciudad;
     private String pais;
-
     private Map<String, Institucion> patrocinadores; // KEY: nombre de la institucion
     private Organizador organizador;
     private Map<String, TipoRegistro> tipos_reg; // KEY: nombre del tipo de registro
     private Evento evento;
     private Map<String, Asistente> asistentes; // KEY: nickname del asistente
 
+    public LocalDate getFechaAlta() {
+        return this.fechaAlta;
+    }
+
+    public Map<String, TipoRegistro> getTiposDeRegistro() {
+        return this.tipos_reg;
+    }
+
+    public Map<String, Asistente> getAsistentes() {
+        return this.asistentes;
+    }
+
+    public Map<String, Institucion> getPatrocinadores() {
+        return this.patrocinadores;
+    }
+
+    public Evento getEvento() {
+        return this.evento;
+    }
+
+    public Organizador getOrganizador() {
+        return this.organizador;
+    }
+
+    public String getPais() {
+        return this.pais;
+    }
+
+    public String getCiudad() {
+        return this.ciudad;
+    }
+
+    public LocalDate getFin() {
+        return this.fechaFin;
+    }
+
+    public LocalDate getInicio() {
+        return this.fechaInicio;
+    }
+
+    public String getSigla() {
+        return this.sigla;
+    }
+
+    public String getNombre() {
+        return this.nombre;
+    }
+
+    public void setFechaAlta(LocalDate fechaAlta) {
+        this.fechaAlta = fechaAlta;
+    }
+
+    public void setTiposDeRegegistros(Map<String, TipoRegistro> tipos_reg) {
+        this.tipos_reg = tipos_reg;
+    }
+
+    public void getAsistentes(Map<String, Asistente> asistentes) {
+        this.asistentes = asistentes;
+    }
+
+    public void setPatrocinadores(Map<String, Institucion> patrocinadores) {
+        this.patrocinadores = patrocinadores;
+    }
+
+    public void setEvento(Evento evento) {
+        this.evento = evento;
+    }
+
+    public void setOrganizador(Organizador organizador) {
+        this.organizador = organizador;
+    }
+
+    public void setPais(String pais) {
+        this.pais = pais;
+    }
+
+    public void setCiudad(String ciudad) {
+        this.ciudad = ciudad;
+    }
+
+    public void setFin(LocalDate fin) {
+        this.fechaFin = fin;
+    }
+
+    public void setInicio(LocalDate inicio) {
+        this.fechaInicio = inicio;
+    }
+
+    public void setSigla(String sigla) {
+        this.sigla = sigla;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public DTEdicion getDT() {
+        DTEdicion dt = new DTEdicion(
+                this.nombre,
+                this.sigla,
+                this.fechaInicio,
+                this.fechaFin,
+                this.fechaAlta,
+                this.ciudad,
+                this.pais,
+                this.organizador.getDT());
+
+        return dt;
+    }
 }

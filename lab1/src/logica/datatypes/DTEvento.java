@@ -14,21 +14,22 @@ public class DTEvento {
     private ArrayList<DTEdicion> ediciones;
     private ArrayList<DTCategoria> categorias;
 
-
     // Creadores
     public DTEvento() {
         // Constructor vacío
     }
 
-    public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Map<String, DTEdicion> ediciones, ArrayList<DTCategoria> categorias) {
+    public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta,
+            Map<String, DTEdicion> ediciones, ArrayList<DTCategoria> categorias) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.sigla = sigla;
         this.fechaAlta = fechaAlta;
         for (String nombreEdicion : ediciones.keySet()) {
-            this.ediciones.add(ediciones.get(nombreEdicion)); // Estoy para pasarle por parametro un Map<String, Edicion> y crear los DT en esta iteracion
+            this.ediciones.add(ediciones.get(nombreEdicion)); // Estoy para pasarle por parametro un Map<String,
+                                                              // Edicion> y crear los DT en esta iteracion
         }
-        this.categorias = categorias;  // lo mismo con categorias
+        this.categorias = categorias; // lo mismo con categorias
     }
 
     // Getters

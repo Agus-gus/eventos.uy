@@ -12,13 +12,13 @@ public class DTEdicion {
     private String pais;
     private DTOrganizador organizador;
 
-
     // Creadores
     public DTEdicion() {
         // Constructor vacío
     }
 
-    public DTEdicion(String nombre, String sigla, LocalDate fechaInicio, LocalDate fechaFin, LocalDate fechaAlta, String ciudad, String pais, DTOrganizador organizador) {
+    public DTEdicion(String nombre, String sigla, LocalDate fechaInicio, LocalDate fechaFin, LocalDate fechaAlta,
+            String ciudad, String pais, DTOrganizador organizador) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.fechaInicio = fechaInicio;
@@ -95,6 +95,5 @@ public class DTEdicion {
     public void setOrganizador(DTOrganizador organizador) {
         this.organizador = organizador;
     }
-
 
 }
