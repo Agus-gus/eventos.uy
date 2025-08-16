@@ -7,8 +7,7 @@ import java.util.Map;
 import java.util.ArrayList;
 
 import logica.datatypes.DTAsistente;
-import logica.datatypes.DTPasajero;
-import logica.datatypes.DTReserva;
+import logica.datatypes.DTRegistro;
 import logica.ManejadorUsuarios;
 
 public class Asistente extends Usuario {
@@ -71,7 +70,7 @@ public class Asistente extends Usuario {
 		for (Registro registro : this.registros.values()) {
 			registros.put(registro.getNombreEdicion(), registro.getDT());
 		}
-		DTAsistente ret = new DTAsistente(nombre, nickname, email, nombre, apellido, fechaNacimiento, registros, institucion);
+		DTAsistente ret = new DTAsistente(nickname, nombre, email, apellido, fechaNacimiento, registros, institucion);
 		return ret;
     }
 

@@ -30,8 +30,6 @@ import java.awt.event.ActionEvent;
 import logica.datatypes.DTUsuario;
 import logica.datatypes.DTAsistente;
 import logica.datatypes.DTOrganizador;
-import logica.datatypes.DTRegistro;
-import logica.datatypes.DTEdicion;
 
 
 @SuppressWarnings("serial")
@@ -102,7 +100,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblIngreseNickname.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblIngreseNickname = new GridBagConstraints();
         gbc_lblIngreseNickname.fill = GridBagConstraints.BOTH;
-        gbc_lblIngreseNickname.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseNickname.insets = new Insets(5, 5, 5, 5);
         gbc_lblIngreseNickname.gridx = 0;
         gbc_lblIngreseNickname.gridy = 0;
         getContentPane().add(lblIngreseNickname, gbc_lblIngreseNickname);
@@ -113,7 +111,7 @@ public class AltaDeUsuario extends JInternalFrame {
         GridBagConstraints gbc_textFieldNickname = new GridBagConstraints();
         gbc_textFieldNickname.gridwidth = 2;
         gbc_textFieldNickname.fill = GridBagConstraints.BOTH;
-        gbc_textFieldNickname.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldNickname.insets = new Insets(5, 5, 5, 5);
         gbc_textFieldNickname.gridx = 1;
         gbc_textFieldNickname.gridy = 0;
         getContentPane().add(textFieldNickname, gbc_textFieldNickname);
@@ -126,7 +124,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblIngreseEmail.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblIngreseEmail = new GridBagConstraints();
         gbc_lblIngreseEmail.fill = GridBagConstraints.BOTH;
-        gbc_lblIngreseEmail.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseEmail.insets = new Insets(5, 5, 5, 5);
         gbc_lblIngreseEmail.gridx = 0;
         gbc_lblIngreseEmail.gridy = 1;
         getContentPane().add(lblIngreseEmail, gbc_lblIngreseEmail);
@@ -137,7 +135,7 @@ public class AltaDeUsuario extends JInternalFrame {
         GridBagConstraints gbc_textFieldEmail = new GridBagConstraints();
         gbc_textFieldEmail.gridwidth = 2;
         gbc_textFieldEmail.fill = GridBagConstraints.BOTH;
-        gbc_textFieldEmail.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldEmail.insets = new Insets(5, 5, 5, 5);
         gbc_textFieldEmail.gridx = 1;
         gbc_textFieldEmail.gridy = 1;
         getContentPane().add(textFieldEmail, gbc_textFieldEmail);
@@ -150,7 +148,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblIngreseNombre.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblIngreseNombre = new GridBagConstraints();
         gbc_lblIngreseNombre.fill = GridBagConstraints.BOTH;
-        gbc_lblIngreseNombre.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseNombre.insets = new Insets(5, 5, 5, 5);
         gbc_lblIngreseNombre.gridx = 0;
         gbc_lblIngreseNombre.gridy = 2;
         getContentPane().add(lblIngreseNombre, gbc_lblIngreseNombre);
@@ -164,7 +162,7 @@ public class AltaDeUsuario extends JInternalFrame {
         GridBagConstraints gbc_textFieldNombre = new GridBagConstraints();
         gbc_textFieldNombre.gridwidth = 2;
         gbc_textFieldNombre.fill = GridBagConstraints.BOTH;
-        gbc_textFieldNombre.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldNombre.insets = new Insets(5, 5, 5, 5);
         gbc_textFieldNombre.gridx = 1;
         gbc_textFieldNombre.gridy = 2;
         getContentPane().add(textFieldNombre, gbc_textFieldNombre);
@@ -173,7 +171,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblTipoUsuario.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblTipoUsuario = new GridBagConstraints();
         gbc_lblTipoUsuario.fill = GridBagConstraints.BOTH;
-        gbc_lblTipoUsuario.insets = new Insets(0, 0, 5, 5);
+        gbc_lblTipoUsuario.insets = new Insets(5, 5, 5, 5);
         gbc_lblTipoUsuario.gridx = 0;
         gbc_lblTipoUsuario.gridy = 3;
         getContentPane().add(lblTipoUsuario, gbc_lblTipoUsuario);
@@ -201,7 +199,7 @@ public class AltaDeUsuario extends JInternalFrame {
         });
         GridBagConstraints gbc_btnAsistente = new GridBagConstraints();
         gbc_btnAsistente.fill = GridBagConstraints.BOTH;
-        gbc_btnAsistente.insets = new Insets(0, 0, 5, 5);
+        gbc_btnAsistente.insets = new Insets(5, 5, 5, 5);
         gbc_btnAsistente.gridx = 1;
         gbc_btnAsistente.gridy = 3;
         getContentPane().add(btnAsistente, gbc_btnAsistente);
@@ -230,7 +228,7 @@ public class AltaDeUsuario extends JInternalFrame {
         });
         GridBagConstraints gbc_btnOrganizador = new GridBagConstraints();
         gbc_btnOrganizador.fill = GridBagConstraints.BOTH;
-        gbc_btnOrganizador.insets = new Insets(0, 0, 5, 5);
+        gbc_btnOrganizador.insets = new Insets(5, 5, 5, 5);
         gbc_btnOrganizador.gridx = 2;
         gbc_btnOrganizador.gridy = 3;
         getContentPane().add(btnOrganizador, gbc_btnOrganizador);
@@ -240,8 +238,8 @@ public class AltaDeUsuario extends JInternalFrame {
         lblApellido.setHorizontalAlignment(SwingConstants.RIGHT);
         lblApellido.setVisible(false);
         GridBagConstraints gbc_lblApellido = new GridBagConstraints();
-        gbc_lblApellido.fill = GridBagConstraints.BOTH;
-        gbc_lblApellido.insets = new Insets(0, 0, 5, 0);
+        gbc_lblApellido.fill = GridBagConstraints.HORIZONTAL;
+        gbc_lblApellido.insets = new Insets(5, 5, 5, 5);
         gbc_lblApellido.gridx = 0;
         gbc_lblApellido.gridy = 4;
         getContentPane().add(lblApellido, gbc_lblApellido);
@@ -251,8 +249,8 @@ public class AltaDeUsuario extends JInternalFrame {
         textFieldApellido.setVisible(false);
         GridBagConstraints gbc_textFieldApellido = new GridBagConstraints();
         gbc_textFieldApellido.gridwidth = 2;
-        gbc_textFieldApellido.fill = GridBagConstraints.BOTH;
-        gbc_textFieldApellido.insets = new Insets(0, 0, 5, 5);
+        gbc_textFieldApellido.fill = GridBagConstraints.HORIZONTAL;
+        gbc_textFieldApellido.insets = new Insets(5, 5, 5, 5);
         gbc_textFieldApellido.gridx = 1;
         gbc_textFieldApellido.gridy = 4;
         getContentPane().add(textFieldApellido, gbc_textFieldApellido);
@@ -262,7 +260,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblFechaNacimiento.setVisible(false);
         GridBagConstraints gbc_lblfechanacimiento = new GridBagConstraints();
         gbc_lblfechanacimiento.fill = GridBagConstraints.BOTH;
-        gbc_lblfechanacimiento.insets = new Insets(0, 0, 5, 5);
+        gbc_lblfechanacimiento.insets = new Insets(5, 5, 5, 5);
         gbc_lblfechanacimiento.gridx = 0;
         gbc_lblfechanacimiento.gridy = 5;
         getContentPane().add(lblFechaNacimiento, gbc_lblfechanacimiento);
@@ -276,7 +274,7 @@ public class AltaDeUsuario extends JInternalFrame {
         GridBagConstraints gbc_dateSpinner = new GridBagConstraints();
         gbc_dateSpinner.gridwidth = 2;
         gbc_dateSpinner.fill = GridBagConstraints.BOTH;
-        gbc_dateSpinner.insets = new Insets(0, 0, 5, 0);
+        gbc_dateSpinner.insets = new Insets(5, 5, 5, 5);
         gbc_dateSpinner.gridx = 1;
         gbc_dateSpinner.gridy = 5;
         getContentPane().add(dateSpinner, gbc_dateSpinner);
@@ -286,7 +284,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblInstitucion.setVisible(false);
         GridBagConstraints gbc_lblInstitucion = new GridBagConstraints();
         gbc_lblInstitucion.fill = GridBagConstraints.BOTH;
-        gbc_lblInstitucion.insets = new Insets(0, 0, 5, 5);
+        gbc_lblInstitucion.insets = new Insets(5, 5, 5, 5);
         gbc_lblInstitucion.gridx = 0;
         gbc_lblInstitucion.gridy = 6;
         getContentPane().add(lblInstitucion, gbc_lblInstitucion);
@@ -296,7 +294,7 @@ public class AltaDeUsuario extends JInternalFrame {
         GridBagConstraints gbc_comboBoxInstitucion = new GridBagConstraints();
         gbc_comboBoxInstitucion.gridwidth = 2;
         gbc_comboBoxInstitucion.fill = GridBagConstraints.BOTH;
-        gbc_comboBoxInstitucion.insets = new Insets(0, 0, 5, 0);
+        gbc_comboBoxInstitucion.insets = new Insets(5, 5, 5, 5);
         gbc_comboBoxInstitucion.gridx = 1;
         gbc_comboBoxInstitucion.gridy = 6;
         getContentPane().add(comboBoxInstitucion, gbc_comboBoxInstitucion);
@@ -307,7 +305,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblDescripcion.setVisible(false);
         GridBagConstraints gbc_lblDescripcion = new GridBagConstraints();
         gbc_lblDescripcion.fill = GridBagConstraints.BOTH;
-        gbc_lblDescripcion.insets = new Insets(0, 0, 5, 5);
+        gbc_lblDescripcion.insets = new Insets(5, 5, 5, 5);
         gbc_lblDescripcion.gridx = 0;
         gbc_lblDescripcion.gridy = 4;
         getContentPane().add(lblDescripcion, gbc_lblDescripcion);
@@ -318,7 +316,7 @@ public class AltaDeUsuario extends JInternalFrame {
         GridBagConstraints gbc_textFieldDescripcion = new GridBagConstraints();
         gbc_textFieldDescripcion.gridwidth = 2;
         gbc_textFieldDescripcion.fill = GridBagConstraints.BOTH;
-        gbc_textFieldDescripcion.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldDescripcion.insets = new Insets(5, 5, 5, 5);
         gbc_textFieldDescripcion.gridx = 1;
         gbc_textFieldDescripcion.gridy = 4;
         getContentPane().add(textFieldDescripcion, gbc_textFieldDescripcion);
@@ -328,7 +326,7 @@ public class AltaDeUsuario extends JInternalFrame {
         lblLink.setVisible(false);
         GridBagConstraints gbc_lblLink = new GridBagConstraints();
         gbc_lblLink.fill = GridBagConstraints.BOTH;
-        gbc_lblLink.insets = new Insets(0, 0, 5, 5);
+        gbc_lblLink.insets = new Insets(5, 5, 5, 5);
         gbc_lblLink.gridx = 0;
         gbc_lblLink.gridy = 5;
         getContentPane().add(lblLink, gbc_lblLink);
@@ -339,7 +337,7 @@ public class AltaDeUsuario extends JInternalFrame {
         GridBagConstraints gbc_textFieldLink = new GridBagConstraints();
         gbc_textFieldLink.gridwidth = 2;
         gbc_textFieldLink.fill = GridBagConstraints.BOTH;
-        gbc_textFieldLink.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldLink.insets = new Insets(5, 5, 5, 5);
         gbc_textFieldLink.gridx = 1;
         gbc_textFieldLink.gridy = 5;
         getContentPane().add(textFieldLink, gbc_textFieldLink);
@@ -354,7 +352,7 @@ public class AltaDeUsuario extends JInternalFrame {
 
         GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
-        gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
+        gbc_btnAceptar.insets = new Insets(5, 5, 5, 5);
         gbc_btnAceptar.gridx = 1;
         gbc_btnAceptar.gridy = 7;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
