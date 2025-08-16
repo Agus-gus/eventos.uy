@@ -2,10 +2,12 @@ package logica;
 
 import java.util.Map;
 
+import logica.datatypes.DTInstitucion;
+
 public class Institucion {
 
     private String nombre;
-    private String desc;
+    private String descripcion;
     private String link;
 
     private Map<String, Asistente> integrantes;
@@ -16,11 +18,19 @@ public class Institucion {
     }
 
     public String getDesc() {
-        return this.desc;
+        return this.descripcion;
     }
 
     public String getlink() {
         return this.link;
+    }
+
+    public Map<String, Asistente> getIntegrantes() {
+        return this.integrantes;
+    }
+
+    public Map<Integer, Patrocinio> getPatrocinios() {
+        return this.patrocinios;
     }
 
     public void setNombre(String nombre) {
@@ -28,10 +38,27 @@ public class Institucion {
     }
 
     public void setDesc(String desc) {
-        this.desc = desc;
+        this.descripcion = desc;
     }
 
     public void setlink(String link) {
         this.link = link;
+    }
+
+    public void setIntegrantes(Map<String, Asistente> integrantes) {
+        this.integrantes = integrantes;
+    }
+
+    public void setPatrocinios(Map<Integer, Patrocinio> patrocinios) {
+        this.patrocinios = patrocinios;
+    }
+
+    public DTInstitucion getDT() {
+        DTInstitucion dt = new DTInstitucion(
+                this.nombre,
+                this.descripcion,
+                this.link);
+
+        return dt;
     }
 }
