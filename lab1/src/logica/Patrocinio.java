@@ -1,19 +1,21 @@
 package logica;
 
+import logica.datatypes.enumerados.NivelPatrocinio;
+
 import java.time.LocalDate;
 import java.util.Map;
 
 public class Patrocinio {
-    public int codigo;
-    public LocalDate fecha;
-    public float monto;
-    public int cant_reg;
-    public NivelPatrocinio nivel;
+    private int codigo;
+    private LocalDate fecha;
+    private float monto;
+    private int cant_reg;
+    private NivelPatrocinio nivel;
 
-    public Institucion institucion;
-    public Edicion edicion;
+    private Institucion institucion;
+    private Edicion edicion;
 
-    public Map<String, Registro> registros;
+    private Map<String, Registro> registros;
 
-    public TipoRegistro tipo_reg;
+    private TipoRegistro tipo_reg;
 }
