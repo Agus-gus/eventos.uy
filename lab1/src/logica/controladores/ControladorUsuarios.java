@@ -1,9 +1,7 @@
 package logica.controladores;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import excepciones.UsuarioNoExiste;
 import excepciones.UsuarioNicknameRepetido;
@@ -90,16 +88,30 @@ public class ControladorUsuarios implements IControladorUsuarios {
         return ret;
     }
 
+    /*
     public List<DTUsuario> getDTUsuarios() {
         //TODO
     }
+    */
     
-    public void altaDeInstitucion(DTInstitucion institucion) throws InstitucionYaExiste {
+    public void altaInstitucion(DTInstitucion institucion) throws InstitucionYaExiste {
+    	ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+    	Institucion institucionExistente = manejadorUsuarios.getInstitucion(institucion.getNombre());
+    	if(institucionExistente != null) {
+    		throw new InstitucionYaExiste(institucion.getNombre());
+    	}
     	
+    	manejadorUsuarios.addInstitucion(new Institucion(institucion));
     }
     
     public DTInstitucion getInstitucion(String nombre) throws InstitucionNoExiste {
+    	ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+    	Institucion institucion = manejadorUsuarios.getInstitucion(nombre);
+    	if(institucion == null) {
+    		throw new InstitucionNoExiste(nombre);
+    	}
     	
+    	return institucion.getDT(); 
     }
     
     public List<String> listarInstituciones() {

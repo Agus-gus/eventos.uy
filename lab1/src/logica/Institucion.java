@@ -1,5 +1,6 @@
 package logica;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import logica.datatypes.DTInstitucion;
@@ -10,9 +11,17 @@ public class Institucion {
     private String descripcion;
     private String link;
 
-    private Map<String, Asistente> integrantes;
-    private Map<Integer, Patrocinio> patrocinios;
+    private Map<String, Asistente> integrantes; // key nickname Asistente
+    private Map<String, Patrocinio> patrocinios; // key nombre TipoRegistro
 
+    public Institucion(DTInstitucion institucion) {
+    	this.nombre = institucion.getNombre();
+    	this.descripcion = institucion.getDescripcion();
+    	this.link = institucion.getLink();
+		this.integrantes = new HashMap<String, Asistente>();
+		this.patrocinios = new HashMap<String, Patrocinio>();
+    }
+    
     public String getNombre() {
         return this.nombre;
     }
@@ -29,7 +38,7 @@ public class Institucion {
         return this.integrantes;
     }
 
-    public Map<Integer, Patrocinio> getPatrocinios() {
+    public Map<String, Patrocinio> getPatrocinios() {
         return this.patrocinios;
     }
 
@@ -49,7 +58,7 @@ public class Institucion {
         this.integrantes = integrantes;
     }
 
-    public void setPatrocinios(Map<Integer, Patrocinio> patrocinios) {
+    public void setPatrocinios(Map<String, Patrocinio> patrocinios) {
         this.patrocinios = patrocinios;
     }
 
