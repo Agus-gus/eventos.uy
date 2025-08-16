@@ -13,6 +13,7 @@ import logica.ManejadorUsuarios;
 import logica.Usuario;
 import logica.Asistente;
 import logica.Organizador;
+import logica.Institucion;
 
 import logica.datatypes.DTUsuario;
 import logica.datatypes.DTAsistente;
@@ -88,5 +89,18 @@ public class ControladorUsuarios implements IControladorUsuarios {
 
     public List<DTUsuario> getDTUsuarios() {
         //TODO
+    }
+    
+    public List<String> listarInstituciones() {
+    	ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+    	Institucion[] instituciones = manejadorUsuarios.getInstituciones();
+        List<String> ret = new ArrayList<>();
+        if (instituciones == null) {
+            return ret;
+        }
+        for (Institucion institucion: instituciones) {
+            ret.add(institucion.getNombre());
+        }
+        return ret;
     }
 }
