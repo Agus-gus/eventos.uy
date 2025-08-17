@@ -293,6 +293,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         getContentPane().add(textFieldLink, gbc_textFieldLink);
 
         //TODO: listar ediciones o registros...
+        //TODO: remove los contornos de los textField? AESTETHICS
         btnCancelar = new JButton("Cancelar");
         btnCancelar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {

@@ -21,6 +21,7 @@ public class Principal {
     private IControladorEventos ICE;
 
     private AltaDeUsuario altaUsuarioInternalFrame;
+    private AltaDeInstitucion altaInstitucionInternalFrame;
     private ConsultaDeUsuario consultaUsuarioInternalFrame;
     private AltaDeEdicionDeEvento altaDeEdicionDeEventoInternalFrame;
 
@@ -63,12 +64,16 @@ public class Principal {
         consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU);
         consultaUsuarioInternalFrame.setVisible(false);
 
+        altaInstitucionInternalFrame = new AltaDeInstitucion(ICU);
+        altaInstitucionInternalFrame.setVisible(false);
+
         altaDeEdicionDeEventoInternalFrame = new AltaDeEdicionDeEvento(ICU, ICE);
         altaDeEdicionDeEventoInternalFrame.setVisible(false);
 
         frmGestionDeUsuarios.getContentPane().setLayout(null);
         frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaUsuarioInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(altaInstitucionInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeEdicionDeEventoInternalFrame);
     }
 
@@ -122,6 +127,14 @@ public class Principal {
             }
         });
         menuUsuarios.add(menuItemConsultaUsuario);
+
+        JMenuItem menuItemAltaInstitucion = new JMenuItem("Alta de Institución");
+        menuItemAltaInstitucion.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                altaInstitucionInternalFrame.setVisible(true);
+            }
+        });
+        menuUsuarios.add(menuItemAltaInstitucion);
 
         JMenu menuEventos = new JMenu("Eventos");
         menuBar.add(menuEventos);
