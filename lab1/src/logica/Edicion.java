@@ -13,8 +13,6 @@ public class Edicion {
     private LocalDate fechaInicio;
     private LocalDate fechaFin;
     private LocalDate fechaAlta;
-
-    // Strings de forma provicional, se deberia cambiar a un DT o algo de eso maybe?
     private String ciudad;
     private String pais;
     private Map<String, Institucion> patrocinadores; // KEY: nombre de la institucion
@@ -23,7 +21,25 @@ public class Edicion {
     private Evento evento;
     private Map<String, Asistente> asistentes; // KEY: nickname del asistente
 
-    
+    public Edicion(DTEdicion edicion) {
+        this.nombre = edicion.getNombre();
+        this.sigla = edicion.getSigla();
+        this.fechaInicio = edicion.getFechaInicio();
+        this.fechaFin = edicion.getFechaFin();
+        this.fechaAlta = edicion.getFechaAlta();
+        this.ciudad = edicion.getCiudad();
+        this.pais = edicion.getPais();
+
+        ManejadorEventos mEventos = ManejadorEventos.getInstancia();
+        ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
+        this.organizador = mUsuarios.getOrganizador(edicion.getOrganizador());
+        this.evento = mEventos.getEvento(edicion.getEvento());
+
+        this.patrocinadores = new HashMap<String, Institucion>();
+        this.tiposRegistro = new HashMap<String, TipoRegistro>();
+        this.asistentes = new HashMap<String, Asistente>();
+    }
+
     public LocalDate getFechaAlta() {
         return this.fechaAlta;
     }
@@ -129,7 +145,7 @@ public class Edicion {
                 dt.setFechaAlta(this.fechaAlta);
                 dt.setCiudad(this.ciudad);
                 dt.setPais(this.pais);
-                dt.setOrganizador(this.organizador.getDT());
+                dt.setOrganizador(this.organizador.getNickname());
         return dt;
     }
 

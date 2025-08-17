@@ -3,19 +3,19 @@ package logica;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Set;
 import java.util.Map;
-import java.util.List;
-import java.util.ArrayList;
+import java.util.Set;
 
 public class ManejadorEventos {
     private static ManejadorEventos instancia = null;
     private Map<String, Evento> eventos;
     private Set<Categoria> categorias;
+    private Map<String, Edicion> ediciones;
 
     private ManejadorEventos() {
         this.eventos = new HashMap<String, Evento>();
         this.categorias = new HashSet<Categoria>();
+        this.ediciones = new HashMap<String, Edicion>();
     }
 
     public static ManejadorEventos getInstancia() {
@@ -25,8 +25,12 @@ public class ManejadorEventos {
         return instancia;
     }
 
-    public void addEvento(Evento paq) {
-        eventos.put(paq.getNombre(), paq);
+    public void addEdicion(Edicion edicion) {
+        this.ediciones.put(edicion.getNombre(), edicion);
+    }
+
+    public void addEvento(Evento evento) {
+        this.eventos.put(evento.getNombre(), evento);
     }
 
     public Evento getEvento(String nombre) {
@@ -40,12 +44,31 @@ public class ManejadorEventos {
             Collection<Evento> coleccion = eventos.values();
             Object[] array = coleccion.toArray();
             Evento[] ret = new Evento[array.length];
-            for (int i = 0; i < array.length; i++) {
-                ret[i] = (Evento) array[i];
+            for (int idx = 0; idx < array.length; idx++) {
+                ret[idx] = (Evento) array[idx];
             }
-            
+
             return ret;
         }
+    }
+
+    public Edicion[] getEdiciones() {
+        if (ediciones.isEmpty())
+            return null;
+        else {
+            Collection<Edicion> coleccion = ediciones.values();
+            Object[] array = coleccion.toArray();
+            Edicion[] ret = new Edicion[array.length];
+            for (int idx = 0; idx < array.length; ++idx) {
+                ret[idx] = (Edicion) array[idx];
+            }
+
+            return ret;
+        }
+    }
+
+    public Edicion getEdicion(String nombre) {
+        return this.ediciones.get(nombre);
     }
 
     public void addCategoria(Categoria cat) {
@@ -70,9 +93,8 @@ public class ManejadorEventos {
             for (int i = 0; i < array.length; i++) {
                 ret[i] = (Categoria) array[i];
             }
-            
+
             return ret;
         }
     }
 }
-

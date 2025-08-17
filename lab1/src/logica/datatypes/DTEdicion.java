@@ -3,6 +3,7 @@ package logica.datatypes;
 import java.time.LocalDate;
 
 public class DTEdicion {
+
     private String nombre;
     private String sigla;
     private String fechaInicio;
@@ -10,7 +11,8 @@ public class DTEdicion {
     private String fechaAlta;
     private String Ciudad;
     private String pais;
-    private DTOrganizador organizador;
+    private String organizador;
+    private String evento;
 
     // Creadores
     public DTEdicion() {
@@ -18,6 +20,10 @@ public class DTEdicion {
     }
 
     // Getters
+    public String getEvento() {
+        return this.evento;
+    }
+
     public String getNombre() {
         return nombre;
     }
@@ -46,11 +52,14 @@ public class DTEdicion {
         return pais;
     }
 
-    public DTOrganizador getOrganizador() {
+    public String getOrganizador() {
         return organizador;
     }
 
     // Setters
+    public void setEvento(String evento) {
+        this.evento = evento;
+    }
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -80,7 +89,7 @@ public class DTEdicion {
         this.pais = pais;
     }
 
-    public void setOrganizador(DTOrganizador organizador) {
+    public void setOrganizador(String organizador) {
         this.organizador = organizador;
     }
 

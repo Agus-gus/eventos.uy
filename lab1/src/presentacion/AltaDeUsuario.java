@@ -1,36 +1,34 @@
 package presentacion;
 
-import javax.swing.JInternalFrame;
-
-import excepciones.UsuarioNicknameRepetido;
-import excepciones.UsuarioEmailRepetido;
-import logica.controladores.IControladorUsuarios;
-
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JSpinner;
-import javax.swing.SwingConstants;
-import javax.swing.JTextField;
-import javax.swing.SpinnerDateModel;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-
-import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.Insets;
-import javax.swing.JFrame;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.awt.event.ActionEvent;
-import logica.datatypes.DTUsuario;
+
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JInternalFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.SpinnerDateModel;
+import javax.swing.SwingConstants;
+
+import excepciones.UsuarioEmailRepetido;
+import excepciones.UsuarioNicknameRepetido;
+import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTAsistente;
 import logica.datatypes.DTOrganizador;
-
+import logica.datatypes.DTUsuario;
 
 @SuppressWarnings("serial")
 public class AltaDeUsuario extends JInternalFrame {
@@ -49,7 +47,7 @@ public class AltaDeUsuario extends JInternalFrame {
     private JButton btnOrganizador;
     boolean creandoAsistente = true;
 
-    // Asistente    
+    // Asistente
     private JLabel lblApellido;
     private JLabel lblFechaNacimiento;
     private JLabel lblInstitucion;
@@ -94,8 +92,9 @@ public class AltaDeUsuario extends JInternalFrame {
         gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
         getContentPane().setLayout(gridBagLayout);
 
-        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse 
-        // el nickname del usuario. El texto está alineado horizontalmente a la derecha para
+        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse
+        // el nickname del usuario. El texto está alineado horizontalmente a la derecha
+        // para
         // que quede casi pegado al campo de texto.
         lblIngreseNickname = new JLabel("Nickname:");
         lblIngreseNickname.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -106,7 +105,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblIngreseNickname.gridy = 0;
         getContentPane().add(lblIngreseNickname, gbc_lblIngreseNickname);
 
-        // Una campo de texto (JTextField) para ingresar el nickname del usuario. 
+        // Una campo de texto (JTextField) para ingresar el nickname del usuario.
         // Por defecto es posible ingresar cualquier string.
         textFieldNickname = new JTextField();
         GridBagConstraints gbc_textFieldNickname = new GridBagConstraints();
@@ -118,8 +117,9 @@ public class AltaDeUsuario extends JInternalFrame {
         getContentPane().add(textFieldNickname, gbc_textFieldNickname);
         textFieldNickname.setColumns(10);
 
-        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse 
-        // el nickname del usuario. El texto está alineado horizontalmente a la derecha para
+        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse
+        // el nickname del usuario. El texto está alineado horizontalmente a la derecha
+        // para
         // que quede casi pegado al campo de texto.
         lblIngreseEmail = new JLabel("Email:");
         lblIngreseEmail.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -130,7 +130,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblIngreseEmail.gridy = 1;
         getContentPane().add(lblIngreseEmail, gbc_lblIngreseEmail);
 
-        // Una campo de texto (JTextField) para ingresar el email del usuario. 
+        // Una campo de texto (JTextField) para ingresar el email del usuario.
         // Por defecto es posible ingresar cualquier string.
         textFieldEmail = new JTextField();
         GridBagConstraints gbc_textFieldEmail = new GridBagConstraints();
@@ -142,8 +142,9 @@ public class AltaDeUsuario extends JInternalFrame {
         getContentPane().add(textFieldEmail, gbc_textFieldEmail);
         textFieldEmail.setColumns(10);
 
-        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse 
-        // el nombre del usuario. El texto está alineado horizontalmente a la derecha para
+        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse
+        // el nombre del usuario. El texto está alineado horizontalmente a la derecha
+        // para
         // que quede casi pegado al campo de texto.
         lblIngreseNombre = new JLabel("Nombre:");
         lblIngreseNombre.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -154,11 +155,12 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblIngreseNombre.gridy = 2;
         getContentPane().add(lblIngreseNombre, gbc_lblIngreseNombre);
 
-        // Una campo de texto (JTextField) para ingresar el nombre del usuario. 
+        // Una campo de texto (JTextField) para ingresar el nombre del usuario.
         // Por defecto es posible ingresar cualquier string.
-        // Al campo se le incluye un Tooltip que, al pasar el mouse por encima, despliega un mensaje.
+        // Al campo se le incluye un Tooltip que, al pasar el mouse por encima,
+        // despliega un mensaje.
         textFieldNombre = new JTextField();
-        //textFieldNombre.setToolTipText("Ingrese un número sin puntos ni guiones");
+        // textFieldNombre.setToolTipText("Ingrese un número sin puntos ni guiones");
         textFieldNombre.setColumns(10);
         GridBagConstraints gbc_textFieldNombre = new GridBagConstraints();
         gbc_textFieldNombre.gridwidth = 2;
@@ -195,7 +197,7 @@ public class AltaDeUsuario extends JInternalFrame {
                     dateSpinner.setVisible(true);
                     lblInstitucion.setVisible(true);
                     comboBoxInstitucion.setVisible(true);
-                    
+
                     btnAceptar.setVisible(true);
                 }
             }
@@ -444,7 +446,7 @@ public class AltaDeUsuario extends JInternalFrame {
         String nombre = this.textFieldNombre.getText();
         // Asistente
         String apellido = this.textFieldApellido.getText();
-        //Organizador
+        // Organizador
         String descripcion = this.textFieldDescripcion.getText();
 
         String camposFaltantes = "";
@@ -468,20 +470,23 @@ public class AltaDeUsuario extends JInternalFrame {
             }
         }
         if (!camposFaltantes.equals("")) {
-            JOptionPane.showMessageDialog(this, "Los siguientes campos son requeridos: " + camposFaltantes, "Registrar Usuario",
+            JOptionPane.showMessageDialog(this, "Los siguientes campos son requeridos: " + camposFaltantes,
+                    "Registrar Usuario",
                     JOptionPane.ERROR_MESSAGE);
             return false;
         }
 
-        /* type checking?
-        try {
-            Integer.parseInt(ciU);
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "La CI debe ser un numero", "Registrar Usuario",
-                    JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        */
+        /*
+         * type checking?
+         * try {
+         * Integer.parseInt(ciU);
+         * } catch (NumberFormatException e) {
+         * JOptionPane.showMessageDialog(this, "La CI debe ser un numero",
+         * "Registrar Usuario",
+         * JOptionPane.ERROR_MESSAGE);
+         * return false;
+         * }
+         */
 
         return true;
     }
@@ -511,8 +516,14 @@ public class AltaDeUsuario extends JInternalFrame {
     }
 
     public void cargarInstituciones() {
-		List<String> instituciones = controlUsr.listarInstituciones();
-		instituciones.add(0, "");
-		comboBoxInstitucion.setModel(new DefaultComboBoxModel<String>((instituciones.toArray(new String[0]))));
+        List<String> instituciones = controlUsr.listarInstituciones();
+        instituciones.add(0, "");
+        comboBoxInstitucion.setModel(new DefaultComboBoxModel<String>((instituciones.toArray(new String[0]))));
     }
+<<<<<<< HEAD
 }
+=======
+
+    // TODO: add listening on closing pane to execute limpiarFormulario() ?
+}
+>>>>>>> 2c426ec (FEAT(lab1): Caso de uso: Alta de Edicion de Evento.)

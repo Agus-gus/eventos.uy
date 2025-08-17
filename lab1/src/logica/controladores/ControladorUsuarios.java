@@ -7,6 +7,7 @@ import excepciones.UsuarioNoExiste;
 import excepciones.UsuarioNicknameRepetido;
 import excepciones.UsuarioEmailRepetido;
 import excepciones.InstitucionYaExiste;
+import excepciones.OrganizadorNoExiste;
 import excepciones.InstitucionNoExiste;
 
 import logica.ManejadorUsuarios;
@@ -31,13 +32,15 @@ public class ControladorUsuarios implements IControladorUsuarios {
             if (nicknameRepetido != null) {
                 throw new UsuarioNicknameRepetido(usuario.getNickname());
             }
-        } catch (UsuarioNoExiste error) {}
+        } catch (UsuarioNoExiste e) {
+        }
         try {
             DTUsuario emailRepetido = getUsuarioConEmail(usuario.getEmail());
             if (emailRepetido != null) {
                 throw new UsuarioEmailRepetido(usuario.getEmail());
             }
-        } catch (UsuarioNoExiste error) {}
+        } catch (UsuarioNoExiste e) {
+        }
         // Ni el nickname ni el email están en uso, podemos dar de alta al usuario
         if (usuario instanceof DTAsistente) {
             manejadorUsuarios.addAsistente(new Asistente((DTAsistente) usuario));
@@ -76,56 +79,76 @@ public class ControladorUsuarios implements IControladorUsuarios {
         Asistente[] usuarios = manejadorUsuarios.getAsistentes();
         List<String> ret = new ArrayList<>();
         if (usuarios != null) {
-			for (Asistente asistente : usuarios) {
-				ret.add(asistente.getNickname());
-			}
+            for (Asistente asistente : usuarios) {
+                ret.add(asistente.getNickname());
+            }
         }
 
         Organizador[] organizadores = manejadorUsuarios.getOrganizadores();
         if (organizadores != null) {
-			for (Organizador organizador : organizadores) {
-				ret.add(organizador.getNickname());
-			}
+            for (Organizador organizador : organizadores) {
+                ret.add(organizador.getNickname());
+            }
         }
         return ret;
     }
 
     /*
-    public List<DTUsuario> getDTUsuarios() {
-        //TODO
-    }
-    */
-    
+     * TODO: Implementar
+     * public List<DTUsuario> getDTUsuarios() {
+     * }
+     */
+
     public void altaInstitucion(DTInstitucion institucion) throws InstitucionYaExiste {
-    	ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
-    	Institucion institucionExistente = manejadorUsuarios.getInstitucion(institucion.getNombre());
-    	if(institucionExistente != null) {
-    		throw new InstitucionYaExiste(institucion.getNombre());
-    	}
-    	
-    	manejadorUsuarios.addInstitucion(new Institucion(institucion));
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Institucion institucionExistente = manejadorUsuarios.getInstitucion(institucion.getNombre());
+        if (institucionExistente != null) {
+            throw new InstitucionYaExiste(institucion.getNombre());
+        }
+
+        manejadorUsuarios.addInstitucion(new Institucion(institucion));
     }
-    
+
     public DTInstitucion getInstitucion(String nombre) throws InstitucionNoExiste {
-    	ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
-    	Institucion institucion = manejadorUsuarios.getInstitucion(nombre);
-    	if(institucion == null) {
-    		throw new InstitucionNoExiste(nombre);
-    	}
-    	
-    	return institucion.getDT(); 
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Institucion institucion = manejadorUsuarios.getInstitucion(nombre);
+        if (institucion == null) {
+            throw new InstitucionNoExiste(nombre);
+        }
+
+        return institucion.getDT();
     }
-    
+
     public List<String> listarInstituciones() {
-    	ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
-    	Institucion[] instituciones = manejadorUsuarios.getInstituciones();
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Institucion[] instituciones = manejadorUsuarios.getInstituciones();
         List<String> ret = new ArrayList<>();
         if (instituciones == null) {
             return ret;
         }
-        for (Institucion institucion: instituciones) {
+        for (Institucion institucion : instituciones) {
             ret.add(institucion.getNombre());
         }
         return ret;
+    }
+
+    public List<String> listarOrganizadores() {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Organizador[] organizadores = manejadorUsuarios.getOrganizadores();
+        List<String> ret = new ArrayList<>();
+        if (organizadores == null)
+            return ret;
+
+        for (Organizador organizador : organizadores)
+            ret.add(organizador.getNombre());
+
+        return ret;
+    }
+
+    public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Organizador organizador = manejadorUsuarios.getOrganizador(nickname);
+
+        return organizador != null ? organizador.getDT() : null;
     }
 }
