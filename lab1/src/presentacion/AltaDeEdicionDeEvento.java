@@ -57,7 +57,9 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
     private JComboBox<String> comboBoxEventos;
     private JComboBox<String> comboBoxOrganizadores;
 
-    private SpinnerDateModel model;
+    private SpinnerDateModel modelInicio;
+    private SpinnerDateModel modelFin;
+    private SpinnerDateModel modelAlta;
 
     private JSpinner spinnerInicio;
     private JSpinner spinnerFin;
@@ -201,9 +203,9 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         gbc_lblInicio.gridy = 6;
         getContentPane().add(lblInicio, gbc_lblInicio);
 
-        model = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
+        modelInicio = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
 
-        spinnerInicio = new JSpinner(model);
+        spinnerInicio = new JSpinner(modelInicio);
         JSpinner.DateEditor de_spinnerInicio = new JSpinner.DateEditor(spinnerInicio, "dd/MM/yyyy");
         spinnerInicio.setEditor(de_spinnerInicio);
 
@@ -228,7 +230,9 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         gbc_lblFin.gridy = 7;
         getContentPane().add(lblFin, gbc_lblFin);
 
-        spinnerFin = new JSpinner(model);
+        modelFin = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
+        
+        spinnerFin = new JSpinner(modelFin);
         JSpinner.DateEditor de_spinnerFin = new JSpinner.DateEditor(spinnerFin, "dd/MM/yyyy");
         spinnerFin.setEditor(de_spinnerFin);
 
@@ -258,7 +262,9 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
                         .atStartOfDay(ZoneId.systemDefault())
                         .toInstant()));
 
-        spinnerAlta = new JSpinner(model);
+        modelAlta = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
+        
+        spinnerAlta = new JSpinner(modelAlta);
         JSpinner.DateEditor de_spinnerAlta = new JSpinner.DateEditor(spinnerAlta, "dd/MM/yyyy");
         spinnerAlta.setEditor(de_spinnerAlta);
 
