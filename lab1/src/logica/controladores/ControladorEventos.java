@@ -9,8 +9,34 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import logica.Edicion;
+import logica.ManejadorEventos;
+import logica.TipoRegistro;
+
+import logica.datatypes.DTTipoRegistro;
+
+
 
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
+    }
+
+    public void altaTipoRegistro(DTTipoRegistro tipoRegistro, String nombreEvento, String nombreEdicion){
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        try{
+            Edicion edicion = manejadorEventos.getEdicionEvento(nombreEvento, nombreEdicion);
+            DTTipoRegistro tipoRegistroRepetido = edicion.getTipoRegistro(tipoRegistro.getNombre());
+            if (tipoRegistroRepetido != null){
+                throw new TipoRegistroRepetido(tipoRegistro.getNombre());
+            }
+            TipoRegistro nuevoTipoRegistro = new TipoRegistro(tipoRegistro);
+            edicion.addTipoRegistro(nuevoTipoRegistro);
+        } catch (EventoNoExiste e) {
+
+        }catch(EdicionNoExiste e) {}
+        
+
+
+
     }
 }

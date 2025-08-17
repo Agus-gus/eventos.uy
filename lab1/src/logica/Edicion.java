@@ -1,6 +1,7 @@
 package logica;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.Map;
 
 import logica.datatypes.DTEdicion;
@@ -22,6 +23,7 @@ public class Edicion {
     private Evento evento;
     private Map<String, Asistente> asistentes; // KEY: nickname del asistente
 
+    
     public LocalDate getFechaAlta() {
         return this.fechaAlta;
     }
@@ -120,15 +122,22 @@ public class Edicion {
 
     public DTEdicion getDT() {
         DTEdicion dt = new DTEdicion();
-        dt.setNombre(nombre);
-        dt.setSigla(sigla);
-        dt.setFechaInicio(fechaInicio);
-        dt.setFechaFin(fechaFin);
-        dt.setFechaAlta(fechaAlta);
-        dt.setCiudad(ciudad);
-        dt.setPais(pais);
-        dt.setOrganizador(organizador.getDT());
-
+                dt.setNombre(this.nombre);
+                dt.setSigla(this.sigla);
+                dt.setFechaInicio(this.fechaInicio);
+                dt.setFechaFin(this.fechaFin);
+                dt.setFechaAlta(this.fechaAlta);
+                dt.setCiudad(this.ciudad);
+                dt.setPais(this.pais);
+                dt.setOrganizador(this.organizador.getDT());
         return dt;
+    }
+
+    public void addTipoRegistro(TipoRegistro tipoRegistro) {
+        if (this.tiposRegistro == null) {
+            this.tiposRegistro = new HashMap<>();
+        }
+        this.tiposRegistro.put(tipoRegistro.getNombre(), tipoRegistro);
+        tipoRegistro.setEdicion(this);
     }
 }

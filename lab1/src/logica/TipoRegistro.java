@@ -106,4 +106,14 @@ public class TipoRegistro {
     	
     	return ret;
     }
+    public TipoRegistro(DTTipoRegistro tipoRegistro){
+        this.nombre = tipoRegistro.getNombre();
+        this.desc = tipoRegistro.getDescripcion();
+        this.costo = tipoRegistro.getCosto();
+        this.cupo = tipoRegistro.getCupos();
+        this.edicion = null;
+        this.registros = null;
+        this.patrocinios = null;
+    }
+    // Creadores
 }
