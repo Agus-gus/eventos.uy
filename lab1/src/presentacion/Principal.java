@@ -24,6 +24,7 @@ public class Principal {
     private AltaDeInstitucion altaInstitucionInternalFrame;
     private ConsultaDeUsuario consultaUsuarioInternalFrame;
     private AltaDeEdicionDeEvento altaDeEdicionDeEventoInternalFrame;
+    private AltaDeEvento altaDeEventoInternalFrame;
 
     /**
      * Launch the application.
@@ -69,12 +70,16 @@ public class Principal {
 
         altaDeEdicionDeEventoInternalFrame = new AltaDeEdicionDeEvento(ICU, ICE);
         altaDeEdicionDeEventoInternalFrame.setVisible(false);
+        
+        altaDeEventoInternalFrame = new AltaDeEvento(ICE);
+        altaDeEventoInternalFrame.setVisible(false);
 
         frmGestionDeUsuarios.getContentPane().setLayout(null);
         frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaInstitucionInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeEdicionDeEventoInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(altaDeEventoInternalFrame);
     }
 
     /**
@@ -144,8 +149,18 @@ public class Principal {
             public void actionPerformed(ActionEvent e) {
                 altaDeEdicionDeEventoInternalFrame.populateComboBoxes();
                 altaDeEdicionDeEventoInternalFrame.setVisible(true);
+                
             }
         });
         menuEventos.add(menuItemAltaEdicion);
+        
+        JMenuItem menuItemAltaEvento = new JMenuItem("Alta de Evento");
+        menuItemAltaEvento.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                altaDeEventoInternalFrame.setVisible(true);
+                
+            }
+        });
+        menuEventos.add(menuItemAltaEvento);
     }
 }
