@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import logica.datatypes.DTEdicion;
+import logica.datatypes.DTTipoRegistro;
 
 public class Edicion {
 
@@ -155,5 +156,12 @@ public class Edicion {
         }
         this.tiposRegistro.put(tipoRegistro.getNombre(), tipoRegistro);
         tipoRegistro.setEdicion(this);
+    }
+
+    public DTTipoRegistro getTipoRegistro(String tipoRegistro){
+        if (this.tiposRegistro == null) {
+            return null;
+        }
+        return this.tiposRegistro.get(tipoRegistro).getDT();
     }
 }

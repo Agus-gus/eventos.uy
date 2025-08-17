@@ -20,26 +20,25 @@ import logica.datatypes.DTEvento;
 
 import excepciones.EventoYaExiste;
 import excepciones.EdicionYaExiste;
-import excepciones.EventoNoExiste;
+import excepciones.EdicionNoExiste;
+import excepciones.TipoRegistroYaExiste;
 
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
     }
 
-    public void altaTipoRegistro(DTTipoRegistro tipoRegistro, String nombreEvento, String nombreEdicion) {
+    public void altaTipoRegistro(DTTipoRegistro tipoRegistro, String nombreEvento, String nombreEdicion) throws TipoRegistroYaExiste, EdicionNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
-        try {
-            Edicion edicion = manejadorEventos.getEdicionEvento(nombreEvento, nombreEdicion);
-            DTTipoRegistro tipoRegistroRepetido = edicion.getTipoRegistro(tipoRegistro.getNombre());
-            if (tipoRegistroRepetido != null) {
-                throw new TipoRegistroRepetido(tipoRegistro.getNombre());
-            }
-            TipoRegistro nuevoTipoRegistro = new TipoRegistro(tipoRegistro);
-            edicion.addTipoRegistro(nuevoTipoRegistro);
-        } catch (EventoNoExiste e) {
-
-        } catch (EdicionNoExiste e) {
+        Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
+        if (edicion == null) {
+            throw new EdicionNoExiste(nombreEdicion);
         }
+        DTTipoRegistro tipoRegistroRepetido = edicion.getTipoRegistro(tipoRegistro.getNombre());
+        if (tipoRegistroRepetido != null) {
+            throw new TipoRegistroYaExiste(tipoRegistro.getNombre());
+        }
+        TipoRegistro nuevoTipoRegistro = new TipoRegistro(tipoRegistro);
+        edicion.addTipoRegistro(nuevoTipoRegistro);
     }
 
     public void altaEvento() throws EventoYaExiste {
