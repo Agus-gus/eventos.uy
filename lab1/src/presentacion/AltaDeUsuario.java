@@ -7,6 +7,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -449,25 +450,33 @@ public class AltaDeUsuario extends JInternalFrame {
         // Organizador
         String descripcion = this.textFieldDescripcion.getText();
 
+        List<String> campos = new ArrayList<>();
         String camposFaltantes = "";
         if (nickname.equals("")) {
-            camposFaltantes += "Nickname, ";
+            campos.add("Nickname");
         }
         if (email.equals("")) {
-            camposFaltantes += "Email, ";
+            campos.add("Email");
         }
         if (nombre.equals("")) {
-            camposFaltantes += "Nombre, ";
+            campos.add("Nombre");
         }
 
         if (creandoAsistente) {
             if (apellido.equals("")) {
-                camposFaltantes += "Apellido.";
+                campos.add("Apellido");
             }
         } else {
             if (descripcion.equals("")) {
-                camposFaltantes += "Descripción.";
+                campos.add("Descripción");
             }
+        }
+        if (!campos.isEmpty()) {
+        	camposFaltantes += campos.getFirst();
+        	campos.removeFirst();
+        	for(String campo : campos) {
+        		camposFaltantes += " - " + campo;
+        	}
         }
         if (!camposFaltantes.equals("")) {
             JOptionPane.showMessageDialog(this, "Los siguientes campos son requeridos: " + camposFaltantes,
@@ -520,7 +529,4 @@ public class AltaDeUsuario extends JInternalFrame {
         instituciones.add(0, "");
         comboBoxInstitucion.setModel(new DefaultComboBoxModel<String>((instituciones.toArray(new String[0]))));
     }
-
-
-    // TODO: add listening on closing pane to execute limpiarFormulario() ?
 }
