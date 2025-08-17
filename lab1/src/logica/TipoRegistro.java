@@ -108,7 +108,7 @@ public class TipoRegistro {
     }
     public TipoRegistro(DTTipoRegistro tipoRegistro){
         this.nombre = tipoRegistro.getNombre();
-        this.desc = tipoRegistro.getDescripcion();
+        this.descripcion = tipoRegistro.getDescripcion();
         this.costo = tipoRegistro.getCosto();
         this.cupo = tipoRegistro.getCupos();
         this.edicion = null;
