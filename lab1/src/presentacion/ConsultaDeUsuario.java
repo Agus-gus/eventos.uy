@@ -1,159 +1,349 @@
 package presentacion;
 
 import javax.swing.JInternalFrame;
-
-import excepciones.UsuarioNoExiste;
-import logica.datatypes.DTUsuario;
-import logica.controladores.IControladorUsuarios;
-
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
 import javax.swing.JTextField;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
+
+import java.awt.GridBagLayout;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
+import javax.swing.JFrame;
 import java.awt.event.ActionListener;
+import java.util.List;
 import java.awt.event.ActionEvent;
+
+import excepciones.UsuarioNoExiste;
+import logica.controladores.IControladorUsuarios;
+import logica.datatypes.DTUsuario;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTOrganizador;
+
 
 @SuppressWarnings("serial")
 public class ConsultaDeUsuario extends JInternalFrame {
 
-    // Controlador de usuarios que se utilizará para las acciones del JFrame
     private IControladorUsuarios controlUsr;
-    
-    // Los componentes gráficos se agregan como atributos de la clase
-    // para facilitar su acceso desde diferentes métodos de la misma.
-    private JTextField textFieldCI;
-    private JTextField textFieldNombre;
-    private JTextField textFieldApellido;
-    private JLabel lblIngresoCI;
-    private JButton btnBuscar;
-    private JLabel lblNombre;
-    private JLabel lblApellido;
-    private JButton btnCerrar;
-    private JLabel lblInfoUsuario;
 
-    /**
-     * Create the frame.
-     */
+    private JComboBox<String> comboBoxNickname;
+    private JTextField textFieldEmail;
+    private JTextField textFieldNombre;
+    private JLabel lblNickname;
+    private JLabel lblEmail;
+    private JLabel lblNombre;
+
+    boolean creandoAsistente = true;
+
+    // Asistente    
+    private JLabel lblApellido;
+    private JLabel lblFechaNacimiento;
+    private JLabel lblInstitucion;
+    private JTextField textFieldApellido;
+    private JTextField textFieldFechaNacimiento;
+    private JTextField textFieldInstitucion;
+    // Organizador
+    private JLabel lblDescripcion;
+    private JLabel lblLink;
+    private JTextField textFieldDescripcion;
+    private JTextField textFieldLink;
+
+    private JButton btnCancelar;
+
     public ConsultaDeUsuario(IControladorUsuarios icu) {
-        // Se inicializa con el controlador de usuarios
         controlUsr = icu;
-        
-        // Propiedades del JInternalFrame como dimensión, posición dentro del frame, etc.
+
         setResizable(true);
         setIconifiable(true);
         setMaximizable(true);
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
-        setTitle("Consultar un Usuario");
-        setBounds(30, 30, 400, 280);
+        setTitle("Consulta de Usuario");
+        setBounds(10, 40, 360, 150);
+        setSize(345, 300);
 
-        // En este caso usaremos el Absolute Layout y deberemos indicar
-        // la posición absoluta de todos los componentes
-        getContentPane().setLayout(null);
+        GridBagLayout gridBagLayout = new GridBagLayout();
+        gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0 };
+        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 0, 0 };
+        gridBagLayout.columnWeights = new double[] { 0.0, 0.0, 0.0, Double.MIN_VALUE };
+        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
+        getContentPane().setLayout(gridBagLayout);
 
-        // Una etiqueta (JLabel) indicando que en el siguiente campo debe ingresarse 
-        // la cédula del usuario.
-        lblIngresoCI = new JLabel("Ingrese CI:");
-        lblIngresoCI.setBounds(10, 24, 170, 14);
-        getContentPane().add(lblIngresoCI);
+        lblNickname = new JLabel("Nickname:");
+        lblNickname.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblNickname = new GridBagConstraints();
+        gbc_lblNickname.fill = GridBagConstraints.BOTH;
+        gbc_lblNickname.insets = new Insets(5, 5, 5, 5);
+        gbc_lblNickname.gridx = 0;
+        gbc_lblNickname.gridy = 0;
+        getContentPane().add(lblNickname, gbc_lblNickname);
 
-        // Una campo de texto (JTextField) para ingresar la cédula de un usuario. 
-        textFieldCI = new JTextField();
-        textFieldCI.setBounds(104, 17, 140, 30);
-        getContentPane().add(textFieldCI);
-
-        // Un botón (JButton) con un evento asociado que permite buscar un usuario.
-        // Dado que el código de registro tiene cierta complejidad, conviene delegarlo
-        // a otro método en lugar de incluirlo directamente de el método actionPerformed 
-        btnBuscar = new JButton("Buscar");
-        btnBuscar.addActionListener(new ActionListener() {
+        comboBoxNickname = new JComboBox<>();
+        comboBoxNickname.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                cmdBuscarUsuarioActionPerformed(e);
+            	limpiarFormulario();
+            	if (comboBoxNickname.getSelectedIndex() > 0) {
+					String nickname = (String) comboBoxNickname.getSelectedItem();
+            		try {
+            			DTUsuario usuario = controlUsr.getUsuario(nickname);
+            			lblEmail.setVisible(true);
+            			textFieldEmail.setText(usuario.getEmail());
+            			textFieldEmail.setVisible(true);
+            			lblNombre.setVisible(true);
+            			textFieldNombre.setText(usuario.getNombre());
+            			textFieldNombre.setVisible(true);
+            			if (usuario instanceof DTAsistente) {
+            				DTAsistente asistente = (DTAsistente) usuario;
+							lblApellido.setVisible(true);
+							textFieldApellido.setText(asistente.getApellido());
+							textFieldApellido.setVisible(true);
+							lblFechaNacimiento.setVisible(true);
+							textFieldFechaNacimiento.setText(asistente.getFechaNacimiento().toString());
+							textFieldFechaNacimiento.setVisible(true);
+							lblInstitucion.setVisible(true);
+							textFieldInstitucion.setText(asistente.getInstitucion());
+							textFieldInstitucion.setVisible(true);
+            			} else {
+            				DTOrganizador organizador = (DTOrganizador) usuario;
+            				lblDescripcion.setVisible(true);
+            				textFieldDescripcion.setText(organizador.getDescripcion());
+            				textFieldDescripcion.setVisible(true);
+            				lblLink.setVisible(true);
+            				textFieldLink.setText(organizador.getLink());
+            				textFieldLink.setVisible(true);
+            			}
+					} catch (UsuarioNoExiste error) {
+						JOptionPane.showMessageDialog(null, error.getMessage(), "Consulta de Usuario", JOptionPane.ERROR_MESSAGE);
+					} catch (Exception error) {
+						JOptionPane.showMessageDialog(null, "Error al consultar el usuario: " + error.getMessage(),
+								"Consulta de Usuario", JOptionPane.ERROR_MESSAGE);
+					}
+            			
+            		
+            		
+            		
+            	}
+            	
             }
         });
-        btnBuscar.setBounds(256, 16, 95, 30);
-        getContentPane().add(btnBuscar);
-        
-        // Una etiqueta (JLabel) indicando que a continuación se verá la 
-        // información del usuarios buscado.
-        lblInfoUsuario = new JLabel("Información de Usuario");
-        lblInfoUsuario.setBounds(104, 70, 180, 14);
-        getContentPane().add(lblInfoUsuario);
+        GridBagConstraints gbc_comboBoxNickname = new GridBagConstraints();
+        gbc_comboBoxNickname.gridwidth = 2;
+        gbc_comboBoxNickname.fill = GridBagConstraints.BOTH;
+        gbc_comboBoxNickname.insets = new Insets(5, 5, 5, 15);
+        gbc_comboBoxNickname.gridx = 1;
+        gbc_comboBoxNickname.gridy = 0;
+        getContentPane().add(comboBoxNickname, gbc_comboBoxNickname);
 
-        // Una etiqueta (JLabel) indicando que en el siguiente campo se verá 
-        // el nombre del usuario encontrado.
+        lblEmail = new JLabel("Email:");
+        lblEmail.setVisible(false);
+        lblEmail.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblEmail = new GridBagConstraints();
+        gbc_lblEmail.fill = GridBagConstraints.BOTH;
+        gbc_lblEmail.insets = new Insets(5, 5, 5, 5);
+        gbc_lblEmail.gridx = 0;
+        gbc_lblEmail.gridy = 1;
+        getContentPane().add(lblEmail, gbc_lblEmail);
+
+        textFieldEmail = new JTextField();
+        textFieldEmail.setVisible(false);
+        textFieldEmail.setEditable(false);
+        GridBagConstraints gbc_textFieldEmail = new GridBagConstraints();
+        gbc_textFieldEmail.gridwidth = 2;
+        gbc_textFieldEmail.fill = GridBagConstraints.BOTH;
+        gbc_textFieldEmail.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldEmail.gridx = 1;
+        gbc_textFieldEmail.gridy = 1;
+        getContentPane().add(textFieldEmail, gbc_textFieldEmail);
+        textFieldEmail.setColumns(10);
+
         lblNombre = new JLabel("Nombre:");
-        lblNombre.setBounds(10, 114, 65, 14);
-        getContentPane().add(lblNombre);
+        lblNombre.setVisible(false);
+        lblNombre.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblNombre = new GridBagConstraints();
+        gbc_lblNombre.fill = GridBagConstraints.BOTH;
+        gbc_lblNombre.insets = new Insets(5, 5, 5, 5);
+        gbc_lblNombre.gridx = 0;
+        gbc_lblNombre.gridy = 2;
+        getContentPane().add(lblNombre, gbc_lblNombre);
 
-        // Una campo de texto (JTextField) para mostrar el nombre del usuario. 
-        // El campo se hace no editable para impedir que se modifique.
         textFieldNombre = new JTextField();
+        textFieldNombre.setVisible(false);
+        textFieldNombre.setColumns(10);
         textFieldNombre.setEditable(false);
-        textFieldNombre.setBounds(80, 107, 271, 30);
-        getContentPane().add(textFieldNombre);
+        GridBagConstraints gbc_textFieldNombre = new GridBagConstraints();
+        gbc_textFieldNombre.gridwidth = 2;
+        gbc_textFieldNombre.fill = GridBagConstraints.BOTH;
+        gbc_textFieldNombre.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldNombre.gridx = 1;
+        gbc_textFieldNombre.gridy = 2;
+        getContentPane().add(textFieldNombre, gbc_textFieldNombre);
 
-        // Una etiqueta (JLabel) indicando que en el siguiente campo se verá 
-        // el apellido del usuario encontrado.
-        lblApellido = new JLabel("Apellido");
-        lblApellido.setBounds(10, 156, 65, 14);
-        getContentPane().add(lblApellido);
-        
-        // Una campo de texto (JTextField) para mostrar el apellido del usuario. 
-        // El campo se hace no editable para impedir que se modifique.
+        // CAMPOS ASISTENTE
+        lblApellido = new JLabel("Apellido:");
+        lblApellido.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblApellido.setVisible(false);
+        GridBagConstraints gbc_lblApellido = new GridBagConstraints();
+        gbc_lblApellido.fill = GridBagConstraints.HORIZONTAL;
+        gbc_lblApellido.insets = new Insets(5, 5, 5, 5);
+        gbc_lblApellido.gridx = 0;
+        gbc_lblApellido.gridy = 3;
+        getContentPane().add(lblApellido, gbc_lblApellido);
+
         textFieldApellido = new JTextField();
+        textFieldApellido.setColumns(10);
         textFieldApellido.setEditable(false);
-        textFieldApellido.setBounds(80, 149, 271, 30);
-        getContentPane().add(textFieldApellido);
+        textFieldApellido.setVisible(false);
+        GridBagConstraints gbc_textFieldApellido = new GridBagConstraints();
+        gbc_textFieldApellido.gridwidth = 2;
+        gbc_textFieldApellido.fill = GridBagConstraints.HORIZONTAL;
+        gbc_textFieldApellido.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldApellido.gridx = 1;
+        gbc_textFieldApellido.gridy = 3;
+        getContentPane().add(textFieldApellido, gbc_textFieldApellido);
 
-        // Un botón (JButton) con un evento asociado que permite cerrar el formulario (solo ocultarlo).
-        // Dado que antes de cerrar se limpia el formulario, se invoca un método reutilizable para ello. 
-        btnCerrar = new JButton("Cerrar");
-        btnCerrar.addActionListener(new ActionListener() {
+        lblFechaNacimiento = new JLabel("Fecha nacimiento:");
+        lblFechaNacimiento.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblFechaNacimiento.setVisible(false);
+        GridBagConstraints gbc_lblfechanacimiento = new GridBagConstraints();
+        gbc_lblfechanacimiento.fill = GridBagConstraints.BOTH;
+        gbc_lblfechanacimiento.insets = new Insets(5, 5, 5, 5);
+        gbc_lblfechanacimiento.gridx = 0;
+        gbc_lblfechanacimiento.gridy = 4;
+        getContentPane().add(lblFechaNacimiento, gbc_lblfechanacimiento);
+
+        textFieldFechaNacimiento = new JTextField();
+        textFieldFechaNacimiento.setColumns(10);
+        textFieldFechaNacimiento.setEditable(false);
+        textFieldFechaNacimiento.setVisible(false);
+        GridBagConstraints gbc_textFieldFechaNacimiento= new GridBagConstraints();
+        gbc_textFieldFechaNacimiento.gridwidth = 2;
+        gbc_textFieldFechaNacimiento.fill = GridBagConstraints.BOTH;
+        gbc_textFieldFechaNacimiento.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldFechaNacimiento.gridx = 1;
+        gbc_textFieldFechaNacimiento.gridy = 4;
+        getContentPane().add(textFieldFechaNacimiento, gbc_textFieldFechaNacimiento);
+
+        lblInstitucion = new JLabel("Institución:");
+        lblInstitucion.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblInstitucion.setVisible(false);
+        GridBagConstraints gbc_lblInstitucion = new GridBagConstraints();
+        gbc_lblInstitucion.fill = GridBagConstraints.BOTH;
+        gbc_lblInstitucion.insets = new Insets(5, 5, 5, 5);
+        gbc_lblInstitucion.gridx = 0;
+        gbc_lblInstitucion.gridy = 5;
+        getContentPane().add(lblInstitucion, gbc_lblInstitucion);
+
+        textFieldInstitucion = new JTextField();
+        textFieldInstitucion.setEditable(false);
+        textFieldInstitucion.setVisible(false);
+        GridBagConstraints gbc_textFieldInstitucion = new GridBagConstraints();
+        gbc_textFieldInstitucion.gridwidth = 2;
+        gbc_textFieldInstitucion.fill = GridBagConstraints.BOTH;
+        gbc_textFieldInstitucion.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldInstitucion.gridx = 1;
+        gbc_textFieldInstitucion.gridy = 5;
+        getContentPane().add(textFieldInstitucion, gbc_textFieldInstitucion);
+
+        // CAMPOS ORGANIZADOR
+        lblDescripcion = new JLabel("Descripción:");
+        lblDescripcion.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblDescripcion.setVisible(false);
+        GridBagConstraints gbc_lblDescripcion = new GridBagConstraints();
+        gbc_lblDescripcion.fill = GridBagConstraints.BOTH;
+        gbc_lblDescripcion.insets = new Insets(5, 5, 5, 5);
+        gbc_lblDescripcion.gridx = 0;
+        gbc_lblDescripcion.gridy = 3;
+        getContentPane().add(lblDescripcion, gbc_lblDescripcion);
+
+        textFieldDescripcion = new JTextField();
+        textFieldDescripcion.setEditable(false);
+        textFieldDescripcion.setColumns(10);
+        textFieldDescripcion.setVisible(false);
+        GridBagConstraints gbc_textFieldDescripcion = new GridBagConstraints();
+        gbc_textFieldDescripcion.gridwidth = 2;
+        gbc_textFieldDescripcion.fill = GridBagConstraints.BOTH;
+        gbc_textFieldDescripcion.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldDescripcion.gridx = 1;
+        gbc_textFieldDescripcion.gridy = 3;
+        getContentPane().add(textFieldDescripcion, gbc_textFieldDescripcion);
+
+        lblLink = new JLabel("Link:");
+        lblLink.setHorizontalAlignment(SwingConstants.RIGHT);
+        lblLink.setVisible(false);
+        GridBagConstraints gbc_lblLink = new GridBagConstraints();
+        gbc_lblLink.fill = GridBagConstraints.BOTH;
+        gbc_lblLink.insets = new Insets(5, 5, 5, 5);
+        gbc_lblLink.gridx = 0;
+        gbc_lblLink.gridy = 4;
+        getContentPane().add(lblLink, gbc_lblLink);
+
+        textFieldLink = new JTextField();
+        textFieldLink.setColumns(10);
+        textFieldLink.setVisible(false);
+        textFieldLink.setEditable(false);
+        GridBagConstraints gbc_textFieldLink = new GridBagConstraints();
+        gbc_textFieldLink.gridwidth = 2;
+        gbc_textFieldLink.fill = GridBagConstraints.BOTH;
+        gbc_textFieldLink.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldLink.gridx = 1;
+        gbc_textFieldLink.gridy = 4;
+        getContentPane().add(textFieldLink, gbc_textFieldLink);
+
+        //TODO: listar ediciones o registros...
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 limpiarFormulario();
+				comboBoxNickname.setSelectedIndex(-1);;
                 setVisible(false);
             }
         });
-        btnCerrar.setBounds(262, 191, 89, 23);
-        getContentPane().add(btnCerrar);
+        GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
+        gbc_btnCancelar.fill = GridBagConstraints.BOTH;
+        gbc_btnCancelar.insets = new Insets(5, 5, 5, 15);
+        gbc_btnCancelar.gridx = 2;
+        gbc_btnCancelar.gridy = 6;
+        getContentPane().add(btnCancelar, gbc_btnCancelar);
+        
+        this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
+    	    public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
+    	    	limpiarFormulario();
+				comboBoxNickname.setSelectedIndex(-1);;
+    	    }
+        });
     }
 
-    // Este método es invocado al querer buscar un usuario, funcionalidad
-    // provista por la operación del sistem verInfoUsuario().
-    // En caso de que haya un error de búsqueda se despliega
-    // un mensaje utilizando un panel de mensaje (JOptionPane).
-    // No es necesario verificar que el campo con la cédula sea un número ya
-    // que internamente el sistema almacena la cédula como un string.
-    protected void cmdBuscarUsuarioActionPerformed(ActionEvent e) {
-        DataUsuario du;
-        try {
-            du = controlUsr.verInfoUsuario(textFieldCI.getText());
-            textFieldNombre.setText(du.getNombre());
-            textFieldApellido.setText(du.getApellido());
-        } catch (UsuarioNoExiste e1) {
-            // Si el usuario no existe, se muestra mensaje de error y se limpia el
-            // formulario.
-            JOptionPane.showMessageDialog(this, e1.getMessage(), "Buscar Usuario", JOptionPane.ERROR_MESSAGE);
-            limpiarFormulario();
-        }
-
-    }
-
-    // Permite borrar el contenido de un formulario antes de cerrarlo.
-    // Recordar que las ventanas no se destruyen, sino que simplemente 
-    // se ocultan, por lo que conviene borrar la información para que 
-    // no aparezca al mostrarlas nuevamente.
     private void limpiarFormulario() {
+        textFieldEmail.setText("");
         textFieldNombre.setText("");
         textFieldApellido.setText("");
-        textFieldCI.setText("");
+        textFieldFechaNacimiento.setText("");
+        textFieldDescripcion.setText("");
+        textFieldLink.setText("");
+        textFieldInstitucion.setText("");
+
+        lblEmail.setVisible(false);
+        lblNombre.setVisible(false);
+        textFieldEmail.setVisible(false);
+        textFieldNombre.setVisible(false);
+        lblApellido.setVisible(false);
+        lblFechaNacimiento.setVisible(false);
+        lblInstitucion.setVisible(false);
+        lblDescripcion.setVisible(false);
+        lblLink.setVisible(false);
+        textFieldApellido.setVisible(false);
+        textFieldDescripcion.setVisible(false);
+        textFieldFechaNacimiento.setVisible(false);
+        textFieldLink.setVisible(false);
+        textFieldInstitucion.setVisible(false);
     }
 
     public void cargarUsuarios() {
 		List<String> usuarios = controlUsr.listarUsuarios();
 		usuarios.add(0, "");
-		comboBoxUsuarios.setModel(new DefaultComboBoxModel<String>((usuarios.toArray(new String[0]))));
+		comboBoxNickname.setModel(new DefaultComboBoxModel<String>((usuarios.toArray(new String[0]))));
     }
 }

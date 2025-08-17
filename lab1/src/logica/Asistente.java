@@ -27,8 +27,10 @@ public class Asistente extends Usuario {
 		this.fechaNacimiento = dtAsistente.getFechaNacimiento();
 		this.registros = new HashMap<String, Registro>();
 		
-		ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
-		this.institucion = manejadorUsuarios.getInstitucion(dtAsistente.getInstitucion());
+		if (dtAsistente.getInstitucion() != null) {
+			ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+			this.institucion = manejadorUsuarios.getInstitucion(dtAsistente.getInstitucion());
+		}
 	}
 
     // Getters
@@ -64,7 +66,10 @@ public class Asistente extends Usuario {
 		String email = this.getEmail();
 		String nombre = this.getNombre();
 		String apellido = this.apellido;
-		String institucion = this.institucion.getNombre();
+		String institucion = null;
+		if (this.institucion != null) {
+			institucion = this.institucion.getNombre();
+    	}
 		LocalDate fechaNacimiento = this.fechaNacimiento;
 		Map<String, DTRegistro> registros = new HashMap<>();
 		for (Registro registro : this.registros.values()) {

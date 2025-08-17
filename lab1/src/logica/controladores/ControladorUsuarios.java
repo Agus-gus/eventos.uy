@@ -31,13 +31,13 @@ public class ControladorUsuarios implements IControladorUsuarios {
             if (nicknameRepetido != null) {
                 throw new UsuarioNicknameRepetido(usuario.getNickname());
             }
-        } catch (UsuarioNoExiste e) {}
+        } catch (UsuarioNoExiste error) {}
         try {
             DTUsuario emailRepetido = getUsuarioConEmail(usuario.getEmail());
             if (emailRepetido != null) {
                 throw new UsuarioEmailRepetido(usuario.getEmail());
             }
-        } catch (UsuarioNoExiste e) {}
+        } catch (UsuarioNoExiste error) {}
         // Ni el nickname ni el email están en uso, podemos dar de alta al usuario
         if (usuario instanceof DTAsistente) {
             manejadorUsuarios.addAsistente(new Asistente((DTAsistente) usuario));
@@ -72,18 +72,20 @@ public class ControladorUsuarios implements IControladorUsuarios {
 
     public List<String> listarUsuarios() {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+
         Asistente[] usuarios = manejadorUsuarios.getAsistentes();
         List<String> ret = new ArrayList<>();
-        if (usuarios == null) {
-            return ret;
-        }
-        for (Asistente asistente : usuarios) {
-            ret.add(asistente.getNickname());
+        if (usuarios != null) {
+			for (Asistente asistente : usuarios) {
+				ret.add(asistente.getNickname());
+			}
         }
 
         Organizador[] organizadores = manejadorUsuarios.getOrganizadores();
-        for (Organizador organizador : organizadores) {
-            ret.add(organizador.getNickname());
+        if (organizadores != null) {
+			for (Organizador organizador : organizadores) {
+				ret.add(organizador.getNickname());
+			}
         }
         return ret;
     }

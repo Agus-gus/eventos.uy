@@ -384,7 +384,7 @@ public class AltaDeUsuario extends JInternalFrame {
     }
 
     protected void cmdRegistroUsuarioActionPerformed(ActionEvent arg0) {
-        String nickname = this.textFieldNombre.getText();
+        String nickname = this.textFieldNickname.getText();
         String email = this.textFieldEmail.getText();
         String nombre = this.textFieldNombre.getText();
 
@@ -396,28 +396,28 @@ public class AltaDeUsuario extends JInternalFrame {
                     Date dateNacimiento = (Date) this.dateSpinner.getValue();
                     LocalDate fechaNacimiento = dateNacimiento.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 
-					DTAsistente dt = new DTAsistente();
-					dt.setNickname(nickname);
-					dt.setEmail(email);
-					dt.setNombre(nombre);
-					dt.setApellido(apellido);
-					dt.setFechaNacimiento(fechaNacimiento);
+					DTAsistente dtAsist = new DTAsistente();
+					dtAsist.setNickname(nickname);
+					dtAsist.setEmail(email);
+					dtAsist.setNombre(nombre);
+					dtAsist.setApellido(apellido);
+					dtAsist.setFechaNacimiento(fechaNacimiento);
                     if (this.comboBoxInstitucion.getSelectedIndex() > 0) {
                         String institucion = (String) this.comboBoxInstitucion.getSelectedItem();
-                        dt.setInstitucion(institucion);
+                        dtAsist.setInstitucion(institucion);
                     } 
-                    dtUsuario = dt;
+                    dtUsuario = dtAsist;
                 } else {
                     String descripcion = this.textFieldDescripcion.getText();
                     String link = this.textFieldLink.getText();
-                    DTOrganizador dt = new DTOrganizador();
-					dt.setNickname(nickname);
-					dt.setEmail(email);
-					dt.setNombre(nombre);
-					dt.setDescripcion(descripcion);
-					dt.setLink(link);
+                    DTOrganizador dtOrg = new DTOrganizador();
+					dtOrg.setNickname(nickname);
+					dtOrg.setEmail(email);
+					dtOrg.setNombre(nombre);
+					dtOrg.setDescripcion(descripcion);
+					dtOrg.setLink(link);
                     
-                    dtUsuario = dt;
+                    dtUsuario = dtOrg;
                 }
                 controlUsr.altaUsuario(dtUsuario);
 
@@ -427,12 +427,12 @@ public class AltaDeUsuario extends JInternalFrame {
                 limpiarFormulario();
                 setVisible(false);
 
-            } catch (UsuarioNicknameRepetido e) {
-                JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
-            } catch (UsuarioEmailRepetido e) {
-                JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
-            } catch (Exception e) {
-                JOptionPane.showMessageDialog(this, "Error al registrar el usuario: " + e.getMessage(),
+            } catch (UsuarioNicknameRepetido error) {
+                JOptionPane.showMessageDialog(this, error.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
+            } catch (UsuarioEmailRepetido error) {
+                JOptionPane.showMessageDialog(this, error.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
+            } catch (Exception error) {
+                JOptionPane.showMessageDialog(this, "Error al registrar el usuario: " + error.getMessage(),
                         "Alta Usuario", JOptionPane.ERROR_MESSAGE);
             }
         }
@@ -494,8 +494,14 @@ public class AltaDeUsuario extends JInternalFrame {
         dateSpinner.setValue(new Date());
         textFieldDescripcion.setText("");
         textFieldLink.setText("");
-        comboBoxInstitucion.setSelectedIndex(0);
+        comboBoxInstitucion.setSelectedIndex(-1);
 
+        lblApellido.setVisible(false);
+        lblFechaNacimiento.setVisible(false);
+        lblInstitucion.setVisible(false);
+        lblDescripcion.setVisible(false);
+        lblLink.setVisible(false);
+        
         textFieldApellido.setVisible(false);
         textFieldDescripcion.setVisible(false);
         dateSpinner.setVisible(false);
