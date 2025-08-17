@@ -520,10 +520,7 @@ public class AltaDeUsuario extends JInternalFrame {
         instituciones.add(0, "");
         comboBoxInstitucion.setModel(new DefaultComboBoxModel<String>((instituciones.toArray(new String[0]))));
     }
-<<<<<<< HEAD
-}
-=======
+
 
     // TODO: add listening on closing pane to execute limpiarFormulario() ?
 }
->>>>>>> 2c426ec (FEAT(lab1): Caso de uso: Alta de Edicion de Evento.)
