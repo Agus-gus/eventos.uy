@@ -77,7 +77,9 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(altaDeEdicionDeEventoInternalFrame);
     }
 
-    /**
+    /*
+     * TODO: Hacer main frame mas grande (particularmente mas largo) 
+     * 
      * Initialize the contents of the frame.
      */
     private void initialize() {
@@ -85,7 +87,7 @@ public class Principal {
         // Se crea el Frame con las dimensiones indicadas.
         frmGestionDeUsuarios = new JFrame();
         frmGestionDeUsuarios.setTitle("Gestion de Usuarios 1.0");
-        frmGestionDeUsuarios.setBounds(100, 100, 450, 400);
+        frmGestionDeUsuarios.setBounds(100, 100, 550, 650);
         frmGestionDeUsuarios.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Se crea una barra de menú (JMenuBar) con dos menú (JMenu) desplegables.
