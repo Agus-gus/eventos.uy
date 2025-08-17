@@ -19,6 +19,7 @@ import logica.Institucion;
 import logica.datatypes.DTUsuario;
 import logica.datatypes.DTAsistente;
 import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTRegistro;
 import logica.datatypes.DTInstitucion;
 
 public class ControladorUsuarios implements IControladorUsuarios {
@@ -150,5 +151,14 @@ public class ControladorUsuarios implements IControladorUsuarios {
         Organizador organizador = manejadorUsuarios.getOrganizador(nickname);
 
         return organizador != null ? organizador.getDT() : null;
+    }
+
+    public DTRegistro consultarRegistro(String nickname, String nombreEdicion) throws UsuarioNoExiste {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Asistente asistente = manejadorUsuarios.getAsistente(nickname);
+        if (asistente == null) {
+            throw new UsuarioNoExiste(nickname);
+        }
+        return asistente.getDTRregistro(nombreEdicion);
     }
 }

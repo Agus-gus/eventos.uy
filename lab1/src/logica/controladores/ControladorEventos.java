@@ -11,17 +11,19 @@ import java.util.Set;
 
 import logica.Edicion;
 import logica.ManejadorEventos;
+import logica.ManejadorUsuarios;
 import logica.TipoRegistro;
 
 import logica.datatypes.DTTipoRegistro;
 
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
-
+import logica.datatypes.DTRegistro;
 import excepciones.EventoYaExiste;
 import excepciones.EdicionYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.TipoRegistroYaExiste;
+import excepciones.UsuarioNoExiste;
 
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
@@ -64,4 +66,14 @@ public class ControladorEventos implements IControladorEventos {
 
         mEventos.addEdicion(new Edicion(edicion));
     }
+
+    public DTEdicion consultarTipoRegistro(String nombreEdicion) throws EdicionNoExiste {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
+        if (edicion == null) {
+            throw new EdicionNoExiste(nombreEdicion);
+        }
+        return edicion.getDT();
+    }
+
 }
