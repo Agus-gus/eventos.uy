@@ -210,7 +210,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         spinnerInicio.setEditor(de_spinnerInicio);
 
         GridBagConstraints gbc_spinnerInicio = new GridBagConstraints();
-        gbc_spinnerInicio.gridwidth = 2;
+        gbc_spinnerInicio.anchor = GridBagConstraints.WEST;
         gbc_spinnerInicio.insets = new Insets(0, 0, 5, 5);
         gbc_spinnerInicio.gridx = 1;
         gbc_spinnerInicio.gridy = 6;
@@ -237,7 +237,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         spinnerFin.setEditor(de_spinnerFin);
 
         GridBagConstraints gbc_spinnerFin = new GridBagConstraints();
-        gbc_spinnerFin.gridwidth = 2;
+        gbc_spinnerFin.anchor = GridBagConstraints.WEST;
         gbc_spinnerFin.insets = new Insets(0, 0, 5, 5);
         gbc_spinnerFin.gridx = 1;
         gbc_spinnerFin.gridy = 7;
@@ -252,7 +252,6 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         gbc_lblAlta.gridy = 8;
 
         getContentPane().add(lblAlta, gbc_lblAlta);
-        gbc_spinnerFin.gridwidth = 2;
         gbc_spinnerFin.insets = new Insets(0, 0, 5, 5);
         gbc_spinnerFin.gridx = 1;
         gbc_spinnerFin.gridy = 8;
@@ -269,7 +268,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         spinnerAlta.setEditor(de_spinnerAlta);
 
         GridBagConstraints gbc_spinnerAlta = new GridBagConstraints();
-        gbc_spinnerAlta.gridwidth = 2;
+        gbc_spinnerAlta.anchor = GridBagConstraints.WEST;
         gbc_spinnerAlta.insets = new Insets(0, 0, 5, 5);
         gbc_spinnerAlta.gridx = 1;
         gbc_spinnerAlta.gridy = 8;
