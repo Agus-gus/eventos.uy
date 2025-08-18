@@ -23,10 +23,6 @@ import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.SwingConstants;
 
-
-import excepciones.EdicionYaExiste;
-import excepciones.EventoNoExiste;
-import excepciones.OrganizadorNoExiste;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTEdicion;
@@ -303,6 +299,12 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         gbc_btnCancelar.gridx = 2;
         gbc_btnCancelar.gridy = 10;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
+        
+        this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
+    	    public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
+    	    	cleanForm();
+    	    }
+        });
     }
 
     private void cmdAltaDeEdicionDeEventoActionPerformed(ActionEvent arg0) {
