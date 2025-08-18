@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import logica.ManejadorEventos;
 import logica.datatypes.DTCategoria;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
@@ -19,6 +20,22 @@ public class Evento {
 
     private List<Categoria> categorias;
     private Map<String, Edicion> ediciones;
+
+    public Evento(DTEvento dtEvento) {
+        ManejadorEventos MEV = ManejadorEventos.getInstancia();
+        this.nombre = dtEvento.getNombre();
+        this.sigla = dtEvento.getSigla();
+        this.descripcion = dtEvento.getDescripcion();
+        this.fechaAlta = dtEvento.getFechaAlta();
+        this.categorias = new ArrayList<>();
+        for (DTCategoria dtCategoria : dtEvento.getCategorias().values()) {
+            Categoria categoria = MEV.getCategoria(dtCategoria.getNombre());
+            if (categoria != null) {
+                this.categorias.add(categoria);
+            }
+        }
+        this.ediciones = new HashMap<>();
+    }
 
     public List<Categoria> getCat() {
         return this.categorias;

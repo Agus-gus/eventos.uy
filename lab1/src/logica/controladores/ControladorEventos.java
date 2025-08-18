@@ -9,7 +9,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import logica.Categoria;
 import logica.Edicion;
+import logica.Evento;
 import logica.ManejadorEventos;
 import logica.ManejadorUsuarios;
 import logica.TipoRegistro;
@@ -19,6 +21,7 @@ import logica.datatypes.DTTipoRegistro;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTRegistro;
+import logica.datatypes.DTCategoria;
 import excepciones.EventoYaExiste;
 import excepciones.EdicionYaExiste;
 import excepciones.EdicionNoExiste;
@@ -43,7 +46,13 @@ public class ControladorEventos implements IControladorEventos {
         edicion.addTipoRegistro(nuevoTipoRegistro);
     }
 
-    public void altaEvento() throws EventoYaExiste {
+    public void altaEvento(DTEvento evento) throws EventoYaExiste {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        if (manejadorEventos.getEvento(evento.getNombre()) != null) {
+            throw new EventoYaExiste(evento.getNombre());
+        }
+        Evento eventoAlta = new Evento(evento);
+        manejadorEventos.addEvento(eventoAlta);
     }
 
     public List<String> listarEventos() {
@@ -54,8 +63,27 @@ public class ControladorEventos implements IControladorEventos {
         return null;
     }
 
-    public List<String> listarCategorias() {
-        return null;
+    public List<DTCategoria> listarCategorias() {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        List<Categoria> categorias = manejadorEventos.getCategorias();
+        if (categorias == null || categorias.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<DTCategoria> dtCategorias = new ArrayList<>();
+        for (Categoria categoria : categorias) {
+            if (categoria != null) {
+                DTCategoria dt = categoria.getDT();
+                if (dt != null) {
+                    dtCategorias.add(dt);
+                }
+            }
+        }
+        return dtCategorias;
+    }
+
+    public Categoria getCategoria(String nombreCategoria) {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        return manejadorEventos.getCategoria(nombreCategoria);
     }
 
     public void altaEdicion(DTEdicion edicion) throws EdicionYaExiste {

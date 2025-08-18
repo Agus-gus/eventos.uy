@@ -7,6 +7,7 @@ import excepciones.UsuarioEmailRepetido;
 import logica.controladores.IControladorUsuarios;
 import logica.controladores.IControladorEventos;
 
+
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
@@ -33,6 +34,8 @@ import logica.datatypes.DTAsistente;
 import logica.datatypes.DTOrganizador;
 import logica.datatypes.DTRegistro;
 import logica.datatypes.DTEdicion;
+import logica.datatypes.DTEvento;
+import logica.datatypes.DTCategoria;
 import javax.swing.JTextArea;
 import javax.swing.JList;
 
@@ -42,7 +45,7 @@ public class AltaDeEvento extends JInternalFrame {
 	private JTextField NombreField;
 	private JTextField SiglaField;
 	private JTextArea DescArea;
-	private JSpinner spinner;
+	private JSpinner dateSpinner;
 	private JList<String> CatsList;
 	public AltaDeEvento(IControladorEventos ice) {
 		setTitle("Alta de Evento");
@@ -52,11 +55,11 @@ public class AltaDeEvento extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setBounds(10, 40, 360, 150);
-        setSize(341, 355);
+        setSize(350, 348);
 		GridBagLayout gridBagLayout = new GridBagLayout();
-		gridBagLayout.columnWidths = new int[]{0, 0, 112, 15, 112, 9, 0};
+		gridBagLayout.columnWidths = new int[]{0, 58, 112, 15, 112, 9, 0};
 		gridBagLayout.rowHeights = new int[]{41, 0, 0, 0, 0, 112, 41, 0};
-		gridBagLayout.columnWeights = new double[]{0.0, 0.0, 0.0, 1.0, 0.0, 0.0, Double.MIN_VALUE};
+		gridBagLayout.columnWeights = new double[]{0.0, 0.0, 1.0, 1.0, 1.0, 0.0, Double.MIN_VALUE};
 		gridBagLayout.rowWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
 		getContentPane().setLayout(gridBagLayout);
 		
@@ -93,6 +96,11 @@ public class AltaDeEvento extends JInternalFrame {
 		JTextArea DescArea = new JTextArea();
 		this.DescArea = DescArea;
 		DescArea.setTabSize(2);
+		DescArea.setRows(2);
+		DescArea.setColumns(20);
+		DescArea.setLineWrap(true);
+		DescArea.setWrapStyleWord(true);
+		
 		GridBagConstraints gbc_DescArea = new GridBagConstraints();
 		gbc_DescArea.gridwidth = 3;
 		gbc_DescArea.gridheight = 2;
@@ -110,16 +118,19 @@ public class AltaDeEvento extends JInternalFrame {
 		gbc_lblNewLabel_2.gridy = 3;
 		getContentPane().add(lblNewLabel_2, gbc_lblNewLabel_2);
 		
-		JSpinner spinner = new JSpinner();
-		this.spinner = spinner;
-		spinner.setModel(new SpinnerDateModel(new Date(1755399659000L), null, null, Calendar.DAY_OF_MONTH));
-		GridBagConstraints gbc_spinner = new GridBagConstraints();
-		gbc_spinner.gridwidth = 3;
-		gbc_spinner.anchor = GridBagConstraints.WEST;
-		gbc_spinner.insets = new Insets(0, 0, 5, 5);
-		gbc_spinner.gridx = 2;
-		gbc_spinner.gridy = 3;
-		getContentPane().add(spinner, gbc_spinner);
+		SpinnerDateModel model = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
+        dateSpinner = new JSpinner(model);
+        JSpinner.DateEditor editor = new JSpinner.DateEditor(dateSpinner, "dd/MM/yyyy");
+        dateSpinner.setEditor(editor);
+
+        GridBagConstraints gbc_dateSpinner = new GridBagConstraints();
+        gbc_dateSpinner.gridwidth = 2;
+        gbc_dateSpinner.fill = GridBagConstraints.BOTH;
+        gbc_dateSpinner.insets = new Insets(5, 5, 5, 15);
+        gbc_dateSpinner.gridx = 2;
+        gbc_dateSpinner.gridy = 3;
+        getContentPane().add(dateSpinner, gbc_dateSpinner);
+
 		
 		JLabel lblNewLabel_3 = new JLabel("Sigla:");
 		lblNewLabel_3.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -161,7 +172,7 @@ public class AltaDeEvento extends JInternalFrame {
 		JButton btnAceptar = new JButton("Aceptar");
 		btnAceptar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				aceptarActionPerformed();
+				aceptarActionPerformed(ice);
 			}
 		});
 		GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
@@ -194,23 +205,45 @@ public class AltaDeEvento extends JInternalFrame {
 		NombreField.setText("");
 		SiglaField.setText("");
 		// Reset spinner to current date
-		spinner.setValue(new Date());
+		dateSpinner.setValue(new Date());
 		// Clear description area
 		DescArea.setText("");
 		// Clear categories list selection
 		CatsList.clearSelection();
 	}
 	
-	private void aceptarActionPerformed() {
+	private void aceptarActionPerformed(IControladorEventos ice) {
 		String mensaje = validarCampos();
 		if (!mensaje.isEmpty()) {
 			JOptionPane.showMessageDialog(this, mensaje, "Campo faltante", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
-		// Aquí iría la lógica para procesar el formulario
-		JOptionPane.showMessageDialog(this, "Evento creado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-		limpiarFormulario();
-		this.setVisible(false);
+		String nombre = NombreField.getText().trim();
+		String sigla = SiglaField.getText().trim();
+		String descripcion = DescArea.getText().trim();
+		List<String> categoriasSeleccionadas = CatsList.getSelectedValuesList();
+
+		// Convertir los nombres de categorías seleccionadas a objetos DTCategoria
+		List<DTCategoria> categorias = new java.util.ArrayList<>();
+		for (String nombreCat : categoriasSeleccionadas) {
+			DTCategoria nCat = new DTCategoria();
+			nCat.setNombre(nombreCat);
+			categorias.add(nCat);
+		}
+
+		DTEvento nuevoEvento = new DTEvento();
+		nuevoEvento.setNombre(nombre);
+		nuevoEvento.setSigla(sigla);
+		nuevoEvento.setDescripcion(descripcion);
+		nuevoEvento.setCategorias((java.util.ArrayList<DTCategoria>) categorias);
+		try {
+			ice.altaEvento(nuevoEvento);
+			JOptionPane.showMessageDialog(this, "Evento creado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+			limpiarFormulario();
+			this.setVisible(false);
+		} catch (excepciones.EventoYaExiste ex) {
+			JOptionPane.showMessageDialog(this, "Ya existe un evento con ese nombre.", "Error", JOptionPane.ERROR_MESSAGE);
+		}
 	}
 	
 	private String validarCampos() {
@@ -231,6 +264,20 @@ public class AltaDeEvento extends JInternalFrame {
 		}
 		
 		return "";
+	}
+
+	void cargarCategorias(IControladorEventos ice) {
+		List<DTCategoria> categorias = ice.listarCategorias();
+		if (categorias != null && !categorias.isEmpty()) {
+			// Convertir DTCategoria a String[] usando los nombres
+			String[] nombresCategorias = new String[categorias.size()];
+			for (int i = 0; i < categorias.size(); i++) {
+				nombresCategorias[i] = categorias.get(i).getNombre();
+			}
+			CatsList.setListData(nombresCategorias);
+		} else {
+			CatsList.setListData(new String[] {"No hay categorías disponibles"});
+		}
 	}
 
 }

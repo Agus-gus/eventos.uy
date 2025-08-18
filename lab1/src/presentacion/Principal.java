@@ -159,6 +159,7 @@ public class Principal {
         JMenuItem menuItemAltaEvento = new JMenuItem("Alta de Evento");
         menuItemAltaEvento.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                altaDeEventoInternalFrame.cargarCategorias(ICE);
                 altaDeEventoInternalFrame.setVisible(true);
                 
             }

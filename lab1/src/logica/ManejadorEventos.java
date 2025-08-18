@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
 
 public class ManejadorEventos {
     private static ManejadorEventos instancia = null;
@@ -84,17 +86,8 @@ public class ManejadorEventos {
         return null;
     }
 
-    public Categoria[] getCategorias() {
-        if (categorias.isEmpty()) {
-            return null;
-        } else {
-            Object[] array = categorias.toArray();
-            Categoria[] ret = new Categoria[array.length];
-            for (int i = 0; i < array.length; i++) {
-                ret[i] = (Categoria) array[i];
-            }
-
-            return ret;
-        }
+    public List<Categoria> getCategorias() {
+        return new ArrayList<>(categorias);
     }
+
 }
