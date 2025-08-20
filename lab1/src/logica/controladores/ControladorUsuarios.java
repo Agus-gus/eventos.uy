@@ -159,6 +159,6 @@ public class ControladorUsuarios implements IControladorUsuarios {
         if (asistente == null) {
             throw new UsuarioNoExiste(nickname);
         }
-        return asistente.getDTRregistro(nombreEdicion);
+        return asistente.getDTRegistro(nombreEdicion);
     }
 }

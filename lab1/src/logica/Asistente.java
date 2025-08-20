@@ -50,7 +50,7 @@ public class Asistente extends Usuario {
 		return this.registros.get(nombreEdicion);
     }
 
-    public DTRegistro getDTRregistro(String nombreEdicion) {
+    public DTRegistro getDTRegistro(String nombreEdicion) {
 		if (this.registros.get(nombreEdicion) != null) {
 			return this.registros.get(nombreEdicion).getDT();
 		}

@@ -27,6 +27,7 @@ import excepciones.EdicionYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.TipoRegistroYaExiste;
 import excepciones.UsuarioNoExiste;
+import excepciones.TipoRegistroNoExiste;
 
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
@@ -95,13 +96,17 @@ public class ControladorEventos implements IControladorEventos {
         mEventos.addEdicion(new Edicion(edicion));
     }
 
-    public DTEdicion consultarTipoRegistro(String nombreEdicion) throws EdicionNoExiste {
+    public DTTipoRegistro consultarTipoRegistro(String nombreEdicion, String tipoRegistro) throws EdicionNoExiste, TipoRegistroNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
         if (edicion == null) {
             throw new EdicionNoExiste(nombreEdicion);
         }
-        return edicion.getDT();
+        DTTipoRegistro tipo = edicion.getTipoRegistro(tipoRegistro);
+        if (tipo == null) {
+            throw new TipoRegistroNoExiste(tipoRegistro);
+        }
+        return tipo;
     }
 
 }
