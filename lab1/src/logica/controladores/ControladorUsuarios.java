@@ -141,7 +141,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
             return ret;
 
         for (Organizador organizador : organizadores)
-            ret.add(organizador.getNombre());
+            ret.add(organizador.getNickname());
 
         return ret;
     }
