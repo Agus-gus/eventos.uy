@@ -85,26 +85,4 @@ public class Asistente extends Usuario {
 		ret.setRegistros(registros);
 		return ret;
     }
-
-    // Setters
-
-    public void setApellido(String apellido) {
-		this.apellido = apellido;
-    }
-
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
-		this.fechaNacimiento = fechaNacimiento;
-    }
-
-    public void setRegistros(Map<String, Registro> registros) {
-		this.registros = registros;
-    }
-
-	public void setInstitucion(Institucion institucion) {
-		this.institucion = institucion;
-	}
-
-	public void agregarRegistro(Registro registro) {
-		this.registros.put(registro.getNombreEdicion(), registro);
-	}
 }

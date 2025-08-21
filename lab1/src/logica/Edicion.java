@@ -89,54 +89,6 @@ public class Edicion {
         return this.nombre;
     }
 
-    public void setFechaAlta(LocalDate fechaAlta) {
-        this.fechaAlta = fechaAlta;
-    }
-
-    public void setTiposDeRegegistros(Map<String, TipoRegistro> tiposRegistro) {
-        this.tiposRegistro = tiposRegistro;
-    }
-
-    public void getAsistentes(Map<String, Asistente> asistentes) {
-        this.asistentes = asistentes;
-    }
-
-    public void setPatrocinadores(Map<String, Institucion> patrocinadores) {
-        this.patrocinadores = patrocinadores;
-    }
-
-    public void setEvento(Evento evento) {
-        this.evento = evento;
-    }
-
-    public void setOrganizador(Organizador organizador) {
-        this.organizador = organizador;
-    }
-
-    public void setPais(String pais) {
-        this.pais = pais;
-    }
-
-    public void setCiudad(String ciudad) {
-        this.ciudad = ciudad;
-    }
-
-    public void setFin(LocalDate fin) {
-        this.fechaFin = fin;
-    }
-
-    public void setInicio(LocalDate inicio) {
-        this.fechaInicio = inicio;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
     public DTEdicion getDT() {
         DTEdicion dt = new DTEdicion();
                 dt.setNombre(this.nombre);

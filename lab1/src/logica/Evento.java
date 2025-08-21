@@ -57,26 +57,6 @@ public class Evento {
         return this.nombre;
     }
 
-    public void setFechaAlta(LocalDate fechaAlta) {
-        this.fechaAlta = fechaAlta;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public void setCategoria(ArrayList<Categoria> categorias) {
-        this.categorias = categorias;
-    }
-
     public DTEvento getDT() {
         DTEvento dt = new DTEvento();
         dt.setNombre(nombre);

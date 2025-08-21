@@ -57,42 +57,6 @@ public class Patrocinio {
         return this.codigo;
     }
 
-    public void setRegistros(Map<String, Registro> registros) {
-        this.registros = registros;
-    }
-
-    public void setTipoDeRegistro(TipoRegistro tipoRegistro) {
-        this.tipoRegistro = tipoRegistro;
-    }
-
-    public void setEdicion(Edicion edicion) {
-        this.edicion = edicion;
-    }
-
-    public void setInstitucion(Institucion institucion) {
-        this.institucion = institucion;
-    }
-
-    public void setNivel(NivelPatrocinio nivelPatrocinio) {
-        this.nivelPatrocinio = nivelPatrocinio;
-    }
-
-    public void setCant_reg(int cantidadRegistros) {
-        this.cantidadRegistros = cantidadRegistros;
-    }
-
-    public void setMonto(float monto) {
-        this.monto = monto;
-    }
-
-    public void setFechaAlta(LocalDate fechaAlta) {
-        this.fechaAlta = fechaAlta;
-    }
-
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
-    }
-
     public DTPatrocinio getDT() {
     	DTPatrocinio ret = new DTPatrocinio();
     	ret.setCodigo(codigo);

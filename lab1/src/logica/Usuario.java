@@ -26,17 +26,5 @@ public abstract class Usuario {
         return nombre;
     }
 
-    public void setNickname(String nickname) {
-        this.nickname = nickname;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
     public abstract DTUsuario getDT();
 }

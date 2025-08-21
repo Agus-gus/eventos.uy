@@ -67,20 +67,6 @@ public class Organizador extends Usuario {
         return ret;
     }
 
-    // Setters
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-
-    public void setLink(String link) {
-        this.link = link;
-    }
-
-    public void setEdiciones(Map<String, Edicion> ediciones) {
-        this.ediciones = ediciones;
-    }
-
     public void agregarEdicion(Edicion edicion) {
         this.ediciones.put(edicion.getNombre(), edicion);
     }
