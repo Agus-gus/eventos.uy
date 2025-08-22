@@ -213,7 +213,7 @@ public class AltaDeUsuario extends JInternalFrame {
         btnOrganizador = new JButton("Organizador");
         btnOrganizador.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                if (creandoAsistente) {
+                if (creandoAsistente || !lblDescripcion.isVisible()) {
                     lblApellido.setVisible(false);
                     textFieldApellido.setVisible(false);
                     textFieldApellido.setText("");
