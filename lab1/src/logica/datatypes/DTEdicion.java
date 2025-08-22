@@ -1,6 +1,7 @@
 package logica.datatypes;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class DTEdicion {
 
@@ -13,6 +14,10 @@ public class DTEdicion {
     private String pais;
     private String organizador;
     private String evento;
+
+    private List<String> tiposRegistro;
+    private List<String> registros; // nicks de los asistentes registrados
+    private List<String> patrocinios;
 
     // Creadores
     public DTEdicion() {
@@ -32,16 +37,16 @@ public class DTEdicion {
         return sigla;
     }
 
-    public LocalDate getFechaInicio() {
-        return LocalDate.parse(fechaInicio);
+    public String getFechaInicio() {
+        return fechaInicio;
     }
 
-    public LocalDate getFechaFin() {
-        return LocalDate.parse(fechaFin);
+    public String getFechaFin() {
+        return fechaFin;
     }
 
-    public LocalDate getFechaAlta() {
-        return LocalDate.parse(fechaAlta);
+    public String getFechaAlta() {
+        return fechaAlta;
     }
 
     public String getCiudad() {
@@ -54,6 +59,18 @@ public class DTEdicion {
 
     public String getOrganizador() {
         return organizador;
+    }
+
+    public List<String> getTiposRegistro() {
+        return this.tiposRegistro;
+    }
+
+    public List<String> getRegistros() {
+        return this.registros;
+    }
+
+    public List<String> getPatrocinios() {
+        return this.patrocinios;
     }
 
     // Setters
@@ -91,6 +108,18 @@ public class DTEdicion {
 
     public void setOrganizador(String organizador) {
         this.organizador = organizador;
+    }
+
+    public void setTiposRegistro(List<String> tiposRegistro) {
+        this.tiposRegistro = tiposRegistro;
+    }
+
+    public void setRegistros(List<String> registros) {
+        this.registros = registros;
+    }
+
+    public void setPatrocinios(List<String> patrocinios) {
+        this.patrocinios = patrocinios;
     }
 
 }

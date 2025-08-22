@@ -59,7 +59,7 @@ public class ControladorEventos implements IControladorEventos {
         return null;
     }
 
-    public DTEvento getDTEvento(String nomEvento) {
+    public DTEvento getEvento(String nomEvento) {
         return null;
     }
 
@@ -94,14 +94,39 @@ public class ControladorEventos implements IControladorEventos {
 
         mEventos.addEdicion(new Edicion(edicion));
     }
-
+    
     public DTEdicion consultarTipoRegistro(String nombreEdicion) throws EdicionNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
+        
         if (edicion == null) {
             throw new EdicionNoExiste(nombreEdicion);
         }
         return edicion.getDT();
+    }
+    
+    public DTEdicion getEdicion(String nomEdicion) throws EdicionNoExiste {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Edicion edicion = manejadorEventos.getEdicion(nomEdicion);
+        
+        if (edicion == null) {
+            throw new EdicionNoExiste(nomEdicion);
+        }
+        return edicion.getDT();
+    }
+    
+    public List<String> listarEdiciones() {
+    	ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+    	Edicion[] ediciones = manejadorEventos.getEdiciones();
+    	
+    	List<String> ret = new ArrayList<String>();
+    	if (ediciones == null || ediciones.length == 0)
+    		return ret;
+    	
+    	for (Edicion edicion : ediciones)
+    		ret.add(edicion.getNombre());
+    	
+    	return ret;
     }
 
 }
