@@ -22,9 +22,10 @@ public class Principal {
 
     private AltaDeUsuario altaUsuarioInternalFrame;
     private AltaDeInstitucion altaInstitucionInternalFrame;
-    private ConsultaDeUsuario consultaUsuarioInternalFrame;
     private AltaDeEdicionDeEvento altaDeEdicionDeEventoInternalFrame;
     private AltaDeEvento altaDeEventoInternalFrame;
+    private ConsultaDeUsuario consultaUsuarioInternalFrame;
+    private ConsultaDeEdicionDeEvento consultaDeEdicionDeEventoInternalFrame;
 
     /**
      * Launch the application.
@@ -52,7 +53,8 @@ public class Principal {
         ICU = Factory.getIControladorUsuarios();
         ICE = Factory.getIControladorEventos();
 
-        /* NOTE:
+        /*
+         * NOTE:
          * Se crean los InternalFrame y se incluyen al Frame principal ocultos.
          * De esta forma, no es necesario crear y destruir objetos lo que enlentece la
          * ejecución.
@@ -62,29 +64,33 @@ public class Principal {
         altaUsuarioInternalFrame = new AltaDeUsuario(ICU);
         altaUsuarioInternalFrame.setVisible(false);
 
-        consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU);
-        consultaUsuarioInternalFrame.setVisible(false);
-
         altaInstitucionInternalFrame = new AltaDeInstitucion(ICU);
         altaInstitucionInternalFrame.setVisible(false);
 
         altaDeEdicionDeEventoInternalFrame = new AltaDeEdicionDeEvento(ICU, ICE);
         altaDeEdicionDeEventoInternalFrame.setVisible(false);
-        
+
         altaDeEventoInternalFrame = new AltaDeEvento(ICE);
         altaDeEventoInternalFrame.setVisible(false);
 
+        consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU);
+        consultaUsuarioInternalFrame.setVisible(false);
+
+        consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE);
+        consultaDeEdicionDeEventoInternalFrame.setVisible(false);
+
         frmGestionDeUsuarios.getContentPane().setLayout(null);
-        frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaInstitucionInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeEdicionDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeEventoInternalFrame);
+        
+        frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
     }
 
     /*
-     * TODO: Hacer main frame mas grande (particularmente mas largo) 
-     * 
+     * TODO: Hacer main frame mas grande (particularmente mas largo)
      * Initialize the contents of the frame.
      */
     private void initialize() {
@@ -92,7 +98,7 @@ public class Principal {
         // Se crea el Frame con las dimensiones indicadas.
         frmGestionDeUsuarios = new JFrame();
         frmGestionDeUsuarios.setTitle("Gestion de Usuarios 1.0");
-        frmGestionDeUsuarios.setBounds(100, 100, 550, 650);
+        frmGestionDeUsuarios.setBounds(100, 100, 550, 750);
         frmGestionDeUsuarios.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Se crea una barra de menú (JMenuBar) con dos menú (JMenu) desplegables.
@@ -151,19 +157,29 @@ public class Principal {
             public void actionPerformed(ActionEvent e) {
                 altaDeEdicionDeEventoInternalFrame.populateComboBoxes();
                 altaDeEdicionDeEventoInternalFrame.setVisible(true);
-                
+
             }
         });
         menuEventos.add(menuItemAltaEdicion);
-        
+
         JMenuItem menuItemAltaEvento = new JMenuItem("Alta de Evento");
         menuItemAltaEvento.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+            	// TODO: esta mal esto, el ICE se pasa por constructor y se fija en una variable de la clase (mega detalle)
                 altaDeEventoInternalFrame.cargarCategorias(ICE);
                 altaDeEventoInternalFrame.setVisible(true);
-                
+
             }
         });
         menuEventos.add(menuItemAltaEvento);
+
+        JMenuItem menuItemConsultaEdicion = new JMenuItem("Consulta de Edicion de Evento");
+        menuItemConsultaEdicion.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                consultaDeEdicionDeEventoInternalFrame.populateComboBoxes();
+                consultaDeEdicionDeEventoInternalFrame.setVisible(true);
+            }
+        });
+        menuEventos.add(menuItemConsultaEdicion);
     }
 }

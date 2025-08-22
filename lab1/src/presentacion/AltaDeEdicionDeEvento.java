@@ -77,7 +77,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         setBounds(10, 40, 390, 387);
 
         gridBagLayout = new GridBagLayout();
-        gridBagLayout.columnWidths = new int[] { 113, 120, 120, 0, 0 };
+        gridBagLayout.columnWidths = new int[] { 113, 119, 119, 0, 0 };
         gridBagLayout.rowHeights = new int[] { 30, 30, 33, 32, 30, 30, 30, 30, 30, 0, 0, 0 };
         gridBagLayout.columnWeights = new double[] { 0.0, 1.0, 0.0, 0.0, Double.MIN_VALUE };
         gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
@@ -206,6 +206,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         spinnerInicio.setEditor(de_spinnerInicio);
 
         GridBagConstraints gbc_spinnerInicio = new GridBagConstraints();
+        gbc_spinnerInicio.fill = GridBagConstraints.HORIZONTAL;
         gbc_spinnerInicio.anchor = GridBagConstraints.WEST;
         gbc_spinnerInicio.insets = new Insets(0, 0, 5, 5);
         gbc_spinnerInicio.gridx = 1;
@@ -227,12 +228,13 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         getContentPane().add(lblFin, gbc_lblFin);
 
         modelFin = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
-        
+
         spinnerFin = new JSpinner(modelFin);
         JSpinner.DateEditor de_spinnerFin = new JSpinner.DateEditor(spinnerFin, "dd/MM/yyyy");
         spinnerFin.setEditor(de_spinnerFin);
 
         GridBagConstraints gbc_spinnerFin = new GridBagConstraints();
+        gbc_spinnerFin.fill = GridBagConstraints.HORIZONTAL;
         gbc_spinnerFin.anchor = GridBagConstraints.WEST;
         gbc_spinnerFin.insets = new Insets(0, 0, 5, 5);
         gbc_spinnerFin.gridx = 1;
@@ -258,12 +260,13 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
                         .toInstant()));
 
         modelAlta = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
-        
+
         spinnerAlta = new JSpinner(modelAlta);
         JSpinner.DateEditor de_spinnerAlta = new JSpinner.DateEditor(spinnerAlta, "dd/MM/yyyy");
         spinnerAlta.setEditor(de_spinnerAlta);
 
         GridBagConstraints gbc_spinnerAlta = new GridBagConstraints();
+        gbc_spinnerAlta.fill = GridBagConstraints.HORIZONTAL;
         gbc_spinnerAlta.anchor = GridBagConstraints.WEST;
         gbc_spinnerAlta.insets = new Insets(0, 0, 5, 5);
         gbc_spinnerAlta.gridx = 1;
@@ -282,6 +285,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
             }
         });
         GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
+        gbc_btnAceptar.fill = GridBagConstraints.HORIZONTAL;
         gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
         gbc_btnAceptar.gridx = 1;
         gbc_btnAceptar.gridy = 10;
@@ -290,20 +294,21 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         btnCancelar = new JButton("Cancelar");
         btnCancelar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                cleanForm();
+                clearForm();
                 setVisible(false);
             }
         });
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
+        gbc_btnCancelar.fill = GridBagConstraints.HORIZONTAL;
         gbc_btnCancelar.insets = new Insets(0, 0, 0, 5);
         gbc_btnCancelar.gridx = 2;
         gbc_btnCancelar.gridy = 10;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
-        
+
         this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
-    	    public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
-    	    	cleanForm();
-    	    }
+            public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
+                clearForm();
+            }
         });
     }
 
@@ -367,7 +372,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
                 dtEdicion.setFechaAlta(fechaAlta);
                 dtEdicion.setEvento(nomEvento);
 
-                controlEvt.getDTEvento(nomEvento);
+                controlEvt.getEvento(nomEvento);
                 controlUsr.getOrganizador(nickname);
 
                 controlEvt.altaEdicion(dtEdicion);
@@ -447,7 +452,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         }
     }
 
-    private void cleanForm() {
+    private void clearForm() {
         textFieldNombre.setText("");
         textFieldSigla.setText("");
         textFieldPais.setText("");
