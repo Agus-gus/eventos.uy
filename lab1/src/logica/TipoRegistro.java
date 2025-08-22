@@ -45,33 +45,9 @@ public class TipoRegistro {
     public String getNombre() {
         return this.nombre;
     }
-
-    public void setRegistros(Map<String, Registro> registros) {
-        this.registros = registros;
-    }
-
-    public void setPatrocinios(Map<String, Patrocinio> patrocinios) {
-        this.patrocinios = patrocinios;
-    }
-
+    
     public void setEdicion(Edicion edicion) {
         this.edicion = edicion;
-    }
-
-    public void setCupo(int cupo) {
-        this.cupo = cupo;
-    }
-
-    public void setCosto(float costo) {
-        this.costo = costo;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
     }
 
     public void addRegistro(Registro registro) {

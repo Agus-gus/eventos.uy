@@ -42,26 +42,6 @@ public class Institucion {
         return this.patrocinios;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public void setDesc(String desc) {
-        this.descripcion = desc;
-    }
-
-    public void setlink(String link) {
-        this.link = link;
-    }
-
-    public void setIntegrantes(Map<String, Asistente> integrantes) {
-        this.integrantes = integrantes;
-    }
-
-    public void setPatrocinios(Map<String, Patrocinio> patrocinios) {
-        this.patrocinios = patrocinios;
-    }
-
     public DTInstitucion getDT() {
         DTInstitucion dt = new DTInstitucion();
         dt.setNombre(nombre);

@@ -27,12 +27,14 @@ import excepciones.EdicionYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.TipoRegistroYaExiste;
 import excepciones.UsuarioNoExiste;
+import excepciones.TipoRegistroNoExiste;
 
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
     }
 
-    public void altaTipoRegistro(DTTipoRegistro tipoRegistro, String nombreEvento, String nombreEdicion) throws TipoRegistroYaExiste, EdicionNoExiste {
+    public void altaTipoRegistro(DTTipoRegistro tipoRegistro, String nombreEvento, String nombreEdicion)
+            throws TipoRegistroYaExiste, EdicionNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
         if (edicion == null) {
@@ -90,43 +92,48 @@ public class ControladorEventos implements IControladorEventos {
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         Edicion edicion_obj = mEventos.getEdicion(edicion.getNombre());
         if (edicion_obj != null)
-            throw(new EdicionYaExiste(edicion.getNombre(), edicion.getEvento()));
+            throw (new EdicionYaExiste(edicion.getNombre(), edicion.getEvento()));
 
         mEventos.addEdicion(new Edicion(edicion));
     }
-    
-    public DTEdicion consultarTipoRegistro(String nombreEdicion) throws EdicionNoExiste {
+
+    public DTTipoRegistro consultarTipoRegistro(String nombreEdicion, String tipoRegistro)
+            throws EdicionNoExiste, TipoRegistroNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
-        
+
         if (edicion == null) {
             throw new EdicionNoExiste(nombreEdicion);
         }
-        return edicion.getDT();
+        DTTipoRegistro tipo = edicion.getTipoRegistro(tipoRegistro);
+        if (tipo == null) {
+            throw new TipoRegistroNoExiste(tipoRegistro);
+        }
+        return tipo;
     }
-    
+
     public DTEdicion getEdicion(String nomEdicion) throws EdicionNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nomEdicion);
-        
+
         if (edicion == null) {
             throw new EdicionNoExiste(nomEdicion);
         }
         return edicion.getDT();
     }
-    
+
     public List<String> listarEdiciones() {
-    	ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
-    	Edicion[] ediciones = manejadorEventos.getEdiciones();
-    	
-    	List<String> ret = new ArrayList<String>();
-    	if (ediciones == null || ediciones.length == 0)
-    		return ret;
-    	
-    	for (Edicion edicion : ediciones)
-    		ret.add(edicion.getNombre());
-    	
-    	return ret;
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Edicion[] ediciones = manejadorEventos.getEdiciones();
+
+        List<String> ret = new ArrayList<String>();
+        if (ediciones == null || ediciones.length == 0)
+            return ret;
+
+        for (Edicion edicion : ediciones)
+            ret.add(edicion.getNombre());
+
+        return ret;
     }
 
 }
