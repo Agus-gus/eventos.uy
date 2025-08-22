@@ -382,6 +382,8 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
                         "La Edición fue creada con éxito.",
                         "Alta de Edición de Evento",
                         JOptionPane.INFORMATION_MESSAGE);
+                this.setVisible(false);
+                clearForm();
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(
                         this,
@@ -495,7 +497,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         if (organizadores != null) {
             str_orgs = new String[organizadores.size() + 1];
             str_orgs[0] = "--- Seleccione un Organizador ---";
-            System.arraycopy(organizadores.toArray(new String[0]), 0, str_evts, 1, organizadores.size());
+            System.arraycopy(organizadores.toArray(new String[0]), 0, str_orgs, 1, organizadores.size());
         } else {
             str_orgs = new String[1];
             str_orgs[0] = "--- Seleccione un Organizador ---";

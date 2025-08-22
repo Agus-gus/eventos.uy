@@ -19,6 +19,7 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
+import excepciones.EdicionNoExiste;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
@@ -267,6 +268,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_listRegisros.gridx = 1;
         gbc_listRegisros.gridy = 7;
         getContentPane().add(listRegistros, gbc_listRegisros);
+        listRegistros.setModel(new DefaultListModel<String>());
 
         lblTiposDeRegistro = new JLabel("Tipos de Registro:");
         GridBagConstraints gbc_lblTiposDeRegistro = new GridBagConstraints();
@@ -284,6 +286,8 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_listTipoDeRegistro.gridx = 1;
         gbc_listTipoDeRegistro.gridy = 6;
         getContentPane().add(listTipoDeRegistro, gbc_listTipoDeRegistro);
+        listTipoDeRegistro.setModel(new DefaultListModel<String>());
+        
         listTipoDeRegistro.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 boolean hasSelection = listPatrocinios.getSelectedValue() != null;
@@ -307,6 +311,8 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_listPatrocinio.gridx = 1;
         gbc_listPatrocinio.gridy = 8;
         getContentPane().add(listPatrocinios, gbc_listPatrocinio);
+        listPatrocinios.setModel(new DefaultListModel<String>());
+        
         listPatrocinios.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 boolean hasSelection = listPatrocinios.getSelectedValue() != null;
@@ -377,7 +383,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             model_patrocinios.clear();
             for (String patrocinio : edicion.getPatrocinios())
                 model_patrocinios.addElement(patrocinio);
-        } catch (Exception e) {
+        } catch (EdicionNoExiste e) {
             JOptionPane.showMessageDialog(
                     this,
                     e.getMessage(),
@@ -406,7 +412,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
                 System.arraycopy(ediciones.keySet().toArray(), 0, ediciones_str, 1, ediciones.size());
             }
 
-            this.comboBoxEventos.setModel(new DefaultComboBoxModel<>(ediciones_str));
+            this.comboBoxEdiciones.setModel(new DefaultComboBoxModel<>(ediciones_str));
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
                     this,

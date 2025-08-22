@@ -76,4 +76,8 @@ public class Evento {
 
         return dt;
     }
+    
+    public void addEdicion(Edicion edicion) {
+    	this.ediciones.put(edicion.getNombre(), edicion);
+    }
 }

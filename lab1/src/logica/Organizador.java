@@ -67,7 +67,7 @@ public class Organizador extends Usuario {
         return ret;
     }
 
-    public void agregarEdicion(Edicion edicion) {
+    public void addEdicion(Edicion edicion) {
         this.ediciones.put(edicion.getNombre(), edicion);
     }
 }

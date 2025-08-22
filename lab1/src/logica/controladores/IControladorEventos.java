@@ -3,6 +3,7 @@ package logica.controladores;
 import java.util.List;
 
 import excepciones.EdicionYaExiste;
+import excepciones.CategoriaYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.EventoYaExiste;
 import excepciones.EventoNoExiste;
@@ -16,6 +17,7 @@ public interface IControladorEventos {
 	
     public void altaEdicion(DTEdicion evento) throws EdicionYaExiste, OrganizadorNoExiste;
     public void altaEvento(DTEvento evento) throws EventoYaExiste;
+    public void altaCategoria(String nomCategoria) throws CategoriaYaExiste;
 
     public DTEdicion getEdicion(String nomEdicion) throws EdicionNoExiste;
     public DTEvento getEvento(String nomEvento) throws EventoNoExiste;

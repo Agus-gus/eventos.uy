@@ -1,13 +1,14 @@
 package logica.controladores;
 
-import java.time.Duration;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
+
+import excepciones.CategoriaYaExiste;
+import excepciones.EdicionNoExiste;
+import excepciones.EdicionYaExiste;
+import excepciones.EventoYaExiste;
+import excepciones.TipoRegistroNoExiste;
+import excepciones.TipoRegistroYaExiste;
 
 import logica.Categoria;
 import logica.Edicion;
@@ -15,19 +16,10 @@ import logica.Evento;
 import logica.ManejadorEventos;
 import logica.ManejadorUsuarios;
 import logica.TipoRegistro;
-
-import logica.datatypes.DTTipoRegistro;
-
+import logica.datatypes.DTCategoria;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
-import logica.datatypes.DTRegistro;
-import logica.datatypes.DTCategoria;
-import excepciones.EventoYaExiste;
-import excepciones.EdicionYaExiste;
-import excepciones.EdicionNoExiste;
-import excepciones.TipoRegistroYaExiste;
-import excepciones.UsuarioNoExiste;
-import excepciones.TipoRegistroNoExiste;
+import logica.datatypes.DTTipoRegistro;
 
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
@@ -50,19 +42,56 @@ public class ControladorEventos implements IControladorEventos {
 
     public void altaEvento(DTEvento evento) throws EventoYaExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
-        if (manejadorEventos.getEvento(evento.getNombre()) != null) {
+        if (manejadorEventos.getEvento(evento.getNombre()) != null)
             throw new EventoYaExiste(evento.getNombre());
-        }
+
         Evento eventoAlta = new Evento(evento);
         manejadorEventos.addEvento(eventoAlta);
     }
+    
+    public void altaEdicion(DTEdicion edicion) throws EdicionYaExiste {
+        ManejadorEventos mEventos = ManejadorEventos.getInstancia();
+        ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
+        
+        Edicion edicion_obj = mEventos.getEdicion(edicion.getNombre());
+        if (edicion_obj != null)
+            throw (new EdicionYaExiste(edicion.getNombre(), edicion.getEvento()));
+
+        edicion_obj = new Edicion(edicion);
+        mEventos.getEvento(edicion.getEvento()).addEdicion(edicion_obj);
+        mUsuarios.getOrganizador(edicion.getOrganizador()).addEdicion(edicion_obj);
+        
+        mEventos.addEdicion(edicion_obj);
+    }
+    
+    public void altaCategoria(String nomCategoria) throws CategoriaYaExiste {
+    	ManejadorEventos manejadorEvt = ManejadorEventos.getInstancia();
+    	if (manejadorEvt.getCategoria(nomCategoria) != null) {
+    		throw new CategoriaYaExiste(nomCategoria);
+    	}
+    	Categoria categoria = new Categoria(nomCategoria);
+    	manejadorEvt.addCategoria(categoria);
+    }
 
     public List<String> listarEventos() {
-        return null;
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Evento[] eventos = manejadorEventos.getEventos();
+
+        List<String> ret = new ArrayList<String>();
+        if (eventos == null || eventos.length == 0)
+        	return ret;
+
+        for (Evento evento : eventos)
+            ret.add(evento.getNombre());
+        
+        return ret;
     }
 
     public DTEvento getEvento(String nomEvento) {
-        return null;
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Evento evento = manejadorEventos.getEvento(nomEvento);
+        
+        return evento == null ? null : evento.getDT();
     }
 
     public List<DTCategoria> listarCategorias() {
@@ -86,15 +115,6 @@ public class ControladorEventos implements IControladorEventos {
     public Categoria getCategoria(String nombreCategoria) {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         return manejadorEventos.getCategoria(nombreCategoria);
-    }
-
-    public void altaEdicion(DTEdicion edicion) throws EdicionYaExiste {
-        ManejadorEventos mEventos = ManejadorEventos.getInstancia();
-        Edicion edicion_obj = mEventos.getEdicion(edicion.getNombre());
-        if (edicion_obj != null)
-            throw (new EdicionYaExiste(edicion.getNombre(), edicion.getEvento()));
-
-        mEventos.addEdicion(new Edicion(edicion));
     }
 
     public DTTipoRegistro consultarTipoRegistro(String nombreEdicion, String tipoRegistro)

@@ -47,6 +47,7 @@ public class AltaDeEvento extends JInternalFrame {
 	private JTextArea DescArea;
 	private JSpinner dateSpinner;
 	private JList<String> CatsList;
+	
 	public AltaDeEvento(IControladorEventos ice) {
 		setTitle("Alta de Evento");
 		setResizable(true);
@@ -222,7 +223,12 @@ public class AltaDeEvento extends JInternalFrame {
 		String sigla = SiglaField.getText().trim();
 		String descripcion = DescArea.getText().trim();
 		List<String> categoriasSeleccionadas = CatsList.getSelectedValuesList();
+        Date alta = (Date) this.dateSpinner.getValue();
+        LocalDate fechaAlta = alta.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate();
 
+		// Gracias comapnero Copiloto por sus comentarios
 		// Convertir los nombres de categorías seleccionadas a objetos DTCategoria
 		List<DTCategoria> categorias = new java.util.ArrayList<>();
 		for (String nombreCat : categoriasSeleccionadas) {
@@ -230,12 +236,14 @@ public class AltaDeEvento extends JInternalFrame {
 			nCat.setNombre(nombreCat);
 			categorias.add(nCat);
 		}
-
+        
 		DTEvento nuevoEvento = new DTEvento();
 		nuevoEvento.setNombre(nombre);
 		nuevoEvento.setSigla(sigla);
 		nuevoEvento.setDescripcion(descripcion);
 		nuevoEvento.setCategorias((java.util.ArrayList<DTCategoria>) categorias);
+		nuevoEvento.setFechaAlta(fechaAlta);
+
 		try {
 			ice.altaEvento(nuevoEvento);
 			JOptionPane.showMessageDialog(this, "Evento creado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
