@@ -1,0 +1,10 @@
+package excepciones;
+
+public class AsistenteNoExiste extends Exception {
+
+    public AsistenteNoExiste(String nickAsistente) {
+        super("El asistente con nickname "
+                + nickAsistente
+                + " no existe.");
+    }
+}
