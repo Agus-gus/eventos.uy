@@ -460,8 +460,13 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         textFieldPais.setText("");
         textFieldCiudad.setText("");
 
-        comboBoxEventos.setSelectedIndex(0);
-        comboBoxOrganizadores.setSelectedIndex(0);
+        if (this.comboBoxEventos.getItemCount() > 0)
+        	this.comboBoxEventos.setSelectedIndex(0);
+        this.comboBoxEventos.removeAllItems();
+
+        if (this.comboBoxOrganizadores.getItemCount() > 0)
+        	this.comboBoxOrganizadores.setSelectedIndex(0);
+        this.comboBoxOrganizadores.removeAllItems();
 
         spinnerInicio.setValue(Date.from(
                 LocalDate.of(2000, 1, 1)

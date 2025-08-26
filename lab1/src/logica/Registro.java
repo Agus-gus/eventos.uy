@@ -6,20 +6,43 @@ import logica.datatypes.DTRegistro;
 
 public class Registro {
 
-    private LocalDate fechaAlta;
-    private float costo;
-    private Asistente asist;
-    private Edicion edicion;
-    private TipoRegistro tipoRegistro;
     private String nombreInstitucion;
     private String codigo;
+    private LocalDate fechaAlta;
+    private float costo;
+
+    // Identificador?
+    private Asistente asistente;
+    private Edicion edicion;
+
+    private TipoRegistro tipoRegistro;
+    private Patrocinio patrocinio;
+
+    public Registro(
+            String nombreInstitucion,
+            String codigo,
+            LocalDate fechaAlta,
+            float costo,
+            Asistente asistente,
+            Edicion edicion,
+            TipoRegistro tipoRegistro,
+            Patrocinio patrocinio) {
+        this.nombreInstitucion = nombreInstitucion;
+        this.codigo = codigo;
+        this.fechaAlta = fechaAlta;
+        this.costo = costo;
+        this.asistente = asistente;
+        this.edicion = edicion;
+        this.tipoRegistro = tipoRegistro;
+        this.patrocinio = patrocinio;
+    }
 
     public Edicion getEdicion() {
         return this.edicion;
     }
 
-    public Asistente getAsist() {
-        return this.asist;
+    public Asistente getAsistente() {
+        return this.asistente;
     }
 
     public float getCosto() {
@@ -35,27 +58,31 @@ public class Registro {
     }
 
     public String getInstitucion() {
-    	return nombreInstitucion;
+        return this.nombreInstitucion;
     }
-    
+
     public String getCodigo() {
-    	return codigo;
+        return this.codigo;
     }
-    
+
     public String getNombreEdicion() {
-		return edicion.getNombre();	
+        return this.edicion.getNombre();
     }
-    
+
+    public Patrocinio getPatrocinio() {
+        return this.patrocinio;
+    }
+
     public DTRegistro getDT() {
-    	DTRegistro ret = new DTRegistro();
-    	ret.setFechaAlta(fechaAlta);
-    	ret.setCosto(costo);
-    	ret.setAsistente(asist.getDT());
-    	ret.setEdicion(edicion.getDT());
-    	ret.setTipoRegistro(tipoRegistro.getDT());
-    	ret.setCodigo(codigo);
-    	ret.setNombreInstitucion(nombreInstitucion);
-    	
-    	return ret;
+        DTRegistro ret = new DTRegistro();
+        ret.setFechaAlta(fechaAlta);
+        ret.setCosto(costo);
+        ret.setAsistente(asistente.getDT());
+        ret.setEdicion(edicion.getDT());
+        ret.setTipoRegistro(tipoRegistro.getDT());
+        ret.setCodigo(codigo);
+        ret.setNombreInstitucion(nombreInstitucion);
+
+        return ret;
     }
 }

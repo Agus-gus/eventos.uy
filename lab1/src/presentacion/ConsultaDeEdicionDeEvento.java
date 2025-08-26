@@ -329,6 +329,16 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_btnConsultaDePatrocinio.gridy = 9;
         getContentPane().add(btnConsultaDePatrocinio, gbc_btnConsultaDePatrocinio);
         btnConsultaDePatrocinio.setEnabled(false);
+        
+        btnConsultaDePatrocinio.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "En construccion!!",
+                        "Error en fechas",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
 
         btnConsultaDeTipoDeRegistro = new JButton("Consulta de Tipo de Registro");
         GridBagConstraints gbc_btnConsultaDeTipo = new GridBagConstraints();
@@ -339,6 +349,16 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_btnConsultaDeTipo.gridy = 10;
         getContentPane().add(btnConsultaDeTipoDeRegistro, gbc_btnConsultaDeTipo);
         btnConsultaDeTipoDeRegistro.setEnabled(false);
+        
+        btnConsultaDeTipoDeRegistro.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "En construccion!!",
+                        "Error en fechas",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
 
         btnCancelar = new JButton("Cancelar");
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
