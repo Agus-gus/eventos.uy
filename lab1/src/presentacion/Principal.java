@@ -13,6 +13,7 @@ import logica.controladores.IControladorEventos;
 import javax.swing.JMenu;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.JPanel;
 
 public class Principal {
 
@@ -26,6 +27,7 @@ public class Principal {
     private AltaDeEvento altaDeEventoInternalFrame;
     private ConsultaDeUsuario consultaUsuarioInternalFrame;
     private ConsultaDeEdicionDeEvento consultaDeEdicionDeEventoInternalFrame;
+    private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
     private RegistroAEdicionDeEvento registroAEdicionDeEvento;
 
     /**
@@ -86,6 +88,9 @@ public class Principal {
 
         consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE);
         consultaDeEdicionDeEventoInternalFrame.setVisible(false);
+        
+        consultaDeTipoDeRegistroInternalFrame = new ConsultaDeTipoDeRegistro(ICE);
+        consultaDeTipoDeRegistroInternalFrame.setVisible(false);
 
         registroAEdicionDeEvento = new RegistroAEdicionDeEvento(ICU, ICE);
         registroAEdicionDeEvento.setVisible(false);
@@ -98,6 +103,8 @@ public class Principal {
 
         frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(consultaDeTipoDeRegistroInternalFrame);
+        
 
         frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
     }
@@ -195,6 +202,14 @@ public class Principal {
             }
         });
         menuEventos.add(menuItemConsultaEdicion);
+        
+        JMenuItem menuItemConsultaTipoRegistro = new JMenuItem("Consulta de Tipo de Registro");
+        menuItemConsultaTipoRegistro.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consultaDeTipoDeRegistroInternalFrame.setVisible(true);
+        	}
+        });
+        menuEventos.add(menuItemConsultaTipoRegistro);
 
         JMenuItem menuRegistroAEdicionDeEvento = new JMenuItem("Registro a Edicion de Evento");
         menuRegistroAEdicionDeEvento.addActionListener(new ActionListener() {
