@@ -1,29 +1,36 @@
 package logica.controladores;
 
-import java.time.LocalDate;
 import java.util.List;
 
-import excepciones.UsuarioNoExiste;
-import excepciones.UsuarioNicknameRepetido;
-import excepciones.UsuarioEmailRepetido;
+import excepciones.AsistenteNoExiste;
+import excepciones.EdicionNoExiste;
+import excepciones.EventoNoExiste;
+import excepciones.InstitucionNoExiste;
 import excepciones.InstitucionYaExiste;
 import excepciones.OrganizadorNoExiste;
-import excepciones.InstitucionNoExiste;
-
-import logica.datatypes.DTUsuario;
+import excepciones.RegistroYaExiste;
+import excepciones.TipoRegistroNoExiste;
+import excepciones.UsuarioEmailRepetido;
+import excepciones.UsuarioNicknameRepetido;
+import excepciones.UsuarioNoExiste;
 import logica.datatypes.DTInstitucion;
 import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTUsuario;
 
 public abstract interface IControladorUsuarios {
 
-    public void altaUsuario(DTUsuario usuario) throws UsuarioNicknameRepetido, UsuarioEmailRepetido;
-    public DTUsuario getUsuario(String nickname) throws UsuarioNoExiste;
-    public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste;
-    public List<String> listarUsuarios();
-    //public List<DTUsuario> getDTUsuarios();
-    public List<String> listarOrganizadores();
-    
     public void altaInstitucion(DTInstitucion institucion) throws InstitucionYaExiste;
+    public void altaUsuario(DTUsuario usuario) throws UsuarioNicknameRepetido, UsuarioEmailRepetido;
+
     public DTInstitucion getInstitucion(String nombre) throws InstitucionNoExiste;
+    public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste;
+    public DTUsuario getUsuario(String nickname) throws UsuarioNoExiste;
+
+    public List<String> listarAsistentes();
     public List<String> listarInstituciones();
+    public List<String> listarOrganizadores();
+    public List<String> listarUsuarios();
+
+    public void registrarUsuarioAEvento(String edicion, String asistente, String tipoRegistro)
+            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste;
 }

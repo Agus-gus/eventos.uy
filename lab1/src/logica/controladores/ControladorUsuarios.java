@@ -1,26 +1,36 @@
 package logica.controladores;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
-import excepciones.UsuarioNoExiste;
-import excepciones.UsuarioNicknameRepetido;
-import excepciones.UsuarioEmailRepetido;
+import excepciones.AsistenteNoExiste;
+import excepciones.EdicionNoExiste;
+import excepciones.InstitucionNoExiste;
 import excepciones.InstitucionYaExiste;
 import excepciones.OrganizadorNoExiste;
-import excepciones.InstitucionNoExiste;
+import excepciones.RegistroYaExiste;
+import excepciones.TipoRegistroNoExiste;
+import excepciones.UsuarioEmailRepetido;
+import excepciones.UsuarioNicknameRepetido;
+import excepciones.UsuarioNoExiste;
 
-import logica.ManejadorUsuarios;
-import logica.Usuario;
 import logica.Asistente;
-import logica.Organizador;
+import logica.Edicion;
 import logica.Institucion;
+import logica.ManejadorEventos;
+import logica.ManejadorUsuarios;
+import logica.Organizador;
+import logica.Registro;
+import logica.TipoRegistro;
+import logica.Usuario;
 
-import logica.datatypes.DTUsuario;
 import logica.datatypes.DTAsistente;
+import logica.datatypes.DTInstitucion;
 import logica.datatypes.DTOrganizador;
 import logica.datatypes.DTRegistro;
-import logica.datatypes.DTInstitucion;
+import logica.datatypes.DTUsuario;
 
 public class ControladorUsuarios implements IControladorUsuarios {
     public ControladorUsuarios() {
@@ -146,6 +156,19 @@ public class ControladorUsuarios implements IControladorUsuarios {
         return ret;
     }
 
+    public List<String> listarAsistentes() {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Asistente[] asistentes = manejadorUsuarios.getAsistentes();
+        List<String> ret = new ArrayList<>();
+        if (asistentes == null)
+            return ret;
+
+        for (Asistente asistente : asistentes)
+            ret.add(asistente.getNickname());
+
+        return ret;
+    }
+
     public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Organizador organizador = manejadorUsuarios.getOrganizador(nickname);
@@ -156,9 +179,64 @@ public class ControladorUsuarios implements IControladorUsuarios {
     public DTRegistro consultarRegistro(String nickname, String nombreEdicion) throws UsuarioNoExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Asistente asistente = manejadorUsuarios.getAsistente(nickname);
-        if (asistente == null) {
+        if (asistente == null)
             throw new UsuarioNoExiste(nickname);
-        }
+
         return asistente.getDTRegistro(nombreEdicion);
+    }
+
+    public void registrarUsuarioAEvento(String edicion, String asistente, String tipoRegistro)
+            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+
+        Asistente asistente_obj = manejadorUsuarios.getAsistente(asistente);
+        if (asistente_obj == null)
+            throw new AsistenteNoExiste(asistente);
+
+        Edicion edicion_obj = manejadorEventos.getEdicion(edicion);
+        if (edicion_obj == null)
+            throw new EdicionNoExiste(edicion);
+
+        TipoRegistro tipoRegistro_obj = edicion_obj.getTipoRegistroObj(tipoRegistro);
+        if (tipoRegistro_obj == null)
+            throw new TipoRegistroNoExiste(tipoRegistro);
+
+        Set<String> ediciones = asistente_obj.getRegistros().keySet();
+        Set<String> asistentes = edicion_obj.getRegistros().keySet();
+
+        for (String nomEdicion : ediciones)
+            if (nomEdicion.equals(edicion))
+                throw new RegistroYaExiste(edicion, asistente);
+
+        for (String nickAsist : asistentes)
+            if (nickAsist.equals(asistente))
+                throw new RegistroYaExiste(edicion, asistente);
+
+        /*
+         * TODO: Hay que agregar lógica para checkear al precio, si hay patrocinio
+         * deberia ser 0. Ademas, en caso de que exista se debe settear el patorcinio en
+         * el registro.
+         *
+         * TODO: DESCOMENTAR ESTO EN EL LAB SIGUIENTE??
+         * String nomInstitucion = asistente_obj.getInstitucion().getNombre();
+         * String codigo = edicion_obj.getPatrocinio().getCodigo();
+         * Patrocinio patrocinio_obj = edicion_obj.getPatrocinio(nomInstitucion);
+         */
+        Registro registro = new Registro(
+                null, // nomInstitucion,
+                null, // codigo,
+                LocalDate.now(),
+                tipoRegistro_obj.getCosto(),
+                asistente_obj,
+                edicion_obj,
+                tipoRegistro_obj,
+                null // patrocinio_obj
+        );
+
+        asistente_obj.addRegistro(registro);
+        edicion_obj.addRegistro(registro);
+        tipoRegistro_obj.addRegistro(registro);
+        // patrocinio_obj.addRegistro(registro);
     }
 }

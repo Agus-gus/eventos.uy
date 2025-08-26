@@ -2,21 +2,28 @@ package logica.controladores;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import excepciones.CategoriaYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.EdicionYaExiste;
+import excepciones.EventoNoExiste;
 import excepciones.EventoYaExiste;
+import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.TipoRegistroYaExiste;
+import excepciones.UsuarioNoExiste;
 
+import logica.Asistente;
 import logica.Categoria;
 import logica.Edicion;
 import logica.Evento;
 import logica.ManejadorEventos;
 import logica.ManejadorUsuarios;
+import logica.Registro;
 import logica.TipoRegistro;
-import logica.datatypes.DTCategoria;
+
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTTipoRegistro;
@@ -29,13 +36,13 @@ public class ControladorEventos implements IControladorEventos {
             throws TipoRegistroYaExiste, EdicionNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
-        if (edicion == null) {
+        if (edicion == null)
             throw new EdicionNoExiste(nombreEdicion);
-        }
+
         DTTipoRegistro tipoRegistroRepetido = edicion.getTipoRegistro(tipoRegistro.getNombre());
-        if (tipoRegistroRepetido != null) {
+        if (tipoRegistroRepetido != null)
             throw new TipoRegistroYaExiste(tipoRegistro.getNombre());
-        }
+
         TipoRegistro nuevoTipoRegistro = new TipoRegistro(tipoRegistro);
         edicion.addTipoRegistro(nuevoTipoRegistro);
     }
@@ -48,11 +55,11 @@ public class ControladorEventos implements IControladorEventos {
         Evento eventoAlta = new Evento(evento);
         manejadorEventos.addEvento(eventoAlta);
     }
-    
+
     public void altaEdicion(DTEdicion edicion) throws EdicionYaExiste {
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
-        
+
         Edicion edicion_obj = mEventos.getEdicion(edicion.getNombre());
         if (edicion_obj != null)
             throw (new EdicionYaExiste(edicion.getNombre(), edicion.getEvento()));
@@ -60,17 +67,17 @@ public class ControladorEventos implements IControladorEventos {
         edicion_obj = new Edicion(edicion);
         mEventos.getEvento(edicion.getEvento()).addEdicion(edicion_obj);
         mUsuarios.getOrganizador(edicion.getOrganizador()).addEdicion(edicion_obj);
-        
+
         mEventos.addEdicion(edicion_obj);
     }
-    
+
     public void altaCategoria(String nomCategoria) throws CategoriaYaExiste {
-    	ManejadorEventos manejadorEvt = ManejadorEventos.getInstancia();
-    	if (manejadorEvt.getCategoria(nomCategoria) != null) {
-    		throw new CategoriaYaExiste(nomCategoria);
-    	}
-    	Categoria categoria = new Categoria(nomCategoria);
-    	manejadorEvt.addCategoria(categoria);
+        ManejadorEventos manejadorEvt = ManejadorEventos.getInstancia();
+        if (manejadorEvt.getCategoria(nomCategoria) != null)
+            throw new CategoriaYaExiste(nomCategoria);
+
+        Categoria categoria = new Categoria(nomCategoria);
+        manejadorEvt.addCategoria(categoria);
     }
 
     public List<String> listarEventos() {
@@ -79,37 +86,31 @@ public class ControladorEventos implements IControladorEventos {
 
         List<String> ret = new ArrayList<String>();
         if (eventos == null || eventos.length == 0)
-        	return ret;
+            return ret;
 
         for (Evento evento : eventos)
             ret.add(evento.getNombre());
-        
+
         return ret;
     }
 
     public DTEvento getEvento(String nomEvento) {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Evento evento = manejadorEventos.getEvento(nomEvento);
-        
+
         return evento == null ? null : evento.getDT();
     }
 
-    public List<DTCategoria> listarCategorias() {
+    public List<String> listarCategorias() {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         List<Categoria> categorias = manejadorEventos.getCategorias();
-        if (categorias == null || categorias.isEmpty()) {
+        if (categorias == null || categorias.isEmpty())
             return new ArrayList<>();
-        }
-        List<DTCategoria> dtCategorias = new ArrayList<>();
-        for (Categoria categoria : categorias) {
-            if (categoria != null) {
-                DTCategoria dt = categoria.getDT();
-                if (dt != null) {
-                    dtCategorias.add(dt);
-                }
-            }
-        }
-        return dtCategorias;
+
+        List<String> categorias_str = new ArrayList<>();
+        for (Categoria categoria : categorias)
+            categorias_str.add(categoria.getNombre());
+        return categorias_str;
     }
 
     public Categoria getCategoria(String nombreCategoria) {
@@ -122,13 +123,13 @@ public class ControladorEventos implements IControladorEventos {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
 
-        if (edicion == null) {
+        if (edicion == null)
             throw new EdicionNoExiste(nombreEdicion);
-        }
+
         DTTipoRegistro tipo = edicion.getTipoRegistro(tipoRegistro);
-        if (tipo == null) {
+        if (tipo == null)
             throw new TipoRegistroNoExiste(tipoRegistro);
-        }
+
         return tipo;
     }
 
@@ -136,9 +137,9 @@ public class ControladorEventos implements IControladorEventos {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nomEdicion);
 
-        if (edicion == null) {
+        if (edicion == null)
             throw new EdicionNoExiste(nomEdicion);
-        }
+
         return edicion.getDT();
     }
 
@@ -155,5 +156,4 @@ public class ControladorEventos implements IControladorEventos {
 
         return ret;
     }
-
 }

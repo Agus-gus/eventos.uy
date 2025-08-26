@@ -2,16 +2,16 @@ package logica.controladores;
 
 import java.util.List;
 
-import excepciones.EdicionYaExiste;
 import excepciones.CategoriaYaExiste;
 import excepciones.EdicionNoExiste;
-import excepciones.EventoYaExiste;
+import excepciones.EdicionYaExiste;
 import excepciones.EventoNoExiste;
+import excepciones.EventoYaExiste;
 import excepciones.OrganizadorNoExiste;
+import excepciones.RegistroYaExiste;
 
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
-import logica.datatypes.DTCategoria;
 
 public interface IControladorEventos {
 	
@@ -22,7 +22,7 @@ public interface IControladorEventos {
     public DTEdicion getEdicion(String nomEdicion) throws EdicionNoExiste;
     public DTEvento getEvento(String nomEvento) throws EventoNoExiste;
 
-    public List<String> listarEventos();    
+    public List<String> listarEventos();
     public List<String> listarEdiciones();
-    public List<DTCategoria> listarCategorias();
+    public List<String> listarCategorias();
 }

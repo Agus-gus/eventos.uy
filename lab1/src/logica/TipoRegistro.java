@@ -45,13 +45,13 @@ public class TipoRegistro {
     public String getNombre() {
         return this.nombre;
     }
-    
+
     public void setEdicion(Edicion edicion) {
         this.edicion = edicion;
     }
 
     public void addRegistro(Registro registro) {
-        String nickname = registro.getAsist().getNickname();
+        String nickname = registro.getAsistente().getNickname();
         this.registros.put(nickname, registro);
     }
 
@@ -59,30 +59,30 @@ public class TipoRegistro {
         String nombre = patrocinio.getInstitucion().getNombre();
         this.patrocinios.put(nombre, patrocinio);
     }
-    
-    public DTTipoRegistro getDT() {
-    	DTTipoRegistro ret = new DTTipoRegistro();
-    	ret.setNombre(nombre);
-    	ret.setCosto(costo);
-    	ret.setCupo(cupo);
-    	ret.setDescripcion(descripcion);
-    	ret.setEdicion(edicion.getDT());
-		ArrayList<DTRegistro> listRegistros = new ArrayList<>();
-		for (Registro registro : this.registros.values()) {
-			listRegistros.add(registro.getDT());
-		}
-    	ret.setRegistros(listRegistros);
 
-		ArrayList<DTPatrocinio> listPatrocinios = new ArrayList<>();
-		for (Patrocinio patrocinio: this.patrocinios.values()) {
-			listPatrocinios.add(patrocinio.getDT());
-		}
-    	ret.setPatrocinadores(listPatrocinios);
-    	
-    	
-    	return ret;
+    public DTTipoRegistro getDT() {
+        DTTipoRegistro ret = new DTTipoRegistro();
+        ret.setNombre(nombre);
+        ret.setCosto(costo);
+        ret.setCupo(cupo);
+        ret.setDescripcion(descripcion);
+        ret.setEdicion(edicion.getDT());
+        ArrayList<DTRegistro> listRegistros = new ArrayList<>();
+        for (Registro registro : this.registros.values()) {
+            listRegistros.add(registro.getDT());
+        }
+        ret.setRegistros(listRegistros);
+
+        ArrayList<DTPatrocinio> listPatrocinios = new ArrayList<>();
+        for (Patrocinio patrocinio : this.patrocinios.values()) {
+            listPatrocinios.add(patrocinio.getDT());
+        }
+        ret.setPatrocinadores(listPatrocinios);
+
+        return ret;
     }
-    public TipoRegistro(DTTipoRegistro tipoRegistro){
+
+    public TipoRegistro(DTTipoRegistro tipoRegistro) {
         this.nombre = tipoRegistro.getNombre();
         this.descripcion = tipoRegistro.getDescripcion();
         this.costo = tipoRegistro.getCosto();

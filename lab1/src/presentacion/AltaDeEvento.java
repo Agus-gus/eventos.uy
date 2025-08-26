@@ -275,12 +275,12 @@ public class AltaDeEvento extends JInternalFrame {
 	}
 
 	void cargarCategorias(IControladorEventos ice) {
-		List<DTCategoria> categorias = ice.listarCategorias();
+		List<String> categorias = ice.listarCategorias();
 		if (categorias != null && !categorias.isEmpty()) {
 			// Convertir DTCategoria a String[] usando los nombres
 			String[] nombresCategorias = new String[categorias.size()];
 			for (int i = 0; i < categorias.size(); i++) {
-				nombresCategorias[i] = categorias.get(i).getNombre();
+				nombresCategorias[i] = categorias.get(i);
 			}
 			CatsList.setListData(nombresCategorias);
 		} else {

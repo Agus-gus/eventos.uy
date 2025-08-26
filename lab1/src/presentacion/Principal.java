@@ -28,6 +28,7 @@ public class Principal {
     private ConsultaDeUsuario consultaUsuarioInternalFrame;
     private ConsultaDeEdicionDeEvento consultaDeEdicionDeEventoInternalFrame;
     private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
+    private RegistroAEdicionDeEvento registroAEdicionDeEvento;
 
     /**
      * Launch the application.
@@ -56,11 +57,11 @@ public class Principal {
         ICE = Factory.getIControladorEventos();
 
         try {
-	        ICE.altaCategoria("Categoria1");
-	        ICE.altaCategoria("Categoria2");
-	        ICE.altaCategoria("Categoria3");
+            ICE.altaCategoria("Categoria1");
+            ICE.altaCategoria("Categoria2");
+            ICE.altaCategoria("Categoria3");
         } catch (Exception e) {
-        	// NOTE: placeholder mientras no esten los datos
+            // NOTE: placeholder mientras no esten los datos
         }
         /*
          * NOTE:
@@ -91,16 +92,21 @@ public class Principal {
         consultaDeTipoDeRegistroInternalFrame = new ConsultaDeTipoDeRegistro(ICE);
         consultaDeTipoDeRegistroInternalFrame.setVisible(false);
 
+        registroAEdicionDeEvento = new RegistroAEdicionDeEvento(ICU, ICE);
+        registroAEdicionDeEvento.setVisible(false);
+
         frmGestionDeUsuarios.getContentPane().setLayout(null);
         frmGestionDeUsuarios.getContentPane().add(altaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaInstitucionInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeEdicionDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeEventoInternalFrame);
-        
+
         frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeTipoDeRegistroInternalFrame);
         
+
+        frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
     }
 
     /*
@@ -179,7 +185,8 @@ public class Principal {
         JMenuItem menuItemAltaEvento = new JMenuItem("Alta de Evento");
         menuItemAltaEvento.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-            	// TODO: esta mal esto, el ICE se pasa por constructor y se fija en una variable de la clase (mega detalle)
+                // TODO: esta mal esto, el ICE se pasa por constructor y se fija en una variable
+                // de la clase (mega detalle)
                 altaDeEventoInternalFrame.cargarCategorias(ICE);
                 altaDeEventoInternalFrame.setVisible(true);
 
@@ -203,5 +210,14 @@ public class Principal {
         	}
         });
         menuEventos.add(menuItemConsultaTipoRegistro);
+
+        JMenuItem menuRegistroAEdicionDeEvento = new JMenuItem("Registro a Edicion de Evento");
+        menuRegistroAEdicionDeEvento.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                registroAEdicionDeEvento.populateComboBoxes();
+                registroAEdicionDeEvento.setVisible(true);
+            }
+        });
+        menuEventos.add(menuRegistroAEdicionDeEvento);
     }
 }

@@ -22,7 +22,7 @@ public class Edicion {
     private Evento evento;
     private Organizador organizador;
 
-    private Map<String, Asistente> asistentes;       // KEY: nickname del asistente
+    private Map<String, Registro> registros;         // KEY: nickname del asistente
     private Map<String, Institucion> patrocinadores; // KEY: nombre de la institucion
     private Map<String, TipoRegistro> tiposRegistro; // KEY: nombre del tipo de registro
 
@@ -42,7 +42,7 @@ public class Edicion {
 
         this.patrocinadores = new HashMap<String, Institucion>();
         this.tiposRegistro = new HashMap<String, TipoRegistro>();
-        this.asistentes = new HashMap<String, Asistente>();
+        this.registros = new HashMap<String, Registro>();
     }
 
     public LocalDate getFechaAlta() {
@@ -53,8 +53,8 @@ public class Edicion {
         return this.tiposRegistro;
     }
 
-    public Map<String, Asistente> getAsistentes() {
-        return this.asistentes;
+    public Map<String, Registro> getRegistros() {
+        return this.registros;
     }
 
     public Map<String, Institucion> getPatrocinadores() {
@@ -93,6 +93,14 @@ public class Edicion {
         return this.nombre;
     }
 
+    public DTTipoRegistro getTipoRegistro(String tipoRegistro) {
+        return this.tiposRegistro.get(tipoRegistro).getDT();
+    }
+
+    public TipoRegistro getTipoRegistroObj(String tipoRegistro) {
+        return this.tiposRegistro.get(tipoRegistro);
+    }
+
     public DTEdicion getDT() {
         DTEdicion dtEdicion = new DTEdicion();
 
@@ -111,8 +119,9 @@ public class Edicion {
         dtEdicion.setTiposRegistro(tiposRegistro);
 
         List<String> registros = new ArrayList<String>();
-        for (String registro : this.asistentes.keySet())
-            registros.add(registro);
+        for (String asistente : this.registros.keySet())
+            registros.add(asistente);
+
         dtEdicion.setRegistros(registros);
 
         List<String> patrocinios = new ArrayList<String>();
@@ -128,7 +137,8 @@ public class Edicion {
         tipoRegistro.setEdicion(this);
     }
 
-    public DTTipoRegistro getTipoRegistro(String tipoRegistro) {
-        return this.tiposRegistro.get(tipoRegistro).getDT();
+    public void addRegistro(Registro registro) {
+        String nickname = registro.getAsistente().getNickname();
+        this.registros.put(nickname, registro);
     }
 }
