@@ -13,6 +13,7 @@ import logica.controladores.IControladorEventos;
 import javax.swing.JMenu;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.JPanel;
 
 public class Principal {
 
@@ -26,6 +27,7 @@ public class Principal {
     private AltaDeEvento altaDeEventoInternalFrame;
     private ConsultaDeUsuario consultaUsuarioInternalFrame;
     private ConsultaDeEdicionDeEvento consultaDeEdicionDeEventoInternalFrame;
+    private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
 
     /**
      * Launch the application.
@@ -85,6 +87,9 @@ public class Principal {
 
         consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE);
         consultaDeEdicionDeEventoInternalFrame.setVisible(false);
+        
+        consultaDeTipoDeRegistroInternalFrame = new ConsultaDeTipoDeRegistro(ICE);
+        consultaDeTipoDeRegistroInternalFrame.setVisible(false);
 
         frmGestionDeUsuarios.getContentPane().setLayout(null);
         frmGestionDeUsuarios.getContentPane().add(altaUsuarioInternalFrame);
@@ -94,6 +99,8 @@ public class Principal {
         
         frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(consultaDeTipoDeRegistroInternalFrame);
+        
     }
 
     /*
@@ -188,5 +195,13 @@ public class Principal {
             }
         });
         menuEventos.add(menuItemConsultaEdicion);
+        
+        JMenuItem menuItemConsultaTipoRegistro = new JMenuItem("Consulta de Tipo de Registro");
+        menuItemConsultaTipoRegistro.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consultaDeTipoDeRegistroInternalFrame.setVisible(true);
+        	}
+        });
+        menuEventos.add(menuItemConsultaTipoRegistro);
     }
 }
