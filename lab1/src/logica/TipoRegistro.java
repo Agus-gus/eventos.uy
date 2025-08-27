@@ -3,8 +3,7 @@ package logica;
 import java.util.ArrayList;
 import java.util.Map;
 
-import logica.datatypes.DTPatrocinio;
-import logica.datatypes.DTRegistro;
+
 import logica.datatypes.DTTipoRegistro;
 
 public class TipoRegistro {
@@ -67,15 +66,15 @@ public class TipoRegistro {
         ret.setCupo(cupo);
         ret.setDescripcion(descripcion);
         ret.setEdicion(edicion.getDT());
-        ArrayList<DTRegistro> listRegistros = new ArrayList<>();
+        ArrayList<String> listRegistros = new ArrayList<>();
         for (Registro registro : this.registros.values()) {
-            listRegistros.add(registro.getDT());
+            listRegistros.add(registro.getAsistente().getNickname());
         }
         ret.setRegistros(listRegistros);
 
-        ArrayList<DTPatrocinio> listPatrocinios = new ArrayList<>();
+        ArrayList<String> listPatrocinios = new ArrayList<>();
         for (Patrocinio patrocinio : this.patrocinios.values()) {
-            listPatrocinios.add(patrocinio.getDT());
+            listPatrocinios.add(patrocinio.getInstitucion().getNombre());
         }
         ret.setPatrocinadores(listPatrocinios);
 

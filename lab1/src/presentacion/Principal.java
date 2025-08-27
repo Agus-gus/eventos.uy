@@ -206,6 +206,7 @@ public class Principal {
         JMenuItem menuItemConsultaTipoRegistro = new JMenuItem("Consulta de Tipo de Registro");
         menuItemConsultaTipoRegistro.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		consultaDeTipoDeRegistroInternalFrame.populateComboBoxes();
         		consultaDeTipoDeRegistroInternalFrame.setVisible(true);
         	}
         });
