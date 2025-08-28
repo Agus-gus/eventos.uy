@@ -47,14 +47,14 @@ public class ManejadorUsuarios {
 			return null;
 		} else {
 			Collection<Asistente> coleccion = asistentes.values();
-			if (coleccion == null) {
-			return new Asistente[0];
-			}
+			if (coleccion == null)
+				return new Asistente[0];
+
 			Object[] array = coleccion.toArray();
 			Asistente[] ret = new Asistente[array.length];
-			for (int i = 0; i < array.length; i++) {
-			ret[i] = (Asistente) array[i];
-			}
+			for (int i = 0; i < array.length; i++)
+				ret[i] = (Asistente) array[i];
+
 			return ret;
 		}
     }
@@ -72,7 +72,7 @@ public class ManejadorUsuarios {
 		Collection<Organizador> coleccion = organizadores.values(); // crea un array con los organizadores
 		for (Organizador c : coleccion) {
 			if (c.getEmail().equals(email)) {
-			return c;
+				return c;
 			}
 		}
 		return null;

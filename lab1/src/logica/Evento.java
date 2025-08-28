@@ -28,8 +28,8 @@ public class Evento {
         this.descripcion = dtEvento.getDescripcion();
         this.fechaAlta = dtEvento.getFechaAlta();
         this.categorias = new ArrayList<>();
-        for (DTCategoria dtCategoria : dtEvento.getCategorias().values()) {
-            Categoria categoria = MEV.getCategoria(dtCategoria.getNombre());
+        for (String nomCategoria : dtEvento.getCategorias()) {
+            Categoria categoria = MEV.getCategoria(nomCategoria);
             if (categoria != null) {
                 this.categorias.add(categoria);
             }
@@ -63,14 +63,14 @@ public class Evento {
         dt.setDescripcion(descripcion);
         dt.setSigla(sigla);
         dt.setFechaAlta(fechaAlta);
-        ArrayList<DTEdicion> listEdiciones = new ArrayList<>();
+        ArrayList<String> listEdiciones = new ArrayList<String>();
         for (Edicion edicion : ediciones.values()) {
-        	listEdiciones.add(edicion.getDT());
+        	listEdiciones.add(edicion.getNombre());
         }
         dt.setEdiciones(listEdiciones);
-        ArrayList<DTCategoria> listCategorias = new ArrayList<>();
+        ArrayList<String> listCategorias = new ArrayList<String>();
         for (Categoria categoria : categorias) {
-        	listCategorias.add(categoria.getDT());
+        	listCategorias.add(categoria.getNombre());
         }
         dt.setCategorias(listCategorias);
 

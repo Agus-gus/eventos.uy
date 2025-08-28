@@ -15,7 +15,7 @@ import logica.datatypes.DTEvento;
 
 public interface IControladorEventos {
 	
-    public void altaEdicion(DTEdicion evento) throws EdicionYaExiste, OrganizadorNoExiste;
+    public void altaEdicion(DTEdicion evento) throws EdicionYaExiste, OrganizadorNoExiste, EventoNoExiste;
     public void altaEvento(DTEvento evento) throws EventoYaExiste;
     public void altaCategoria(String nomCategoria) throws CategoriaYaExiste;
 

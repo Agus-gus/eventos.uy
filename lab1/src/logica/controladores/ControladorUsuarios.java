@@ -36,7 +36,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
     public ControladorUsuarios() {
     }
 
-    public void altaUsuario(DTUsuario usuario) throws UsuarioNicknameRepetido, UsuarioEmailRepetido {
+    public void altaUsuario(DTUsuario usuario) throws UsuarioNicknameRepetido, UsuarioEmailRepetido, InstitucionNoExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         try {
             DTUsuario nicknameRepetido = getUsuario(usuario.getNickname());
@@ -54,9 +54,17 @@ public class ControladorUsuarios implements IControladorUsuarios {
         }
         // Ni el nickname ni el email están en uso, podemos dar de alta al usuario
         if (usuario instanceof DTAsistente) {
-            manejadorUsuarios.addAsistente(new Asistente((DTAsistente) usuario));
+        	String nomInstitucion = ((DTAsistente) usuario).getInstitucion();
+        	if (nomInstitucion != null) {
+				Institucion institucion = manejadorUsuarios.getInstitucion(nomInstitucion);
+				if (institucion == null)
+					throw new InstitucionNoExiste(nomInstitucion);
+        	}
+        	Asistente asistente = new Asistente((DTAsistente) usuario);
+            manejadorUsuarios.addAsistente(asistente);
         } else if (usuario instanceof DTOrganizador) {
-            manejadorUsuarios.addOrganizador(new Organizador((DTOrganizador) usuario));
+        	Organizador organizador = new Organizador((DTOrganizador) usuario);
+            manejadorUsuarios.addOrganizador(organizador);
         }
     }
 
