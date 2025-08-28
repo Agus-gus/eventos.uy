@@ -368,7 +368,7 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
 
 		// Si los datos son válidos, se procede a dar de alta el tipo de registro
 		try {
-			this.controlEvt.altaTipoRegistro(tipoReg, edicion);
+			this.controlEvt.altaTipoRegistro(tipoReg);
 			JOptionPane.showMessageDialog(
 					this,
 					"Tipo de registro creado exitosamente.",
