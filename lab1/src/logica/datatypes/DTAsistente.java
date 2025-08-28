@@ -33,7 +33,7 @@ public class DTAsistente extends DTUsuario {
     public Map<String, DTRegistro> getRegistros() {
         Map<String, DTRegistro> mapRegistros = new HashMap<>();
         for (DTRegistro res : registros) {
-            mapRegistros.put(res.getNombreEdicion(), res);
+            mapRegistros.put(res.getEdicion(), res);
         }
 	    return mapRegistros;
     }
@@ -41,7 +41,7 @@ public class DTAsistente extends DTUsuario {
     public DTRegistro getRegistro(String nombreEdicion) {
         DTRegistro res = null;
         for (DTRegistro iter : this.registros) {
-        	if (iter.getNombreEdicion().equals(nombreEdicion)) {
+        	if (iter.getEdicion().equals(nombreEdicion)) {
         		res = iter;
         	}
         }

@@ -30,6 +30,7 @@ public class Principal {
     private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
     private RegistroAEdicionDeEvento registroAEdicionDeEvento;
     private AltaDeTipoDeRegistro altaDeTipoDeRegistroInternalFrame;
+    private ConsultaDeRegistro consultaDeRegistroInternalFrame;
     private CargarDatos cargarDatos;
 
     /*
@@ -99,7 +100,10 @@ public class Principal {
         
         altaDeTipoDeRegistroInternalFrame = new AltaDeTipoDeRegistro(ICE);
         altaDeTipoDeRegistroInternalFrame.setVisible(false);
-
+        
+        consultaDeRegistroInternalFrame = new ConsultaDeRegistro(ICU);
+        consultaDeRegistroInternalFrame.setVisible(false);
+        
         cargarDatos = new CargarDatos(ICE, ICU);
         cargarDatos.setVisible(false);
 
@@ -113,6 +117,7 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeTipoDeRegistroInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeTipoDeRegistroInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(consultaDeRegistroInternalFrame);
         
 
         frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
@@ -187,6 +192,15 @@ public class Principal {
             }
         });
         menuUsuarios.add(menuItemAltaInstitucion);
+        
+        JMenuItem menuItemConsultaRegistro = new JMenuItem("Consulta de Registro");
+        menuItemConsultaRegistro.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consultaDeRegistroInternalFrame.populateAsistentes();
+        		consultaDeRegistroInternalFrame.setVisible(true);
+        	}
+        });
+        menuUsuarios.add(menuItemConsultaRegistro);
 
         JMenu menuEventos = new JMenu("Eventos");
         menuBar.add(menuEventos);

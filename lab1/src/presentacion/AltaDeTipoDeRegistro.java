@@ -6,7 +6,7 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
-import java.util.Map;
+
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
@@ -17,7 +17,7 @@ import javax.swing.JOptionPane;
 
 
 import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEdicion;
+
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTTipoRegistro;
 
@@ -124,6 +124,18 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
     	gbc_comboBoxEdiciones.gridy = 1;
     	getContentPane().add(comboBoxEdiciones, gbc_comboBoxEdiciones);
     	
+    	comboBoxEdiciones.addActionListener(new ActionListener() {
+    		@Override
+    		public void actionPerformed(ActionEvent e) {
+    			if (comboBoxEdiciones.getSelectedIndex() > 0) {
+    				displayForm();
+    			} else {
+    				clearForm(false, false);
+    			}
+    		}
+    	});
+    	
+    	
     	lblNombre = new JLabel("Nombre:");
     	GridBagConstraints gbc_lblNewLabel = new GridBagConstraints();
     	gbc_lblNewLabel.anchor = GridBagConstraints.EAST;
@@ -201,16 +213,7 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
     	getContentPane().add(lblValorCupos, gbc_lblValorCupos);
     	lblValorCupos.setColumns(10);
     	lblValorCupos.setVisible(false);
-    	comboBoxEdiciones.addActionListener(new ActionListener() {
-    		@Override
-    		public void actionPerformed(ActionEvent e) {
-    			if (comboBoxEdiciones.getSelectedIndex() > 0) {
-    				displayForm();
-    			} else {
-    				clearForm(false, false);
-    			}
-    		}
-    	});
+    	
         
         
         
@@ -222,7 +225,6 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
         gbc_btnAltaTipoRegistro.gridx = 1;
         gbc_btnAltaTipoRegistro.gridy = 8;
         getContentPane().add(btnAltaTipoRegistro, gbc_btnAltaTipoRegistro);
-        btnAltaTipoRegistro.setEnabled(false);
         btnAltaTipoRegistro.setVisible(false);
 		btnAltaTipoRegistro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -365,10 +367,11 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
 		tipoReg.setDescripcion(descripcion);
 		tipoReg.setCosto(costo);
 		tipoReg.setCupo(cupos);
+		tipoReg.setEdicion(edicion);
 
 		// Si los datos son válidos, se procede a dar de alta el tipo de registro
 		try {
-			this.controlEvt.altaTipoRegistro(tipoReg, edicion);
+			this.controlEvt.altaTipoRegistro(tipoReg);
 			JOptionPane.showMessageDialog(
 					this,
 					"Tipo de registro creado exitosamente.",
