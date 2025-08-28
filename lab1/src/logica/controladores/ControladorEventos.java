@@ -32,7 +32,7 @@ public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
     }
 
-    public void altaTipoRegistro(DTTipoRegistro tipoRegistro, String nombreEvento, String nombreEdicion)
+    public void altaTipoRegistro(DTTipoRegistro tipoRegistro, String nombreEdicion)
             throws TipoRegistroYaExiste, EdicionNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);

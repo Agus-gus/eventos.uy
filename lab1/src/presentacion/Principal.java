@@ -29,6 +29,7 @@ public class Principal {
     private ConsultaDeEdicionDeEvento consultaDeEdicionDeEventoInternalFrame;
     private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
     private RegistroAEdicionDeEvento registroAEdicionDeEvento;
+    private AltaDeTipoDeRegistro altaDeTipoDeRegistroInternalFrame;
 
     /**
      * Launch the application.
@@ -94,6 +95,9 @@ public class Principal {
 
         registroAEdicionDeEvento = new RegistroAEdicionDeEvento(ICU, ICE);
         registroAEdicionDeEvento.setVisible(false);
+        
+        altaDeTipoDeRegistroInternalFrame = new AltaDeTipoDeRegistro(ICE);
+        altaDeTipoDeRegistroInternalFrame.setVisible(false);
 
         frmGestionDeUsuarios.getContentPane().setLayout(null);
         frmGestionDeUsuarios.getContentPane().add(altaUsuarioInternalFrame);
@@ -104,6 +108,7 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeTipoDeRegistroInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(altaDeTipoDeRegistroInternalFrame);
         
 
         frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
@@ -220,5 +225,14 @@ public class Principal {
             }
         });
         menuEventos.add(menuRegistroAEdicionDeEvento);
+        
+        JMenuItem menuItemAltaTipoRegistro = new JMenuItem("Alta de Tipo de Registro");
+        menuItemAltaTipoRegistro.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		altaDeTipoDeRegistroInternalFrame.populateComboBoxes();
+        		altaDeTipoDeRegistroInternalFrame.setVisible(true);
+        	}
+        });
+        menuEventos.add(menuItemAltaTipoRegistro);
     }
 }
