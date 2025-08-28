@@ -274,15 +274,15 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         });
                         
 
-                        btnConsultaDePatrocinio = new JButton("Consulta de Patrocinio");
-                        GridBagConstraints gbc_btnConsultaDePatrocinio = new GridBagConstraints();
-                        gbc_btnConsultaDePatrocinio.fill = GridBagConstraints.HORIZONTAL;
-                        gbc_btnConsultaDePatrocinio.gridwidth = 3;
-                        gbc_btnConsultaDePatrocinio.insets = new Insets(5, 0, 5, 10);
-                        gbc_btnConsultaDePatrocinio.gridx = 1;
-                        gbc_btnConsultaDePatrocinio.gridy = 11;
-                        getContentPane().add(btnConsultaDePatrocinio, gbc_btnConsultaDePatrocinio);
-                        btnConsultaDePatrocinio.setEnabled(false);
+        				btnConsultaDePatrocinio = new JButton("Consulta de Patrocinio");
+        				GridBagConstraints gbc_btnConsultaDePatrocinio = new GridBagConstraints();
+        				gbc_btnConsultaDePatrocinio.fill = GridBagConstraints.HORIZONTAL;
+        				gbc_btnConsultaDePatrocinio.gridwidth = 3;
+        				gbc_btnConsultaDePatrocinio.insets = new Insets(5, 0, 5, 10);
+        				gbc_btnConsultaDePatrocinio.gridx = 1;
+        				gbc_btnConsultaDePatrocinio.gridy =11;
+        				getContentPane().add(btnConsultaDePatrocinio, gbc_btnConsultaDePatrocinio);
+        				btnConsultaDePatrocinio.setEnabled(false);
                 
                         btnConsultaDeTipoDeRegistro = new JButton("Consulta de Tipo de Registro");
                         GridBagConstraints gbc_btnConsultaDeTipo = new GridBagConstraints();
@@ -332,7 +332,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
      * en la plataforma.
      * Esto es dado que el nombreEvento es seleccionado desde el comboBoxEventos.
      */
-    private void populateEdiciones(String nomEvento) {
+	private void populateEdiciones(String nomEvento) {
         try {
             DTEvento evento = this.controlEvt.getEvento(nomEvento);
 
@@ -420,13 +420,13 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
             this.comboBoxEventos.removeAllItems();
         }
 
-        if (clearEdc) {
+        if (clearEdc || clearEvt) {
         	if (this.comboBoxEdiciones.getItemCount() > 0)
         		this.comboBoxEdiciones.setSelectedIndex(0);
             this.comboBoxEdiciones.removeAllItems();
         }
         
-        if(clearTipoReg) {
+        if(clearTipoReg || clearEdc || clearEvt) {
         	if(this.comboBoxTipoRegistros.getItemCount() > 0)
         		this.comboBoxTipoRegistros.setSelectedIndex(0);
         	this.comboBoxTipoRegistros.removeAllItems();
