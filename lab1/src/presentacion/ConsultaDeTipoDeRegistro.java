@@ -332,11 +332,11 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
      * en la plataforma.
      * Esto es dado que el nombreEvento es seleccionado desde el comboBoxEventos.
      */
-    private void populateEdiciones(String nomEvento) {
+	private void populateEdiciones(String nomEvento) {
         try {
             DTEvento evento = this.controlEvt.getEvento(nomEvento);
 
-            Map<String, DTEdicion> ediciones = evento.getEdiciones();
+            List<String> ediciones = evento.getEdiciones();
             String[] ediciones_str;
             if (ediciones == null || ediciones.isEmpty()) {
                 ediciones_str = new String[1];
@@ -344,7 +344,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
             } else {
                 ediciones_str = new String[ediciones.size() + 1];
                 ediciones_str[0] = "--- Seleccionar Edicion ---";
-                System.arraycopy(ediciones.keySet().toArray(), 0, ediciones_str, 1, ediciones.size());
+                System.arraycopy(ediciones.toArray(), 0, ediciones_str, 1, ediciones.size());
             }
 
             this.comboBoxEdiciones.setModel(new DefaultComboBoxModel<>(ediciones_str));
