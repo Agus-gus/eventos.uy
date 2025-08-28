@@ -2,8 +2,7 @@ package logica.datatypes;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.HashMap;
+import java.util.List;
 
 public class DTEvento {
 
@@ -11,8 +10,9 @@ public class DTEvento {
     private String descripcion;
     private String sigla;
     private String fechaAlta;
-    private ArrayList<DTEdicion> ediciones;
-    private ArrayList<DTCategoria> categorias;
+    private ArrayList<String> categorias;
+
+    private ArrayList<String> ediciones;
 
     // Creadores
     public DTEvento() {
@@ -36,20 +36,12 @@ public class DTEvento {
         return LocalDate.parse(fechaAlta);
     }
 
-    public Map<String, DTEdicion> getEdiciones() {
-        Map<String, DTEdicion> mapEdiciones = new HashMap<>();
-        for (DTEdicion edicion : ediciones) {
-            mapEdiciones.put(edicion.getNombre(), edicion);
-        }
-        return mapEdiciones;
+    public List<String> getEdiciones() {
+        return this.ediciones;
     }
 
-    public Map<String, DTCategoria> getCategorias() {
-        Map<String, DTCategoria> mapCategorias = new HashMap<>();
-        for (DTCategoria categoria : categorias) {
-            mapCategorias.put(categoria.getNombre(), categoria);
-        }
-        return mapCategorias;
+    public List<String> getCategorias() {
+        return this.categorias;
     }
 
     // Setters
@@ -69,11 +61,11 @@ public class DTEvento {
         this.fechaAlta = fechaAlta.toString();
     }
 
-    public void setEdiciones(ArrayList<DTEdicion> ediciones) {
-        this.ediciones = ediciones;
+    public void setEdiciones(List<String> ediciones) {
+        this.ediciones = (ArrayList<String>)ediciones;
     }
 
-    public void setCategorias(ArrayList<DTCategoria> categorias) {
-        this.categorias = categorias;
+    public void setCategorias(List<String> categorias) {
+        this.categorias = (ArrayList<String>)categorias;
     }
 }

@@ -103,6 +103,8 @@ class UsuarioSpec {
 			assertEquals(err.getMessage(), new UsuarioNicknameRepetido(crearAsistente.getNickname()).getMessage());
 		} catch(UsuarioEmailRepetido err) {
 			fail("El Email no esta repetido");
+		} catch (InstitucionNoExiste e) {
+			e.printStackTrace();
 		} 
 		
 		crearAsistente.setNickname("asist02");
@@ -115,6 +117,9 @@ class UsuarioSpec {
 			assertEquals(err.getMessage(), new UsuarioEmailRepetido(crearAsistente.getEmail()).getMessage());
 		} catch(UsuarioNicknameRepetido err) {
 			fail("El Nickname no esta repetido");
+		} catch (InstitucionNoExiste e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 	}
 	

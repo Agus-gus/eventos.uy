@@ -20,7 +20,7 @@ import logica.datatypes.DTUsuario;
 public abstract interface IControladorUsuarios {
 
     public void altaInstitucion(DTInstitucion institucion) throws InstitucionYaExiste;
-    public void altaUsuario(DTUsuario usuario) throws UsuarioNicknameRepetido, UsuarioEmailRepetido;
+    public void altaUsuario(DTUsuario usuario) throws UsuarioNicknameRepetido, UsuarioEmailRepetido, InstitucionNoExiste;
 
     public DTInstitucion getInstitucion(String nombre) throws InstitucionNoExiste;
     public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste;

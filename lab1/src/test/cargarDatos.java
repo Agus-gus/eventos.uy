@@ -1,0 +1,316 @@
+package test;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import excepciones.CategoriaYaExiste;
+import logica.controladores.IControladorEventos;
+import logica.controladores.IControladorUsuarios;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTEdicion;
+import logica.datatypes.DTEvento;
+import logica.datatypes.DTInstitucion;
+import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTTipoRegistro;
+import reader.fileReader;
+
+public class cargarDatos {
+
+    private IControladorUsuarios ICU;
+    private IControladorEventos ICE;
+
+    public static final String sep = ";";
+    public static final String datosCSV = "/datosCSV";
+
+    public static final int ref = 0;
+
+    // Tabla Instituciones
+    public static final int nombre_in = 1;
+    public static final int descripcion_in = 2;
+    public static final int sitioWeb_in = 3;
+
+    // Tabla Usuarios
+    public static final int tipo_u = 1;
+    public static final int nickname_u = 2;
+    public static final int nombre_u = 3;
+    public static final int correo_u = 4;
+
+    // Tabla Usuarios-Asistentes
+    public static final int apellido_a = 1;
+    public static final int feachaNac_a = 2;
+    public static final int institucion_a = 3;
+
+    // Tabla Usuarios-Organizadores
+    public static final int descripcion_o = 1;
+    public static final int sitioWeb_o = 2;
+
+    // Tabla Eventos
+    public static final int nombre_ev = 1;
+    public static final int descripcion_ev = 2;
+    public static final int sigla_ev = 3;
+    public static final int fechaAlta_ev = 4;
+    public static final int categorias_ev = 5;
+
+    // Tabla Ediciones de Eventos
+    public static final int evento_ed = 1;
+    public static final int organizador_ed = 2;
+    public static final int nombre_ed = 3;
+    public static final int sigla_ed = 4;
+    public static final int ciudad_ed = 5;
+    public static final int pais_ed = 6;
+    public static final int fechaInicio_ed = 7;
+    public static final int fechaFin_ed = 8;
+    public static final int fechaAlta_ed = 9;
+
+    // Tabla Tipo de Registro
+    public static final int edicionEvento_tr = 1;
+    public static final int nombre_tr = 2;
+    public static final int descripcion_tr = 3;
+    public static final int costo_tr = 4;
+    public static final int cupo_tr = 5;
+
+    public cargarDatos(IControladorUsuarios ICU, IControladorEventos ICE) {
+        this.ICU = ICU;
+        this.ICE = ICE;
+    }
+
+    public int buscarRef(String arg, String[][] obj) {
+        int i = 0;
+
+        for (i = 1; i < obj.length && !obj[i][ref].equals(arg); ++i) {
+        }
+
+        return i;
+    }
+
+    public LocalDate stoLocalDate(String arg) {
+        String[] parts = arg.split("/");
+        int[] fecha = new int[3];
+
+        for (int i = 0; i < 3; i++)
+            fecha[i] = Integer.parseInt(parts[i]);
+
+        return LocalDate.of(fecha[2], fecha[1], fecha[0]);
+    }
+
+    public void ejec() {
+        try {
+            InputStream inputInstituciones = getClass()
+                    .getResourceAsStream("/datosCSV/2025Instituciones.csv");
+            if (inputInstituciones == null) {
+                System.out.println("No se encontro el archivo 2025Usuarios.csv");
+                return;
+            }
+            fileReader reader = new fileReader(inputInstituciones);
+            String[][] csv_instituciones = reader.loadFile(sep);
+            int instituciones_row = reader.cantLineas();
+
+            for (int i = 1; i < instituciones_row; i++) {
+                String[] line = csv_instituciones[i];
+                DTInstitucion dt_institucion = new DTInstitucion();
+
+                dt_institucion.setNombre(line[nombre_in]);
+                dt_institucion.setDescripcion(line[descripcion_in]);
+                dt_institucion.setLink(line[sitioWeb_in]);
+
+                ICU.altaInstitucion(dt_institucion);
+            }
+
+            InputStream inputUsuario = getClass()
+                    .getResourceAsStream("/datosCSV/2025Usuarios.csv");
+            if (inputUsuario == null) {
+                System.out.println("No se encontro el archivo 2025Usuarios.csv");
+                return;
+            }
+            reader.setFile(inputUsuario);
+            String[][] csv_usuarios = reader.loadFile(sep);
+            int usuarios_row = reader.cantLineas();
+
+            InputStream inputAsistente = getClass()
+                    .getResourceAsStream("/datosCSV/2025Usuarios-Asistentes.csv");
+            if (inputAsistente == null) {
+                System.out.println("No se encontro el archivo 2025Usuarios-Asistentes.csv");
+                return;
+            }
+            reader.setFile(inputAsistente);
+            String[][] csv_asistente = reader.loadFile(sep);
+
+            InputStream inputOrganizador = getClass()
+                    .getResourceAsStream("/datosCSV/2025Usuarios-Organizadores.csv");
+            if (inputOrganizador == null) {
+                System.out.println("No se encontro el archivo 2025Usuarios-Organizadores.csv");
+                return;
+            }
+            reader.setFile(inputOrganizador);
+            String[][] csv_organizador = reader.loadFile(sep);
+
+            for (int i = 1; i < usuarios_row; i++) {
+                String[] line = csv_usuarios[i];
+
+                switch (line[tipo_u]) {
+                    case "A": {
+                        int ref_as = buscarRef(line[ref], csv_asistente);
+
+                        String[] dat = csv_asistente[ref_as];
+
+                        DTAsistente dt_asistente = new DTAsistente();
+
+                        dt_asistente.setNickname(csv_usuarios[i][nickname_u]);
+                        dt_asistente.setEmail(csv_usuarios[i][correo_u]);
+                        dt_asistente.setNombre(csv_usuarios[i][nombre_u]);
+
+                        dt_asistente.setApellido(dat[apellido_a]);
+
+                        String ref_inst = dat[institucion_a];
+                        if (ref_inst != null && !ref_inst.equals("null")) {
+                            int inst = buscarRef(ref_inst, csv_instituciones);
+                            dt_asistente.setInstitucion(csv_instituciones[inst][nombre_in]);
+                        }
+
+                        LocalDate fechaNac = stoLocalDate(dat[feachaNac_a]);
+                        dt_asistente.setFechaNacimiento(fechaNac);
+
+                        ICU.altaUsuario(dt_asistente);
+                    }
+                        break;
+
+                    case "O": {
+                        int ref_or = buscarRef(line[ref], csv_organizador);
+
+                        String[] dat = csv_asistente[ref_or];
+
+                        DTOrganizador dt_organizador = new DTOrganizador();
+
+                        dt_organizador.setNickname(csv_usuarios[i][nickname_u]);
+                        dt_organizador.setEmail(csv_usuarios[i][correo_u]);
+                        dt_organizador.setNombre(csv_usuarios[i][nombre_u]);
+
+                        dt_organizador.setDescripcion(dat[descripcion_o]);
+                        dt_organizador.setLink(dat[sitioWeb_o]);
+
+                        ICU.altaUsuario(dt_organizador);
+                    }
+                        break;
+                }
+            }
+
+            InputStream inputEventos = getClass()
+                    .getResourceAsStream("/datosCSV/2025Eventos.csv");
+            if (inputEventos == null) {
+                System.out.println("No se encontro el archivo 2025Eventos.csv");
+                return;
+            }
+            reader.setFile(inputEventos);
+            String[][] csv_eventos = reader.loadFile(sep);
+            int eventos_row = reader.cantLineas();
+
+            for (int i = 1; i < eventos_row; i++) {
+                String[] line = csv_eventos[i];
+                DTEvento dt_evento = new DTEvento();
+
+                dt_evento.setNombre(line[nombre_ev]);
+                dt_evento.setDescripcion(line[descripcion_ev]);
+                dt_evento.setSigla(line[sigla_ev]);
+                dt_evento.setFechaAlta(stoLocalDate(line[fechaAlta_ev]));
+
+                String[] cats = line[categorias_ev].split(",");
+                List<String> list_cats = new ArrayList<String>(Arrays.asList(cats));
+                dt_evento.setCategorias(list_cats);
+
+                ICE.altaEvento(dt_evento);
+            }
+
+            InputStream inputEdicion = getClass()
+                    .getResourceAsStream("/datosCSV/2025EdicionesEventos.csv");
+            if (inputEdicion == null) {
+                System.out.println("No se encontro el archivo 2025EdicionesEventos.csv");
+                return;
+            }
+            reader.setFile(inputEdicion);
+            String[][] csv_edicion = reader.loadFile(sep);
+            int edicion_row = reader.cantLineas();
+
+            for (int i = 1; i < edicion_row; ++i) {
+                String[] line = csv_edicion[i];
+                DTEdicion dt_edicion = new DTEdicion();
+
+                int ref_ev = buscarRef(line[evento_ed], csv_eventos);
+                dt_edicion.setEvento(csv_eventos[ref_ev][nombre_ev]);
+
+                int ref_org = buscarRef(line[organizador_ed], csv_usuarios);
+                dt_edicion.setOrganizador(csv_usuarios[ref_org][nickname_u]);
+                // System.out.println(dt_edicion.getOrganizador());
+
+                dt_edicion.setNombre(line[nombre_ed]);
+                dt_edicion.setSigla(line[sigla_ed]);
+                dt_edicion.setCiudad(line[ciudad_ed]);
+                dt_edicion.setPais(line[pais_ed]);
+
+                LocalDate fechaInicio = stoLocalDate(line[fechaInicio_ed]);
+                dt_edicion.setFechaInicio(fechaInicio);
+
+                LocalDate fechaFin = stoLocalDate(line[fechaFin_ed]);
+                dt_edicion.setFechaFin(fechaFin);
+
+                LocalDate fechaAlta = stoLocalDate(line[fechaAlta_ed]);
+                dt_edicion.setFechaAlta(fechaAlta);
+
+                ICE.altaEdicion(dt_edicion);
+            }
+
+            InputStream inputTipoRegistro = getClass()
+                .getResourceAsStream("/datosCSV/2025TipoRegistro.csv");
+            if (inputTipoRegistro == null) {
+                System.out.println("No se encontro el archivo 2025TipoRegistro.csv");
+                return;
+            }
+            reader.setFile(inputTipoRegistro);
+            String[][] csv_tipoRegistro = reader.loadFile(sep);
+            int tipoRegistro_row = reader.cantLineas();
+
+            for (int i = 1; i < tipoRegistro_row; ++i) {
+                DTTipoRegistro dt_tipoRegistro = new DTTipoRegistro();
+
+                dt_tipoRegistro.setEdicion(edicion);
+            }
+
+            inputInstituciones.close();
+            inputUsuario.close();
+            inputAsistente.close();
+            inputOrganizador.close();
+            inputEventos.close();
+            inputEdicion.close();
+            inputTipoRegistro.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void cargarCats() {
+        try {
+            InputStream inputCategorias = getClass()
+                    .getResourceAsStream("/datosCSV/2025Categorias.csv");
+            if (inputCategorias == null) {
+                System.out.println("No se encontro el archivo 2025Categorias.csv");
+                return;
+            }
+            fileReader reader = new fileReader(inputCategorias);
+            String[][] csv_categorias = reader.loadFile(sep);
+            int categorias_row = reader.cantLineas();
+
+            for (int i = 0; i < categorias_row; i++) {
+                ICE.altaCategoria(csv_categorias[i][1]);
+            }
+
+            inputCategorias.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (CategoriaYaExiste e) {
+            e.printStackTrace();
+        }
+    }
+}

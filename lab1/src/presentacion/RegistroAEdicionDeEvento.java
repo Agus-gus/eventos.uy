@@ -275,13 +275,13 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
     private void populateEdiciones(String nomEvento) {
         try {
             DTEvento evento = controlEvt.getEvento(nomEvento);
-            Map<String, DTEdicion> ediciones = evento.getEdiciones();
+            List<String> ediciones = evento.getEdiciones();
 
             String[] ediciones_str;
             if (ediciones != null && !ediciones.isEmpty()) {
                 ediciones_str = new String[ediciones.size() + 1];
                 ediciones_str[0] = "--- Seleccionar Ediciones ---";
-                System.arraycopy(ediciones.keySet(), 0, ediciones_str, 1, ediciones.size());
+                System.arraycopy(ediciones, 0, ediciones_str, 1, ediciones.size());
             } else {
                 ediciones_str = new String[1];
                 ediciones_str[0] = "--- Seleccionar Ediciones ---";

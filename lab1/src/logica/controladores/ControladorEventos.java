@@ -10,6 +10,7 @@ import excepciones.EdicionNoExiste;
 import excepciones.EdicionYaExiste;
 import excepciones.EventoNoExiste;
 import excepciones.EventoYaExiste;
+import excepciones.OrganizadorNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.TipoRegistroYaExiste;
@@ -21,6 +22,7 @@ import logica.Edicion;
 import logica.Evento;
 import logica.ManejadorEventos;
 import logica.ManejadorUsuarios;
+import logica.Organizador;
 import logica.Registro;
 import logica.TipoRegistro;
 
@@ -56,7 +58,7 @@ public class ControladorEventos implements IControladorEventos {
         manejadorEventos.addEvento(eventoAlta);
     }
 
-    public void altaEdicion(DTEdicion edicion) throws EdicionYaExiste {
+    public void altaEdicion(DTEdicion edicion) throws EdicionYaExiste, OrganizadorNoExiste, EventoNoExiste {
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
 
@@ -64,9 +66,19 @@ public class ControladorEventos implements IControladorEventos {
         if (edicion_obj != null)
             throw (new EdicionYaExiste(edicion.getNombre(), edicion.getEvento()));
 
+        Evento evento = mEventos.getEvento(edicion.getEvento());
+        if (evento == null) {
+        	throw new EventoNoExiste(edicion.getEvento());
+        }
+
+        Organizador organizador = mUsuarios.getOrganizador(edicion.getOrganizador());
+        if (organizador == null) {
+        	throw new OrganizadorNoExiste(edicion.getOrganizador());
+        }
+        
         edicion_obj = new Edicion(edicion);
-        mEventos.getEvento(edicion.getEvento()).addEdicion(edicion_obj);
-        mUsuarios.getOrganizador(edicion.getOrganizador()).addEdicion(edicion_obj);
+        evento.addEdicion(edicion_obj);
+        organizador.addEdicion(edicion_obj);
 
         mEventos.addEdicion(edicion_obj);
     }
