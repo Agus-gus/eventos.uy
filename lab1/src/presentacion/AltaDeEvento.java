@@ -230,18 +230,17 @@ public class AltaDeEvento extends JInternalFrame {
 
 		// Gracias comapnero Copiloto por sus comentarios
 		// Convertir los nombres de categorías seleccionadas a objetos DTCategoria
-		List<DTCategoria> categorias = new java.util.ArrayList<>();
+		List<String> categorias = new java.util.ArrayList<>();
 		for (String nombreCat : categoriasSeleccionadas) {
 			DTCategoria nCat = new DTCategoria();
-			nCat.setNombre(nombreCat);
-			categorias.add(nCat);
+			categorias.add(nombreCat);
 		}
         
 		DTEvento nuevoEvento = new DTEvento();
 		nuevoEvento.setNombre(nombre);
 		nuevoEvento.setSigla(sigla);
 		nuevoEvento.setDescripcion(descripcion);
-		nuevoEvento.setCategorias((java.util.ArrayList<DTCategoria>) categorias);
+		nuevoEvento.setCategorias((java.util.ArrayList<String>) categorias);
 		nuevoEvento.setFechaAlta(fechaAlta);
 
 		try {

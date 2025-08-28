@@ -29,8 +29,9 @@ public class Principal {
     private ConsultaDeEdicionDeEvento consultaDeEdicionDeEventoInternalFrame;
     private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
     private RegistroAEdicionDeEvento registroAEdicionDeEvento;
+    private CargarDatos cargarDatos;
 
-    /**
+    /*
      * Launch the application.
      */
     public static void main(String[] args) {
@@ -88,12 +89,15 @@ public class Principal {
 
         consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE);
         consultaDeEdicionDeEventoInternalFrame.setVisible(false);
-        
+
         consultaDeTipoDeRegistroInternalFrame = new ConsultaDeTipoDeRegistro(ICE);
         consultaDeTipoDeRegistroInternalFrame.setVisible(false);
 
         registroAEdicionDeEvento = new RegistroAEdicionDeEvento(ICU, ICE);
         registroAEdicionDeEvento.setVisible(false);
+
+        cargarDatos = new CargarDatos(ICE, ICU);
+        cargarDatos.setVisible(false);
 
         frmGestionDeUsuarios.getContentPane().setLayout(null);
         frmGestionDeUsuarios.getContentPane().add(altaUsuarioInternalFrame);
@@ -104,9 +108,10 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(consultaUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeTipoDeRegistroInternalFrame);
-        
 
         frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
+
+        frmGestionDeUsuarios.getContentPane().add(cargarDatos);
     }
 
     /*
@@ -139,6 +144,14 @@ public class Principal {
             }
         });
         menuSistema.add(menuSalir);
+
+        JMenuItem menuCargarDatos = new JMenuItem("Cargar Datos");
+        menuCargarDatos.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent arg0) {
+                cargarDatos.ejec();
+            }
+        });
+        menuSistema.add(menuCargarDatos);
 
         JMenu menuUsuarios = new JMenu("Usuarios");
         menuBar.add(menuUsuarios);
@@ -202,12 +215,12 @@ public class Principal {
             }
         });
         menuEventos.add(menuItemConsultaEdicion);
-        
+
         JMenuItem menuItemConsultaTipoRegistro = new JMenuItem("Consulta de Tipo de Registro");
         menuItemConsultaTipoRegistro.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent e) {
-        		consultaDeTipoDeRegistroInternalFrame.setVisible(true);
-        	}
+            public void actionPerformed(ActionEvent e) {
+                consultaDeTipoDeRegistroInternalFrame.setVisible(true);
+            }
         });
         menuEventos.add(menuItemConsultaTipoRegistro);
 
