@@ -273,9 +273,20 @@ public class cargarDatos {
             int tipoRegistro_row = reader.cantLineas();
 
             for (int i = 1; i < tipoRegistro_row; ++i) {
+                String[] line = csv_tipoRegistro[i];
+
                 DTTipoRegistro dt_tipoRegistro = new DTTipoRegistro();
 
-                dt_tipoRegistro.setEdicion(edicion);
+                String ref_ed = line[edicionEvento_tr];
+                int ref = buscarRef(ref_ed, csv_edicion);
+                dt_tipoRegistro.setEdicion(csv_edicion[ref][nombre_ed]);
+
+                dt_tipoRegistro.setNombre(line[nombre_tr]);
+                dt_tipoRegistro.setDescripcion(line[descripcion_tr]);
+                dt_tipoRegistro.setCosto(Float.parseFloat(line[costo_tr]));
+                dt_tipoRegistro.setCupo(Integer.parseInt(line[cupo_tr]));
+
+                ICE.altaTipoRegistro(dt_tipoRegistro);
             }
 
             inputInstituciones.close();

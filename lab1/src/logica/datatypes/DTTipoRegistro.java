@@ -7,7 +7,7 @@ public class DTTipoRegistro {
     private String descripcion;
     private float costo;
     private int cupo;
-    private DTEdicion edicion;
+    private String edicion;
     private List<String> patrocinadores;
     private List<String> registros;
 
@@ -33,7 +33,7 @@ public class DTTipoRegistro {
         return cupo;
     }
 
-    public DTEdicion getEdicion() {
+    public String getEdicion() {
         return edicion;
     }
 
@@ -62,7 +62,7 @@ public class DTTipoRegistro {
         this.cupo = cupo;
     }
 
-    public void setEdicion(DTEdicion edicion) {
+    public void setEdicion(String edicion) {
         this.edicion = edicion;
     }
 

@@ -1,6 +1,7 @@
 package logica;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 
 
@@ -16,6 +17,20 @@ public class TipoRegistro {
     private Map<String, Registro> registros; // KEY: nickname del asistente
     private Map<String, Patrocinio> patrocinios; // KEY: nombre de la institucion
     private Edicion edicion;
+
+    // Creadores
+    public TipoRegistro(DTTipoRegistro tipoRegistro) {
+        this.nombre = tipoRegistro.getNombre();
+        this.descripcion = tipoRegistro.getDescripcion();
+        this.costo = tipoRegistro.getCosto();
+        this.cupo = tipoRegistro.getCupos();
+        
+        ManejadorEventos mEventos = ManejadorEventos.getInstancia();
+        this.edicion = mEventos.getEdicion(tipoRegistro.getEdicion());
+
+        this.registros = new HashMap<String, Registro>();
+        this.patrocinios = new HashMap<String, Patrocinio>();
+    }
 
     public Map<String, Registro> getRegistros() {
         return this.registros;
@@ -65,7 +80,7 @@ public class TipoRegistro {
         ret.setCosto(costo);
         ret.setCupo(cupo);
         ret.setDescripcion(descripcion);
-        ret.setEdicion(edicion.getDT());
+        ret.setEdicion(edicion.getNombre());
         ArrayList<String> listRegistros = new ArrayList<>();
         for (Registro registro : this.registros.values()) {
             listRegistros.add(registro.getAsistente().getNickname());
@@ -80,15 +95,4 @@ public class TipoRegistro {
 
         return ret;
     }
-
-    public TipoRegistro(DTTipoRegistro tipoRegistro) {
-        this.nombre = tipoRegistro.getNombre();
-        this.descripcion = tipoRegistro.getDescripcion();
-        this.costo = tipoRegistro.getCosto();
-        this.cupo = tipoRegistro.getCupos();
-        this.edicion = null;
-        this.registros = null;
-        this.patrocinios = null;
-    }
-    // Creadores
 }

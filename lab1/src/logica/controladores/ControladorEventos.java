@@ -34,12 +34,12 @@ public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
     }
 
-    public void altaTipoRegistro(DTTipoRegistro tipoRegistro, String nombreEvento, String nombreEdicion)
+    public void altaTipoRegistro(DTTipoRegistro tipoRegistro)
             throws TipoRegistroYaExiste, EdicionNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
-        Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);
+        Edicion edicion = manejadorEventos.getEdicion(tipoRegistro.getEdicion());
         if (edicion == null)
-            throw new EdicionNoExiste(nombreEdicion);
+            throw new EdicionNoExiste(tipoRegistro.getEdicion());
 
         DTTipoRegistro tipoRegistroRepetido = edicion.getTipoRegistro(tipoRegistro.getNombre());
         if (tipoRegistroRepetido != null)
