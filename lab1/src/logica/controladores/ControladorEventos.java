@@ -130,7 +130,7 @@ public class ControladorEventos implements IControladorEventos {
         return manejadorEventos.getCategoria(nombreCategoria);
     }
 
-    public DTTipoRegistro consultarTipoRegistro(String nombreEdicion, String tipoRegistro)
+    public DTTipoRegistro getTipoRegistro(String nombreEdicion, String tipoRegistro)
             throws EdicionNoExiste, TipoRegistroNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Edicion edicion = manejadorEventos.getEdicion(nombreEdicion);

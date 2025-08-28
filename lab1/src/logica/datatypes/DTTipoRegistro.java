@@ -1,8 +1,6 @@
 package logica.datatypes;
 
-import java.util.ArrayList;
-import java.util.Map;
-import java.util.HashMap;
+import java.util.List;
 
 public class DTTipoRegistro {
     private String nombre;
@@ -10,8 +8,8 @@ public class DTTipoRegistro {
     private float costo;
     private int cupo;
     private DTEdicion edicion;
-    private ArrayList<DTPatrocinio> patrocinadores;
-    private ArrayList<DTRegistro> registros;
+    private List<String> patrocinadores;
+    private List<String> registros;
 
     // Creadores
     public DTTipoRegistro() {
@@ -39,11 +37,11 @@ public class DTTipoRegistro {
         return edicion;
     }
 
-    public ArrayList<DTPatrocinio> getPatrocinadores() {
+    public List<String> getPatrocinadores() {
         return patrocinadores;
     }
 
-    public ArrayList<DTRegistro> getRegistros() {
+    public List<String> getRegistros() {
         return registros;
     }
 
@@ -68,11 +66,11 @@ public class DTTipoRegistro {
         this.edicion = edicion;
     }
 
-    public void setPatrocinadores(ArrayList<DTPatrocinio> patrocinadores) {
+    public void setPatrocinadores(List<String> patrocinadores) {
         this.patrocinadores = patrocinadores;
     }
 
-    public void setRegistros(ArrayList<DTRegistro> registros) {
+    public void setRegistros(List<String> registros) {
         this.registros = registros;
     }
 

@@ -5,7 +5,11 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -13,9 +17,16 @@ import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
-import javax.swing.SwingConstants;
+import javax.swing.JOptionPane;
 
+
+import excepciones.EdicionNoExiste;
+import excepciones.TipoRegistroNoExiste;
 import logica.controladores.IControladorEventos;
+import logica.datatypes.DTEdicion;
+import logica.datatypes.DTEvento;
+import logica.datatypes.DTTipoRegistro;
+
 import javax.swing.JTextArea;
 
 @SuppressWarnings("serial")
@@ -33,27 +44,18 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
 	private JLabel lblEventos;
 	private JLabel lblEdiciones;
 	private JLabel lblTipoRegistro;
-	private JLabel lblSigla;
-    private JLabel lblPais;
     private JLabel lblCupos;
-    private JLabel lblFechaDeFin;
     private JLabel lblCosto;
     private JLabel lblDescripcion;
     private JLabel lblRegistros;
     private JLabel lblPatrocinios;
-    private JLabel lblFechaDeAlta;
 	
  // Labels valores
-    private JLabel lblNombreSigla;
-    private JLabel lblNombreCiudad;
-    private JLabel lblNombrePais;
     private JTextArea lblValorCosto;
     private JTextArea lblValorCupos;
-    private JLabel lblOrgNickname;
-    private JLabel lblValorFechaDeAlta;
     private JTextArea lblTextDescripcion;
-
-    private JList<String> listDescripcion;
+    
+    
     private JList<String> listRegistros;
     private JList<String> listPatrocinios;
 
@@ -75,9 +77,9 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
 
         gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 120, 120, 120, 120 };
-        gridBagLayout.rowHeights = new int[] { 32, 30, 32, 32, 32, 32, 0, 32, 0, 32, 32, 32, 32, 32 };
+        gridBagLayout.rowHeights = new int[] { 32, 30, 32, 32, 32, 32, 0, 32, 0, 32, 32, 0, 0, 0, 0, 32, 0, 32, 32 };
         gridBagLayout.columnWeights = new double[] { 0.0, 1.0, 0.0, 0.0 };
-        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0 };
+        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
         getContentPane().setLayout(gridBagLayout);
         
 
@@ -102,9 +104,9 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
             public void actionPerformed(ActionEvent e) {
                 if (comboBoxEventos.getSelectedIndex() > 0) {
                     String nomEvento = (String) comboBoxEventos.getSelectedItem();
-                    //populateEdiciones(nomEvento);
+                    populateEdiciones(nomEvento);
                 } else {
-                    //clearForm(false, true);
+                    clearForm(false, true, true);
                 }
             }
         });
@@ -130,9 +132,9 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
             public void actionPerformed(ActionEvent e) {
                 if (comboBoxEdiciones.getSelectedIndex() > 0) {
                     String nomEdicion = (String) comboBoxEdiciones.getSelectedItem();
-                    //populateForm(nomEdicion);
+                    populateTipoRegistros(nomEdicion);
                 } else {
-                    //clearForm(false, false);
+                    clearForm(false, false, true);
                 }
             }
         });
@@ -140,7 +142,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         
         
         
-        lblTipoRegistro = new JLabel("TipoDeRegistro");
+        lblTipoRegistro = new JLabel("Tipo De Registro");
         GridBagConstraints gbc_lblTipoRegistro = new GridBagConstraints();
         gbc_lblTipoRegistro.anchor = GridBagConstraints.EAST;
         gbc_lblTipoRegistro.insets = new Insets(0, 0, 5, 5);
@@ -160,44 +162,47 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (comboBoxTipoRegistros.getSelectedIndex() > 0) {
+                    String nomEdicion = (String) comboBoxEdiciones.getSelectedItem();
                     String tipoReg = (String) comboBoxTipoRegistros.getSelectedItem();
-                    //populateForm(nomEdicion);
+                    populateForm(nomEdicion, tipoReg);
                 } else {
-                    //clearForm(false, false);
+                    clearForm(false, false, false);
                 }
             }
         });
         
-               lblDescripcion = new JLabel("Descripcion:");
-                GridBagConstraints gbc_lblDescricpcion = new GridBagConstraints();
-                gbc_lblDescricpcion.anchor = GridBagConstraints.EAST;
-                gbc_lblDescricpcion.insets = new Insets(0, 0, 5, 5);
-                gbc_lblDescricpcion.gridx = 0;
-                gbc_lblDescricpcion.gridy = 3;
-                getContentPane().add(lblDescripcion, gbc_lblDescricpcion);
+        lblDescripcion = new JLabel("Descripcion:");
+        GridBagConstraints gbc_lblDescricpcion = new GridBagConstraints();
+        gbc_lblDescricpcion.anchor = GridBagConstraints.EAST;
+        gbc_lblDescricpcion.insets = new Insets(0, 0, 5, 5);
+        gbc_lblDescricpcion.gridx = 0;
+        gbc_lblDescricpcion.gridy = 3;
+        getContentPane().add(lblDescripcion, gbc_lblDescricpcion);
                 
-                lblTextDescripcion = new JTextArea();
-                GridBagConstraints gbc_textDescripcion = new GridBagConstraints();
-                gbc_textDescripcion.gridheight = 3;
-                gbc_textDescripcion.insets = new Insets(0, 0, 5, 0);
-                gbc_textDescripcion.fill = GridBagConstraints.BOTH;
-                gbc_textDescripcion.gridwidth = 3;
-                gbc_textDescripcion.gridx = 1;
-                gbc_textDescripcion.gridy = 3;
-                getContentPane().add(lblTextDescripcion, gbc_textDescripcion);
+        lblTextDescripcion = new JTextArea();
+        lblTextDescripcion.setEnabled(false);
+        GridBagConstraints gbc_textDescripcion = new GridBagConstraints();
+        gbc_textDescripcion.gridheight = 3;
+        gbc_textDescripcion.insets = new Insets(0, 0, 5, 0);
+        gbc_textDescripcion.fill = GridBagConstraints.BOTH;
+        gbc_textDescripcion.gridwidth = 3;
+        gbc_textDescripcion.gridx = 1;
+        gbc_textDescripcion.gridy = 3;
+        getContentPane().add(lblTextDescripcion, gbc_textDescripcion);
         
         
         
                 
-                        lblCosto = new JLabel("Costo:");
-                        GridBagConstraints gbc_lblCosto = new GridBagConstraints();
-                        gbc_lblCosto.anchor = GridBagConstraints.EAST;
-                        gbc_lblCosto.insets = new Insets(0, 0, 5, 5);
-                        gbc_lblCosto.gridx = 0;
-                        gbc_lblCosto.gridy = 6;
-                        getContentPane().add(lblCosto, gbc_lblCosto);
+        lblCosto = new JLabel("Costo:");
+        GridBagConstraints gbc_lblCosto = new GridBagConstraints();
+        gbc_lblCosto.anchor = GridBagConstraints.EAST;
+        gbc_lblCosto.insets = new Insets(0, 0, 5, 5);
+        gbc_lblCosto.gridx = 0;
+        gbc_lblCosto.gridy = 6;
+        getContentPane().add(lblCosto, gbc_lblCosto);
         
         lblValorCosto = new JTextArea();
+        lblValorCosto.setEnabled(false);
         GridBagConstraints gbc_valorCosto = new GridBagConstraints();
         gbc_valorCosto.insets = new Insets(0, 0, 5, 5);
         gbc_valorCosto.fill = GridBagConstraints.BOTH;
@@ -215,6 +220,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         getContentPane().add(lblCupos, gbc_lblCupos);
         
         lblValorCupos = new JTextArea();
+        lblValorCupos.setEnabled(false);
         GridBagConstraints gbc_valorCupos = new GridBagConstraints();
         gbc_valorCupos.insets = new Insets(0, 0, 5, 0);
         gbc_valorCupos.fill = GridBagConstraints.BOTH;
@@ -230,76 +236,215 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         gbc_lblRegistros.gridy = 7;
         getContentPane().add(lblRegistros, gbc_lblRegistros);
         
-                listRegistros = new JList<String>();
-                GridBagConstraints gbc_listRegisros = new GridBagConstraints();
-                gbc_listRegisros.gridwidth = 3;
-                gbc_listRegisros.insets = new Insets(0, 0, 5, 10);
-                gbc_listRegisros.fill = GridBagConstraints.BOTH;
-                gbc_listRegisros.gridx = 1;
-                gbc_listRegisros.gridy = 7;
-                getContentPane().add(listRegistros, gbc_listRegisros);
-                listRegistros.setModel(new DefaultListModel<String>());
+        listRegistros = new JList<String>();
+        GridBagConstraints gbc_listRegisros = new GridBagConstraints();
+        gbc_listRegisros.gridheight = 2;
+        gbc_listRegisros.gridwidth = 3;
+        gbc_listRegisros.insets = new Insets(0, 0, 5, 10);
+        gbc_listRegisros.fill = GridBagConstraints.BOTH;
+        gbc_listRegisros.gridx = 1;
+        gbc_listRegisros.gridy = 7;
+        getContentPane().add(listRegistros, gbc_listRegisros);
+        listRegistros.setModel(new DefaultListModel<String>());
         
-                lblPatrocinios = new JLabel("Patrocinios:");
-                GridBagConstraints gbc_lblPatrocinios = new GridBagConstraints();
-                gbc_lblPatrocinios.anchor = GridBagConstraints.EAST;
-                gbc_lblPatrocinios.insets = new Insets(0, 0, 5, 5);
-                gbc_lblPatrocinios.gridx = 0;
-                gbc_lblPatrocinios.gridy = 9;
-                getContentPane().add(lblPatrocinios, gbc_lblPatrocinios);
+        lblPatrocinios = new JLabel("Patrocinios:");
+        GridBagConstraints gbc_lblPatrocinios = new GridBagConstraints();
+        gbc_lblPatrocinios.anchor = GridBagConstraints.EAST;
+        gbc_lblPatrocinios.insets = new Insets(0, 0, 5, 5);
+        gbc_lblPatrocinios.gridx = 0;
+        gbc_lblPatrocinios.gridy = 9;
+        getContentPane().add(lblPatrocinios, gbc_lblPatrocinios);
         
-                listPatrocinios = new JList<String>();
-                GridBagConstraints gbc_listPatrocinio = new GridBagConstraints();
-                gbc_listPatrocinio.gridwidth = 3;
-                gbc_listPatrocinio.insets = new Insets(0, 0, 5, 10);
-                gbc_listPatrocinio.fill = GridBagConstraints.BOTH;
-                gbc_listPatrocinio.gridx = 1;
-                gbc_listPatrocinio.gridy = 9;
-                getContentPane().add(listPatrocinios, gbc_listPatrocinio);
-                listPatrocinios.setModel(new DefaultListModel<String>());
+        listPatrocinios = new JList<String>();
+        GridBagConstraints gbc_listPatrocinio = new GridBagConstraints();
+        gbc_listPatrocinio.gridheight = 2;
+        gbc_listPatrocinio.gridwidth = 3;
+        gbc_listPatrocinio.insets = new Insets(0, 0, 5, 10);
+        gbc_listPatrocinio.fill = GridBagConstraints.BOTH;
+        gbc_listPatrocinio.gridx = 1;
+        gbc_listPatrocinio.gridy = 9;
+        getContentPane().add(listPatrocinios, gbc_listPatrocinio);
+        listPatrocinios.setModel(new DefaultListModel<String>());
                 
-                listPatrocinios.addListSelectionListener(e -> {
-                    if (!e.getValueIsAdjusting()) {
-                    	boolean hasSelection = listPatrocinios.getSelectedValue() != null;
-                        btnConsultaDePatrocinio.setEnabled(hasSelection);
-                    }
-                });
+        listPatrocinios.addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                boolean hasSelection = listPatrocinios.getSelectedValue() != null;
+                btnConsultaDePatrocinio.setEnabled(hasSelection);
+            }
+        });
+                        
+
+                        btnConsultaDePatrocinio = new JButton("Consulta de Patrocinio");
+                        GridBagConstraints gbc_btnConsultaDePatrocinio = new GridBagConstraints();
+                        gbc_btnConsultaDePatrocinio.fill = GridBagConstraints.HORIZONTAL;
+                        gbc_btnConsultaDePatrocinio.gridwidth = 3;
+                        gbc_btnConsultaDePatrocinio.insets = new Insets(5, 0, 5, 10);
+                        gbc_btnConsultaDePatrocinio.gridx = 1;
+                        gbc_btnConsultaDePatrocinio.gridy = 11;
+                        getContentPane().add(btnConsultaDePatrocinio, gbc_btnConsultaDePatrocinio);
+                        btnConsultaDePatrocinio.setEnabled(false);
                 
-
-        btnConsultaDePatrocinio = new JButton("Consulta de Patrocinio");
-        GridBagConstraints gbc_btnConsultaDePatrocinio = new GridBagConstraints();
-        gbc_btnConsultaDePatrocinio.fill = GridBagConstraints.HORIZONTAL;
-        gbc_btnConsultaDePatrocinio.gridwidth = 3;
-        gbc_btnConsultaDePatrocinio.insets = new Insets(5, 0, 5, 10);
-        gbc_btnConsultaDePatrocinio.gridx = 1;
-        gbc_btnConsultaDePatrocinio.gridy = 11;
-        getContentPane().add(btnConsultaDePatrocinio, gbc_btnConsultaDePatrocinio);
-        btnConsultaDePatrocinio.setEnabled(false);
-
-        btnConsultaDeTipoDeRegistro = new JButton("Consulta de Tipo de Registro");
-        GridBagConstraints gbc_btnConsultaDeTipo = new GridBagConstraints();
-        gbc_btnConsultaDeTipo.fill = GridBagConstraints.HORIZONTAL;
-        gbc_btnConsultaDeTipo.gridwidth = 3;
-        gbc_btnConsultaDeTipo.insets = new Insets(0, 0, 5, 10);
-        gbc_btnConsultaDeTipo.gridx = 1;
-        gbc_btnConsultaDeTipo.gridy = 12;
-        getContentPane().add(btnConsultaDeTipoDeRegistro, gbc_btnConsultaDeTipo);
-        btnConsultaDeTipoDeRegistro.setEnabled(false);
-
-        btnCancelar = new JButton("Cancelar");
-        GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
-        gbc_btnCancelar.fill = GridBagConstraints.HORIZONTAL;
-        gbc_btnCancelar.gridwidth = 3;
-        gbc_btnCancelar.insets = new Insets(0, 0, 10, 10);
-        gbc_btnCancelar.gridx = 1;
-        gbc_btnCancelar.gridy = 13;
-        getContentPane().add(btnCancelar, gbc_btnCancelar);
+                        btnConsultaDeTipoDeRegistro = new JButton("Consulta de Tipo de Registro");
+                        GridBagConstraints gbc_btnConsultaDeTipo = new GridBagConstraints();
+                        gbc_btnConsultaDeTipo.fill = GridBagConstraints.HORIZONTAL;
+                        gbc_btnConsultaDeTipo.gridwidth = 3;
+                        gbc_btnConsultaDeTipo.insets = new Insets(0, 0, 5, 10);
+                        gbc_btnConsultaDeTipo.gridx = 1;
+                        gbc_btnConsultaDeTipo.gridy = 12;
+                        getContentPane().add(btnConsultaDeTipoDeRegistro, gbc_btnConsultaDeTipo);
+                        btnConsultaDeTipoDeRegistro.setEnabled(false);
+                
+                        btnCancelar = new JButton("Cancelar");
+                        GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
+                        gbc_btnCancelar.fill = GridBagConstraints.HORIZONTAL;
+                        gbc_btnCancelar.gridwidth = 3;
+                        gbc_btnCancelar.insets = new Insets(0, 0, 10, 10);
+                        gbc_btnCancelar.gridx = 1;
+                        gbc_btnCancelar.gridy = 14;
+                        getContentPane().add(btnCancelar, gbc_btnCancelar);
 
         btnCancelar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                //clearForm(true, true);
+                clearForm(true, true, true);
                 setVisible(false);
             }
         });
 	}
+	
+	public void populateComboBoxes() {
+        List<String> eventos = this.controlEvt.listarEventos();
+
+        String[] eventos_str;
+        if (eventos != null && eventos.size() != 0) {
+            eventos_str = new String[eventos.size() + 1];
+            eventos_str[0] = "--- Seleccionar Evento ---";
+            System.arraycopy(eventos.toArray(new String[0]), 0, eventos_str, 1, eventos.size());
+        } else {
+            eventos_str = new String[1];
+            eventos_str[0] = "--- Seleccionar Evento ---";
+        }
+
+        this.comboBoxEventos.setModel(new DefaultComboBoxModel<>(eventos_str));
+    }
+	
+	 /*
+     * NOTE: La funcion asume que nombreEvento es el nombre de un Evento existente
+     * en la plataforma.
+     * Esto es dado que el nombreEvento es seleccionado desde el comboBoxEventos.
+     */
+    private void populateEdiciones(String nomEvento) {
+        try {
+            DTEvento evento = this.controlEvt.getEvento(nomEvento);
+
+            Map<String, DTEdicion> ediciones = evento.getEdiciones();
+            String[] ediciones_str;
+            if (ediciones == null || ediciones.isEmpty()) {
+                ediciones_str = new String[1];
+                ediciones_str[0] = "--- Seleccionar Edicion ---";
+            } else {
+                ediciones_str = new String[ediciones.size() + 1];
+                ediciones_str[0] = "--- Seleccionar Edicion ---";
+                System.arraycopy(ediciones.keySet().toArray(), 0, ediciones_str, 1, ediciones.size());
+            }
+
+            this.comboBoxEdiciones.setModel(new DefaultComboBoxModel<>(ediciones_str));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Alta de Edición de Evento",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void populateTipoRegistros(String nomEdicion) {
+        try {
+            DTEdicion edicion = this.controlEvt.getEdicion(nomEdicion);
+            ArrayList<String> tipos = (ArrayList<String>) edicion.getTiposRegistro();
+            String[] tipos_str;
+            if (tipos == null || tipos.isEmpty()) {
+                tipos_str = new String[1];
+                tipos_str[0] = "--- Seleccionar Tipo de Registro ---";
+            } else {
+                tipos_str = new String[tipos.size() + 1];
+                tipos_str[0] = "--- Seleccionar Tipo de Registro ---";
+                System.arraycopy(tipos.toArray(), 0, tipos_str, 1, tipos.size());
+            }
+
+            this.comboBoxEdiciones.setModel(new DefaultComboBoxModel<>(tipos_str));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Alta de Edición de Evento", // preguntar esto
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void populateForm(String nomEdicion, String tipoReg) {
+        try {
+            DTTipoRegistro tipo = controlEvt.getTipoRegistro(nomEdicion, tipoReg);
+
+            this.lblValorCosto.setText(String.valueOf(tipo.getCosto()));
+            this.lblValorCupos.setText(String.valueOf(tipo.getCupos()));
+
+
+            DefaultListModel<String> model_registros = (DefaultListModel<String>) this.listRegistros.getModel();
+            model_registros.clear();
+            for (String registro : tipo.getRegistros())
+                model_registros.addElement(registro);
+
+            DefaultListModel<String> model_patrocinios = (DefaultListModel<String>) this.listPatrocinios.getModel();
+            model_patrocinios.clear();
+            for (String patrocinio : tipo.getPatrocinadores())
+                model_patrocinios.addElement(patrocinio);
+        } catch (EdicionNoExiste e){
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Alta de Edición de Evento",
+                    JOptionPane.ERROR_MESSAGE);
+        } catch(TipoRegistroNoExiste e){
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Alta de Edición de Evento",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void clearForm(boolean clearEvt, boolean clearEdc, boolean clearTipoReg) {
+        if (clearEvt) {
+        	if (this.comboBoxEventos.getItemCount() > 0)
+        		this.comboBoxEventos.setSelectedIndex(0);
+            this.comboBoxEventos.removeAllItems();
+        }
+
+        if (clearEdc) {
+        	if (this.comboBoxEdiciones.getItemCount() > 0)
+        		this.comboBoxEdiciones.setSelectedIndex(0);
+            this.comboBoxEdiciones.removeAllItems();
+        }
+        
+        if(clearTipoReg) {
+        	if(this.comboBoxTipoRegistros.getItemCount() > 0)
+        		this.comboBoxTipoRegistros.setSelectedIndex(0);
+        	this.comboBoxTipoRegistros.removeAllItems();
+        }
+
+        this.lblValorCosto.setText("");
+        this.lblValorCupos.setText("");
+       
+
+        if (this.listRegistros.getModel() instanceof DefaultListModel)
+            ((DefaultListModel<String>) this.listRegistros.getModel()).clear();
+
+        if (this.listPatrocinios.getModel() instanceof DefaultListModel)
+            ((DefaultListModel<String>) this.listPatrocinios.getModel()).clear();
+
+
+        this.btnConsultaDePatrocinio.setEnabled(false);
+        this.btnConsultaDeTipoDeRegistro.setEnabled(false);
+    }
+    
 }
