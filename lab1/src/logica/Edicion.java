@@ -94,7 +94,9 @@ public class Edicion {
     }
 
     public DTTipoRegistro getTipoRegistro(String tipoRegistro) {
-        return this.tiposRegistro.get(tipoRegistro).getDT();
+        TipoRegistro tRegistro =  this.tiposRegistro.get(tipoRegistro);
+
+        return tRegistro != null ? tRegistro.getDT() : null;
     }
 
     public TipoRegistro getTipoRegistroObj(String tipoRegistro) {
