@@ -324,10 +324,43 @@ public class cargarDatos {
             for (int i = 1; i < registros_row; ++i) {
                 String[] line = csv_registros[i];
 
-                int ref_ed = buscarRef(line[usuario_re], csv_usuarios);
-                // String edicion = csv
+                DTRegistro dt_registro = new DTRegistro();
 
-                // ICU.registrarUsuarioAEvento(edicion, asistente, tipoRegistro);
+                String ref_ed = line[edicionEvento_re];
+                int idx_ed = buscarRef(ref_ed, csv_edicion);
+                String edicion = csv_edicion[idx_ed][nombre_ed];
+                dt_registro.setEdicion(edicion);
+                
+                String ref_as = line[usuario_re];
+                int idx_as = buscarRef(ref_as, csv_usuarios);
+                String asistente = csv_usuarios[idx_as][nickname_u];
+                dt_registro.setAsistente(asistente);
+                
+                String ref_tr = line[tipoRegistro_re];
+                int idx_tr = buscarRef(ref_tr, csv_tipoRegistro);
+                String tipoRegistro = csv_tipoRegistro[idx_tr][nombre_tr];
+                dt_registro.setTipoRegistro(tipoRegistro);
+                
+                LocalDate fechaAlta = stoLocalDate(line[fechaRegistro_re]);
+                dt_registro.setFechaAlta(fechaAlta);
+                
+                dt_registro.setCosto(Float.parseFloat(line[costo_re]));
+
+                ICU.registrarUsuarioAEvento(dt_registro);
+            }
+            
+            InputStream inputPatrocinios = getClass().getResourceAsStream("/datosCSV/2025Patrocinios.csv");
+            if (inputPatrocinios == null) {
+                System.out.println("No se encontro el archivo 2025Patrocinios.csv");
+                return;
+            }
+            reader.setFile(inputPatrocinios);
+            String[][] csv_patrocinios = reader.loadFile(sep);
+            int patrocinios_row = reader.cantLineas();
+
+            for (int i = 1; i < patrocinios_row; ++i) {
+            	String[] line = csv_patrocinios[i];
+            	// TODO: Terimnar esto [VOY A NECESITAR LA LOGICA DE PATROCINIOS]
             }
 
             inputInstituciones.close();
@@ -335,6 +368,7 @@ public class cargarDatos {
             inputAsistente.close();
             inputOrganizador.close();
             inputEventos.close();
+            inputCategorias.close();
             inputEdicion.close();
             inputTipoRegistro.close();
         } catch (Exception e) {
