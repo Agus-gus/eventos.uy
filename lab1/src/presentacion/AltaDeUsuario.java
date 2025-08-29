@@ -293,8 +293,8 @@ public class AltaDeUsuario extends JInternalFrame {
 
         dateSpinner.setVisible(false);
         GridBagConstraints gbc_dateSpinner = new GridBagConstraints();
-        gbc_dateSpinner.gridwidth = 2;
-        gbc_dateSpinner.fill = GridBagConstraints.BOTH;
+        gbc_dateSpinner.fill = GridBagConstraints.HORIZONTAL;
+        gbc_dateSpinner.anchor = GridBagConstraints.WEST;
         gbc_dateSpinner.insets = new Insets(5, 5, 5, 15);
         gbc_dateSpinner.gridx = 1;
         gbc_dateSpinner.gridy = 5;
