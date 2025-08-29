@@ -435,16 +435,22 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         this.lblValorCosto.setText("");
         this.lblValorCupos.setText("");
        
-
         if (this.listRegistros.getModel() instanceof DefaultListModel)
             ((DefaultListModel<String>) this.listRegistros.getModel()).clear();
 
         if (this.listPatrocinios.getModel() instanceof DefaultListModel)
             ((DefaultListModel<String>) this.listPatrocinios.getModel()).clear();
 
-
         this.btnConsultaDePatrocinio.setEnabled(false);
         this.btnConsultaDeTipoDeRegistro.setEnabled(false);
+    }
+    
+    public void realizarConsulta(String evento, String edicion, String tipoRegistro) {
+    	clearForm(true, true, true);
+    	populateComboBoxes();
+    	this.comboBoxEventos.setSelectedItem(evento);
+    	this.comboBoxEdiciones.setSelectedItem(edicion);
+    	this.comboBoxTipoRegistros.setSelectedItem(tipoRegistro);
     }
     
 }

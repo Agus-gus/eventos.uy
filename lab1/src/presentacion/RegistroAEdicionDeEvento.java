@@ -4,6 +4,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 import java.util.List;
 import java.awt.Insets;
 
@@ -19,6 +20,8 @@ import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
+import logica.datatypes.DTRegistro;
+import logica.datatypes.DTTipoRegistro;
 
 @SuppressWarnings("serial")
 public class RegistroAEdicionDeEvento extends JInternalFrame {
@@ -213,10 +216,27 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         String edicion = (String) comboBoxEdicion.getSelectedItem();
         String tipoRegistro = (String) comboBoxTipoDeRegistro.getSelectedItem();
         String asistente = (String) comboBoxAsistente.getSelectedItem();
+        
 
         if (checkForm()) {
             try {
-                controlUsr.registrarUsuarioAEvento(edicion, asistente, tipoRegistro);
+				DTTipoRegistro dt_tipoRegistro = this.controlEvt.getTipoRegistro(edicion, tipoRegistro);
+
+				DTRegistro dt_registro = new DTRegistro();
+				dt_registro.setAsistente(asistente);
+				dt_registro.setEdicion(edicion);
+				dt_registro.setTipoRegistro(tipoRegistro);
+				dt_registro.setCosto(dt_tipoRegistro.getCosto());
+				dt_registro.setFechaAlta(LocalDate.now());
+
+                controlUsr.registrarUsuarioAEvento(dt_registro);
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "El registro fue realizado con exito.",
+                    "Registro a Edicion de Evento",
+                    JOptionPane.INFORMATION_MESSAGE
+                );
 
                 this.setVisible(false);
                 clearForm();
@@ -227,6 +247,8 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
                     "Registro a Edicion de Evento",
                     JOptionPane.ERROR_MESSAGE
                 );
+                
+                e.printStackTrace();
             }
         }
     }
@@ -280,11 +302,13 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
             if (ediciones != null && !ediciones.isEmpty()) {
                 ediciones_str = new String[ediciones.size() + 1];
                 ediciones_str[0] = "--- Seleccionar Ediciones ---";
-                System.arraycopy(ediciones, 0, ediciones_str, 1, ediciones.size());
+                System.arraycopy(ediciones.toArray(), 0, ediciones_str, 1, ediciones.size());
             } else {
                 ediciones_str = new String[1];
                 ediciones_str[0] = "--- Seleccionar Ediciones ---";
             }
+            
+            this.comboBoxEdicion.setModel(new DefaultComboBoxModel<>(ediciones_str));
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
                     this,
@@ -303,11 +327,13 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
             if (tiposRegistros != null && !tiposRegistros.isEmpty()) {
                 tiposRegistros_str = new String[tiposRegistros.size() + 1];
                 tiposRegistros_str[0] = "--- Seleccionar Tipo de Registro ---";
-                System.arraycopy(tiposRegistros.toArray(new String[0]), 0, tiposRegistros_str, 1, tiposRegistros.size());
+                System.arraycopy(tiposRegistros.toArray(), 0, tiposRegistros_str, 1, tiposRegistros.size());
             } else {
                 tiposRegistros_str = new String[1];
                 tiposRegistros_str[0] = "--- Seleccionar Tipo de Registro ---";
             }
+            
+            this.comboBoxTipoDeRegistro.setModel(new DefaultComboBoxModel<>(tiposRegistros_str));
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
                     this,

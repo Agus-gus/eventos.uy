@@ -18,6 +18,8 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 import excepciones.EdicionNoExiste;
 import logica.controladores.IControladorEventos;
@@ -28,6 +30,7 @@ import logica.datatypes.DTEvento;
 public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 
     private IControladorEventos controlEvt;
+    private ConsultaDeTipoDeRegistro consultaTDR;
 
     private GridBagLayout gridBagLayout;
 
@@ -65,8 +68,9 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     private JButton btnConsultaDeTipoDeRegistro;
     private JButton btnCancelar;
 
-    public ConsultaDeEdicionDeEvento(IControladorEventos ice) {
+    public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDR) {
         controlEvt = ice;
+        this.consultaTDR = consultaTDR;
 
         setResizable(true);
         setIconifiable(true);
@@ -74,7 +78,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Consulta de Edicion de Evento");
-        setBounds(10, 40, 490, 660);
+        setBounds(10, 20, 490, 660);
 
         gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 120, 120, 120, 120 };
@@ -103,6 +107,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (comboBoxEventos.getSelectedIndex() > 0) {
+                	clearForm(false, true);
                     String nomEvento = (String) comboBoxEventos.getSelectedItem();
                     populateEdiciones(nomEvento);
                 } else {
@@ -288,11 +293,13 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         getContentPane().add(listTipoDeRegistro, gbc_listTipoDeRegistro);
         listTipoDeRegistro.setModel(new DefaultListModel<String>());
         
-        listTipoDeRegistro.addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                boolean hasSelection = listPatrocinios.getSelectedValue() != null;
-                btnConsultaDeTipoDeRegistro.setEnabled(hasSelection);
-            }
+        listTipoDeRegistro.addListSelectionListener(new ListSelectionListener() {
+        	@Override
+        	public void valueChanged(ListSelectionEvent e) {
+        			String selectedValue = listTipoDeRegistro.getSelectedValue();
+        			if (selectedValue != null)
+        				btnConsultaDeTipoDeRegistro.setEnabled(true);
+        	}
         });
 
         lblPatrocinios = new JLabel("Patrocinios:");
@@ -313,11 +320,15 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         getContentPane().add(listPatrocinios, gbc_listPatrocinio);
         listPatrocinios.setModel(new DefaultListModel<String>());
         
-        listPatrocinios.addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                boolean hasSelection = listPatrocinios.getSelectedValue() != null;
-                btnConsultaDePatrocinio.setEnabled(hasSelection);
-            }
+        listPatrocinios.addListSelectionListener(new ListSelectionListener() {
+        	@Override
+        	public void valueChanged(ListSelectionEvent e) {
+        		if (!e.getValueIsAdjusting()) {
+        			String selectedValue = listPatrocinios.getSelectedValue();
+        			if (selectedValue != null)
+        				btnConsultaDePatrocinio.setEnabled(true);
+        		}
+        	}
         });
 
         btnConsultaDePatrocinio = new JButton("Consulta de Patrocinio");
@@ -352,11 +363,15 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         
         btnConsultaDeTipoDeRegistro.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "En construccion!!",
-                        "Error en fechas",
-                        JOptionPane.INFORMATION_MESSAGE);
+            	setVisible(false);
+            	consultaTDR.setVisible(true);
+
+            	consultaTDR.realizarConsulta(
+            			(String) comboBoxEventos.getSelectedItem(),
+            			(String) comboBoxEdiciones.getSelectedItem(),
+            			listTipoDeRegistro.getSelectedValue());
+            	
+            	clearForm(true, true);
             }
         });
 

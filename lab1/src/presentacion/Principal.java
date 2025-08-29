@@ -95,7 +95,7 @@ public class Principal {
         altaDeTipoDeRegistroInternalFrame = new AltaDeTipoDeRegistro(ICE);
         altaDeTipoDeRegistroInternalFrame.setVisible(false);
         
-        consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE);
+        consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE, consultaDeTipoDeRegistroInternalFrame);
         consultaDeEdicionDeEventoInternalFrame.setVisible(false);
         
         consultaDeEventoInternalFrame = new ConsultaDeEvento(ICE, consultaDeEdicionDeEventoInternalFrame);
