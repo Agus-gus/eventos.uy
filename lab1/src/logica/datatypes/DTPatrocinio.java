@@ -12,9 +12,9 @@ public class DTPatrocinio{
     private float monto;
     private int cantidadRegistros;
     private NivelPatrocinio nivelPatrocinio;
-    private DTTipoRegistro tipoRegistro;
-    private DTEdicion edicion;
-    private DTInstitucion institucion;
+    private String tipoRegistro;
+    private String edicion;
+    private String institucion;
     private ArrayList<DTRegistro> registros;
 
     // Creadores
@@ -43,15 +43,15 @@ public class DTPatrocinio{
         return nivelPatrocinio;
     }
 
-    public DTTipoRegistro getTipoRegistro() {
+    public String getTipoRegistro() {
         return tipoRegistro;
     }
 
-    public DTEdicion getEdicion() {
+    public String getEdicion() {
         return edicion;
     }
 
-    public DTInstitucion getInstitucion() {
+    public String getInstitucion() {
         return institucion;
     }
 
@@ -80,15 +80,15 @@ public class DTPatrocinio{
         this.nivelPatrocinio = nivelPatrocinio;
     }
 
-    public void setTipoRegistro(DTTipoRegistro tipoRegistro) {
+    public void setTipoRegistro(String tipoRegistro) {
         this.tipoRegistro = tipoRegistro;
     }
 
-    public void setEdicion(DTEdicion edicion) {
+    public void setEdicion(String edicion) {
         this.edicion = edicion;
     }
 
-    public void setInstitucion(DTInstitucion institucion) {
+    public void setInstitucion(String institucion) {
         this.institucion = institucion;
     }
 

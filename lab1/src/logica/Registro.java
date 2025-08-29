@@ -3,6 +3,8 @@ package logica;
 import java.time.LocalDate;
 
 import logica.datatypes.DTRegistro;
+import logica.ManejadorUsuarios;
+import logica.ManejadorEventos;
 
 
 public class Registro {
@@ -19,26 +21,20 @@ public class Registro {
     private TipoRegistro tipoRegistro;
     private Patrocinio patrocinio;
 
-    public Registro(
-            String nombreInstitucion,
-            String codigo,
-            LocalDate fechaAlta,
-            float costo,
-            Asistente asistente,
-            Edicion edicion,
-            TipoRegistro tipoRegistro,
-            Patrocinio patrocinio) {
-        this.nombreInstitucion = nombreInstitucion;
-        this.codigo = codigo;
-        this.fechaAlta = fechaAlta;
-        this.costo = costo;
-        this.asistente = asistente;
-        this.edicion = edicion;
-        this.tipoRegistro = tipoRegistro;
-        this.patrocinio = patrocinio;
+    public Registro(DTRegistro registro) {
+        this.nombreInstitucion = registro.getNombreInstitucion();
+        this.codigo = registro.getCodigo();
+        this.fechaAlta = registro.getFechaReg();
+        this.costo = registro.getCosto();
+        ManejadorUsuarios mU = ManejadorUsuarios.getInstancia();
+        ManejadorEventos mE = ManejadorEventos.getInstancia();
+        this.asistente = mU.getAsistente(registro.getAsistente());
+        this.edicion = mE.getEdicion(registro.getEdicion());
+        this.tipoRegistro = this.edicion.getTipoRegistroObj(registro.getTipoRegistro());
+        this.patrocinio = this.tipoRegistro.getPatrocinio(registro.getNombreInstitucion());
     }
 
-    public Edicion getEdicion() {
+    public Edicion getEdicion() {   
         return this.edicion;
     }
 
