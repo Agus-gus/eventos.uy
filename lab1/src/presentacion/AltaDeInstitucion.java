@@ -44,8 +44,8 @@ public class AltaDeInstitucion extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Alta de Institucion");
-        setBounds(10, 40, 360, 150);
-        setSize(345, 300);
+        setBounds(10, 40, 335, 150);
+        setSize(380, 160);
 
         GridBagLayout gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0 };
@@ -58,7 +58,7 @@ public class AltaDeInstitucion extends JInternalFrame {
         lblNombre.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblNombre = new GridBagConstraints();
         gbc_lblNombre.fill = GridBagConstraints.BOTH;
-        gbc_lblNombre.insets = new Insets(5, 5, 5, 5);
+        gbc_lblNombre.insets = new Insets(5, 5, 5, 15);
         gbc_lblNombre.gridx = 0;
         gbc_lblNombre.gridy = 0;
         getContentPane().add(lblNombre, gbc_lblNombre);
@@ -77,7 +77,7 @@ public class AltaDeInstitucion extends JInternalFrame {
         lblDescripcion.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblDescripcion = new GridBagConstraints();
         gbc_lblDescripcion.fill = GridBagConstraints.BOTH;
-        gbc_lblDescripcion.insets = new Insets(5, 5, 5, 5);
+        gbc_lblDescripcion.insets = new Insets(5, 5, 5, 15);
         gbc_lblDescripcion.gridx = 0;
         gbc_lblDescripcion.gridy = 1;
         getContentPane().add(lblDescripcion, gbc_lblDescripcion);
@@ -96,7 +96,7 @@ public class AltaDeInstitucion extends JInternalFrame {
         lblLink.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblLink = new GridBagConstraints();
         gbc_lblLink.fill = GridBagConstraints.BOTH;
-        gbc_lblLink.insets = new Insets(5, 5, 5, 5);
+        gbc_lblLink.insets = new Insets(5, 5, 5, 15);
         gbc_lblLink.gridx = 0;
         gbc_lblLink.gridy = 2;
         getContentPane().add(lblLink, gbc_lblLink);
@@ -120,7 +120,7 @@ public class AltaDeInstitucion extends JInternalFrame {
 
         GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
-        gbc_btnAceptar.insets = new Insets(5, 5, 5, 5);
+        gbc_btnAceptar.insets = new Insets(5, 5, 5, 15);
         gbc_btnAceptar.gridx = 1;
         gbc_btnAceptar.gridy = 3;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
