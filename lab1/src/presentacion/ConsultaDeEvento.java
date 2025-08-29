@@ -65,7 +65,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 
         gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 84, 226, 16 };
-        gridBagLayout.rowHeights = new int[] { 5, 30, 25, 30, 30, 0, 30, 30, 30, 32, 32, 0, 32, 0 };
+        gridBagLayout.rowHeights = new int[] { 5, 30, 25, 30, 30, 30, 30, 30, 30, 32, 32, 0, 32, 0 };
         gridBagLayout.columnWeights = new double[] { 0.0, 1.0, 0.0 };
         gridBagLayout.rowWeights = new double[] { 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 };
         getContentPane().setLayout(gridBagLayout);
@@ -120,6 +120,7 @@ public class ConsultaDeEvento extends JInternalFrame {
         
         JLabel DescLabel = new JLabel("Descripción:");
         GridBagConstraints gbc_DescLabel = new GridBagConstraints();
+        gbc_DescLabel.gridheight = 2;
         gbc_DescLabel.anchor = GridBagConstraints.EAST;
         gbc_DescLabel.insets = new Insets(0, 0, 5, 5);
         gbc_DescLabel.gridx = 0;
@@ -136,7 +137,6 @@ public class ConsultaDeEvento extends JInternalFrame {
         gbc_descField.gridx = 1;
         gbc_descField.gridy = 4;
         getContentPane().add(DescField, gbc_descField);
-        DescField.setColumns(10);
         
         JLabel FechaLabel = new JLabel("Fecha de Alta:");
         FechaLabel.setHorizontalAlignment(SwingConstants.RIGHT);
