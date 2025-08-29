@@ -40,6 +40,10 @@ public class TipoRegistro {
         return this.patrocinios;
     }
 
+    public Patrocinio getPatrocinio(String nombreInstitucion) {
+        return this.patrocinios.get(nombreInstitucion);
+    }
+
     public Edicion getEdicion() {
         return this.edicion;
     }

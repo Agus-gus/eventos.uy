@@ -3,24 +3,42 @@ package logica;
 import logica.enums.NivelPatrocinio;
 import logica.datatypes.DTPatrocinio;
 import logica.datatypes.DTRegistro;
+import logica.datatypes.DTTipoRegistro;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
+
+import logica.ManejadorUsuarios;
+import logica.ManejadorEventos;
 
 public class Patrocinio {
 
+    private Edicion edicion;
+    private Institucion institucion;
+    private NivelPatrocinio nivelPatrocinio;
+    private float monto;
+    private TipoRegistro tipoRegistro;
     private int cantidadRegistros;
     private String codigo;
     private LocalDate fechaAlta;
-    private NivelPatrocinio nivelPatrocinio;
-    private float monto;
+    
+    private Map<String, Registro> registros; // KEY: nickname del asistente
 
-    private Edicion edicion;
-    private Institucion institucion;
-    private TipoRegistro tipoRegistro;
-
-    private Map<String, Registro> registros; // TODO: Que poronga de key tiene esto
+    public Patrocinio(DTPatrocinio dtPatrocinio) {
+        ManejadorUsuarios mU = ManejadorUsuarios.getInstancia();
+        ManejadorEventos mE = ManejadorEventos.getInstancia();
+        this.edicion = mE.getEdicion(dtPatrocinio.getEdicion());
+        this.institucion = mU.getInstitucion(dtPatrocinio.getInstitucion());
+        this.nivelPatrocinio = dtPatrocinio.getNivelPatrocinio();
+        this.monto = dtPatrocinio.getMonto();
+        this.tipoRegistro = this.edicion.getTipoRegistroObj(dtPatrocinio.getTipoRegistro());
+        this.cantidadRegistros = dtPatrocinio.getCantidadRegistros();
+        this.codigo = dtPatrocinio.getCodigo();
+        this.fechaAlta = dtPatrocinio.getFechaAlta();
+        this.registros = new HashMap<String, Registro>();
+    }
 
     public Map<String, Registro> getRegistros() {
         return this.registros;
@@ -65,9 +83,9 @@ public class Patrocinio {
         ret.setMonto(monto);
         ret.setCantidadRegistros(cantidadRegistros);
         ret.setNivelPatrocinio(nivelPatrocinio);
-        ret.setTipoRegistro(tipoRegistro.getDT());
-        ret.setEdicion(edicion.getDT());
-        ret.setInstitucion(institucion.getDT());
+        ret.setTipoRegistro(tipoRegistro.getNombre());
+        ret.setEdicion(edicion.getNombre());
+        ret.setInstitucion(institucion.getNombre());
         ArrayList<DTRegistro> listRegistros = new ArrayList<>();
         for (Registro registro : this.registros.values())
             listRegistros.add(registro.getDT());
