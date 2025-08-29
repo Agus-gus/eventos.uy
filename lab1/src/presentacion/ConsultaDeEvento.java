@@ -38,6 +38,7 @@ import javax.swing.JTextField;
 @SuppressWarnings("serial")
 public class ConsultaDeEvento extends JInternalFrame {
 	private IControladorEventos controlEvt;
+	private ConsultaDeEdicionDeEvento consultaEdicionFrame;
 	
 	private GridBagLayout gridBagLayout;
 	private JTextField NomField;
@@ -49,8 +50,9 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JComboBox<String> EdicionescomboBox;
 	private JButton EdicionesButton;
     
-	public ConsultaDeEvento(IControladorEventos ICE) {
+	public ConsultaDeEvento(IControladorEventos ICE, ConsultaDeEdicionDeEvento consultaEdicion) {
 		controlEvt = ICE;
+		consultaEdicionFrame = consultaEdicion;
 		
 
         setResizable(true);
@@ -63,7 +65,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 
         gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 84, 226, 16 };
-        gridBagLayout.rowHeights = new int[] { 22, 30, 25, 30, 30, 0, 30, 30, 30, 32, 32, 0, 32, 0 };
+        gridBagLayout.rowHeights = new int[] { 5, 30, 25, 30, 30, 0, 30, 30, 30, 32, 32, 0, 32, 0 };
         gridBagLayout.columnWeights = new double[] { 0.0, 1.0, 0.0 };
         gridBagLayout.rowWeights = new double[] { 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 };
         getContentPane().setLayout(gridBagLayout);
@@ -107,6 +109,7 @@ public class ConsultaDeEvento extends JInternalFrame {
         
         NomField = new JTextField();
         NomField.setEditable(false);
+        NomField.setFocusable(false);
         GridBagConstraints gbc_nomField = new GridBagConstraints();
         gbc_nomField.insets = new Insets(0, 0, 5, 5);
         gbc_nomField.fill = GridBagConstraints.BOTH;
@@ -125,6 +128,7 @@ public class ConsultaDeEvento extends JInternalFrame {
         
         DescField = new JTextField();
         DescField.setEditable(false);
+        DescField.setFocusable(false);
         GridBagConstraints gbc_descField = new GridBagConstraints();
         gbc_descField.gridheight = 2;
         gbc_descField.insets = new Insets(0, 0, 5, 5);
@@ -145,6 +149,7 @@ public class ConsultaDeEvento extends JInternalFrame {
         
         FechaField = new JTextField();
         FechaField.setEditable(false);
+        FechaField.setFocusable(false);
         GridBagConstraints gbc_fechaField = new GridBagConstraints();
         gbc_fechaField.insets = new Insets(0, 0, 5, 5);
         gbc_fechaField.fill = GridBagConstraints.BOTH;
@@ -163,8 +168,8 @@ public class ConsultaDeEvento extends JInternalFrame {
         getContentPane().add(SiglaLabel, gbc_SiglaLabel);
         
         SiglaField = new JTextField();
-        SiglaField.setEnabled(false);
         SiglaField.setEditable(false);
+        SiglaField.setFocusable(false);
         GridBagConstraints gbc_siglaField = new GridBagConstraints();
         gbc_siglaField.insets = new Insets(0, 0, 5, 5);
         gbc_siglaField.fill = GridBagConstraints.BOTH;
@@ -175,6 +180,7 @@ public class ConsultaDeEvento extends JInternalFrame {
         
         JLabel CatsLabel = new JLabel("Categorías:");
         GridBagConstraints gbc_CatsLabel = new GridBagConstraints();
+        gbc_CatsLabel.gridheight = 2;
         gbc_CatsLabel.anchor = GridBagConstraints.EAST;
         gbc_CatsLabel.insets = new Insets(0, 0, 5, 5);
         gbc_CatsLabel.gridx = 0;
@@ -183,6 +189,7 @@ public class ConsultaDeEvento extends JInternalFrame {
         
         CatsField = new JTextField();
         CatsField.setEditable(false);
+        CatsField.setFocusable(false);
         GridBagConstraints gbc_catsField = new GridBagConstraints();
         gbc_catsField.gridheight = 2;
         gbc_catsField.insets = new Insets(0, 0, 5, 5);
@@ -221,6 +228,11 @@ public class ConsultaDeEvento extends JInternalFrame {
         
         EdicionesButton = new JButton("Consultar Edición");
         EdicionesButton.setEnabled(false); // Inicialmente desactivado
+        EdicionesButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                abrirConsultaEdicion();
+            }
+        });
         GridBagConstraints gbc_EdicionesButton = new GridBagConstraints();
         gbc_EdicionesButton.fill = GridBagConstraints.BOTH;
         gbc_EdicionesButton.insets = new Insets(0, 0, 5, 5);
@@ -294,7 +306,7 @@ public class ConsultaDeEvento extends JInternalFrame {
                     System.arraycopy(ediciones.toArray(new String[0]), 0, ediciones_str, 1, ediciones.size());
                 } else {
                     ediciones_str = new String[1];
-                    ediciones_str[0] = "--- Seleccionar Edición ---";
+                    ediciones_str[0] = "";
                 }
                 EdicionescomboBox.setModel(new DefaultComboBoxModel<>(ediciones_str));
         } catch (EventoNoExiste e) {
@@ -316,6 +328,24 @@ public class ConsultaDeEvento extends JInternalFrame {
             EdicionescomboBox.setSelectedIndex(0);
         }
         EdicionesButton.setEnabled(false); // Desactivar botón al limpiar campos
+    }
+    
+    /**
+     * Abre la ventana de consulta de edición de evento con el evento y edición ya seleccionados
+     */
+    private void abrirConsultaEdicion() {
+        String eventoSeleccionado = (String) comboBoxEventos.getSelectedItem();
+        String edicionSeleccionada = (String) EdicionescomboBox.getSelectedItem();
+        
+        if (eventoSeleccionado != null && !eventoSeleccionado.equals("--- Seleccionar Evento ---") &&
+            edicionSeleccionada != null && !edicionSeleccionada.equals("--- Seleccionar Edición ---")) {
+            
+            // Hacer visible la ventana de consulta de edición
+            consultaEdicionFrame.setVisible(true);
+            
+            // Establecer las selecciones en la otra ventana
+            consultaEdicionFrame.seleccionarEdicion(eventoSeleccionado, edicionSeleccionada);
+        }
     }
     
 }
