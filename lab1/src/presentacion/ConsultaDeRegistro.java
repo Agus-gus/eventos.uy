@@ -18,6 +18,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 
@@ -103,7 +104,6 @@ public class ConsultaDeRegistro extends JInternalFrame {
         gbc_lblRegistros.gridx = 0;
         gbc_lblRegistros.gridy = 2;
         getContentPane().add(lblRegistros, gbc_lblRegistros);
-        lblRegistros.setVisible(false);
         
         comboBoxRegistros = new JComboBox<String>();
         GridBagConstraints gbc_comboBox_1 = new GridBagConstraints();
@@ -113,7 +113,6 @@ public class ConsultaDeRegistro extends JInternalFrame {
         gbc_comboBox_1.gridx = 1;
         gbc_comboBox_1.gridy = 2;
         getContentPane().add(comboBoxRegistros, gbc_comboBox_1);
-        comboBoxRegistros.setVisible(false);
 
         comboBoxRegistros.addActionListener(new ActionListener() {
             @Override
@@ -234,11 +233,14 @@ public class ConsultaDeRegistro extends JInternalFrame {
         if (asistentes != null && asistentes.size() != 0) {
             asistentes_str = new String[asistentes.size() + 1];
             asistentes_str[0] = "--- Seleccionar Asistente ---";
-            System.arraycopy(asistentes.toArray(new String[0]), 0, asistentes_str, 1, asistentes.size() + 1);
+            System.arraycopy(asistentes.toArray(new String[0]), 0, asistentes_str, 1, asistentes.size());
         } else {
             asistentes_str = new String[1];
             asistentes_str[0] = "--- Seleccionar Asistente ---";
         }
+        
+        comboBoxAsistentes.setModel(new DefaultComboBoxModel<String>(asistentes_str));
+        
     }
 
 
@@ -253,6 +255,8 @@ public class ConsultaDeRegistro extends JInternalFrame {
             registros_str = new String[1];
             registros_str[0] = "--- Seleccionar Registro ---";
         }
+       
+        comboBoxRegistros.setModel(new DefaultComboBoxModel<String>(registros_str));
     }
 
     private void populateForm(String nickAsistente, String registro) {

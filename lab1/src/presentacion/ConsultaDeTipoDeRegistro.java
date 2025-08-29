@@ -371,7 +371,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
                 System.arraycopy(tipos.toArray(), 0, tipos_str, 1, tipos.size());
             }
 
-            this.comboBoxEdiciones.setModel(new DefaultComboBoxModel<>(tipos_str));
+            this.comboBoxTipoRegistros.setModel(new DefaultComboBoxModel<>(tipos_str));
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
                     this,

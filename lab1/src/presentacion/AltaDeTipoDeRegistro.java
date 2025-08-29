@@ -243,6 +243,8 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
 							JOptionPane.ERROR_MESSAGE);
 					return;
 				}
+				clearForm(true, true);
+				setVisible(false);
 			}
 		});
         
