@@ -5,7 +5,6 @@ import java.awt.GridBagLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
-import java.util.Map;
 import java.awt.Insets;
 
 import javax.swing.DefaultComboBoxModel;
@@ -304,8 +303,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
             if (tiposRegistros != null && !tiposRegistros.isEmpty()) {
                 tiposRegistros_str = new String[tiposRegistros.size() + 1];
                 tiposRegistros_str[0] = "--- Seleccionar Tipo de Registro ---";
-                System.arraycopy(tiposRegistros.toArray(new String[0]), 0, tiposRegistros_str, 1,
-                        tiposRegistros.size());
+                System.arraycopy(tiposRegistros.toArray(new String[0]), 0, tiposRegistros_str, 1, tiposRegistros.size());
             } else {
                 tiposRegistros_str = new String[1];
                 tiposRegistros_str[0] = "--- Seleccionar Tipo de Registro ---";

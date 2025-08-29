@@ -15,6 +15,7 @@ import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTInstitucion;
 import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTRegistro;
 import logica.datatypes.DTTipoRegistro;
 import reader.fileReader;
 
@@ -66,12 +67,20 @@ public class cargarDatos {
     public static final int fechaFin_ed = 8;
     public static final int fechaAlta_ed = 9;
 
-    // Tabla Tipo de Registro
+    // Tabla Tipos de Registro
     public static final int edicionEvento_tr = 1;
     public static final int nombre_tr = 2;
     public static final int descripcion_tr = 3;
     public static final int costo_tr = 4;
     public static final int cupo_tr = 5;
+
+    // Tabla Regisros
+    public static final int edicionEvento_re = 2;
+    public static final int usuario_re = 1;
+    public static final int tipoRegistro_re = 3;
+    public static final int fechaRegistro_re = 4;
+    public static final int costo_re = 5;
+    public static final int fechaInicio_re = 6;
 
     public cargarDatos(IControladorUsuarios ICU, IControladorEventos ICE) {
         this.ICU = ICU;
@@ -208,6 +217,15 @@ public class cargarDatos {
             String[][] csv_eventos = reader.loadFile(sep);
             int eventos_row = reader.cantLineas();
 
+            InputStream inputCategorias = getClass()
+                    .getResourceAsStream("/datosCSV/2025Categorias.csv");
+            if (inputCategorias == null) {
+                System.out.println("No se encontro el archivo 2025Categorias.csv");
+                return;
+            }
+            reader.setFile(inputCategorias);
+            String[][] csv_categorias = reader.loadFile(sep);
+
             for (int i = 1; i < eventos_row; i++) {
                 String[] line = csv_eventos[i];
                 DTEvento dt_evento = new DTEvento();
@@ -217,9 +235,14 @@ public class cargarDatos {
                 dt_evento.setSigla(line[sigla_ev]);
                 dt_evento.setFechaAlta(stoLocalDate(line[fechaAlta_ev]));
 
-                String[] cats = line[categorias_ev].split(",");
-                List<String> list_cats = new ArrayList<String>(Arrays.asList(cats));
-                dt_evento.setCategorias(list_cats);
+                String[] ref_cats = line[categorias_ev].split(", ");
+                List<String> cats = new ArrayList<String>();
+                for (String ref_cat : ref_cats) {
+                	int idx_cat = buscarRef(ref_cat, csv_categorias);
+                	cats.add(csv_categorias[idx_cat][1]);
+                }
+                
+                dt_evento.setCategorias(cats);
 
                 ICE.altaEvento(dt_evento);
             }
@@ -263,7 +286,7 @@ public class cargarDatos {
             }
 
             InputStream inputTipoRegistro = getClass()
-                .getResourceAsStream("/datosCSV/2025TipoRegistro.csv");
+                    .getResourceAsStream("/datosCSV/2025TipoRegistro.csv");
             if (inputTipoRegistro == null) {
                 System.out.println("No se encontro el archivo 2025TipoRegistro.csv");
                 return;
@@ -287,6 +310,24 @@ public class cargarDatos {
                 dt_tipoRegistro.setCupo(Integer.parseInt(line[cupo_tr]));
 
                 ICE.altaTipoRegistro(dt_tipoRegistro);
+            }
+
+            InputStream inputRegistros = getClass().getResourceAsStream("/datosCSV/2025Registros.csv");
+            if (inputRegistros == null) {
+                System.out.println("No se encontro el archivo 2025Registros.csv");
+                return;
+            }
+            reader.setFile(inputRegistros);
+            String[][] csv_registros = reader.loadFile(sep);
+            int registros_row = reader.cantLineas();
+
+            for (int i = 1; i < registros_row; ++i) {
+                String[] line = csv_registros[i];
+
+                int ref_ed = buscarRef(line[usuario_re], csv_usuarios);
+                // String edicion = csv
+
+                // ICU.registrarUsuarioAEvento(edicion, asistente, tipoRegistro);
             }
 
             inputInstituciones.close();
@@ -313,14 +354,11 @@ public class cargarDatos {
             String[][] csv_categorias = reader.loadFile(sep);
             int categorias_row = reader.cantLineas();
 
-            for (int i = 0; i < categorias_row; i++) {
+            for (int i = 1; i < categorias_row; i++)
                 ICE.altaCategoria(csv_categorias[i][1]);
-            }
 
             inputCategorias.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (CategoriaYaExiste e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

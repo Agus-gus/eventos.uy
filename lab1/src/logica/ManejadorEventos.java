@@ -74,7 +74,8 @@ public class ManejadorEventos {
     }
 
     public void addCategoria(Categoria cat) {
-        categorias.add(cat);
+    	if (cat != null)
+			categorias.add(cat);
     }
 
     public Categoria getCategoria(String nombre) {

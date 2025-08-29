@@ -23,6 +23,7 @@ public class CargarDatos extends JInternalFrame {
     public void ejec() {
         if (!ejec) {
             cDatos = new cargarDatos(ICU, ICE);
+            cDatos.cargarCats();
             cDatos.ejec();
             this.ejec = true;
             JOptionPane.showMessageDialog(
