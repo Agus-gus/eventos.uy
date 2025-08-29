@@ -1,6 +1,8 @@
 package presentacion;
 
 import javax.swing.JInternalFrame;
+import javax.swing.event.InternalFrameAdapter;
+import javax.swing.event.InternalFrameEvent;
 
 import excepciones.UsuarioNicknameRepetido;
 import excepciones.UsuarioEmailRepetido;
@@ -195,6 +197,19 @@ public class AltaDeEvento extends JInternalFrame {
 		gbc_btnCancelar.gridx = 4;
 		gbc_btnCancelar.gridy = 6;
 		getContentPane().add(btnCancelar, gbc_btnCancelar);
+		
+		// Agregar listener para limpiar campos al cerrar la ventana
+		this.addInternalFrameListener(new InternalFrameAdapter() {
+			@Override
+			public void internalFrameClosing(InternalFrameEvent e) {
+				limpiarFormulario();
+			}
+			
+			@Override
+			public void internalFrameClosed(InternalFrameEvent e) {
+				limpiarFormulario();
+			}
+		});
 	}
 	
 	private void cancelarActionPerformed() {
