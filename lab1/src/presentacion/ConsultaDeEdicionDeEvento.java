@@ -6,7 +6,7 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
-import java.util.Map;
+
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
@@ -490,5 +490,12 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 
         this.btnConsultaDePatrocinio.setEnabled(false);
         this.btnConsultaDeTipoDeRegistro.setEnabled(false);
+    }
+    
+    public void seleccionarEdicion(String nombreEvento, String nombreEdicion) {
+    	clearForm(true, true);
+    	populateComboBoxes();
+    	this.comboBoxEventos.setSelectedItem(nombreEvento);
+    	this.comboBoxEdiciones.setSelectedItem(nombreEdicion);
     }
 }

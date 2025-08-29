@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import logica.datatypes.DTRegistro;
 
+
 public class Registro {
 
     private String nombreInstitucion;
@@ -77,9 +78,9 @@ public class Registro {
         DTRegistro ret = new DTRegistro();
         ret.setFechaAlta(fechaAlta);
         ret.setCosto(costo);
-        ret.setAsistente(asistente.getDT());
-        ret.setEdicion(edicion.getDT());
-        ret.setTipoRegistro(tipoRegistro.getDT());
+        ret.setAsistente(asistente.getDT().getNickname());
+        ret.setEdicion(edicion.getDT().getNombre());
+        ret.setTipoRegistro(tipoRegistro.getDT().getNombre());
         ret.setCodigo(codigo);
         ret.setNombreInstitucion(nombreInstitucion);
 

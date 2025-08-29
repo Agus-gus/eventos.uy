@@ -8,6 +8,7 @@ import excepciones.EventoNoExiste;
 import excepciones.InstitucionNoExiste;
 import excepciones.InstitucionYaExiste;
 import excepciones.OrganizadorNoExiste;
+import excepciones.RegistroNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.UsuarioEmailRepetido;
@@ -16,6 +17,7 @@ import excepciones.UsuarioNoExiste;
 import logica.datatypes.DTInstitucion;
 import logica.datatypes.DTOrganizador;
 import logica.datatypes.DTUsuario;
+import logica.datatypes.DTRegistro;
 
 public abstract interface IControladorUsuarios {
 
@@ -25,11 +27,13 @@ public abstract interface IControladorUsuarios {
     public DTInstitucion getInstitucion(String nombre) throws InstitucionNoExiste;
     public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste;
     public DTUsuario getUsuario(String nickname) throws UsuarioNoExiste;
+    public DTRegistro getRegistro(String asistente, String registro) throws UsuarioNoExiste, RegistroNoExiste;
 
     public List<String> listarAsistentes();
     public List<String> listarInstituciones();
     public List<String> listarOrganizadores();
     public List<String> listarUsuarios();
+    public List<String> listarRegistrosDe(String nickname);
 
     public void registrarUsuarioAEvento(String edicion, String asistente, String tipoRegistro)
             throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste;

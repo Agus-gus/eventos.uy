@@ -4,21 +4,25 @@ import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
-import javax.swing.JTextField;
+import javax.swing.JList;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.DefaultListModel;
+import javax.swing.ListSelectionModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFrame;
 
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
-import javax.swing.JFrame;
 import java.awt.event.ActionListener;
 import java.util.List;
 import java.awt.event.ActionEvent;
 
 import excepciones.UsuarioNoExiste;
+import excepciones.EdicionNoExiste;
 import logica.controladores.IControladorUsuarios;
+import logica.controladores.IControladorEventos;
 import logica.datatypes.DTUsuario;
 import logica.datatypes.DTAsistente;
 import logica.datatypes.DTOrganizador;
@@ -28,10 +32,13 @@ import logica.datatypes.DTOrganizador;
 public class ConsultaDeUsuario extends JInternalFrame {
 
     private IControladorUsuarios controlUsr;
+    private IControladorEventos controlEventos;
+    private ConsultaDeRegistro consultaDeRegistroInternalFrame;
+    private ConsultaDeEdicionDeEvento consultaDeEdicionInternalFrame;
 
     private JComboBox<String> comboBoxNickname;
-    private JTextField textFieldEmail;
-    private JTextField textFieldNombre;
+    private JLabel textFieldEmail;
+    private JLabel textFieldNombre;
     private JLabel lblNickname;
     private JLabel lblEmail;
     private JLabel lblNombre;
@@ -42,19 +49,25 @@ public class ConsultaDeUsuario extends JInternalFrame {
     private JLabel lblApellido;
     private JLabel lblFechaNacimiento;
     private JLabel lblInstitucion;
-    private JTextField textFieldApellido;
-    private JTextField textFieldFechaNacimiento;
-    private JTextField textFieldInstitucion;
+    private JLabel textFieldApellido;
+    private JLabel textFieldFechaNacimiento;
+    private JLabel textFieldInstitucion;
     // Organizador
     private JLabel lblDescripcion;
     private JLabel lblLink;
-    private JTextField textFieldDescripcion;
-    private JTextField textFieldLink;
+    private JLabel textFieldDescripcion;
+    private JLabel textFieldLink;
 
+    private JLabel lblAsociados;
+    private JList<String> listAsociados;
+    private JButton btnConsultaAsociados;
     private JButton btnCancelar;
 
-    public ConsultaDeUsuario(IControladorUsuarios icu) {
+    public ConsultaDeUsuario(IControladorUsuarios icu, IControladorEventos ice, ConsultaDeRegistro consultaDeRegistro, ConsultaDeEdicionDeEvento consultaDeEdicion) {
         controlUsr = icu;
+        controlEventos = ice;
+        consultaDeRegistroInternalFrame = consultaDeRegistro;
+        consultaDeEdicionInternalFrame = consultaDeEdicion;
 
         setResizable(true);
         setIconifiable(true);
@@ -106,6 +119,12 @@ public class ConsultaDeUsuario extends JInternalFrame {
 							lblInstitucion.setVisible(true);
 							textFieldInstitucion.setText(asistente.getInstitucion());
 							textFieldInstitucion.setVisible(true);
+
+							DefaultListModel<String> model_registros = (DefaultListModel<String>) listAsociados.getModel();
+							model_registros.clear();
+							for (String registro : asistente.getRegistros())
+								model_registros.addElement(registro);
+							lblAsociados.setText("Registros");
             			} else {
             				DTOrganizador organizador = (DTOrganizador) usuario;
             				lblDescripcion.setVisible(true);
@@ -114,7 +133,15 @@ public class ConsultaDeUsuario extends JInternalFrame {
             				lblLink.setVisible(true);
             				textFieldLink.setText(organizador.getLink());
             				textFieldLink.setVisible(true);
+							DefaultListModel<String> model_ediciones = (DefaultListModel<String>) listAsociados.getModel();
+							model_ediciones.clear();
+							for (String edicion : organizador.getEdiciones())
+								model_ediciones.addElement(edicion);
+							lblAsociados.setText("Ediciones");
             			}
+						lblAsociados.setVisible(true);
+						listAsociados.setVisible(true);
+						btnConsultaAsociados.setVisible(true);
 					} catch (UsuarioNoExiste error) {
 						JOptionPane.showMessageDialog(null, error.getMessage(), "Consulta de Usuario", JOptionPane.ERROR_MESSAGE);
 					} catch (Exception error) {
@@ -147,9 +174,8 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_lblEmail.gridy = 1;
         getContentPane().add(lblEmail, gbc_lblEmail);
 
-        textFieldEmail = new JTextField();
+        textFieldEmail = new JLabel();
         textFieldEmail.setVisible(false);
-        textFieldEmail.setEditable(false);
         GridBagConstraints gbc_textFieldEmail = new GridBagConstraints();
         gbc_textFieldEmail.gridwidth = 2;
         gbc_textFieldEmail.fill = GridBagConstraints.BOTH;
@@ -157,7 +183,6 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_textFieldEmail.gridx = 1;
         gbc_textFieldEmail.gridy = 1;
         getContentPane().add(textFieldEmail, gbc_textFieldEmail);
-        textFieldEmail.setColumns(10);
 
         lblNombre = new JLabel("Nombre:");
         lblNombre.setVisible(false);
@@ -169,10 +194,8 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_lblNombre.gridy = 2;
         getContentPane().add(lblNombre, gbc_lblNombre);
 
-        textFieldNombre = new JTextField();
+        textFieldNombre = new JLabel();
         textFieldNombre.setVisible(false);
-        textFieldNombre.setColumns(10);
-        textFieldNombre.setEditable(false);
         GridBagConstraints gbc_textFieldNombre = new GridBagConstraints();
         gbc_textFieldNombre.gridwidth = 2;
         gbc_textFieldNombre.fill = GridBagConstraints.BOTH;
@@ -192,9 +215,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_lblApellido.gridy = 3;
         getContentPane().add(lblApellido, gbc_lblApellido);
 
-        textFieldApellido = new JTextField();
-        textFieldApellido.setColumns(10);
-        textFieldApellido.setEditable(false);
+        textFieldApellido = new JLabel();
         textFieldApellido.setVisible(false);
         GridBagConstraints gbc_textFieldApellido = new GridBagConstraints();
         gbc_textFieldApellido.gridwidth = 2;
@@ -214,9 +235,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_lblfechanacimiento.gridy = 4;
         getContentPane().add(lblFechaNacimiento, gbc_lblfechanacimiento);
 
-        textFieldFechaNacimiento = new JTextField();
-        textFieldFechaNacimiento.setColumns(10);
-        textFieldFechaNacimiento.setEditable(false);
+        textFieldFechaNacimiento = new JLabel();
         textFieldFechaNacimiento.setVisible(false);
         GridBagConstraints gbc_textFieldFechaNacimiento= new GridBagConstraints();
         gbc_textFieldFechaNacimiento.gridwidth = 2;
@@ -236,8 +255,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_lblInstitucion.gridy = 5;
         getContentPane().add(lblInstitucion, gbc_lblInstitucion);
 
-        textFieldInstitucion = new JTextField();
-        textFieldInstitucion.setEditable(false);
+        textFieldInstitucion = new JLabel();
         textFieldInstitucion.setVisible(false);
         GridBagConstraints gbc_textFieldInstitucion = new GridBagConstraints();
         gbc_textFieldInstitucion.gridwidth = 2;
@@ -258,9 +276,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_lblDescripcion.gridy = 3;
         getContentPane().add(lblDescripcion, gbc_lblDescripcion);
 
-        textFieldDescripcion = new JTextField();
-        textFieldDescripcion.setEditable(false);
-        textFieldDescripcion.setColumns(10);
+        textFieldDescripcion = new JLabel();
         textFieldDescripcion.setVisible(false);
         GridBagConstraints gbc_textFieldDescripcion = new GridBagConstraints();
         gbc_textFieldDescripcion.gridwidth = 2;
@@ -280,10 +296,8 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_lblLink.gridy = 4;
         getContentPane().add(lblLink, gbc_lblLink);
 
-        textFieldLink = new JTextField();
-        textFieldLink.setColumns(10);
+        textFieldLink = new JLabel();
         textFieldLink.setVisible(false);
-        textFieldLink.setEditable(false);
         GridBagConstraints gbc_textFieldLink = new GridBagConstraints();
         gbc_textFieldLink.gridwidth = 2;
         gbc_textFieldLink.fill = GridBagConstraints.BOTH;
@@ -292,8 +306,43 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_textFieldLink.gridy = 4;
         getContentPane().add(textFieldLink, gbc_textFieldLink);
 
-        //TODO: listar ediciones o registros...
-        //TODO: remove los contornos de los textField? AESTETHICS
+        
+        lblAsociados = new JLabel();
+        GridBagConstraints gbc_lblAsociados = new GridBagConstraints();
+        gbc_lblAsociados.anchor = GridBagConstraints.EAST;
+        gbc_lblAsociados.insets = new Insets(0, 0, 5, 5);
+        gbc_lblAsociados.gridx = 0;
+        gbc_lblAsociados.gridy = 5;
+        getContentPane().add(lblAsociados, gbc_lblAsociados);
+
+        listAsociados = new JList<String>();
+        listAsociados.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        GridBagConstraints gbc_listAsociados = new GridBagConstraints();
+        gbc_listAsociados.gridwidth = 3;
+        gbc_listAsociados.insets = new Insets(0, 0, 5, 10);
+        gbc_listAsociados.fill = GridBagConstraints.BOTH;
+        gbc_listAsociados.gridx = 1;
+        gbc_listAsociados.gridy = 5;
+        getContentPane().add(listAsociados, gbc_listAsociados);
+        listAsociados.setModel(new DefaultListModel<String>());
+        
+        btnConsultaAsociados = new JButton();
+        GridBagConstraints gbc_btnConsultaAsociado = new GridBagConstraints();
+        gbc_btnConsultaAsociado.fill = GridBagConstraints.HORIZONTAL;
+        gbc_btnConsultaAsociado.insets = new Insets(0, 0, 5, 10);
+        gbc_btnConsultaAsociado.gridx = 1;
+        gbc_btnConsultaAsociado.gridy = 6;
+        getContentPane().add(btnConsultaAsociados, gbc_btnConsultaAsociado);
+        btnConsultaAsociados.setEnabled(false);
+        btnConsultaAsociados.setVisible(false);
+        
+        btnConsultaAsociados.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+            	consultarAsociado();
+            }
+        });
+        
+        
         btnCancelar = new JButton("Cancelar");
         btnCancelar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -302,6 +351,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
                 setVisible(false);
             }
         });
+        
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.insets = new Insets(5, 5, 5, 15);
@@ -317,6 +367,38 @@ public class ConsultaDeUsuario extends JInternalFrame {
         });
     }
 
+    public void consultarAsociado() {
+            	String nombreEdicion = listAsociados.getSelectedValue();
+            	if (nombreEdicion != null) {
+					if (lblLink.isVisible()) {
+						try {
+							String nombreEvento = controlEventos.getEdicion(nombreEdicion).getEvento();
+							GUIConsultaDeEdicionDeEvento(nombreEvento, nombreEdicion);
+						} catch (EdicionNoExiste error) {
+							JOptionPane.showMessageDialog(
+									this,
+									error.getMessage(),
+									"Consulta de Usuario",
+									JOptionPane.ERROR_MESSAGE);
+						}
+					} else {
+						String nickname = (String) comboBoxNickname.getSelectedItem();
+						GUIConsultaDeRegistro(nickname, nombreEdicion);
+					}
+				}
+    	
+    }
+    
+    public void GUIConsultaDeEdicionDeEvento(String nombreEvento, String nombreEdicion) {
+                this.consultaDeEdicionInternalFrame.seleccionarEdicion(nombreEvento, nombreEdicion);
+                this.consultaDeEdicionInternalFrame.setVisible(true);
+    }
+
+    public void GUIConsultaDeRegistro(String nickname, String nombreEdicion) {
+                this.consultaDeRegistroInternalFrame.seleccionarRegistro(nickname, nombreEdicion);
+                this.consultaDeRegistroInternalFrame.setVisible(true);
+    }
+    
     private void limpiarFormulario() {
         textFieldEmail.setText("");
         textFieldNombre.setText("");
@@ -325,6 +407,8 @@ public class ConsultaDeUsuario extends JInternalFrame {
         textFieldDescripcion.setText("");
         textFieldLink.setText("");
         textFieldInstitucion.setText("");
+		lblAsociados.setText("");
+		listAsociados.setVisible(true);
 
         lblEmail.setVisible(false);
         lblNombre.setVisible(false);
@@ -340,6 +424,14 @@ public class ConsultaDeUsuario extends JInternalFrame {
         textFieldFechaNacimiento.setVisible(false);
         textFieldLink.setVisible(false);
         textFieldInstitucion.setVisible(false);
+		lblAsociados.setVisible(false);
+		listAsociados.setVisible(true);
+
+        if (this.listAsociados.getModel() instanceof DefaultListModel)
+            ((DefaultListModel<String>) this.listAsociados.getModel()).clear();
+
+        this.btnConsultaAsociados.setEnabled(false);
+        this.btnConsultaAsociados.setVisible(false);
     }
 
     public void cargarUsuarios() {

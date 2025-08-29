@@ -1,5 +1,6 @@
 package presentacion;
 
+import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -23,6 +24,7 @@ import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 
 import excepciones.UsuarioEmailRepetido;
 import excepciones.UsuarioNicknameRepetido;
@@ -80,7 +82,7 @@ public class AltaDeUsuario extends JInternalFrame {
         setClosable(true);
         setTitle("Alta de Usuario");
         setBounds(10, 40, 360, 150);
-        setSize(345, 300);
+        setSize(360, 300);
 
         // En este caso utilizaremos el GridBagLayout que permite armar una grilla
         // en donde las filas y columnas no son uniformes.
@@ -181,6 +183,7 @@ public class AltaDeUsuario extends JInternalFrame {
         getContentPane().add(lblTipoUsuario, gbc_lblTipoUsuario);
 
         btnAsistente = new JButton("Asistente");
+        btnAsistente.setFocusPainted(false);
         btnAsistente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (!creandoAsistente || !lblApellido.isVisible()) {
@@ -200,6 +203,11 @@ public class AltaDeUsuario extends JInternalFrame {
                     comboBoxInstitucion.setVisible(true);
 
                     btnAceptar.setVisible(true);
+                    
+                    btnAsistente.setBackground(Color.GREEN);
+                    btnAsistente.setForeground(UIManager.getColor("Button.foreground"));
+                    btnOrganizador.setBackground(UIManager.getColor("Button.background"));
+                    btnOrganizador.setForeground(UIManager.getColor("Button.foreground"));
                 }
             }
         });
@@ -211,6 +219,7 @@ public class AltaDeUsuario extends JInternalFrame {
         getContentPane().add(btnAsistente, gbc_btnAsistente);
 
         btnOrganizador = new JButton("Organizador");
+        btnOrganizador.setFocusPainted(false);
         btnOrganizador.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (creandoAsistente || !lblDescripcion.isVisible()) {
@@ -231,6 +240,10 @@ public class AltaDeUsuario extends JInternalFrame {
                     textFieldLink.setVisible(true);
 
                     btnAceptar.setVisible(true);
+                    btnAsistente.setBackground(UIManager.getColor("Button.background"));
+                    btnAsistente.setForeground(UIManager.getColor("Button.foreground"));
+                    btnOrganizador.setBackground(Color.GREEN);
+                    btnOrganizador.setForeground(UIManager.getColor("Button.foreground"));
                 }
             }
         });
@@ -280,8 +293,8 @@ public class AltaDeUsuario extends JInternalFrame {
 
         dateSpinner.setVisible(false);
         GridBagConstraints gbc_dateSpinner = new GridBagConstraints();
-        gbc_dateSpinner.gridwidth = 2;
-        gbc_dateSpinner.fill = GridBagConstraints.BOTH;
+        gbc_dateSpinner.fill = GridBagConstraints.HORIZONTAL;
+        gbc_dateSpinner.anchor = GridBagConstraints.WEST;
         gbc_dateSpinner.insets = new Insets(5, 5, 5, 15);
         gbc_dateSpinner.gridx = 1;
         gbc_dateSpinner.gridy = 5;
@@ -522,6 +535,11 @@ public class AltaDeUsuario extends JInternalFrame {
         textFieldLink.setVisible(false);
         comboBoxInstitucion.setVisible(false);
         btnAceptar.setVisible(false);
+
+		btnAsistente.setBackground(UIManager.getColor("Button.background"));
+		btnAsistente.setForeground(UIManager.getColor("Button.foreground"));
+		btnOrganizador.setBackground(UIManager.getColor("Button.background"));
+		btnOrganizador.setForeground(UIManager.getColor("Button.foreground"));
     }
 
     public void cargarInstituciones() {

@@ -79,7 +79,7 @@ class UsuarioSpec {
 			assertEquals(crearOrganizador.getNombre(), organizador.getNombre());
 			assertEquals(crearOrganizador.getDescripcion(), organizador.getDescripcion());
 			assertEquals(crearOrganizador.getLink(), organizador.getLink());
-			assertEquals(0, organizador.getEdicions().size());
+			assertEquals(0, organizador.getEdiciones().size());
 		} catch(Exception err) {
 			fail("No deberia haber tirado error");
 		}

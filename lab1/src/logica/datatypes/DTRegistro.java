@@ -7,9 +7,9 @@ public class DTRegistro{
     private float costo;
     private String codigo;
     private String nombreInstitucion;
-    private DTTipoRegistro tipoRegistro;
-    private DTAsistente asistente;
-    private DTEdicion edicion;
+    private String tipoRegistro;
+    private String asistente;
+    private String edicion;
 
     // Creadores
     public DTRegistro() {
@@ -33,21 +33,18 @@ public class DTRegistro{
         return nombreInstitucion;
     }
 
-    public DTTipoRegistro getTipoRegistro() {
+    public String getTipoRegistro() {
         return tipoRegistro;
     }
 
-    public DTAsistente getAsistente() {
+    public String getAsistente() {
         return asistente;
     }
 
-    public DTEdicion getEdicion() {
+    public String getEdicion() {
         return edicion;
     }
 
-    public String getNombreEdicion() {
-        return edicion.getNombre();
-    }
 
     // Setters
 
@@ -67,15 +64,15 @@ public class DTRegistro{
         this.nombreInstitucion = nombreInstitucion;
     }
 
-    public void setTipoRegistro(DTTipoRegistro tipoRegistro) {
+    public void setTipoRegistro(String tipoRegistro) {
         this.tipoRegistro = tipoRegistro;
     }
 
-    public void setAsistente(DTAsistente asistente) {
+    public void setAsistente(String asistente) {
         this.asistente = asistente;
     }
 
-    public void setEdicion(DTEdicion edicion) {
+    public void setEdicion(String edicion) {
         this.edicion = edicion;
     }
 

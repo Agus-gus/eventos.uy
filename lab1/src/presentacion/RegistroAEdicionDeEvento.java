@@ -200,7 +200,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         if (asistentes != null && asistentes.size() != 0) {
             asistentes_str = new String[asistentes.size() + 1];
             asistentes_str[0] = "--- Seleccionar Asistente ---";
-            System.arraycopy(asistentes.toArray(new String[0]), 0, asistentes_str, 1, eventos.size() + 1);
+            System.arraycopy(asistentes.toArray(new String[0]), 0, asistentes_str, 1, asistentes.size() + 1);
         } else {
             asistentes_str = new String[1];
             asistentes_str[0] = "--- Seleccionar Asistente ---";

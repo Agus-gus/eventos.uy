@@ -1,14 +1,13 @@
 package logica.datatypes;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.ArrayList;
+import java.util.List;
 
 public class DTOrganizador extends DTUsuario {
 
     private String descripcion;
     private String link;
-    private ArrayList<DTEdicion> ediciones;
+    private ArrayList<String> ediciones;
 
     // Creadores
 
@@ -26,23 +25,10 @@ public class DTOrganizador extends DTUsuario {
         return link;
     }
 
-    public Map<String, DTEdicion> getEdicions() {
-        Map<String, DTEdicion> mapEdiciones = new HashMap<>();
-        for (DTEdicion res : ediciones) {
-            mapEdiciones.put(res.getNombre(), res);
-        }
-	    return mapEdiciones;
+    public List<String> getEdiciones() {
+	    return ediciones;
     }
 
-    public DTEdicion getEdicion(String nombreEdicion) {
-        DTEdicion res = null;
-        for (DTEdicion iter : this.ediciones) {
-        	if (iter.getNombre().equals(nombreEdicion)) {
-        		res = iter;
-        	}
-        }
-		return res;
-    }
 
     // Setters
 
@@ -54,7 +40,7 @@ public class DTOrganizador extends DTUsuario {
         this.link = link;
     }
 
-    public void setEdiciones(Map<String, DTEdicion> ediciones) {
-        this.ediciones = new ArrayList<>(ediciones.values());
+    public void setEdiciones(List<String> ediciones) {
+        this.ediciones = new ArrayList<>(ediciones);
     }
 }

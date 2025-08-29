@@ -10,6 +10,7 @@ import excepciones.EdicionNoExiste;
 import excepciones.InstitucionNoExiste;
 import excepciones.InstitucionYaExiste;
 import excepciones.OrganizadorNoExiste;
+import excepciones.RegistroNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.UsuarioEmailRepetido;
@@ -177,6 +178,15 @@ public class ControladorUsuarios implements IControladorUsuarios {
         return ret;
     }
 
+    public List<String> listarRegistrosDe(String nickname) {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Asistente asistente = manejadorUsuarios.getAsistente(nickname);
+        if (asistente == null)
+            return new ArrayList<>();
+
+        return new ArrayList<>(asistente.getRegistros().keySet());
+    }
+
     public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Organizador organizador = manejadorUsuarios.getOrganizador(nickname);
@@ -184,13 +194,17 @@ public class ControladorUsuarios implements IControladorUsuarios {
         return organizador != null ? organizador.getDT() : null;
     }
 
-    public DTRegistro consultarRegistro(String nickname, String nombreEdicion) throws UsuarioNoExiste {
+    public DTRegistro getRegistro(String nickname, String nombreEdicion) throws UsuarioNoExiste, RegistroNoExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Asistente asistente = manejadorUsuarios.getAsistente(nickname);
         if (asistente == null)
             throw new UsuarioNoExiste(nickname);
 
-        return asistente.getDTRegistro(nombreEdicion);
+        DTRegistro reg = asistente.getDTRegistro(nombreEdicion);
+        if (reg == null){
+            throw new RegistroNoExiste(nickname, nombreEdicion);
+        }
+        return reg;
     }
 
     public void registrarUsuarioAEvento(String edicion, String asistente, String tipoRegistro)
