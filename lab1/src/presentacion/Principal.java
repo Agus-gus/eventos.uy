@@ -30,6 +30,8 @@ public class Principal {
     private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
     private RegistroAEdicionDeEvento registroAEdicionDeEvento;
     private AltaDeTipoDeRegistro altaDeTipoDeRegistroInternalFrame;
+    private ConsultaDeEvento consultaDeEventoInternalFrame;
+
     private CargarDatos cargarDatos;
 
     /*
@@ -99,6 +101,9 @@ public class Principal {
         
         altaDeTipoDeRegistroInternalFrame = new AltaDeTipoDeRegistro(ICE);
         altaDeTipoDeRegistroInternalFrame.setVisible(false);
+        
+        consultaDeEventoInternalFrame = new ConsultaDeEvento(ICE);
+        consultaDeEventoInternalFrame.setVisible(false);
 
         cargarDatos = new CargarDatos(ICE, ICU);
         cargarDatos.setVisible(false);
@@ -113,6 +118,7 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeTipoDeRegistroInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeTipoDeRegistroInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(consultaDeEventoInternalFrame);
         
 
         frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
@@ -248,5 +254,14 @@ public class Principal {
         	}
         });
         menuEventos.add(menuItemAltaTipoRegistro);
+        
+        JMenuItem menuItemConsultaDeEvento = new JMenuItem("Consulta de Evento");
+        menuItemConsultaDeEvento.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consultaDeEventoInternalFrame.populateComboBoxes();
+        		consultaDeEventoInternalFrame.setVisible(true);
+        	}
+        });
+        menuEventos.add(menuItemConsultaDeEvento);
     }
 }
