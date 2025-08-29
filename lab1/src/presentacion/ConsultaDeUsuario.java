@@ -125,6 +125,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
 							for (String registro : asistente.getRegistros())
 								model_registros.addElement(registro);
 							lblAsociados.setText("Registros");
+							btnConsultaAsociados.setText("Consultar Registro");
             			} else {
             				DTOrganizador organizador = (DTOrganizador) usuario;
             				lblDescripcion.setVisible(true);
@@ -138,10 +139,12 @@ public class ConsultaDeUsuario extends JInternalFrame {
 							for (String edicion : organizador.getEdiciones())
 								model_ediciones.addElement(edicion);
 							lblAsociados.setText("Ediciones");
+							btnConsultaAsociados.setText("Consultar Edicion");
             			}
 						lblAsociados.setVisible(true);
 						listAsociados.setVisible(true);
 						btnConsultaAsociados.setVisible(true);
+						btnConsultaAsociados.setEnabled(true);
 					} catch (UsuarioNoExiste error) {
 						JOptionPane.showMessageDialog(null, error.getMessage(), "Consulta de Usuario", JOptionPane.ERROR_MESSAGE);
 					} catch (Exception error) {
