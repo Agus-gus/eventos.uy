@@ -1,7 +1,4 @@
 package logica.datatypes;
-import java.time.LocalDate;
-import java.util.List;
-import java.util.ArrayList;
 
 public abstract class DTUsuario{
         

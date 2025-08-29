@@ -13,7 +13,6 @@ import logica.controladores.IControladorEventos;
 import javax.swing.JMenu;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.JPanel;
 
 public class Principal {
 
@@ -30,6 +29,7 @@ public class Principal {
     private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
     private RegistroAEdicionDeEvento registroAEdicionDeEvento;
     private AltaDeTipoDeRegistro altaDeTipoDeRegistroInternalFrame;
+    private ConsultaDeEvento consultaDeEventoInternalFrame;
     private ConsultaDeRegistro consultaDeRegistroInternalFrame;
     private CargarDatos cargarDatos;
 
@@ -86,8 +86,6 @@ public class Principal {
         altaDeEventoInternalFrame = new AltaDeEvento(ICE);
         altaDeEventoInternalFrame.setVisible(false);
 
-        consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU);
-        consultaUsuarioInternalFrame.setVisible(false);
 
         consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE);
         consultaDeEdicionDeEventoInternalFrame.setVisible(false);
@@ -101,8 +99,14 @@ public class Principal {
         altaDeTipoDeRegistroInternalFrame = new AltaDeTipoDeRegistro(ICE);
         altaDeTipoDeRegistroInternalFrame.setVisible(false);
         
+        consultaDeEventoInternalFrame = new ConsultaDeEvento(ICE);
+        consultaDeEventoInternalFrame.setVisible(false);
+        
         consultaDeRegistroInternalFrame = new ConsultaDeRegistro(ICU);
         consultaDeRegistroInternalFrame.setVisible(false);
+
+        consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU, ICE, consultaDeRegistroInternalFrame, consultaDeEdicionDeEventoInternalFrame);
+        consultaUsuarioInternalFrame.setVisible(false);
         
         cargarDatos = new CargarDatos(ICE, ICU);
         cargarDatos.setVisible(false);
@@ -117,6 +121,7 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(consultaDeEdicionDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeTipoDeRegistroInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaDeTipoDeRegistroInternalFrame);
+        frmGestionDeUsuarios.getContentPane().add(consultaDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeRegistroInternalFrame);
         
 
@@ -262,5 +267,14 @@ public class Principal {
         	}
         });
         menuEventos.add(menuItemAltaTipoRegistro);
+        
+        JMenuItem menuItemConsultaDeEvento = new JMenuItem("Consulta de Evento");
+        menuItemConsultaDeEvento.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consultaDeEventoInternalFrame.populateComboBoxes();
+        		consultaDeEventoInternalFrame.setVisible(true);
+        	}
+        });
+        menuEventos.add(menuItemConsultaDeEvento);
     }
 }

@@ -3,6 +3,8 @@ package logica;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 
 import logica.datatypes.DTAsistente;
 import logica.datatypes.DTRegistro;
@@ -68,9 +70,9 @@ public class Asistente extends Usuario {
             institucion = this.institucion.getNombre();
 
         LocalDate fechaNacimiento = this.fechaNacimiento;
-        Map<String, DTRegistro> registros = new HashMap<>();
+        List<String> registros = new ArrayList<>();
         for (Registro registro : this.registros.values())
-            registros.put(registro.getNombreEdicion(), registro.getDT());
+            registros.add(registro.getNombreEdicion());
 
         DTAsistente ret = new DTAsistente();
         ret.setNickname(nickname);
