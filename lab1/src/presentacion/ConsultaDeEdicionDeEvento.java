@@ -491,4 +491,11 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         this.btnConsultaDePatrocinio.setEnabled(false);
         this.btnConsultaDeTipoDeRegistro.setEnabled(false);
     }
+    
+    public void seleccionarEdicion(String nombreEvento, String nombreEdicion) {
+    	clearForm(true, true);
+    	populateComboBoxes();
+    	this.comboBoxEventos.setSelectedItem(nombreEvento);
+    	this.comboBoxEdiciones.setSelectedItem(nombreEdicion);
+    }
 }

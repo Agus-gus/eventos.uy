@@ -2,6 +2,8 @@ package logica;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 
 import logica.datatypes.DTOrganizador;
 import logica.datatypes.DTEdicion;
@@ -53,9 +55,9 @@ public class Organizador extends Usuario {
         String nombre = this.getNombre();
         String descripcion = this.descripcion;
         String link = this.link;
-        Map<String, DTEdicion> ediciones = new HashMap<>();
+        List<String> ediciones = new ArrayList<>();
         for (Edicion edicion : this.ediciones.values()) {
-            ediciones.put(edicion.getNombre(), edicion.getDT());
+            ediciones.add(edicion.getNombre());
         }
         DTOrganizador ret = new DTOrganizador();
         ret.setNickname(nickname);

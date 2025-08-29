@@ -322,4 +322,10 @@ public class ConsultaDeRegistro extends JInternalFrame {
         btnConsultaDeTipoDeRegistro.setVisible(false);
     }
 
+    public void seleccionarRegistro(String nickname, String nombreEdicion) {
+    	clearForm(true, true);
+    	populateAsistentes();
+    	this.comboBoxAsistentes.setSelectedItem(nickname);
+    	this.comboBoxRegistros.setSelectedItem(nombreEdicion);
+    }
 }

@@ -1,17 +1,14 @@
 package logica.datatypes;
 
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.ArrayList;
-
-import logica.datatypes.DTRegistro;
+import java.util.List;
 
 public class DTAsistente extends DTUsuario {
 
     private String apellido;
     private String fechaNacimiento;
-    private ArrayList<DTRegistro> registros;
+    private ArrayList<String> registros;
     private String institucion;
 
     // Creadores
@@ -30,22 +27,8 @@ public class DTAsistente extends DTUsuario {
 	return LocalDate.parse(fechaNacimiento);
     }
 
-    public Map<String, DTRegistro> getRegistros() {
-        Map<String, DTRegistro> mapRegistros = new HashMap<>();
-        for (DTRegistro res : registros) {
-            mapRegistros.put(res.getEdicion(), res);
-        }
-	    return mapRegistros;
-    }
-
-    public DTRegistro getRegistro(String nombreEdicion) {
-        DTRegistro res = null;
-        for (DTRegistro iter : this.registros) {
-        	if (iter.getEdicion().equals(nombreEdicion)) {
-        		res = iter;
-        	}
-        }
-		return res;
+    public List<String> getRegistros() {
+	    return registros;
     }
 
     public String getInstitucion() {
@@ -62,8 +45,8 @@ public class DTAsistente extends DTUsuario {
         this.fechaNacimiento = fechaNacimiento.toString();
     }
 
-    public void setRegistros(Map<String, DTRegistro> registros) {
-        this.registros = new ArrayList<>(registros.values());
+    public void setRegistros(List<String> registros) {
+        this.registros = new ArrayList<>(registros);
     }
 
     public void setInstitucion(String institucion) {

@@ -13,7 +13,6 @@ import logica.controladores.IControladorEventos;
 import javax.swing.JMenu;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.JPanel;
 
 public class Principal {
 
@@ -86,8 +85,6 @@ public class Principal {
         altaDeEventoInternalFrame = new AltaDeEvento(ICE);
         altaDeEventoInternalFrame.setVisible(false);
 
-        consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU);
-        consultaUsuarioInternalFrame.setVisible(false);
 
         consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE);
         consultaDeEdicionDeEventoInternalFrame.setVisible(false);
@@ -103,6 +100,9 @@ public class Principal {
         
         consultaDeRegistroInternalFrame = new ConsultaDeRegistro(ICU);
         consultaDeRegistroInternalFrame.setVisible(false);
+
+        consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU, ICE, consultaDeRegistroInternalFrame, consultaDeEdicionDeEventoInternalFrame);
+        consultaUsuarioInternalFrame.setVisible(false);
         
         cargarDatos = new CargarDatos(ICE, ICU);
         cargarDatos.setVisible(false);
