@@ -27,8 +27,6 @@ import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTTipoRegistro;
 
-import javax.swing.JTextArea;
-
 @SuppressWarnings("serial")
 public class ConsultaDeTipoDeRegistro extends JInternalFrame {
 	private IControladorEventos controlEvt;
@@ -51,9 +49,9 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
     private JLabel lblPatrocinios;
 	
  // Labels valores
-    private JTextArea lblValorCosto;
-    private JTextArea lblValorCupos;
-    private JTextArea lblTextDescripcion;
+    private JLabel lblValorCosto;
+    private JLabel lblValorCupos;
+    private JLabel lblValorDescripcion;
     
     
     private JList<String> listRegistros;
@@ -173,22 +171,22 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         
         lblDescripcion = new JLabel("Descripcion:");
         GridBagConstraints gbc_lblDescricpcion = new GridBagConstraints();
+        gbc_lblDescricpcion.gridheight = 2;
         gbc_lblDescricpcion.anchor = GridBagConstraints.EAST;
         gbc_lblDescricpcion.insets = new Insets(0, 0, 5, 5);
         gbc_lblDescricpcion.gridx = 0;
         gbc_lblDescricpcion.gridy = 3;
         getContentPane().add(lblDescripcion, gbc_lblDescricpcion);
                 
-        lblTextDescripcion = new JTextArea();
-        lblTextDescripcion.setEnabled(false);
+        lblValorDescripcion = new JLabel();
         GridBagConstraints gbc_textDescripcion = new GridBagConstraints();
-        gbc_textDescripcion.gridheight = 3;
+        gbc_textDescripcion.gridheight = 2;
         gbc_textDescripcion.insets = new Insets(0, 0, 5, 0);
         gbc_textDescripcion.fill = GridBagConstraints.BOTH;
         gbc_textDescripcion.gridwidth = 3;
         gbc_textDescripcion.gridx = 1;
         gbc_textDescripcion.gridy = 3;
-        getContentPane().add(lblTextDescripcion, gbc_textDescripcion);
+        getContentPane().add(lblValorDescripcion, gbc_textDescripcion);
         
         
         
@@ -198,17 +196,8 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         gbc_lblCosto.anchor = GridBagConstraints.EAST;
         gbc_lblCosto.insets = new Insets(0, 0, 5, 5);
         gbc_lblCosto.gridx = 0;
-        gbc_lblCosto.gridy = 6;
+        gbc_lblCosto.gridy = 5;
         getContentPane().add(lblCosto, gbc_lblCosto);
-        
-        lblValorCosto = new JTextArea();
-        lblValorCosto.setEnabled(false);
-        GridBagConstraints gbc_valorCosto = new GridBagConstraints();
-        gbc_valorCosto.insets = new Insets(0, 0, 5, 5);
-        gbc_valorCosto.fill = GridBagConstraints.BOTH;
-        gbc_valorCosto.gridx = 1;
-        gbc_valorCosto.gridy = 6;
-        getContentPane().add(lblValorCosto, gbc_valorCosto);
         
         
         lblCupos = new JLabel("Cupos");
@@ -216,16 +205,23 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         gbc_lblCupos.anchor = GridBagConstraints.EAST;
         gbc_lblCupos.insets = new Insets(0, 0, 5, 5);
         gbc_lblCupos.gridx = 2;
-        gbc_lblCupos.gridy = 6;
+        gbc_lblCupos.gridy = 5;
         getContentPane().add(lblCupos, gbc_lblCupos);
         
-        lblValorCupos = new JTextArea();
-        lblValorCupos.setEnabled(false);
+        lblValorCosto = new JLabel();
+        GridBagConstraints gbc_valorCosto = new GridBagConstraints();
+        gbc_valorCosto.insets = new Insets(0, 0, 5, 5);
+        gbc_valorCosto.fill = GridBagConstraints.BOTH;
+        gbc_valorCosto.gridx = 1;
+        gbc_valorCosto.gridy = 5;
+        getContentPane().add(lblValorCosto, gbc_valorCosto);
+        
+        lblValorCupos = new JLabel();
         GridBagConstraints gbc_valorCupos = new GridBagConstraints();
         gbc_valorCupos.insets = new Insets(0, 0, 5, 0);
         gbc_valorCupos.fill = GridBagConstraints.BOTH;
         gbc_valorCupos.gridx = 3;
-        gbc_valorCupos.gridy = 6;
+        gbc_valorCupos.gridy = 5;
         getContentPane().add(lblValorCupos, gbc_valorCupos);
         
         lblRegistros = new JLabel("Registros:");
@@ -312,6 +308,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
 	}
 	
 	public void populateComboBoxes() {
+		this.clearForm(true, true, true);
         List<String> eventos = this.controlEvt.listarEventos();
 
         String[] eventos_str;
@@ -385,8 +382,9 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         try {
             DTTipoRegistro tipo = controlEvt.getTipoRegistro(nomEdicion, tipoReg);
 
-            this.lblValorCosto.setText(String.valueOf(tipo.getCosto()));
+            this.lblValorCosto.setText("$" + String.valueOf(tipo.getCosto()));
             this.lblValorCupos.setText(String.valueOf(tipo.getCupos()));
+            this.lblValorDescripcion.setText(tipo.getDescripcion());
 
 
             DefaultListModel<String> model_registros = (DefaultListModel<String>) this.listRegistros.getModel();
@@ -434,6 +432,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
 
         this.lblValorCosto.setText("");
         this.lblValorCupos.setText("");
+        this.lblValorDescripcion.setText("");
        
         if (this.listRegistros.getModel() instanceof DefaultListModel)
             ((DefaultListModel<String>) this.listRegistros.getModel()).clear();

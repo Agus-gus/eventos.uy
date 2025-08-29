@@ -243,8 +243,6 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
 							JOptionPane.ERROR_MESSAGE);
 					return;
 				}
-				clearForm(true, true);
-				setVisible(false);
 			}
 		});
         
@@ -269,6 +267,7 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
     //funciones auxiliares
 	
 	public void populateComboBoxes() {
+		clearForm(true, true);
         List<String> eventos = this.controlEvt.listarEventos();
 
         String[] eventos_str;
@@ -374,6 +373,8 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
 		// Si los datos son válidos, se procede a dar de alta el tipo de registro
 		try {
 			this.controlEvt.altaTipoRegistro(tipoReg);
+			setVisible(false);
+			clearForm(true, true);
 			JOptionPane.showMessageDialog(
 					this,
 					"Tipo de registro creado exitosamente.",
