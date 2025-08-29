@@ -59,13 +59,6 @@ public class Principal {
         ICU = Factory.getIControladorUsuarios();
         ICE = Factory.getIControladorEventos();
 
-        try {
-            ICE.altaCategoria("Categoria1");
-            ICE.altaCategoria("Categoria2");
-            ICE.altaCategoria("Categoria3");
-        } catch (Exception e) {
-            // NOTE: placeholder mientras no esten los datos
-        }
         /*
          * NOTE:
          * Se crean los InternalFrame y se incluyen al Frame principal ocultos.
