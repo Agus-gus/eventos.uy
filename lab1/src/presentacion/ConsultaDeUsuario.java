@@ -125,6 +125,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
 							for (String registro : asistente.getRegistros())
 								model_registros.addElement(registro);
 							lblAsociados.setText("Registros");
+							btnConsultaAsociados.setText("Consultar Registro");
             			} else {
             				DTOrganizador organizador = (DTOrganizador) usuario;
             				lblDescripcion.setVisible(true);
@@ -138,10 +139,12 @@ public class ConsultaDeUsuario extends JInternalFrame {
 							for (String edicion : organizador.getEdiciones())
 								model_ediciones.addElement(edicion);
 							lblAsociados.setText("Ediciones");
+							btnConsultaAsociados.setText("Consultar Edicion");
             			}
 						lblAsociados.setVisible(true);
 						listAsociados.setVisible(true);
 						btnConsultaAsociados.setVisible(true);
+						btnConsultaAsociados.setEnabled(true);
 					} catch (UsuarioNoExiste error) {
 						JOptionPane.showMessageDialog(null, error.getMessage(), "Consulta de Usuario", JOptionPane.ERROR_MESSAGE);
 					} catch (Exception error) {
@@ -312,7 +315,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_lblAsociados.anchor = GridBagConstraints.EAST;
         gbc_lblAsociados.insets = new Insets(0, 0, 5, 5);
         gbc_lblAsociados.gridx = 0;
-        gbc_lblAsociados.gridy = 5;
+        gbc_lblAsociados.gridy = 6;
         getContentPane().add(lblAsociados, gbc_lblAsociados);
 
         listAsociados = new JList<String>();
@@ -322,7 +325,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_listAsociados.insets = new Insets(0, 0, 5, 10);
         gbc_listAsociados.fill = GridBagConstraints.BOTH;
         gbc_listAsociados.gridx = 1;
-        gbc_listAsociados.gridy = 5;
+        gbc_listAsociados.gridy = 6;
         getContentPane().add(listAsociados, gbc_listAsociados);
         listAsociados.setModel(new DefaultListModel<String>());
         
@@ -331,7 +334,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_btnConsultaAsociado.fill = GridBagConstraints.HORIZONTAL;
         gbc_btnConsultaAsociado.insets = new Insets(0, 0, 5, 10);
         gbc_btnConsultaAsociado.gridx = 1;
-        gbc_btnConsultaAsociado.gridy = 6;
+        gbc_btnConsultaAsociado.gridy = 7;
         getContentPane().add(btnConsultaAsociados, gbc_btnConsultaAsociado);
         btnConsultaAsociados.setEnabled(false);
         btnConsultaAsociados.setVisible(false);
@@ -356,7 +359,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.insets = new Insets(5, 5, 5, 15);
         gbc_btnCancelar.gridx = 2;
-        gbc_btnCancelar.gridy = 6;
+        gbc_btnCancelar.gridy = 7;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
         
         this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
