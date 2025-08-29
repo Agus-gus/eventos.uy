@@ -4,13 +4,13 @@ import java.util.List;
 
 import excepciones.AsistenteNoExiste;
 import excepciones.EdicionNoExiste;
-import excepciones.EventoNoExiste;
 import excepciones.InstitucionNoExiste;
 import excepciones.InstitucionYaExiste;
 import excepciones.OrganizadorNoExiste;
 import excepciones.RegistroNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
+import excepciones.TipoRegistroSinCupo;
 import excepciones.UsuarioEmailRepetido;
 import excepciones.UsuarioNicknameRepetido;
 import excepciones.UsuarioNoExiste;
@@ -35,6 +35,5 @@ public abstract interface IControladorUsuarios {
     public List<String> listarUsuarios();
     public List<String> listarRegistrosDe(String nickname);
 
-    public void registrarUsuarioAEvento(String edicion, String asistente, String tipoRegistro)
-            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste;
+    public void registrarUsuarioAEvento(DTRegistro registro) throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo;
 }

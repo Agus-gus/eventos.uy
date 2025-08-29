@@ -13,6 +13,7 @@ import excepciones.OrganizadorNoExiste;
 import excepciones.RegistroNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
+import excepciones.TipoRegistroSinCupo;
 import excepciones.UsuarioEmailRepetido;
 import excepciones.UsuarioNicknameRepetido;
 import excepciones.UsuarioNoExiste;
@@ -207,10 +208,14 @@ public class ControladorUsuarios implements IControladorUsuarios {
         return reg;
     }
 
-    public void registrarUsuarioAEvento(String edicion, String asistente, String tipoRegistro)
-            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste {
+    public void registrarUsuarioAEvento(DTRegistro registro)
+            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        
+        String asistente = registro.getAsistente();
+        String edicion = registro.getEdicion();
+        String tipoRegistro = registro.getTipoRegistro();
 
         Asistente asistente_obj = manejadorUsuarios.getAsistente(asistente);
         if (asistente_obj == null)
@@ -223,6 +228,8 @@ public class ControladorUsuarios implements IControladorUsuarios {
         TipoRegistro tipoRegistro_obj = edicion_obj.getTipoRegistroObj(tipoRegistro);
         if (tipoRegistro_obj == null)
             throw new TipoRegistroNoExiste(tipoRegistro);
+        if (tipoRegistro_obj.getAnotados() == tipoRegistro_obj.getCupo())
+        	throw new TipoRegistroSinCupo(tipoRegistro, edicion);
 
         Set<String> ediciones = asistente_obj.getRegistros().keySet();
         Set<String> asistentes = edicion_obj.getRegistros().keySet();
@@ -245,20 +252,11 @@ public class ControladorUsuarios implements IControladorUsuarios {
          * String codigo = edicion_obj.getPatrocinio().getCodigo();
          * Patrocinio patrocinio_obj = edicion_obj.getPatrocinio(nomInstitucion);
          */
-        Registro registro = new Registro(
-                null, // nomInstitucion,
-                null, // codigo,
-                LocalDate.now(),
-                tipoRegistro_obj.getCosto(),
-                asistente_obj,
-                edicion_obj,
-                tipoRegistro_obj,
-                null // patrocinio_obj
-        );
+        Registro registro_obj = new Registro(registro);
 
-        asistente_obj.addRegistro(registro);
-        edicion_obj.addRegistro(registro);
-        tipoRegistro_obj.addRegistro(registro);
+        asistente_obj.addRegistro(registro_obj);
+        edicion_obj.addRegistro(registro_obj);
+        tipoRegistro_obj.addRegistro(registro_obj);
         // patrocinio_obj.addRegistro(registro);
     }
 }

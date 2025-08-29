@@ -7,6 +7,7 @@ public class DTRegistro{
     private float costo;
     private String codigo;
     private String nombreInstitucion;
+
     private String tipoRegistro;
     private String asistente;
     private String edicion;

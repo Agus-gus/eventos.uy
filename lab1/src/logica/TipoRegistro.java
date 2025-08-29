@@ -13,6 +13,7 @@ public class TipoRegistro {
     private String descripcion;
     private float costo;
     private int cupo;
+    private int anotados;
 
     private Map<String, Registro> registros; // KEY: nickname del asistente
     private Map<String, Patrocinio> patrocinios; // KEY: nombre de la institucion
@@ -24,6 +25,7 @@ public class TipoRegistro {
         this.descripcion = tipoRegistro.getDescripcion();
         this.costo = tipoRegistro.getCosto();
         this.cupo = tipoRegistro.getCupos();
+        this.anotados = 0;
         
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         this.edicion = mEventos.getEdicion(tipoRegistro.getEdicion());
@@ -64,9 +66,17 @@ public class TipoRegistro {
         return this.nombre;
     }
 
+	public int getAnotados() {
+		return anotados;
+	}
+
     public void setEdicion(Edicion edicion) {
         this.edicion = edicion;
     }
+
+	public void anotar() {
+		this.anotados++;
+	}
 
     public void addRegistro(Registro registro) {
         String nickname = registro.getAsistente().getNickname();
