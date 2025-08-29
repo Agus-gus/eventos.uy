@@ -182,6 +182,12 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
                 clearForm();
             }
         });
+
+        this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
+            public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
+                clearForm();
+            }
+        });
     }
 
     public void populateComboBoxes() {

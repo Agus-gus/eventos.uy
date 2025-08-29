@@ -15,8 +15,10 @@ import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTInstitucion;
 import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTPatrocinio;
 import logica.datatypes.DTRegistro;
 import logica.datatypes.DTTipoRegistro;
+import logica.enums.NivelPatrocinio;
 import reader.fileReader;
 
 public class cargarDatos {
@@ -81,6 +83,16 @@ public class cargarDatos {
     public static final int fechaRegistro_re = 4;
     public static final int costo_re = 5;
     public static final int fechaInicio_re = 6;
+
+    // Tabla Patrocinios
+    public static final int edicionEvento_p = 1;
+    public static final int institucion_p = 2;
+    public static final int nivel_p = 3;
+    public static final int tipoRegistro_p = 4;
+    public static final int aporte_p = 5;
+    public static final int fechaPatrocinio_p = 6;
+    public static final int cantidadRegistros_p = 7;
+    public static final int codigoPatrocinio_p = 8;
 
     public cargarDatos(IControladorUsuarios ICU, IControladorEventos ICE) {
         this.ICU = ICU;
@@ -238,10 +250,10 @@ public class cargarDatos {
                 String[] ref_cats = line[categorias_ev].split(", ");
                 List<String> cats = new ArrayList<String>();
                 for (String ref_cat : ref_cats) {
-                	int idx_cat = buscarRef(ref_cat, csv_categorias);
-                	cats.add(csv_categorias[idx_cat][1]);
+                    int idx_cat = buscarRef(ref_cat, csv_categorias);
+                    cats.add(csv_categorias[idx_cat][1]);
                 }
-                
+
                 dt_evento.setCategorias(cats);
 
                 ICE.altaEvento(dt_evento);
@@ -330,25 +342,25 @@ public class cargarDatos {
                 int idx_ed = buscarRef(ref_ed, csv_edicion);
                 String edicion = csv_edicion[idx_ed][nombre_ed];
                 dt_registro.setEdicion(edicion);
-                
+
                 String ref_as = line[usuario_re];
                 int idx_as = buscarRef(ref_as, csv_usuarios);
                 String asistente = csv_usuarios[idx_as][nickname_u];
                 dt_registro.setAsistente(asistente);
-                
+
                 String ref_tr = line[tipoRegistro_re];
                 int idx_tr = buscarRef(ref_tr, csv_tipoRegistro);
                 String tipoRegistro = csv_tipoRegistro[idx_tr][nombre_tr];
                 dt_registro.setTipoRegistro(tipoRegistro);
-                
+
                 LocalDate fechaAlta = stoLocalDate(line[fechaRegistro_re]);
                 dt_registro.setFechaAlta(fechaAlta);
-                
+
                 dt_registro.setCosto(Float.parseFloat(line[costo_re]));
 
                 ICU.registrarUsuarioAEvento(dt_registro);
             }
-            
+
             InputStream inputPatrocinios = getClass().getResourceAsStream("/datosCSV/2025Patrocinios.csv");
             if (inputPatrocinios == null) {
                 System.out.println("No se encontro el archivo 2025Patrocinios.csv");
@@ -359,8 +371,30 @@ public class cargarDatos {
             int patrocinios_row = reader.cantLineas();
 
             for (int i = 1; i < patrocinios_row; ++i) {
-            	String[] line = csv_patrocinios[i];
-            	// TODO: Terimnar esto [VOY A NECESITAR LA LOGICA DE PATROCINIOS]
+                String[] line = csv_patrocinios[i];
+
+                DTPatrocinio dt_patrocinio = new DTPatrocinio();
+
+                int idx_ed = buscarRef(line[edicionEvento_p], csv_edicion);
+                dt_patrocinio.setEdicion(csv_edicion[idx_ed][nombre_ed]);
+
+                int idx_in = buscarRef(line[institucion_p], csv_instituciones);
+                dt_patrocinio.setInstitucion(csv_instituciones[idx_in][nombre_in]);
+
+                NivelPatrocinio nivel = NivelPatrocinio.parseNivel(line[nivel_p]);
+                dt_patrocinio.setNivelPatrocinio(nivel);
+
+                int idx_tr = buscarRef(line[tipoRegistro_p], csv_tipoRegistro);
+                dt_patrocinio.setTipoRegistro(csv_tipoRegistro[idx_tr][nombre_tr]);
+
+                LocalDate fechaAlta = stoLocalDate(line[fechaPatrocinio_p]);
+                dt_patrocinio.setFechaAlta(fechaAlta);
+
+                dt_patrocinio.setMonto(Float.parseFloat(line[aporte_p]));
+                dt_patrocinio.setCantidadRegistros(Integer.parseInt(line[cantidadRegistros_p]));
+                dt_patrocinio.setCodigo(line[codigoPatrocinio_p]);
+                
+                ICE.altaPatrocinio(dt_patrocinio);
             }
 
             inputInstituciones.close();

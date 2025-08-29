@@ -15,13 +15,13 @@ public class Institucion {
     private Map<String, Patrocinio> patrocinios; // key nombre TipoRegistro
 
     public Institucion(DTInstitucion institucion) {
-    	this.nombre = institucion.getNombre();
-    	this.descripcion = institucion.getDescripcion();
-    	this.link = institucion.getLink();
-		this.integrantes = new HashMap<String, Asistente>();
-		this.patrocinios = new HashMap<String, Patrocinio>();
+        this.nombre = institucion.getNombre();
+        this.descripcion = institucion.getDescripcion();
+        this.link = institucion.getLink();
+        this.integrantes = new HashMap<String, Asistente>();
+        this.patrocinios = new HashMap<String, Patrocinio>();
     }
-    
+
     public String getNombre() {
         return this.nombre;
     }
@@ -48,5 +48,10 @@ public class Institucion {
         dt.setDescripcion(descripcion);
         dt.setLink(link);
         return dt;
+    }
+
+    public void addPatrocinio(Patrocinio patrocinio) {
+        String tipoRegistro = patrocinio.getTipoDeRegistro().getNombre();
+        this.patrocinios.put(tipoRegistro, patrocinio);
     }
 }

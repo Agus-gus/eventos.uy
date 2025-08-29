@@ -23,7 +23,7 @@ public class Edicion {
     private Organizador organizador;
 
     private Map<String, Registro> registros;         // KEY: nickname del asistente
-    private Map<String, Institucion> patrocinadores; // KEY: nombre de la institucion
+    private Map<String, Patrocinio> patrocinios;     // KEY: nombre de la institucion + nombre del tipoRegistro
     private Map<String, TipoRegistro> tiposRegistro; // KEY: nombre del tipo de registro
 
     public Edicion(DTEdicion edicion) {
@@ -40,7 +40,7 @@ public class Edicion {
         this.organizador = mUsuarios.getOrganizador(edicion.getOrganizador());
         this.evento = mEventos.getEvento(edicion.getEvento());
 
-        this.patrocinadores = new HashMap<String, Institucion>();
+        this.patrocinios = new HashMap<String, Patrocinio>();
         this.tiposRegistro = new HashMap<String, TipoRegistro>();
         this.registros = new HashMap<String, Registro>();
     }
@@ -57,8 +57,8 @@ public class Edicion {
         return this.registros;
     }
 
-    public Map<String, Institucion> getPatrocinadores() {
-        return this.patrocinadores;
+    public Map<String, Patrocinio> getPatrocinios() {
+        return this.patrocinios;
     }
 
     public Evento getEvento() {
@@ -127,7 +127,7 @@ public class Edicion {
         dtEdicion.setRegistros(registros);
 
         List<String> patrocinios = new ArrayList<String>();
-        for (String patrocinio : this.patrocinadores.keySet())
+        for (String patrocinio : this.patrocinios.keySet())
             patrocinios.add(patrocinio);
         dtEdicion.setPatrocinios(patrocinios);
 
@@ -142,5 +142,12 @@ public class Edicion {
     public void addRegistro(Registro registro) {
         String nickname = registro.getAsistente().getNickname();
         this.registros.put(nickname, registro);
+    }
+
+    public void addPatricinio(Patrocinio patrocinio) {
+        String institucion = patrocinio.getInstitucion().getNombre();
+        String tipoRegistro = patrocinio.getTipoDeRegistro().getNombre();
+
+        this.patrocinios.put(institucion + tipoRegistro, patrocinio);
     }
 }

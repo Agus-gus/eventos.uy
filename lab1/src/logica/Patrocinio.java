@@ -23,17 +23,21 @@ public class Patrocinio {
     private int cantidadRegistros;
     private String codigo;
     private LocalDate fechaAlta;
-    
+
     private Map<String, Registro> registros; // KEY: nickname del asistente
 
     public Patrocinio(DTPatrocinio dtPatrocinio) {
         ManejadorUsuarios mU = ManejadorUsuarios.getInstancia();
         ManejadorEventos mE = ManejadorEventos.getInstancia();
+
         this.edicion = mE.getEdicion(dtPatrocinio.getEdicion());
         this.institucion = mU.getInstitucion(dtPatrocinio.getInstitucion());
+        this.tipoRegistro = this.edicion
+                .getTipoRegistroObj(dtPatrocinio.getTipoRegistro());
+
         this.nivelPatrocinio = dtPatrocinio.getNivelPatrocinio();
         this.monto = dtPatrocinio.getMonto();
-        this.tipoRegistro = this.edicion.getTipoRegistroObj(dtPatrocinio.getTipoRegistro());
+
         this.cantidadRegistros = dtPatrocinio.getCantidadRegistros();
         this.codigo = dtPatrocinio.getCodigo();
         this.fechaAlta = dtPatrocinio.getFechaAlta();

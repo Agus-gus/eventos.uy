@@ -2,32 +2,29 @@ package logica.controladores;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 import excepciones.CategoriaYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.EdicionYaExiste;
 import excepciones.EventoNoExiste;
 import excepciones.EventoYaExiste;
+import excepciones.InstitucionNoExiste;
 import excepciones.OrganizadorNoExiste;
-import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.TipoRegistroYaExiste;
-import excepciones.UsuarioNoExiste;
 
-import logica.Asistente;
 import logica.Categoria;
 import logica.Edicion;
 import logica.Evento;
+import logica.Institucion;
 import logica.ManejadorEventos;
 import logica.ManejadorUsuarios;
 import logica.Organizador;
-import logica.Registro;
+import logica.Patrocinio;
 import logica.TipoRegistro;
-
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
+import logica.datatypes.DTPatrocinio;
 import logica.datatypes.DTTipoRegistro;
 
 public class ControladorEventos implements IControladorEventos {
@@ -68,14 +65,14 @@ public class ControladorEventos implements IControladorEventos {
 
         Evento evento = mEventos.getEvento(edicion.getEvento());
         if (evento == null) {
-        	throw new EventoNoExiste(edicion.getEvento());
+            throw new EventoNoExiste(edicion.getEvento());
         }
 
         Organizador organizador = mUsuarios.getOrganizador(edicion.getOrganizador());
         if (organizador == null) {
-        	throw new OrganizadorNoExiste(edicion.getOrganizador());
+            throw new OrganizadorNoExiste(edicion.getOrganizador());
         }
-        
+
         edicion_obj = new Edicion(edicion);
         evento.addEdicion(edicion_obj);
         organizador.addEdicion(edicion_obj);
@@ -92,6 +89,29 @@ public class ControladorEventos implements IControladorEventos {
         manejadorEvt.addCategoria(categoria);
     }
 
+    public void altaPatrocinio(DTPatrocinio patrocinio)
+            throws EdicionNoExiste, InstitucionNoExiste, TipoRegistroNoExiste {
+        ManejadorEventos mEventos = ManejadorEventos.getInstancia();
+        ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
+
+        Edicion edicion = mEventos.getEdicion(patrocinio.getEdicion());
+        if (edicion == null)
+            throw new EdicionNoExiste(patrocinio.getEdicion());
+
+        Institucion institucion = mUsuarios.getInstitucion(patrocinio.getInstitucion());
+        if (institucion == null)
+            throw new InstitucionNoExiste(patrocinio.getInstitucion());
+
+        TipoRegistro tipoRegistro = edicion.getTipoRegistroObj(patrocinio.getTipoRegistro());
+        if (tipoRegistro == null)
+            throw new TipoRegistroNoExiste(patrocinio.getTipoRegistro());
+
+        Patrocinio patrocinio_obj = new Patrocinio(patrocinio);
+        edicion.addPatricinio(patrocinio_obj);
+        institucion.addPatrocinio(patrocinio_obj);
+        tipoRegistro.addPatrocinio(patrocinio_obj);
+    }
+
     public List<String> listarEventos() {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Evento[] eventos = manejadorEventos.getEventos();
@@ -106,11 +126,14 @@ public class ControladorEventos implements IControladorEventos {
         return ret;
     }
 
-    public DTEvento getEvento(String nomEvento) {
+    public DTEvento getEvento(String nomEvento) throws EventoNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Evento evento = manejadorEventos.getEvento(nomEvento);
+        
+        if (evento == null)
+        	throw new EventoNoExiste(nomEvento);
 
-        return evento == null ? null : evento.getDT();
+        return evento.getDT();
     }
 
     public List<String> listarCategorias() {

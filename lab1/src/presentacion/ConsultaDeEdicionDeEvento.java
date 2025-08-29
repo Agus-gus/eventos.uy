@@ -5,8 +5,8 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyVetoException;
 import java.util.List;
-
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
@@ -18,6 +18,7 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
@@ -75,8 +76,8 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         setResizable(true);
         setIconifiable(true);
         setMaximizable(true);
-        setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
+        setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setTitle("Consulta de Edicion de Evento");
         setBounds(10, 20, 490, 660);
 
@@ -107,7 +108,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (comboBoxEventos.getSelectedIndex() > 0) {
-                	clearForm(false, true);
+                    clearForm(false, true);
                     String nomEvento = (String) comboBoxEventos.getSelectedItem();
                     populateEdiciones(nomEvento);
                 } else {
@@ -292,14 +293,14 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_listTipoDeRegistro.gridy = 6;
         getContentPane().add(listTipoDeRegistro, gbc_listTipoDeRegistro);
         listTipoDeRegistro.setModel(new DefaultListModel<String>());
-        
+
         listTipoDeRegistro.addListSelectionListener(new ListSelectionListener() {
-        	@Override
-        	public void valueChanged(ListSelectionEvent e) {
-        			String selectedValue = listTipoDeRegistro.getSelectedValue();
-        			if (selectedValue != null)
-        				btnConsultaDeTipoDeRegistro.setEnabled(true);
-        	}
+            @Override
+            public void valueChanged(ListSelectionEvent e) {
+                String selectedValue = listTipoDeRegistro.getSelectedValue();
+                if (selectedValue != null)
+                    btnConsultaDeTipoDeRegistro.setEnabled(true);
+            }
         });
 
         lblPatrocinios = new JLabel("Patrocinios:");
@@ -319,16 +320,16 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_listPatrocinio.gridy = 8;
         getContentPane().add(listPatrocinios, gbc_listPatrocinio);
         listPatrocinios.setModel(new DefaultListModel<String>());
-        
+
         listPatrocinios.addListSelectionListener(new ListSelectionListener() {
-        	@Override
-        	public void valueChanged(ListSelectionEvent e) {
-        		if (!e.getValueIsAdjusting()) {
-        			String selectedValue = listPatrocinios.getSelectedValue();
-        			if (selectedValue != null)
-        				btnConsultaDePatrocinio.setEnabled(true);
-        		}
-        	}
+            @Override
+            public void valueChanged(ListSelectionEvent e) {
+                if (!e.getValueIsAdjusting()) {
+                    String selectedValue = listPatrocinios.getSelectedValue();
+                    if (selectedValue != null)
+                        btnConsultaDePatrocinio.setEnabled(true);
+                }
+            }
         });
 
         btnConsultaDePatrocinio = new JButton("Consulta de Patrocinio");
@@ -340,7 +341,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_btnConsultaDePatrocinio.gridy = 9;
         getContentPane().add(btnConsultaDePatrocinio, gbc_btnConsultaDePatrocinio);
         btnConsultaDePatrocinio.setEnabled(false);
-        
+
         btnConsultaDePatrocinio.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 JOptionPane.showMessageDialog(
@@ -360,18 +361,21 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_btnConsultaDeTipo.gridy = 10;
         getContentPane().add(btnConsultaDeTipoDeRegistro, gbc_btnConsultaDeTipo);
         btnConsultaDeTipoDeRegistro.setEnabled(false);
-        
+
         btnConsultaDeTipoDeRegistro.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-            	setVisible(false);
-            	consultaTDR.setVisible(true);
+                try {
+                    setIcon(true);
+                } catch (PropertyVetoException e1) {
+                    e1.printStackTrace();
+                }
 
-            	consultaTDR.realizarConsulta(
-            			(String) comboBoxEventos.getSelectedItem(),
-            			(String) comboBoxEdiciones.getSelectedItem(),
-            			listTipoDeRegistro.getSelectedValue());
-            	
-            	clearForm(true, true);
+                consultaTDR.setVisible(true);
+
+                consultaTDR.realizarConsulta(
+                        (String) comboBoxEventos.getSelectedItem(),
+                        (String) comboBoxEdiciones.getSelectedItem(),
+                        listTipoDeRegistro.getSelectedValue());
             }
         });
 
@@ -388,6 +392,12 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             public void actionPerformed(ActionEvent e) {
                 clearForm(true, true);
                 setVisible(false);
+            }
+        });
+
+        this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
+            public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
+                clearForm(true, true);
             }
         });
     }
@@ -475,14 +485,14 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 
     private void clearForm(boolean clearEvt, boolean clearEdc) {
         if (clearEvt) {
-        	if (this.comboBoxEventos.getItemCount() > 0)
-        		this.comboBoxEventos.setSelectedIndex(0);
+            if (this.comboBoxEventos.getItemCount() > 0)
+                this.comboBoxEventos.setSelectedIndex(0);
             this.comboBoxEventos.removeAllItems();
         }
 
         if (clearEvt || clearEdc) {
-        	if (this.comboBoxEdiciones.getItemCount() > 0)
-        		this.comboBoxEdiciones.setSelectedIndex(0);
+            if (this.comboBoxEdiciones.getItemCount() > 0)
+                this.comboBoxEdiciones.setSelectedIndex(0);
             this.comboBoxEdiciones.removeAllItems();
         }
 
@@ -506,11 +516,11 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         this.btnConsultaDePatrocinio.setEnabled(false);
         this.btnConsultaDeTipoDeRegistro.setEnabled(false);
     }
-    
+
     public void seleccionarEdicion(String nombreEvento, String nombreEdicion) {
-    	clearForm(true, true);
-    	populateComboBoxes();
-    	this.comboBoxEventos.setSelectedItem(nombreEvento);
-    	this.comboBoxEdiciones.setSelectedItem(nombreEdicion);
+        clearForm(true, true);
+        populateComboBoxes();
+        this.comboBoxEventos.setSelectedItem(nombreEvento);
+        this.comboBoxEdiciones.setSelectedItem(nombreEdicion);
     }
 }

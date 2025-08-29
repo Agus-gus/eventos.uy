@@ -2,6 +2,7 @@ package presentacion;
 
 import java.awt.EventQueue;
 
+import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -133,6 +134,9 @@ public class Principal {
         frmGestionDeUsuarios.setTitle("Gestion de Usuarios 1.0");
         frmGestionDeUsuarios.setBounds(100, 100, 550, 750);
         frmGestionDeUsuarios.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        
+        JDesktopPane desktopPane = new JDesktopPane();
+        frmGestionDeUsuarios.setContentPane(desktopPane);
 
         // Se crea una barra de menú (JMenuBar) con dos menú (JMenu) desplegables.
         // Cada menú contiene diferentes opciones (JMenuItem), los cuales tienen un
