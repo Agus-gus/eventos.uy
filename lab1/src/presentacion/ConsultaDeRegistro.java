@@ -228,6 +228,7 @@ public class ConsultaDeRegistro extends JInternalFrame {
     // funciones auxiliares
 
     public void populateAsistentes (){
+    	clearForm(true, true);
         List<String> asistentes = this.controlUsr.listarAsistentes();
         String[] asistentes_str;
         if (asistentes != null && asistentes.size() != 0) {
