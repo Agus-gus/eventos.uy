@@ -6,9 +6,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-import logica.ManejadorEventos;
-import logica.datatypes.DTCategoria;
-import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 
 public class Evento {

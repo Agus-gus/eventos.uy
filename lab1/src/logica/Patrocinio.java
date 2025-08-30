@@ -3,15 +3,11 @@ package logica;
 import logica.enums.NivelPatrocinio;
 import logica.datatypes.DTPatrocinio;
 import logica.datatypes.DTRegistro;
-import logica.datatypes.DTTipoRegistro;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
-import logica.ManejadorUsuarios;
-import logica.ManejadorEventos;
 
 public class Patrocinio {
 

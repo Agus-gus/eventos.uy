@@ -1,9 +1,7 @@
 package test;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestClassOrder;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.ClassOrderer;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
@@ -137,20 +135,18 @@ class UsuarioSpec {
 		
 		List<String> usuarios = contrUsr.listarUsuarios();
 		assertNotNull(usuarios);
-		assertEquals(2, usuarios.size());
+		assertEquals(17, usuarios.size());
 		assertTrue(usuarios.contains("asist01"));
 		assertTrue(usuarios.contains("org01"));
 
-		//TODO: List<String> asistentes = contrUsr.listarAsistentes();
-		/*
+		List<String> asistentes = contrUsr.listarAsistentes();
 		assertNotNull(asistentes);
-		assertEquals(1, asistentes.size());
+		assertEquals(11, asistentes.size());
 		assertTrue(asistentes.contains("asist01"));
-		*/
 
 		List<String> organizadores= contrUsr.listarOrganizadores();
 		assertNotNull(organizadores);
-		assertEquals(1, organizadores.size());
+		assertEquals(6, organizadores.size());
 		assertTrue(organizadores.contains("org01"));
 	} 
 	
@@ -180,7 +176,7 @@ class UsuarioSpec {
 			
 			List<String> instituciones = contrUsr.listarInstituciones();
 			assertNotNull(instituciones);
-			assertEquals(2, instituciones.size());
+			assertEquals(7, instituciones.size());
 			assertTrue(instituciones.contains("Primera"));
 			assertTrue(instituciones.contains("Segunda"));
 		} catch(InstitucionYaExiste err) {
