@@ -1,7 +1,9 @@
 package test;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestClassOrder;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.ClassOrderer;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
@@ -42,7 +44,7 @@ class UsuarioSpec {
 	}
 
 	@Test
-	@Order(1)
+	@Order(2)
 	void altaUsuario() {
 			DTAsistente crearAsistente = new DTAsistente();
 			crearAsistente.setNickname("asist01");
@@ -86,7 +88,7 @@ class UsuarioSpec {
 	}
 
 	@Test
-	@Order(2)
+	@Order(3)
 	void usuariosRepetidos() {
 		DTAsistente crearAsistente = new DTAsistente();
 		crearAsistente.setNickname("asist01");
@@ -124,7 +126,7 @@ class UsuarioSpec {
 	}
 	
 	@Test
-	@Order(3)
+	@Order(4)
 	void listarUsuarios() {
 		try {
 			contrUsr.getUsuario("usuarioInexistente");
@@ -153,7 +155,7 @@ class UsuarioSpec {
 	} 
 	
 	@Test
-	@Order(4)
+	@Order(5)
 	void altaInstitucion() {
 		// debe tirar exception si el nombre esta repetido
 		DTInstitucion crearInstitucion = new DTInstitucion();

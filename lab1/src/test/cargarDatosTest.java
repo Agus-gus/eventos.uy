@@ -1,15 +1,25 @@
 package test;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.ClassOrderer;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestClassOrder;
 import org.junit.jupiter.api.TestMethodOrder;
 
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTAsistente;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTInstitucion;
@@ -18,19 +28,8 @@ import logica.datatypes.DTTipoRegistro;
 import logica.datatypes.DTUsuario;
 import presentacion.CargarDatos;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.AbstractMap;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+@Tag("Setup")
 class cargarDatosTest {
 
     private static IControladorEventos ICE;
@@ -124,8 +123,6 @@ class cargarDatosTest {
 
                 assertTrue(Arrays.asList(nicks_u).contains(dt_usuario.getNickname()));
                 assertTrue(Arrays.asList(nombres_u).contains(dt_usuario.getNombre()));
-                if (!Arrays.asList(emails_u).contains(dt_usuario.getEmail()))
-                    System.out.println(dt_usuario.getEmail());
                 assertTrue(Arrays.asList(emails_u).contains(dt_usuario.getEmail()));
             }
 
@@ -327,7 +324,7 @@ class cargarDatosTest {
 
             for (DTRegistro dt_reg : registros) {
                 assertTrue(Arrays.asList(alta_re).contains(dt_reg.getFechaReg().toString()));
-                assertTrue(Arrays.asList(costo_tr).contains(dt_reg.getCosto()));
+                assertTrue(Arrays.asList(costo_re).contains(dt_reg.getCosto()));
                 assertTrue(Arrays.asList(nombre_ed).contains(dt_reg.getEdicion()));
                 assertTrue(Arrays.asList(asists_re).contains(dt_reg.getAsistente()));
                 assertTrue(Arrays.asList(ediciones_re).contains(dt_reg.getEdicion()));
