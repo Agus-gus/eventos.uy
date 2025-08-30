@@ -78,10 +78,10 @@ public class ConsultaDeUsuario extends JInternalFrame {
         setClosable(true);
         setTitle("Consulta de Usuario");
         setBounds(10, 40, 360, 150);
-        setSize(345, 300);
+        setSize(435, 300);
 
         GridBagLayout gridBagLayout = new GridBagLayout();
-        gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0 };
+        gridBagLayout.columnWidths = new int[] { 120, 120, 120, 0 };
         gridBagLayout.rowHeights = new int[] { 30, 30, 30, 0, 0 };
         gridBagLayout.columnWeights = new double[] { 0.0, 0.0, 0.0, Double.MIN_VALUE };
         gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
@@ -324,7 +324,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         listAsociados.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         GridBagConstraints gbc_listAsociados = new GridBagConstraints();
         gbc_listAsociados.gridwidth = 3;
-        gbc_listAsociados.insets = new Insets(0, 0, 5, 10);
+        gbc_listAsociados.insets = new Insets(0, 0, 5, 15);
         gbc_listAsociados.fill = GridBagConstraints.BOTH;
         gbc_listAsociados.gridx = 1;
         gbc_listAsociados.gridy = 6;

@@ -82,14 +82,14 @@ public class AltaDeUsuario extends JInternalFrame {
         setClosable(true);
         setTitle("Alta de Usuario");
         setBounds(10, 40, 360, 150);
-        setSize(360, 300);
+        setSize(460, 300);
 
         // En este caso utilizaremos el GridBagLayout que permite armar una grilla
         // en donde las filas y columnas no son uniformes.
         // Conviene trabajar este componente desde la vista de diseño gráfico y sólo
         // manipular los valores para ajustar alguna cosa.
         GridBagLayout gridBagLayout = new GridBagLayout();
-        gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0 };
+        gridBagLayout.columnWidths = new int[] { 100, 175, 175 };
         gridBagLayout.rowHeights = new int[] { 30, 30, 30, 0, 0 };
         gridBagLayout.columnWeights = new double[] { 0.0, 0.0, 0.0, Double.MIN_VALUE };
         gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
