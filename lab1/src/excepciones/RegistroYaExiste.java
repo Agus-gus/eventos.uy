@@ -1,5 +1,6 @@
 package excepciones;
 
+@SuppressWarnings("serial")
 public class RegistroYaExiste extends Exception {
 
     public RegistroYaExiste(String nomEdicion, String nickAsistente) {

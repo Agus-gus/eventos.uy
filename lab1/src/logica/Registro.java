@@ -3,8 +3,6 @@ package logica;
 import java.time.LocalDate;
 
 import logica.datatypes.DTRegistro;
-import logica.ManejadorUsuarios;
-import logica.ManejadorEventos;
 
 
 public class Registro {
