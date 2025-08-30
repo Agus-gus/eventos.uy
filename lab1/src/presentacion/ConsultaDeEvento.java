@@ -42,10 +42,10 @@ public class ConsultaDeEvento extends JInternalFrame {
 	
 	private GridBagLayout gridBagLayout;
 	private JTextField NomField;
-	private JTextField DescField;
+	private JTextArea DescField;
 	private JTextField FechaField;
 	private JTextField SiglaField;
-	private JTextField CatsField;
+	private JTextArea CatsField;
 	private JComboBox<String> comboBoxEventos;
 	private JComboBox<String> EdicionescomboBox;
 	private JButton EdicionesButton;
@@ -127,9 +127,11 @@ public class ConsultaDeEvento extends JInternalFrame {
         gbc_DescLabel.gridy = 4;
         getContentPane().add(DescLabel, gbc_DescLabel);
         
-        DescField = new JTextField();
+        DescField = new JTextArea();
         DescField.setEditable(false);
         DescField.setFocusable(false);
+        DescField.setLineWrap(true);
+        DescField.setWrapStyleWord(true);
         GridBagConstraints gbc_descField = new GridBagConstraints();
         gbc_descField.gridheight = 2;
         gbc_descField.insets = new Insets(0, 0, 5, 5);
@@ -187,9 +189,11 @@ public class ConsultaDeEvento extends JInternalFrame {
         gbc_CatsLabel.gridy = 8;
         getContentPane().add(CatsLabel, gbc_CatsLabel);
         
-        CatsField = new JTextField();
+        CatsField = new JTextArea();
         CatsField.setEditable(false);
         CatsField.setFocusable(false);
+        CatsField.setLineWrap(true);
+        CatsField.setWrapStyleWord(true);
         GridBagConstraints gbc_catsField = new GridBagConstraints();
         gbc_catsField.gridheight = 2;
         gbc_catsField.insets = new Insets(0, 0, 5, 5);
@@ -197,7 +201,6 @@ public class ConsultaDeEvento extends JInternalFrame {
         gbc_catsField.gridx = 1;
         gbc_catsField.gridy = 8;
         getContentPane().add(CatsField, gbc_catsField);
-        CatsField.setColumns(10);
         
         JLabel EdicionesLabel = new JLabel("Ediciones:");
         EdicionesLabel.setHorizontalAlignment(SwingConstants.RIGHT);
