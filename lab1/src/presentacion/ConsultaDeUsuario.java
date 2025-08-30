@@ -12,6 +12,8 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 
+import java.beans.PropertyVetoException;
+
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
@@ -393,11 +395,21 @@ public class ConsultaDeUsuario extends JInternalFrame {
     }
     
     public void GUIConsultaDeEdicionDeEvento(String nombreEvento, String nombreEdicion) {
+                try {
+                    setIcon(true);
+                } catch (PropertyVetoException e1) {
+                    e1.printStackTrace();
+                }
                 this.consultaDeEdicionInternalFrame.seleccionarEdicion(nombreEvento, nombreEdicion);
                 this.consultaDeEdicionInternalFrame.setVisible(true);
     }
 
     public void GUIConsultaDeRegistro(String nickname, String nombreEdicion) {
+                try {
+                    setIcon(true);
+                } catch (PropertyVetoException e1) {
+                    e1.printStackTrace();
+                }
                 this.consultaDeRegistroInternalFrame.seleccionarRegistro(nickname, nombreEdicion);
                 this.consultaDeRegistroInternalFrame.setVisible(true);
     }

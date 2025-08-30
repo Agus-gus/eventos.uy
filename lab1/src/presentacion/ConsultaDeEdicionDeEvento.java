@@ -18,7 +18,6 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
@@ -69,9 +68,9 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     private JButton btnConsultaDeTipoDeRegistro;
     private JButton btnCancelar;
 
-    public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDR) {
+    public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDeR) {
         controlEvt = ice;
-        this.consultaTDR = consultaTDR;
+        this.consultaTDR = consultaTDeR;
 
         setResizable(true);
         setIconifiable(true);

@@ -113,6 +113,7 @@ public class Edicion {
         dtEdicion.setFechaAlta(this.fechaAlta);
         dtEdicion.setCiudad(this.ciudad);
         dtEdicion.setPais(this.pais);
+        dtEdicion.setEvento(this.evento.getNombre());
         dtEdicion.setOrganizador(this.organizador.getNickname());
 
         List<String> tiposRegistro = new ArrayList<String>();
