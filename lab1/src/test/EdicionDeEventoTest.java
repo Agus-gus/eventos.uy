@@ -1,9 +1,7 @@
 package test;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestClassOrder;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.ClassOrderer;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
@@ -14,13 +12,12 @@ import excepciones.EventoNoExiste;
 import excepciones.OrganizadorNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTEdicion;
-import presentacion.CargarDatos;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class EdicionDeEventoTest {
@@ -60,6 +57,9 @@ public class EdicionDeEventoTest {
 		assertEquals(dt_edicion.getFechaAlta().toString(), "0001-01-01");
 		assertEquals(dt_edicion.getFechaInicio().toString(), "0001-01-02");
 		assertEquals(dt_edicion.getFechaFin().toString(), "0001-01-03");
+		
+		List<String> ediciones = ICE.listarEdiciones();
+		assertTrue(ediciones.contains("edicion"));
 	}
 
 	@Test
