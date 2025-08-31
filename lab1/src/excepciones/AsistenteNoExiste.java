@@ -1,5 +1,6 @@
 package excepciones;
 
+@SuppressWarnings("serial")
 public class AsistenteNoExiste extends Exception {
 
     public AsistenteNoExiste(String nickAsistente) {

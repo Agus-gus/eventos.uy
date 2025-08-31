@@ -9,12 +9,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.ClassOrderer;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestClassOrder;
 import org.junit.jupiter.api.TestMethodOrder;
 
 import logica.controladores.Factory;
@@ -289,12 +287,12 @@ class cargarDatosTest {
             /*
              * NOTE: estos datos estan al pedo, los pongo para ocupar memoria de la misma
              * forma que esta gente los puso para romper las bolas
-             */
             String[] inicio_re = {
                     "2025-11-20", "2024-09-14", "2026-01-13",
                     "2025-09-14", "2025-12-12", "2025-09-14",
                     "2025-09-14", "2025-08-04", "2024-07-18",
             };
+             */
 
             String[] asists_re = {
                     "sofirod", "andrearod", "vale23", "AnaG",

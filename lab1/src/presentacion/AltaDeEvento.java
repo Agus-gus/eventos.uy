@@ -40,6 +40,7 @@ import logica.datatypes.DTEvento;
 import logica.datatypes.DTCategoria;
 import javax.swing.JTextArea;
 import javax.swing.JList;
+import javax.swing.JScrollPane;
 
 
 @SuppressWarnings("serial")
@@ -58,7 +59,7 @@ public class AltaDeEvento extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setBounds(10, 40, 360, 150);
-        setSize(350, 348);
+        setSize(358, 383);
 		GridBagLayout gridBagLayout = new GridBagLayout();
 		gridBagLayout.columnWidths = new int[]{0, 58, 112, 15, 112, 9, 0};
 		gridBagLayout.rowHeights = new int[]{41, 0, 0, 0, 0, 112, 41, 0};
@@ -164,13 +165,16 @@ public class AltaDeEvento extends JInternalFrame {
 		
 		JList<String> CatsList = new JList<String>();
 		this.CatsList = CatsList;
+		JScrollPane scrollPane = new JScrollPane(CatsList);
+		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
 		GridBagConstraints gbc_CatsList = new GridBagConstraints();
 		gbc_CatsList.gridwidth = 3;
 		gbc_CatsList.insets = new Insets(0, 0, 5, 5);
 		gbc_CatsList.fill = GridBagConstraints.BOTH;
 		gbc_CatsList.gridx = 2;
 		gbc_CatsList.gridy = 5;
-		getContentPane().add(CatsList, gbc_CatsList);
+		getContentPane().add(scrollPane, gbc_CatsList);
 		
 		JButton btnAceptar = new JButton("Aceptar");
 		btnAceptar.addActionListener(new ActionListener() {
