@@ -64,14 +64,14 @@ public class Asistente extends Usuario {
         String nickname = this.getNickname();
         String email = this.getEmail();
         String nombre = this.getNombre();
-        String apellido = this.apellido;
+        String apellido = this.getApellido();
         String institucion = null;
         if (this.institucion != null)
-            institucion = this.institucion.getNombre();
+            institucion = this.getInstitucion().getNombre();
 
-        LocalDate fechaNacimiento = this.fechaNacimiento;
+        LocalDate fechaNacimiento = this.getFechaNacimiento();
         List<String> registros = new ArrayList<>();
-        for (Registro registro : this.registros.values())
+        for (Registro registro : this.getRegistros().values())
             registros.add(registro.getNombreEdicion());
 
         DTAsistente ret = new DTAsistente();

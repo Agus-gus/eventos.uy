@@ -53,10 +53,10 @@ public class Organizador extends Usuario {
         String nickname = this.getNickname();
         String email = this.getEmail();
         String nombre = this.getNombre();
-        String descripcion = this.descripcion;
-        String link = this.link;
+        String descripcion = this.getDescripcion();
+        String link = this.getLink();
         List<String> ediciones = new ArrayList<>();
-        for (Edicion edicion : this.ediciones.values()) {
+        for (Edicion edicion : this.getEdiciones().values()) {
             ediciones.add(edicion.getNombre());
         }
         DTOrganizador ret = new DTOrganizador();
