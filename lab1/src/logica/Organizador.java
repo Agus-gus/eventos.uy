@@ -72,4 +72,10 @@ public class Organizador extends Usuario {
     public void addEdicion(Edicion edicion) {
         this.ediciones.put(edicion.getNombre(), edicion);
     }
+
+    public void modificar(DTOrganizador dtOrganizador) {
+        this.descripcion = dtOrganizador.getDescripcion();
+        this.link = dtOrganizador.getLink();
+        this.nombre = dtOrganizador.getNombre();
+    }
 }

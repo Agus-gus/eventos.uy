@@ -4,9 +4,9 @@ import logica.datatypes.DTUsuario;
 
 public abstract class Usuario {
 
-    private String nickname;
-    private String nombre;
-    private String email;
+    protected String nickname;
+    protected String nombre;
+    protected String email;
 
     protected Usuario(DTUsuario usuario) {
         this.nickname = usuario.getNickname();
