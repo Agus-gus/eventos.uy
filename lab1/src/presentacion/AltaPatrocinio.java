@@ -344,26 +344,7 @@ public class AltaPatrocinio extends JInternalFrame {
 		btnAceptar.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				DTPatrocinio dtPatrocinio = new DTPatrocinio();
-				dtPatrocinio.setEdicion((String) comboBoxEdiciones.getSelectedItem());
-				dtPatrocinio.setInstitucion((String) comboBoxInstitucion.getSelectedItem());
-				dtPatrocinio.setTipoRegistro((String) comboBoxTipoRegistros.getSelectedItem());
-				dtPatrocinio.setCantidadRegistros(Integer.parseInt(txtFieldCantReg.getText()));
-				dtPatrocinio.setMonto(Float.parseFloat(txtFieldMonto.getText()));
-				dtPatrocinio.setNivelPatrocinio(NivelPatrocinio.parseNivel(getSeleccion()));
-				dtPatrocinio.setCodigo(txtFieldCodigoPatrocinio.getText());
-				dtPatrocinio.setFechaAlta(
-						((Date) spinnerAlta.getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
-				try {
-					ice.altaPatrocinio(dtPatrocinio);
-					cancelar();
-					JOptionPane.showMessageDialog(AltaPatrocinio.this, "Patrocinio creado con éxito",
-							"Alta de Patrocinio", JOptionPane.INFORMATION_MESSAGE);
-				} catch (Exception ex) {
-					ex.printStackTrace();
-					JOptionPane.showMessageDialog(AltaPatrocinio.this, ex.getMessage(), "Error al crear Patrocinio",
-							JOptionPane.ERROR_MESSAGE);
-				}
+				darDeAlta();
 			}
 		});
 
@@ -500,5 +481,96 @@ public class AltaPatrocinio extends JInternalFrame {
 		txtFieldCodigoPatrocinio.setText("");
 		btnAceptar.setEnabled(false);
 		setVisible(false);
+	}
+
+	private boolean validarCampos() {
+		if (comboBoxEventos.getSelectedIndex() <= 0) {
+			JOptionPane.showMessageDialog(this, "Debe seleccionar un evento", "Error en la selección",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if (comboBoxEdiciones.getSelectedIndex() <= 0) {
+			JOptionPane.showMessageDialog(this, "Debe seleccionar una edición", "Error en la selección",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if (comboBoxInstitucion.getSelectedIndex() <= 0) {
+			JOptionPane.showMessageDialog(this, "Debe seleccionar una institución", "Error en la selección",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if (comboBoxTipoRegistros.getSelectedIndex() <= 0) {
+			JOptionPane.showMessageDialog(this, "Debe seleccionar un tipo de registro", "Error en la selección",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if (txtFieldCantReg.getText().isEmpty()) {
+			JOptionPane.showMessageDialog(this, "Debe ingresar una cantidad de registros", "Error en el ingreso",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		try {
+			int cantReg = Integer.parseInt(txtFieldCantReg.getText());
+			if (cantReg <= 0) {
+				JOptionPane.showMessageDialog(this, "La cantidad de registros debe ser un número positivo",
+						"Error en el ingreso", JOptionPane.ERROR_MESSAGE);
+				return false;
+			}
+		} catch (NumberFormatException e) {
+			JOptionPane.showMessageDialog(this, "La cantidad de registros debe ser un número entero", "Error en el ingreso",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if (txtFieldMonto.getText().isEmpty()) {
+			JOptionPane.showMessageDialog(this, "Debe ingresar un monto", "Error en el ingreso",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		try {
+			float monto = Float.parseFloat(txtFieldMonto.getText());
+			if (monto <= 0) {
+				JOptionPane.showMessageDialog(this, "El monto debe ser un número positivo", "Error en el ingreso",
+						JOptionPane.ERROR_MESSAGE);
+				return false;
+			}
+		} catch (NumberFormatException e) {
+			JOptionPane.showMessageDialog(this, "El monto debe ser un número válido", "Error en el ingreso",
+					JOptionPane.ERROR_MESSAGE);
+		}
+		if (getSeleccion().equals("None")) {
+			JOptionPane.showMessageDialog(this, "Debe seleccionar un nivel de patrocinio", "Error en la selección",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if (txtFieldCodigoPatrocinio.getText().isEmpty()) {
+			JOptionPane.showMessageDialog(this, "Debe ingresar un código de patrocinio", "Error en el ingreso",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		return true;
+	}
+
+	private void darDeAlta(){
+		if (validarCampos()) {
+			DTPatrocinio dtPatrocinio = new DTPatrocinio();
+			dtPatrocinio.setEdicion((String) comboBoxEdiciones.getSelectedItem());
+			dtPatrocinio.setInstitucion((String) comboBoxInstitucion.getSelectedItem());
+			dtPatrocinio.setTipoRegistro((String) comboBoxTipoRegistros.getSelectedItem());
+			dtPatrocinio.setCantidadRegistros(Integer.parseInt(txtFieldCantReg.getText()));
+			dtPatrocinio.setMonto(Float.parseFloat(txtFieldMonto.getText()));
+			dtPatrocinio.setNivelPatrocinio(NivelPatrocinio.parseNivel(getSeleccion()));
+			dtPatrocinio.setCodigo(txtFieldCodigoPatrocinio.getText());
+			dtPatrocinio.setFechaAlta(
+					((Date) spinnerAlta.getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
+			try {
+				ice.altaPatrocinio(dtPatrocinio);
+				cancelar();
+				JOptionPane.showMessageDialog(AltaPatrocinio.this, "Patrocinio creado con éxito",
+						"Alta de Patrocinio", JOptionPane.INFORMATION_MESSAGE);
+			} catch (Exception ex) {
+				JOptionPane.showMessageDialog(AltaPatrocinio.this, ex.getMessage(), "Error al crear Patrocinio",
+						JOptionPane.ERROR_MESSAGE);
+			}
+		}
 	}
 }
