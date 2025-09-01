@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 public class DTRegistro{
     private String fechaAlta;
+    private String fechaInicio;
     private float costo;
     private String codigo;
     private String nombreInstitucion;

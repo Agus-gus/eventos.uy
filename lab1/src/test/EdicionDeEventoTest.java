@@ -17,6 +17,7 @@ import logica.datatypes.DTEdicion;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class EdicionDeEventoTest {
@@ -56,6 +57,9 @@ public class EdicionDeEventoTest {
 		assertEquals(dt_edicion.getFechaAlta().toString(), "0001-01-01");
 		assertEquals(dt_edicion.getFechaInicio().toString(), "0001-01-02");
 		assertEquals(dt_edicion.getFechaFin().toString(), "0001-01-03");
+		
+		List<String> ediciones = ICE.listarEdiciones();
+		assertTrue(ediciones.contains("edicion"));
 	}
 
 	@Test

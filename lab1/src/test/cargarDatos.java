@@ -199,7 +199,7 @@ public class cargarDatos {
                     case "O": {
                         int ref_or = buscarRef(line[ref], csv_organizador);
 
-                        String[] dat = csv_asistente[ref_or];
+                        String[] dat = csv_organizador[ref_or];
 
                         DTOrganizador dt_organizador = new DTOrganizador();
 

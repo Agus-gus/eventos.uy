@@ -12,6 +12,7 @@ import excepciones.InstitucionNoExiste;
 import excepciones.OrganizadorNoExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.TipoRegistroYaExiste;
+import excepciones.CostoRegistrosGratuitos;
 
 import logica.Categoria;
 import logica.Edicion;
@@ -90,7 +91,7 @@ public class ControladorEventos implements IControladorEventos {
     }
 
     public void altaPatrocinio(DTPatrocinio patrocinio)
-            throws EdicionNoExiste, InstitucionNoExiste, TipoRegistroNoExiste {
+            throws EdicionNoExiste, InstitucionNoExiste, TipoRegistroNoExiste, CostoRegistrosGratuitos {
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
 
@@ -105,6 +106,11 @@ public class ControladorEventos implements IControladorEventos {
         TipoRegistro tipoRegistro = edicion.getTipoRegistroObj(patrocinio.getTipoRegistro());
         if (tipoRegistro == null)
             throw new TipoRegistroNoExiste(patrocinio.getTipoRegistro());
+
+        Float costoRegistros = patrocinio.getCantidadRegistros() * tipoRegistro.getCosto();
+        Float montoMaximo = patrocinio.getMonto() * 0.2f;
+        if (costoRegistros > montoMaximo)
+            throw new CostoRegistrosGratuitos(patrocinio.getMonto());
 
         Patrocinio patrocinio_obj = new Patrocinio(patrocinio);
         edicion.addPatricinio(patrocinio_obj);
@@ -146,11 +152,6 @@ public class ControladorEventos implements IControladorEventos {
         for (Categoria categoria : categorias)
             categorias_str.add(categoria.getNombre());
         return categorias_str;
-    }
-
-    public Categoria getCategoria(String nombreCategoria) {
-        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
-        return manejadorEventos.getCategoria(nombreCategoria);
     }
 
     public DTTipoRegistro getTipoRegistro(String nombreEdicion, String tipoRegistro)

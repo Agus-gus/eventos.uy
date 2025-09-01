@@ -37,7 +37,6 @@ import logica.datatypes.DTOrganizador;
 import logica.datatypes.DTRegistro;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
-import logica.datatypes.DTCategoria;
 import javax.swing.JTextArea;
 import javax.swing.JList;
 import javax.swing.JScrollPane;
@@ -251,7 +250,6 @@ public class AltaDeEvento extends JInternalFrame {
 		// Convertir los nombres de categorías seleccionadas a objetos DTCategoria
 		List<String> categorias = new java.util.ArrayList<>();
 		for (String nombreCat : categoriasSeleccionadas) {
-			DTCategoria nCat = new DTCategoria();
 			categorias.add(nombreCat);
 		}
         
