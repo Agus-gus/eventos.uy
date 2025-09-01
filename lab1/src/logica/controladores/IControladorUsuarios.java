@@ -36,4 +36,5 @@ public abstract interface IControladorUsuarios {
     public List<String> listarRegistrosDe(String nickname);
 
     public void registrarUsuarioAEvento(DTRegistro registro) throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo;
+    public void modificarUsuario(DTUsuario usuario);
 }

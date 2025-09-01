@@ -4,6 +4,8 @@ import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.JList;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
@@ -146,7 +148,6 @@ public class ConsultaDeUsuario extends JInternalFrame {
 						lblAsociados.setVisible(true);
 						listAsociados.setVisible(true);
 						btnConsultaAsociados.setVisible(true);
-						btnConsultaAsociados.setEnabled(true);
 					} catch (UsuarioNoExiste error) {
 						JOptionPane.showMessageDialog(null, error.getMessage(), "Consulta de Usuario", JOptionPane.ERROR_MESSAGE);
 					} catch (Exception error) {
@@ -328,6 +329,14 @@ public class ConsultaDeUsuario extends JInternalFrame {
         gbc_listAsociados.fill = GridBagConstraints.BOTH;
         gbc_listAsociados.gridx = 1;
         gbc_listAsociados.gridy = 6;
+        listAsociados.addListSelectionListener(new ListSelectionListener() {
+        	@Override
+        	public void valueChanged(ListSelectionEvent e) {
+                if (!e.getValueIsAdjusting()) {
+                	btnConsultaAsociados.setEnabled(true);
+                }
+            }
+        });
         getContentPane().add(listAsociados, gbc_listAsociados);
         listAsociados.setModel(new DefaultListModel<String>());
         
@@ -359,7 +368,7 @@ public class ConsultaDeUsuario extends JInternalFrame {
         
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
-        gbc_btnCancelar.insets = new Insets(5, 5, 5, 15);
+        gbc_btnCancelar.insets = new Insets(0, 0, 5, 10);
         gbc_btnCancelar.gridx = 2;
         gbc_btnCancelar.gridy = 7;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
