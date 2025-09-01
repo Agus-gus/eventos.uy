@@ -5,6 +5,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyVetoException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,13 +58,10 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
     private JList<String> listRegistros;
     private JList<String> listPatrocinios;
 
-    private JButton btnConsultaDePatrocinio;
-    private JButton btnConsultaDeTipoDeRegistro;
     private JButton btnCancelar;
     
 	public ConsultaDeTipoDeRegistro(IControladorEventos ICE) {
-		controlEvt = ICE;
-		
+		this.controlEvt = ICE;
 
         setResizable(true);
         setIconifiable(true);
@@ -71,13 +69,13 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Consulta de Tipo de Registro");
-        setBounds(10, 40, 490, 660);
+        setBounds(10, 40, 490, 524);
 
         gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 120, 120, 120, 120 };
-        gridBagLayout.rowHeights = new int[] { 32, 30, 32, 32, 32, 32, 0, 32, 0, 32, 32, 0, 0, 0, 0, 32, 0, 32, 32 };
+        gridBagLayout.rowHeights = new int[] { 32, 30, 32, 32, 32, 32, 0, 32, 0, 32, 32, 0};
         gridBagLayout.columnWeights = new double[] { 0.0, 1.0, 0.0, 0.0 };
-        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
+        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0};
         getContentPane().setLayout(gridBagLayout);
         
 
@@ -104,8 +102,9 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
                     String nomEvento = (String) comboBoxEventos.getSelectedItem();
                     populateEdiciones(nomEvento);
                 } else {
-                    clearForm(false, true, true);
+                	clearCombos(false, true, true);	
                 }
+                clearForm();
             }
         });
 
@@ -132,8 +131,9 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
                     String nomEdicion = (String) comboBoxEdiciones.getSelectedItem();
                     populateTipoRegistros(nomEdicion);
                 } else {
-                    clearForm(false, false, true);
+                	clearCombos(false, false, true);
                 }
+                clearForm();
             }
         });
 
@@ -164,7 +164,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
                     String tipoReg = (String) comboBoxTipoRegistros.getSelectedItem();
                     populateForm(nomEdicion, tipoReg);
                 } else {
-                    clearForm(false, false, false);
+                	clearForm();
                 }
             }
         });
@@ -243,6 +243,8 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         getContentPane().add(listRegistros, gbc_listRegisros);
         listRegistros.setModel(new DefaultListModel<String>());
         
+        
+        
         lblPatrocinios = new JLabel("Patrocinios:");
         GridBagConstraints gbc_lblPatrocinios = new GridBagConstraints();
         gbc_lblPatrocinios.anchor = GridBagConstraints.EAST;
@@ -262,53 +264,28 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         getContentPane().add(listPatrocinios, gbc_listPatrocinio);
         listPatrocinios.setModel(new DefaultListModel<String>());
                 
-        listPatrocinios.addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                boolean hasSelection = listPatrocinios.getSelectedValue() != null;
-                btnConsultaDePatrocinio.setEnabled(hasSelection);
-            }
-        });
                         
-
-        				btnConsultaDePatrocinio = new JButton("Consulta de Patrocinio");
-        				GridBagConstraints gbc_btnConsultaDePatrocinio = new GridBagConstraints();
-        				gbc_btnConsultaDePatrocinio.fill = GridBagConstraints.HORIZONTAL;
-        				gbc_btnConsultaDePatrocinio.gridwidth = 3;
-        				gbc_btnConsultaDePatrocinio.insets = new Insets(5, 0, 5, 10);
-        				gbc_btnConsultaDePatrocinio.gridx = 1;
-        				gbc_btnConsultaDePatrocinio.gridy =11;
-        				getContentPane().add(btnConsultaDePatrocinio, gbc_btnConsultaDePatrocinio);
-        				btnConsultaDePatrocinio.setEnabled(false);
-                
-                        btnConsultaDeTipoDeRegistro = new JButton("Consulta de Tipo de Registro");
-                        GridBagConstraints gbc_btnConsultaDeTipo = new GridBagConstraints();
-                        gbc_btnConsultaDeTipo.fill = GridBagConstraints.HORIZONTAL;
-                        gbc_btnConsultaDeTipo.gridwidth = 3;
-                        gbc_btnConsultaDeTipo.insets = new Insets(0, 0, 5, 10);
-                        gbc_btnConsultaDeTipo.gridx = 1;
-                        gbc_btnConsultaDeTipo.gridy = 12;
-                        getContentPane().add(btnConsultaDeTipoDeRegistro, gbc_btnConsultaDeTipo);
-                        btnConsultaDeTipoDeRegistro.setEnabled(false);
-                
-                        btnCancelar = new JButton("Cancelar");
-                        GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
-                        gbc_btnCancelar.fill = GridBagConstraints.HORIZONTAL;
-                        gbc_btnCancelar.gridwidth = 3;
-                        gbc_btnCancelar.insets = new Insets(0, 0, 10, 10);
-                        gbc_btnCancelar.gridx = 1;
-                        gbc_btnCancelar.gridy = 14;
-                        getContentPane().add(btnCancelar, gbc_btnCancelar);
+        btnCancelar = new JButton("Cancelar");
+        GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
+        gbc_btnCancelar.fill = GridBagConstraints.HORIZONTAL;
+        gbc_btnCancelar.gridwidth = 3;
+        gbc_btnCancelar.insets = new Insets(0, 0, 10, 10);
+        gbc_btnCancelar.gridx = 1;
+        gbc_btnCancelar.gridy = 11;
+        getContentPane().add(btnCancelar, gbc_btnCancelar);
 
         btnCancelar.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                clearForm(true, true, true);
-                setVisible(false);
-            }
+        	public void actionPerformed(ActionEvent e) {
+        		clearCombos(true, true, true);
+        		clearForm();
+        		setVisible(false);
+        	}
         });
+
 	}
 	
 	public void populateComboBoxes() {
-		this.clearForm(true, true, true);
+		this.clearCombos(true, true, true);
         List<String> eventos = this.controlEvt.listarEventos();
 
         String[] eventos_str;
@@ -411,7 +388,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         }
     }
     
-    private void clearForm(boolean clearEvt, boolean clearEdc, boolean clearTipoReg) {
+    private void clearCombos(boolean clearEvt, boolean clearEdc, boolean clearTipoReg) {
         if (clearEvt) {
         	if (this.comboBoxEventos.getItemCount() > 0)
         		this.comboBoxEventos.setSelectedIndex(0);
@@ -429,8 +406,10 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         		this.comboBoxTipoRegistros.setSelectedIndex(0);
         	this.comboBoxTipoRegistros.removeAllItems();
         }
-
-        this.lblValorCosto.setText("");
+    }
+    
+    private void clearForm() {
+    	this.lblValorCosto.setText("");
         this.lblValorCupos.setText("");
         this.lblValorDescripcion.setText("");
        
@@ -440,12 +419,11 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         if (this.listPatrocinios.getModel() instanceof DefaultListModel)
             ((DefaultListModel<String>) this.listPatrocinios.getModel()).clear();
 
-        this.btnConsultaDePatrocinio.setEnabled(false);
-        this.btnConsultaDeTipoDeRegistro.setEnabled(false);
     }
     
     public void realizarConsulta(String evento, String edicion, String tipoRegistro) {
-    	clearForm(true, true, true);
+    	clearCombos(true, true, true);
+    	clearForm();
     	populateComboBoxes();
     	this.comboBoxEventos.setSelectedItem(evento);
     	this.comboBoxEdiciones.setSelectedItem(edicion);
