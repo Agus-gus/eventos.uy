@@ -97,10 +97,7 @@ public class Principal {
         
         altaDeTipoDeRegistroInternalFrame = new AltaDeTipoDeRegistro(ICE);
         altaDeTipoDeRegistroInternalFrame.setVisible(false);
-        
-        consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(ICE, consultaDeTipoDeRegistroInternalFrame);
-        consultaDeEdicionDeEventoInternalFrame.setVisible(false);
-        
+         
         consultaDeEventoInternalFrame = new ConsultaDeEvento(ICE, consultaDeEdicionDeEventoInternalFrame);
         consultaDeEventoInternalFrame.setVisible(false);
         
@@ -112,6 +109,12 @@ public class Principal {
         
         consultaDePatrocinioInternalFrame = new ConsultaDePatrocinio(ICE);
         consultaDePatrocinioInternalFrame.setVisible(false);
+
+        consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(
+        		ICE,
+        		consultaDeTipoDeRegistroInternalFrame,
+        		consultaDePatrocinioInternalFrame);
+        consultaDeEdicionDeEventoInternalFrame.setVisible(false);
 
         cargarDatos = new CargarDatos(ICE, ICU);
         cargarDatos.setVisible(false);

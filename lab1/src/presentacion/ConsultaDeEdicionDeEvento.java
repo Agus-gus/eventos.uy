@@ -31,6 +31,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 
     private IControladorEventos controlEvt;
     private ConsultaDeTipoDeRegistro consultaTDR;
+    private ConsultaDePatrocinio consultaP;
 
     private GridBagLayout gridBagLayout;
 
@@ -68,9 +69,10 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     private JButton btnConsultaDeTipoDeRegistro;
     private JButton btnCancelar;
 
-    public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDeR) {
+    public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDeR, ConsultaDePatrocinio consultaP) {
         controlEvt = ice;
         this.consultaTDR = consultaTDeR;
+        this.consultaP = consultaP;
 
         setResizable(true);
         setIconifiable(true);
@@ -343,11 +345,18 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 
         btnConsultaDePatrocinio.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "En construccion!!",
-                        "Error en fechas",
-                        JOptionPane.INFORMATION_MESSAGE);
+                try {
+                    setIcon(true);
+                } catch (PropertyVetoException e1) {
+                    e1.printStackTrace();
+                }
+
+                consultaP.setVisible(true);
+
+                consultaP.realizarConsulta(
+                        (String) comboBoxEventos.getSelectedItem(),
+                        (String) comboBoxEdiciones.getSelectedItem(),
+                        listPatrocinios.getSelectedValue());
             }
         });
 

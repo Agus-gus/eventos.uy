@@ -32,7 +32,6 @@ import javax.swing.SpinnerDateModel;
 import javax.swing.JRadioButton;
 import javax.swing.JSpinner;
 
-
 @SuppressWarnings("serial")
 public class AltaPatrocinio extends JInternalFrame {
 
@@ -65,8 +64,8 @@ public class AltaPatrocinio extends JInternalFrame {
 	private JLabel lblAlta;
 	private SpinnerDateModel modelAlta;
 	private JSpinner spinnerAlta;
-	
-	public  AltaPatrocinio(IControladorEventos ice, IControladorUsuarios icu) {
+
+	public AltaPatrocinio(IControladorEventos ice, IControladorUsuarios icu) {
 
 		this.ice = ice;
 		this.icu = icu;
@@ -78,15 +77,15 @@ public class AltaPatrocinio extends JInternalFrame {
 		setClosable(true);
 		setTitle("Alta de Patrocinio");
 		setBounds(10, 40, 390, 387);
-		setSize(450,400);
+		setSize(450, 400);
 
 		gridBagLayout = new GridBagLayout();
 		gridBagLayout.columnWidths = new int[] { 125, 100, 80, 0, 0, 0 };
 		gridBagLayout.rowHeights = new int[] { 30, 30, 33, 32, 30, 30, 30, 0, 30, 30, 0, 0, 0 };
 		gridBagLayout.columnWeights = new double[] { 0.0, 1.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
-		gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, Double.MIN_VALUE };
+		gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0,
+				Double.MIN_VALUE };
 		getContentPane().setLayout(gridBagLayout);
-
 
 		lblEventos = new JLabel("Eventos:");
 		GridBagConstraints gbc_lblEventos = new GridBagConstraints();
@@ -94,8 +93,9 @@ public class AltaPatrocinio extends JInternalFrame {
 		gbc_lblEventos.insets = new Insets(10, 0, 5, 5);
 		gbc_lblEventos.gridx = 0;
 		gbc_lblEventos.gridy = 0;
-		getContentPane().add(lblEventos, gbc_lblEventos);;
-		
+		getContentPane().add(lblEventos, gbc_lblEventos);
+		;
+
 		comboBoxEventos = new JComboBox<String>();
 		GridBagConstraints gbc_comboBoxEventos = new GridBagConstraints();
 		gbc_comboBoxEventos.gridwidth = 3;
@@ -114,7 +114,7 @@ public class AltaPatrocinio extends JInternalFrame {
 				}
 			}
 		});
-		
+
 		lblEdiciones = new JLabel("Ediciones:");
 		GridBagConstraints gbc_lblEdiciones = new GridBagConstraints();
 		gbc_lblEdiciones.anchor = GridBagConstraints.EAST;
@@ -122,7 +122,7 @@ public class AltaPatrocinio extends JInternalFrame {
 		gbc_lblEdiciones.gridx = 0;
 		gbc_lblEdiciones.gridy = 1;
 		getContentPane().add(lblEdiciones, gbc_lblEdiciones);
-        
+
 		comboBoxEdiciones = new JComboBox<String>();
 		GridBagConstraints gbc_comboBoxEdiciones = new GridBagConstraints();
 		gbc_comboBoxEdiciones.gridwidth = 3;
@@ -141,118 +141,118 @@ public class AltaPatrocinio extends JInternalFrame {
 				}
 			}
 		});
-        
-        lblInstitucion = new JLabel("Institución:");
-        GridBagConstraints gbc_lblInstitucion = new GridBagConstraints();
-        gbc_lblInstitucion.anchor = GridBagConstraints.EAST;
-        gbc_lblInstitucion.insets = new Insets(0, 0, 5, 5);
-        gbc_lblInstitucion.gridx = 0;
-        gbc_lblInstitucion.gridy = 2;
-        getContentPane().add(lblInstitucion, gbc_lblInstitucion);
-        
-        comboBoxInstitucion = new JComboBox<String>();
-        GridBagConstraints gbc_comboBoxInstitucion = new GridBagConstraints();
-        gbc_comboBoxInstitucion.gridwidth = 3;
-        gbc_comboBoxInstitucion.insets = new Insets(0, 0, 5, 10);
-        gbc_comboBoxInstitucion.fill = GridBagConstraints.HORIZONTAL;
-        gbc_comboBoxInstitucion.gridx = 1;
-        gbc_comboBoxInstitucion.gridy = 2;
-        getContentPane().add(comboBoxInstitucion, gbc_comboBoxInstitucion);
-        
-        lblTipoRegistro = new JLabel("Tipo De Registro:");
-        GridBagConstraints gbc_lblTipoRegistro = new GridBagConstraints();
-        gbc_lblTipoRegistro.anchor = GridBagConstraints.EAST;
-        gbc_lblTipoRegistro.insets = new Insets(0, 0, 5, 5);
-        gbc_lblTipoRegistro.gridx = 0;
-        gbc_lblTipoRegistro.gridy = 3;
-        getContentPane().add(lblTipoRegistro, gbc_lblTipoRegistro);
-        
-        comboBoxTipoRegistros = new JComboBox<String>();
-        GridBagConstraints gbc_comboBoxTipoRegistros = new GridBagConstraints();
-        gbc_comboBoxTipoRegistros.gridwidth = 3;
-        gbc_comboBoxTipoRegistros.insets = new Insets(0, 0, 5, 10);
-        gbc_comboBoxTipoRegistros.fill = GridBagConstraints.HORIZONTAL;
-        gbc_comboBoxTipoRegistros.gridx = 1;
-        gbc_comboBoxTipoRegistros.gridy = 3;
-        getContentPane().add(comboBoxTipoRegistros, gbc_comboBoxTipoRegistros);
-        comboBoxTipoRegistros.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (comboBoxTipoRegistros.getSelectedIndex() > 0) {
-                    btnAceptar.setEnabled(true);
-                } else {
-                    btnAceptar.setEnabled(false);
-                }
-            }
-        });
-        
-        lblCantReg = new JLabel("Cantidad de Registros:");
-        lblCantReg.setHorizontalAlignment(SwingConstants.CENTER);
-        GridBagConstraints gbc_lblCantReg = new GridBagConstraints();
-        gbc_lblCantReg.anchor = GridBagConstraints.EAST;
-        gbc_lblCantReg.insets = new Insets(0, 0, 5, 5);
-        gbc_lblCantReg.gridx = 0;
-        gbc_lblCantReg.gridy = 4;
-        getContentPane().add(lblCantReg, gbc_lblCantReg);
-        
-        txtFieldCantReg = new JTextField();
-        txtFieldCantReg.setColumns(10);
-        GridBagConstraints gbc_txtFieldCantReg = new GridBagConstraints();
-        gbc_txtFieldCantReg.insets = new Insets(0, 0, 5, 5);
-        gbc_txtFieldCantReg.fill = GridBagConstraints.HORIZONTAL;
-        gbc_txtFieldCantReg.gridx = 1;
-        gbc_txtFieldCantReg.gridy = 4;
-        getContentPane().add(txtFieldCantReg, gbc_txtFieldCantReg);
-        
-        lblMonto = new JLabel("Monto:");
-        GridBagConstraints gbc_lblMonto = new GridBagConstraints();
-        gbc_lblMonto.insets = new Insets(0, 0, 5, 5);
-        gbc_lblMonto.anchor = GridBagConstraints.EAST;
-        gbc_lblMonto.gridx = 0;
-        gbc_lblMonto.gridy = 5;
-        getContentPane().add(lblMonto, gbc_lblMonto);
-        
-        txtFieldMonto = new JTextField();
-        GridBagConstraints gbc_txtFieldMonto = new GridBagConstraints();
-        gbc_txtFieldMonto.insets = new Insets(0, 0, 5, 5);
-        gbc_txtFieldMonto.fill = GridBagConstraints.HORIZONTAL;
-        gbc_txtFieldMonto.gridx = 1;
-        gbc_txtFieldMonto.gridy = 5;
-        getContentPane().add(txtFieldMonto, gbc_txtFieldMonto);
-        txtFieldMonto.setColumns(10);
-        
-        lblNivPatrocinio = new JLabel("Nivel de Patrocinio:");
-        GridBagConstraints gbc_lblNivPatrocinio = new GridBagConstraints();
-        gbc_lblNivPatrocinio.anchor = GridBagConstraints.EAST;
-        gbc_lblNivPatrocinio.insets = new Insets(0, 0, 5, 5);
-        gbc_lblNivPatrocinio.gridx = 0;
-        gbc_lblNivPatrocinio.gridy = 6;
-        getContentPane().add(lblNivPatrocinio, gbc_lblNivPatrocinio);
-        
-        btnBronce = new JRadioButton("Bronce");
-        btnBronce.setHorizontalAlignment(SwingConstants.LEFT);
-        GridBagConstraints gbc_btnBronce = new GridBagConstraints();
-        gbc_btnBronce.insets = new Insets(0, 0, 5, 5);
-        gbc_btnBronce.gridx = 1;
-        gbc_btnBronce.gridy = 6;
-        getContentPane().add(btnBronce, gbc_btnBronce);
-        btnBronce.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                btnOro.setSelected(false);
-                btnPlata.setSelected(false);
-                btnPlatino.setSelected(false);
-            }
-        });
-        
-        btnOro = new JRadioButton("Oro    ");
-        btnOro.setHorizontalAlignment(SwingConstants.LEFT);
-        GridBagConstraints gbc_btnOro = new GridBagConstraints();
-        gbc_btnOro.anchor = GridBagConstraints.WEST;
-        gbc_btnOro.insets = new Insets(0, 0, 5, 5);
-        gbc_btnOro.gridx = 2;
-        gbc_btnOro.gridy = 6;
-        getContentPane().add(btnOro, gbc_btnOro);
+
+		lblInstitucion = new JLabel("Institución:");
+		GridBagConstraints gbc_lblInstitucion = new GridBagConstraints();
+		gbc_lblInstitucion.anchor = GridBagConstraints.EAST;
+		gbc_lblInstitucion.insets = new Insets(0, 0, 5, 5);
+		gbc_lblInstitucion.gridx = 0;
+		gbc_lblInstitucion.gridy = 2;
+		getContentPane().add(lblInstitucion, gbc_lblInstitucion);
+
+		comboBoxInstitucion = new JComboBox<String>();
+		GridBagConstraints gbc_comboBoxInstitucion = new GridBagConstraints();
+		gbc_comboBoxInstitucion.gridwidth = 3;
+		gbc_comboBoxInstitucion.insets = new Insets(0, 0, 5, 10);
+		gbc_comboBoxInstitucion.fill = GridBagConstraints.HORIZONTAL;
+		gbc_comboBoxInstitucion.gridx = 1;
+		gbc_comboBoxInstitucion.gridy = 2;
+		getContentPane().add(comboBoxInstitucion, gbc_comboBoxInstitucion);
+
+		lblTipoRegistro = new JLabel("Tipo De Registro:");
+		GridBagConstraints gbc_lblTipoRegistro = new GridBagConstraints();
+		gbc_lblTipoRegistro.anchor = GridBagConstraints.EAST;
+		gbc_lblTipoRegistro.insets = new Insets(0, 0, 5, 5);
+		gbc_lblTipoRegistro.gridx = 0;
+		gbc_lblTipoRegistro.gridy = 3;
+		getContentPane().add(lblTipoRegistro, gbc_lblTipoRegistro);
+
+		comboBoxTipoRegistros = new JComboBox<String>();
+		GridBagConstraints gbc_comboBoxTipoRegistros = new GridBagConstraints();
+		gbc_comboBoxTipoRegistros.gridwidth = 3;
+		gbc_comboBoxTipoRegistros.insets = new Insets(0, 0, 5, 10);
+		gbc_comboBoxTipoRegistros.fill = GridBagConstraints.HORIZONTAL;
+		gbc_comboBoxTipoRegistros.gridx = 1;
+		gbc_comboBoxTipoRegistros.gridy = 3;
+		getContentPane().add(comboBoxTipoRegistros, gbc_comboBoxTipoRegistros);
+		comboBoxTipoRegistros.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				if (comboBoxTipoRegistros.getSelectedIndex() > 0) {
+					btnAceptar.setEnabled(true);
+				} else {
+					btnAceptar.setEnabled(false);
+				}
+			}
+		});
+
+		lblCantReg = new JLabel("Cantidad de Registros:");
+		lblCantReg.setHorizontalAlignment(SwingConstants.CENTER);
+		GridBagConstraints gbc_lblCantReg = new GridBagConstraints();
+		gbc_lblCantReg.anchor = GridBagConstraints.EAST;
+		gbc_lblCantReg.insets = new Insets(0, 0, 5, 5);
+		gbc_lblCantReg.gridx = 0;
+		gbc_lblCantReg.gridy = 4;
+		getContentPane().add(lblCantReg, gbc_lblCantReg);
+
+		txtFieldCantReg = new JTextField();
+		txtFieldCantReg.setColumns(10);
+		GridBagConstraints gbc_txtFieldCantReg = new GridBagConstraints();
+		gbc_txtFieldCantReg.insets = new Insets(0, 0, 5, 5);
+		gbc_txtFieldCantReg.fill = GridBagConstraints.HORIZONTAL;
+		gbc_txtFieldCantReg.gridx = 1;
+		gbc_txtFieldCantReg.gridy = 4;
+		getContentPane().add(txtFieldCantReg, gbc_txtFieldCantReg);
+
+		lblMonto = new JLabel("Monto:");
+		GridBagConstraints gbc_lblMonto = new GridBagConstraints();
+		gbc_lblMonto.insets = new Insets(0, 0, 5, 5);
+		gbc_lblMonto.anchor = GridBagConstraints.EAST;
+		gbc_lblMonto.gridx = 0;
+		gbc_lblMonto.gridy = 5;
+		getContentPane().add(lblMonto, gbc_lblMonto);
+
+		txtFieldMonto = new JTextField();
+		GridBagConstraints gbc_txtFieldMonto = new GridBagConstraints();
+		gbc_txtFieldMonto.insets = new Insets(0, 0, 5, 5);
+		gbc_txtFieldMonto.fill = GridBagConstraints.HORIZONTAL;
+		gbc_txtFieldMonto.gridx = 1;
+		gbc_txtFieldMonto.gridy = 5;
+		getContentPane().add(txtFieldMonto, gbc_txtFieldMonto);
+		txtFieldMonto.setColumns(10);
+
+		lblNivPatrocinio = new JLabel("Nivel de Patrocinio:");
+		GridBagConstraints gbc_lblNivPatrocinio = new GridBagConstraints();
+		gbc_lblNivPatrocinio.anchor = GridBagConstraints.EAST;
+		gbc_lblNivPatrocinio.insets = new Insets(0, 0, 5, 5);
+		gbc_lblNivPatrocinio.gridx = 0;
+		gbc_lblNivPatrocinio.gridy = 6;
+		getContentPane().add(lblNivPatrocinio, gbc_lblNivPatrocinio);
+
+		btnBronce = new JRadioButton("Bronce");
+		btnBronce.setHorizontalAlignment(SwingConstants.LEFT);
+		GridBagConstraints gbc_btnBronce = new GridBagConstraints();
+		gbc_btnBronce.insets = new Insets(0, 0, 5, 5);
+		gbc_btnBronce.gridx = 1;
+		gbc_btnBronce.gridy = 6;
+		getContentPane().add(btnBronce, gbc_btnBronce);
+		btnBronce.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				btnOro.setSelected(false);
+				btnPlata.setSelected(false);
+				btnPlatino.setSelected(false);
+			}
+		});
+
+		btnOro = new JRadioButton("Oro    ");
+		btnOro.setHorizontalAlignment(SwingConstants.LEFT);
+		GridBagConstraints gbc_btnOro = new GridBagConstraints();
+		gbc_btnOro.anchor = GridBagConstraints.WEST;
+		gbc_btnOro.insets = new Insets(0, 0, 5, 5);
+		gbc_btnOro.gridx = 2;
+		gbc_btnOro.gridy = 6;
+		getContentPane().add(btnOro, gbc_btnOro);
 		btnOro.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -261,13 +261,13 @@ public class AltaPatrocinio extends JInternalFrame {
 				btnPlatino.setSelected(false);
 			}
 		});
-        
-        btnPlata = new JRadioButton("Plata   ");
-        GridBagConstraints gbc_btnPlata = new GridBagConstraints();
-        gbc_btnPlata.insets = new Insets(0, 0, 5, 5);
-        gbc_btnPlata.gridx = 1;
-        gbc_btnPlata.gridy = 7;
-        getContentPane().add(btnPlata, gbc_btnPlata);
+
+		btnPlata = new JRadioButton("Plata   ");
+		GridBagConstraints gbc_btnPlata = new GridBagConstraints();
+		gbc_btnPlata.insets = new Insets(0, 0, 5, 5);
+		gbc_btnPlata.gridx = 1;
+		gbc_btnPlata.gridy = 7;
+		getContentPane().add(btnPlata, gbc_btnPlata);
 		btnPlata.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -276,14 +276,14 @@ public class AltaPatrocinio extends JInternalFrame {
 				btnPlatino.setSelected(false);
 			}
 		});
-        
-        btnPlatino = new JRadioButton("Platino");
-        GridBagConstraints gbc_btnPlatino = new GridBagConstraints();
-        gbc_btnPlatino.anchor = GridBagConstraints.WEST;
-        gbc_btnPlatino.insets = new Insets(0, 0, 5, 5);
-        gbc_btnPlatino.gridx = 2;
-        gbc_btnPlatino.gridy = 7;
-        getContentPane().add(btnPlatino, gbc_btnPlatino);
+
+		btnPlatino = new JRadioButton("Platino");
+		GridBagConstraints gbc_btnPlatino = new GridBagConstraints();
+		gbc_btnPlatino.anchor = GridBagConstraints.WEST;
+		gbc_btnPlatino.insets = new Insets(0, 0, 5, 5);
+		gbc_btnPlatino.gridx = 2;
+		gbc_btnPlatino.gridy = 7;
+		getContentPane().add(btnPlatino, gbc_btnPlatino);
 		btnPlatino.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -293,57 +293,54 @@ public class AltaPatrocinio extends JInternalFrame {
 			}
 		});
 
-        modelAlta = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
-        		
-        		lblCodigoPatrocinio = new JLabel("Código de Patrocinio:");
-        		GridBagConstraints gbc_lblCodigoPatrocinio = new GridBagConstraints();
-        		gbc_lblCodigoPatrocinio.anchor = GridBagConstraints.EAST;
-        		gbc_lblCodigoPatrocinio.insets = new Insets(0, 0, 5, 5);
-        		gbc_lblCodigoPatrocinio.gridx = 0;
-        		gbc_lblCodigoPatrocinio.gridy = 8;
-        		getContentPane().add(lblCodigoPatrocinio, gbc_lblCodigoPatrocinio);
-        		
-        		txtFieldCodigoPatrocinio = new JTextField();
-        		txtFieldCodigoPatrocinio.setColumns(10);
-        		GridBagConstraints gbc_txtFieldCodigoPatrocinio = new GridBagConstraints();
-        		gbc_txtFieldCodigoPatrocinio.insets = new Insets(0, 0, 5, 5);
-        		gbc_txtFieldCodigoPatrocinio.fill = GridBagConstraints.HORIZONTAL;
-        		gbc_txtFieldCodigoPatrocinio.gridx = 1;
-        		gbc_txtFieldCodigoPatrocinio.gridy = 8;
-        		getContentPane().add(txtFieldCodigoPatrocinio, gbc_txtFieldCodigoPatrocinio);
-                
-                		lblAlta = new JLabel("Fecha de Alta:");
-                		lblAlta.setHorizontalAlignment(SwingConstants.RIGHT);
-                		GridBagConstraints gbc_lblAlta = new GridBagConstraints();
-                		gbc_lblAlta.anchor = GridBagConstraints.EAST;
-                		gbc_lblAlta.insets = new Insets(0, 0, 5, 5);
-                		gbc_lblAlta.gridx = 0;
-                		gbc_lblAlta.gridy = 9;
-                		getContentPane().add(lblAlta, gbc_lblAlta);
-        
-                spinnerAlta = new JSpinner(modelAlta);
-                JSpinner.DateEditor de_spinnerAlta = new JSpinner.DateEditor(spinnerAlta, "dd/MM/yyyy");
-                spinnerAlta.setEditor(de_spinnerAlta);
-                
-                        GridBagConstraints gbc_spinnerAlta = new GridBagConstraints();
-                        gbc_spinnerAlta.fill = GridBagConstraints.HORIZONTAL;
-                        gbc_spinnerAlta.anchor = GridBagConstraints.WEST;
-                        gbc_spinnerAlta.insets = new Insets(0, 0, 5, 5);
-                        gbc_spinnerAlta.gridx = 1;
-                        gbc_spinnerAlta.gridy = 9;
-                        getContentPane().add(spinnerAlta, gbc_spinnerAlta);
-                        
-                                spinnerAlta.setValue(Date.from(
-                                        LocalDate.of(2000, 1, 1)
-                                                .atStartOfDay(ZoneId.systemDefault())
-                                                .toInstant()));
-        
-        btnAceptar = new JButton("Aceptar");
-        GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
-        gbc_btnAceptar.insets = new Insets(0, 0, 5, 5);
-        gbc_btnAceptar.gridx = 2;
-        gbc_btnAceptar.gridy = 10;
-        getContentPane().add(btnAceptar, gbc_btnAceptar);
+		modelAlta = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
+
+		lblCodigoPatrocinio = new JLabel("Código de Patrocinio:");
+		GridBagConstraints gbc_lblCodigoPatrocinio = new GridBagConstraints();
+		gbc_lblCodigoPatrocinio.anchor = GridBagConstraints.EAST;
+		gbc_lblCodigoPatrocinio.insets = new Insets(0, 0, 5, 5);
+		gbc_lblCodigoPatrocinio.gridx = 0;
+		gbc_lblCodigoPatrocinio.gridy = 8;
+		getContentPane().add(lblCodigoPatrocinio, gbc_lblCodigoPatrocinio);
+
+		txtFieldCodigoPatrocinio = new JTextField();
+		txtFieldCodigoPatrocinio.setColumns(10);
+		GridBagConstraints gbc_txtFieldCodigoPatrocinio = new GridBagConstraints();
+		gbc_txtFieldCodigoPatrocinio.insets = new Insets(0, 0, 5, 5);
+		gbc_txtFieldCodigoPatrocinio.fill = GridBagConstraints.HORIZONTAL;
+		gbc_txtFieldCodigoPatrocinio.gridx = 1;
+		gbc_txtFieldCodigoPatrocinio.gridy = 8;
+		getContentPane().add(txtFieldCodigoPatrocinio, gbc_txtFieldCodigoPatrocinio);
+
+		lblAlta = new JLabel("Fecha de Alta:");
+		lblAlta.setHorizontalAlignment(SwingConstants.RIGHT);
+		GridBagConstraints gbc_lblAlta = new GridBagConstraints();
+		gbc_lblAlta.anchor = GridBagConstraints.EAST;
+		gbc_lblAlta.insets = new Insets(0, 0, 5, 5);
+		gbc_lblAlta.gridx = 0;
+		gbc_lblAlta.gridy = 9;
+		getContentPane().add(lblAlta, gbc_lblAlta);
+
+		spinnerAlta = new JSpinner(modelAlta);
+		JSpinner.DateEditor de_spinnerAlta = new JSpinner.DateEditor(spinnerAlta, "dd/MM/yyyy");
+		spinnerAlta.setEditor(de_spinnerAlta);
+
+		GridBagConstraints gbc_spinnerAlta = new GridBagConstraints();
+		gbc_spinnerAlta.fill = GridBagConstraints.HORIZONTAL;
+		gbc_spinnerAlta.anchor = GridBagConstraints.WEST;
+		gbc_spinnerAlta.insets = new Insets(0, 0, 5, 5);
+		gbc_spinnerAlta.gridx = 1;
+		gbc_spinnerAlta.gridy = 9;
+		getContentPane().add(spinnerAlta, gbc_spinnerAlta);
+
+		spinnerAlta.setValue(Date.from(LocalDate.of(2000, 1, 1).atStartOfDay(ZoneId.systemDefault()).toInstant()));
+
+		btnAceptar = new JButton("Aceptar");
+		GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
+		gbc_btnAceptar.insets = new Insets(0, 0, 5, 5);
+		gbc_btnAceptar.gridx = 2;
+		gbc_btnAceptar.gridy = 10;
+		getContentPane().add(btnAceptar, gbc_btnAceptar);
 		btnAceptar.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -355,32 +352,27 @@ public class AltaPatrocinio extends JInternalFrame {
 				dtPatrocinio.setMonto(Float.parseFloat(txtFieldMonto.getText()));
 				dtPatrocinio.setNivelPatrocinio(NivelPatrocinio.parseNivel(getSeleccion()));
 				dtPatrocinio.setCodigo(txtFieldCodigoPatrocinio.getText());
-				dtPatrocinio.setFechaAlta(((Date) spinnerAlta.getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
-				try{
+				dtPatrocinio.setFechaAlta(
+						((Date) spinnerAlta.getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
+				try {
 					ice.altaPatrocinio(dtPatrocinio);
 					cancelar();
-					JOptionPane.showMessageDialog(
-							AltaPatrocinio.this,
-							"Patrocinio creado con éxito",
-							"Alta de Patrocinio",
-							JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(AltaPatrocinio.this, "Patrocinio creado con éxito",
+							"Alta de Patrocinio", JOptionPane.INFORMATION_MESSAGE);
 				} catch (Exception ex) {
 					ex.printStackTrace();
-					JOptionPane.showMessageDialog(
-							AltaPatrocinio.this,
-							ex.getMessage(),
-							"Error al crear Patrocinio",
+					JOptionPane.showMessageDialog(AltaPatrocinio.this, ex.getMessage(), "Error al crear Patrocinio",
 							JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
-        
-        btnCancelar = new JButton("Cancelar");
-        GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
-        gbc_btnCancelar.insets = new Insets(0, 0, 5, 5);
-        gbc_btnCancelar.gridx = 3;
-        gbc_btnCancelar.gridy = 10;
-        getContentPane().add(btnCancelar, gbc_btnCancelar);
+
+		btnCancelar = new JButton("Cancelar");
+		GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
+		gbc_btnCancelar.insets = new Insets(0, 0, 5, 5);
+		gbc_btnCancelar.gridx = 3;
+		gbc_btnCancelar.gridy = 10;
+		getContentPane().add(btnCancelar, gbc_btnCancelar);
 		btnCancelar.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -389,28 +381,26 @@ public class AltaPatrocinio extends JInternalFrame {
 		});
 
 		this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
-    	    public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
-    	    	cancelar();
-    	    }
-        });
+			public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
+				cancelar();
+			}
+		});
 
 	}
 
-/////////////////////////////////////////////////////////
-
 	public void cargarEventos() {
-        List<String> eventos = this.ice.listarEventos();
-        String[] eventos_str;
-        if (eventos != null && eventos.size() != 0) {
-            eventos_str = new String[eventos.size() + 1];
-            eventos_str[0] = "--- Seleccionar Evento ---";
-            System.arraycopy(eventos.toArray(new String[0]), 0, eventos_str, 1, eventos.size());
-        } else {
-            eventos_str = new String[1];
-            eventos_str[0] = "--- Seleccionar Evento ---";
-        }
-        this.comboBoxEventos.setModel(new DefaultComboBoxModel<>(eventos_str));
-    }
+		List<String> eventos = this.ice.listarEventos();
+		String[] eventos_str;
+		if (eventos != null && eventos.size() != 0) {
+			eventos_str = new String[eventos.size() + 1];
+			eventos_str[0] = "--- Seleccionar Evento ---";
+			System.arraycopy(eventos.toArray(new String[0]), 0, eventos_str, 1, eventos.size());
+		} else {
+			eventos_str = new String[1];
+			eventos_str[0] = "--- Seleccionar Evento ---";
+		}
+		this.comboBoxEventos.setModel(new DefaultComboBoxModel<>(eventos_str));
+	}
 
 	private void cargarEdiciones(String nomEvento) {
 		try {
@@ -428,18 +418,15 @@ public class AltaPatrocinio extends JInternalFrame {
 			}
 			this.comboBoxEdiciones.setModel(new DefaultComboBoxModel<>(ediciones_str));
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(
-					this,
-					e.getMessage(),
-					"No se encontraron ediciones",
+			JOptionPane.showMessageDialog(this, e.getMessage(), "No se encontraron ediciones",
 					JOptionPane.ERROR_MESSAGE);
 		}
 	}
-	
+
 	private void cargarInstituciones() {
 		List<String> instituciones = this.icu.listarInstituciones();
 		String[] instituciones_str;
-		
+
 		if (instituciones == null || instituciones.isEmpty()) {
 			instituciones_str = new String[1];
 			instituciones_str[0] = "--- Seleccionar Institución ---";
@@ -450,7 +437,7 @@ public class AltaPatrocinio extends JInternalFrame {
 		}
 		this.comboBoxInstitucion.setModel(new DefaultComboBoxModel<>(instituciones_str));
 	}
-	
+
 	private void cargarTipoRegistros(String nomEdicion) {
 		try {
 			DTEdicion dtEdicion = this.ice.getEdicion(nomEdicion);
@@ -467,21 +454,22 @@ public class AltaPatrocinio extends JInternalFrame {
 			}
 			this.comboBoxTipoRegistros.setModel(new DefaultComboBoxModel<>(registros_str));
 		} catch (EdicionNoExiste e) {
-			JOptionPane.showMessageDialog(
-				this,
-				e.getMessage(),
-				"Error al cargar tipos de registro",
-				JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, e.getMessage(), "Error al cargar tipos de registro",
+					JOptionPane.ERROR_MESSAGE);
 		}
 	}
-	
+
 	public String getSeleccion() {
-        if (btnBronce.isSelected()) return "bronce";
-        if (btnOro.isSelected()) return "oro";
-        if (btnPlata.isSelected()) return "plata";
-        if (btnPlatino.isSelected()) return "platino";
-        return "None";
-    }
+		if (btnBronce.isSelected())
+			return "Bronce";
+		if (btnOro.isSelected())
+			return "Oro";
+		if (btnPlata.isSelected())
+			return "Plata";
+		if (btnPlatino.isSelected())
+			return "Platino";
+		return "None";
+	}
 
 	private void limpiarCampos(boolean eventos, boolean ediciones) {
 		if (eventos) {

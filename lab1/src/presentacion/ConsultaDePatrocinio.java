@@ -61,7 +61,7 @@ public class ConsultaDePatrocinio extends JInternalFrame {
         setMaximizable(true);
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
-        setTitle("Alta de Edicion de Evento");
+        setTitle("Consulta de Patrocinio");
         setBounds(10, 40, 390, 360);
 
         gridBagLayout = new GridBagLayout();
@@ -91,7 +91,6 @@ public class ConsultaDePatrocinio extends JInternalFrame {
         comboBoxEventos.addActionListener(new ActionListener() {
         	@Override
         	public void actionPerformed(ActionEvent e) {
-        		System.out.println(comboBoxEventos.getSelectedIndex());
         		if (comboBoxEventos.getSelectedIndex() > 0) {
         			String nomEvento = (String) comboBoxEventos.getSelectedItem();
         			populateEdiciones(nomEvento);
@@ -384,5 +383,13 @@ public class ConsultaDePatrocinio extends JInternalFrame {
 		this.lblValorFechaAlta.setText("");
 		this.lblValorCantidadRegistros.setText("");
 		this.lblValorNivel.setText("");
+	}
+
+	public void realizarConsulta(String nomEvento, String nomEdicion, String nomPatrocinio) {
+		
+		populateComboBoxes();
+		comboBoxEventos.setSelectedItem(nomEvento);
+		comboBoxEdicion.setSelectedItem(nomEdicion);
+		comboBoxPatrocinio.setSelectedItem(nomPatrocinio);
 	}
 }
