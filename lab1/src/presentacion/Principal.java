@@ -28,7 +28,7 @@ public class Principal {
     private ConsultaDeUsuario consultaUsuarioInternalFrame;
     private ConsultaDeEdicionDeEvento consultaDeEdicionDeEventoInternalFrame;
     private ConsultaDeTipoDeRegistro consultaDeTipoDeRegistroInternalFrame;
-    /*private ModificarUsuario modificarUsuarioInternalFrame;*/
+    private ModificarUsuario modificarUsuarioInternalFrame;
     private AltaPatrocinio altaPatrocinioInternalFrame;
     private RegistroAEdicionDeEvento registroAEdicionDeEvento;
     private AltaDeTipoDeRegistro altaDeTipoDeRegistroInternalFrame;
@@ -86,8 +86,8 @@ public class Principal {
         consultaDeTipoDeRegistroInternalFrame = new ConsultaDeTipoDeRegistro(ICE);
         consultaDeTipoDeRegistroInternalFrame.setVisible(false);
         
-        /*modificarUsuarioInternalFrame = new ModificarUsuario(ICU);
-        modificarUsuarioInternalFrame.setVisible(false);*/
+        modificarUsuarioInternalFrame = new ModificarUsuario(ICU);
+        modificarUsuarioInternalFrame.setVisible(false);
         
         altaPatrocinioInternalFrame = new AltaPatrocinio(ICE,ICU);
         altaPatrocinioInternalFrame.setVisible(false);
@@ -132,7 +132,7 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(consultaDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeRegistroInternalFrame);
 
-        /*frmGestionDeUsuarios.getContentPane().add(modificarUsuarioInternalFrame);*/
+        frmGestionDeUsuarios.getContentPane().add(modificarUsuarioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(altaPatrocinioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDePatrocinioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
@@ -219,6 +219,15 @@ public class Principal {
         });
         menuUsuarios.add(menuItemConsultaRegistro);
 
+        JMenuItem menuItemModificarUsuario = new JMenuItem("Modificar Usuario");
+        menuItemModificarUsuario.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+            	modificarUsuarioInternalFrame.cargarUsuarios();
+                modificarUsuarioInternalFrame.setVisible(true);
+            }
+        });
+        menuUsuarios.add(menuItemModificarUsuario);
+
         JMenu menuEventos = new JMenu("Eventos");
         menuBar.add(menuEventos);
 
@@ -261,15 +270,6 @@ public class Principal {
         	}
         });
         menuEventos.add(menuItemConsultaTipoRegistro);
-
-        /*JMenuItem menuItemModificarUsuario = new JMenuItem("Modificar Usuario");
-        menuItemModificarUsuario.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                modificarUsuarioInternalFrame.populateComboBoxes();
-                modificarUsuarioInternalFrame.setVisible(true);
-            }
-        });
-        menuEventos.add(menuItemModificarUsuario);*/
 
         JMenuItem menuItemAltaPatrocinio = new JMenuItem("Alta de Patrocinio");
         menuItemAltaPatrocinio.addActionListener(new ActionListener() {
