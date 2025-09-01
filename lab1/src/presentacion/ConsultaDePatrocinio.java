@@ -6,7 +6,6 @@ import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 
 import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTPatrocinio;
@@ -51,7 +50,6 @@ public class ConsultaDePatrocinio extends JInternalFrame {
     private JLabel lblValorNivel;
 
     private JButton btnCancelar;
-	private Object comboBoxEdiciones;
 
 	public ConsultaDePatrocinio(IControladorEventos ice) {
 		controlEvt = ice;

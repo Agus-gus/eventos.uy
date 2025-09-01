@@ -2,9 +2,7 @@ package test;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.TestMethodOrder;
 
 import excepciones.EdicionNoExiste;
 import excepciones.TipoRegistroNoExiste;
@@ -82,7 +80,7 @@ public class TipoRegistroTest {
 	@Order(5)
 	void TipoRegistroNoExiste () {
 		assertThrows(TipoRegistroNoExiste.class, () -> {
-			DTTipoRegistro consulta = ICE.getTipoRegistro("Montevideo Rock 2025", "poiasdf");
+			ICE.getTipoRegistro("Montevideo Rock 2025", "poiasdf");
 		});
 	}
 
@@ -90,7 +88,7 @@ public class TipoRegistroTest {
 	@Order(6)
 	void EdicionNoExiste2() {
 		assertThrows(EdicionNoExiste.class, () -> {
-			DTTipoRegistro consulta = ICE.getTipoRegistro("pipipupu", "tipoRegistro");
+			ICE.getTipoRegistro("pipipupu", "tipoRegistro");
 		});
 	}
 }

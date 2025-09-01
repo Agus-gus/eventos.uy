@@ -6,22 +6,17 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import excepciones.EdicionNoExiste;
-import excepciones.EdicionYaExiste;
 import excepciones.EventoNoExiste;
 import excepciones.EventoYaExiste;
-import excepciones.OrganizadorNoExiste;
 
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -82,7 +77,7 @@ public class EventoTest {
 	@Order(4)
 	void EventoNoExiste() {
 		assertThrows(EventoNoExiste.class, () -> {
-			DTEvento consulta = ICE.getEvento("asldjf");
+			ICE.getEvento("asldjf");
 		});
 	}
 

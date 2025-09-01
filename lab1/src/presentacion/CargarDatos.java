@@ -7,6 +7,7 @@ import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;
 import test.cargarDatos;
 
+@SuppressWarnings("serial")
 public class CargarDatos extends JInternalFrame {
 
     private IControladorEventos ICE;

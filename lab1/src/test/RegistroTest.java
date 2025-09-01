@@ -137,7 +137,7 @@ public class RegistroTest {
 		dt_tipoRegistro.setCupo(0);
 		
 		try {
-			this.ICE.altaTipoRegistro(dt_tipoRegistro);
+			ICE.altaTipoRegistro(dt_tipoRegistro);
 		} catch (TipoRegistroYaExiste | EdicionNoExiste e) {}
 		
 		DTRegistro dt_registro = new DTRegistro();

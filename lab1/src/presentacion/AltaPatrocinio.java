@@ -20,7 +20,6 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 
 import excepciones.EdicionNoExiste;
-import excepciones.TipoRegistroNoExiste;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTEdicion;

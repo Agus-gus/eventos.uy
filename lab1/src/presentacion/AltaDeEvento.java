@@ -4,9 +4,6 @@ import javax.swing.JInternalFrame;
 import javax.swing.event.InternalFrameAdapter;
 import javax.swing.event.InternalFrameEvent;
 
-import excepciones.UsuarioNicknameRepetido;
-import excepciones.UsuarioEmailRepetido;
-import logica.controladores.IControladorUsuarios;
 import logica.controladores.IControladorEventos;
 
 
@@ -16,9 +13,7 @@ import javax.swing.JSpinner;
 import javax.swing.SwingConstants;
 import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
-import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
@@ -31,11 +26,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.awt.event.ActionEvent;
-import logica.datatypes.DTUsuario;
-import logica.datatypes.DTAsistente;
-import logica.datatypes.DTOrganizador;
-import logica.datatypes.DTRegistro;
-import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import javax.swing.JTextArea;
 import javax.swing.JList;

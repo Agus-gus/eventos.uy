@@ -31,7 +31,6 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 
     private IControladorEventos controlEvt;
     private ConsultaDeTipoDeRegistro consultaTDR;
-    private ConsultaDePatrocinio consultaP;
 
     private GridBagLayout gridBagLayout;
 
@@ -72,7 +71,6 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDeR, ConsultaDePatrocinio consultaP) {
         controlEvt = ice;
         this.consultaTDR = consultaTDeR;
-        this.consultaP = consultaP;
 
         setResizable(true);
         setIconifiable(true);
