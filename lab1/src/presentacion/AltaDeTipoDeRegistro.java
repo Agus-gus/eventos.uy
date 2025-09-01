@@ -355,14 +355,38 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
     }
 
 	private void darAltaTipoRegistro(String edicion, String nombre, String descripcion, float costo, int cupos) {
-		if (nombre.isBlank() || descripcion.isBlank() || costo < 0 || cupos <= 0){
-			JOptionPane.showMessageDialog(
-					this,
-					"Error en los datos ingresados. Por favor, verifique los campos.",
-					"Error",
-					JOptionPane.ERROR_MESSAGE);
-			return;
-		}
+		if (nombre.isBlank()) {
+        JOptionPane.showMessageDialog(
+                this,
+                "El campo 'Nombre' no puede estar vacío.",
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+    if (descripcion.isBlank()) {
+        JOptionPane.showMessageDialog(
+                this,
+                "El campo 'Descripción' no puede estar vacío.",
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+    if (costo < 0) {
+        JOptionPane.showMessageDialog(
+                this,
+                "El campo 'Costo' debe ser un número positivo.",
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+    if (cupos <= 0) {
+        JOptionPane.showMessageDialog(
+                this,
+                "El campo 'Cupos' debe ser un número mayor que cero.",
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
+        return;
+    }
 		DTTipoRegistro tipoReg = new DTTipoRegistro();
 		tipoReg.setNombre(nombre);
 		tipoReg.setDescripcion(descripcion);
