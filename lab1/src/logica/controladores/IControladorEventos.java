@@ -9,8 +9,10 @@ import excepciones.EventoNoExiste;
 import excepciones.EventoYaExiste;
 import excepciones.InstitucionNoExiste;
 import excepciones.OrganizadorNoExiste;
+import excepciones.PatrocinioNoExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.TipoRegistroYaExiste;
+
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTPatrocinio;
@@ -27,6 +29,7 @@ public interface IControladorEventos {
     public DTEdicion getEdicion(String nomEdicion) throws EdicionNoExiste;
     public DTEvento getEvento(String nomEvento) throws EventoNoExiste;
     public DTTipoRegistro getTipoRegistro(String nomEdicion, String tipoReg) throws EdicionNoExiste, TipoRegistroNoExiste;
+    public DTPatrocinio getPatrocinio(String nomEdicion, String nomPatrocinio) throws EdicionNoExiste, PatrocinioNoExiste;
 
     public List<String> listarEventos();
     public List<String> listarEdiciones();

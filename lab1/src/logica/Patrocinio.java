@@ -11,14 +11,15 @@ import java.util.Map;
 
 public class Patrocinio {
 
-    private Edicion edicion;
-    private Institucion institucion;
-    private NivelPatrocinio nivelPatrocinio;
     private float monto;
-    private TipoRegistro tipoRegistro;
     private int cantidadRegistros;
     private String codigo;
     private LocalDate fechaAlta;
+    private NivelPatrocinio nivelPatrocinio;
+
+    private Edicion edicion;
+    private Institucion institucion;
+    private TipoRegistro tipoRegistro;
 
     private Map<String, Registro> registros; // KEY: nickname del asistente
 
