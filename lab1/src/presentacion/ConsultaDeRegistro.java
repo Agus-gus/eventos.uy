@@ -60,13 +60,13 @@ public class ConsultaDeRegistro extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Consulta de Registro");
-        setBounds(10, 40, 490, 381);
+        setBounds(10, 40, 585, 381);
 
         gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 120, 120, 120, 120 };
         gridBagLayout.rowHeights = new int[] { 32, 32, 32, 32, 32, 32, 32, 32, 32};
         gridBagLayout.columnWeights = new double[] { 1.0, 1.0, 1.0, 1.0 };
-        gridBagLayout.rowWeights = new double[] {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+        gridBagLayout.rowWeights = new double[] {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0};
         getContentPane().setLayout(gridBagLayout);
 
         lblAsistentes = new JLabel("Asistente:");
@@ -140,6 +140,7 @@ public class ConsultaDeRegistro extends JInternalFrame {
         
                 lblValorFechaAlta = new JLabel("");
                 GridBagConstraints gbc_lblValorFechaAlta = new GridBagConstraints();
+                gbc_lblValorFechaAlta.anchor = GridBagConstraints.WEST;
                 gbc_lblValorFechaAlta.insets = new Insets(0, 0, 5, 5);
                 gbc_lblValorFechaAlta.gridx = 1;
                 gbc_lblValorFechaAlta.gridy = 4;
@@ -155,6 +156,7 @@ public class ConsultaDeRegistro extends JInternalFrame {
         
                 lblValorCosto = new JLabel("");
                 GridBagConstraints gbc_lblValorCosto = new GridBagConstraints();
+                gbc_lblValorCosto.anchor = GridBagConstraints.WEST;
                 gbc_lblValorCosto.insets = new Insets(0, 0, 5, 0);
                 gbc_lblValorCosto.gridx = 1;
                 gbc_lblValorCosto.gridy = 5;
@@ -171,6 +173,8 @@ public class ConsultaDeRegistro extends JInternalFrame {
         
                 lblValorPatrocinador = new JLabel("");
                 GridBagConstraints gbc_lblValorPatrocinador = new GridBagConstraints();
+                gbc_lblValorPatrocinador.anchor = GridBagConstraints.WEST;
+                gbc_lblValorPatrocinador.gridwidth = 2;
                 gbc_lblValorPatrocinador.insets = new Insets(0, 0, 5, 0);
                 gbc_lblValorPatrocinador.gridx = 1;
                 gbc_lblValorPatrocinador.gridy = 6;
@@ -186,6 +190,8 @@ public class ConsultaDeRegistro extends JInternalFrame {
         
                 lblValorCodigo = new JLabel("");
                 GridBagConstraints gbc_lblValorCodigo = new GridBagConstraints();
+                gbc_lblValorCodigo.gridwidth = 2;
+                gbc_lblValorCodigo.anchor = GridBagConstraints.WEST;
                 gbc_lblValorCodigo.insets = new Insets(0, 0, 5, 0);
                 gbc_lblValorCodigo.gridx = 1;
                 gbc_lblValorCodigo.gridy = 7;
@@ -201,6 +207,7 @@ public class ConsultaDeRegistro extends JInternalFrame {
                 
                         lblValorTipoRegistro = new JLabel("");
                         GridBagConstraints gbc_lblValorTipoRegistro = new GridBagConstraints();
+                        gbc_lblValorTipoRegistro.anchor = GridBagConstraints.WEST;
                         gbc_lblValorTipoRegistro.insets = new Insets(0, 0, 5, 0);
                         gbc_lblValorTipoRegistro.gridx = 1;
                         gbc_lblValorTipoRegistro.gridy = 8;
