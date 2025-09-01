@@ -132,7 +132,7 @@ public class Principal {
         // Se crea el Frame con las dimensiones indicadas.
         frmGestionDeUsuarios = new JFrame();
         frmGestionDeUsuarios.setTitle("Gestion de Usuarios 1.0");
-        frmGestionDeUsuarios.setBounds(100, 100, 550, 750);
+        frmGestionDeUsuarios.setBounds(100, 100, 750, 1000);
         frmGestionDeUsuarios.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         
         JDesktopPane desktopPane = new JDesktopPane();

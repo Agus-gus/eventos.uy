@@ -5,35 +5,26 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyVetoException;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
-import javax.swing.JList;
 import javax.swing.JOptionPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.event.InternalFrameAdapter;
 import javax.swing.event.InternalFrameEvent;
 
-
-import excepciones.EdicionNoExiste;
 import excepciones.EventoNoExiste;
-import excepciones.TipoRegistroNoExiste;
 import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
-import logica.datatypes.DTTipoRegistro;
-
-import javax.swing.JTextArea;
-import javax.swing.SwingConstants;
-import javax.swing.JTextField;
 
 @SuppressWarnings("serial")
 public class ConsultaDeEvento extends JInternalFrame {
@@ -233,6 +224,9 @@ public class ConsultaDeEvento extends JInternalFrame {
         EdicionesButton.setEnabled(false); // Inicialmente desactivado
         EdicionesButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+            	try {
+					setIcon(true);
+				} catch (PropertyVetoException e1) {}
                 abrirConsultaEdicion();
             }
         });
