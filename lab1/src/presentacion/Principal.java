@@ -35,6 +35,7 @@ public class Principal {
     private ConsultaDeEvento consultaDeEventoInternalFrame;
     private ConsultaDeRegistro consultaDeRegistroInternalFrame;
     private CargarDatos cargarDatos;
+    private ConsultaDePatrocinio consultaDePatrocinioInternalFrame;
 
     /*
      * Launch the application.
@@ -109,6 +110,9 @@ public class Principal {
         consultaUsuarioInternalFrame = new ConsultaDeUsuario(ICU, ICE, consultaDeRegistroInternalFrame, consultaDeEdicionDeEventoInternalFrame);
         consultaUsuarioInternalFrame.setVisible(false);
         
+        consultaDePatrocinioInternalFrame = new ConsultaDePatrocinio(ICE);
+        consultaDePatrocinioInternalFrame.setVisible(false);
+
         cargarDatos = new CargarDatos(ICE, ICU);
         cargarDatos.setVisible(false);
 
@@ -124,10 +128,10 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(altaDeTipoDeRegistroInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeEventoInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(consultaDeRegistroInternalFrame);
-        
+
         /*frmGestionDeUsuarios.getContentPane().add(modificarUsuarioInternalFrame);*/
         frmGestionDeUsuarios.getContentPane().add(altaPatrocinioInternalFrame);
-        
+        frmGestionDeUsuarios.getContentPane().add(consultaDePatrocinioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
         frmGestionDeUsuarios.getContentPane().add(cargarDatos);
     }
@@ -299,5 +303,14 @@ public class Principal {
         	}
         });
         menuEventos.add(menuItemConsultaDeEvento);
+        
+        JMenuItem menuItemConsultaDePatrocinio = new JMenuItem("Consulta de Patrocinio");
+        menuItemConsultaDePatrocinio.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consultaDePatrocinioInternalFrame.populateComboBoxes();
+        		consultaDePatrocinioInternalFrame.setVisible(true);
+        	}
+        });
+        menuEventos.add(menuItemConsultaDePatrocinio);
     }
 }

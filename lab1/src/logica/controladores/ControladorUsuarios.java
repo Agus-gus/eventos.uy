@@ -258,4 +258,22 @@ public class ControladorUsuarios implements IControladorUsuarios {
         tipoRegistro_obj.addRegistro(registro_obj);
         // patrocinio_obj.addRegistro(registro);
     }
+
+    public void modificarUsuario(DTUsuario usuario) {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Usuario usuario_obj = null;
+        if (usuario instanceof DTAsistente) {
+            usuario_obj = manejadorUsuarios.getAsistente(usuario.getNickname());
+            if (usuario_obj != null) {
+                usuario_obj = (Asistente) usuario_obj;
+                ((Asistente) usuario_obj).modificar((DTAsistente) usuario);
+            }
+        } else if (usuario instanceof DTOrganizador) {
+            usuario_obj = manejadorUsuarios.getOrganizador(usuario.getNickname());
+            if (usuario_obj != null) {
+                usuario_obj = (Organizador) usuario_obj;
+                ((Organizador) usuario_obj).modificar((DTOrganizador) usuario);
+            }
+        }
+    }
 }

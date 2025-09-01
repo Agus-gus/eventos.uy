@@ -10,6 +10,7 @@ import excepciones.EventoNoExiste;
 import excepciones.EventoYaExiste;
 import excepciones.InstitucionNoExiste;
 import excepciones.OrganizadorNoExiste;
+import excepciones.PatrocinioNoExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.TipoRegistroYaExiste;
 import excepciones.CostoRegistrosGratuitos;
@@ -177,6 +178,22 @@ public class ControladorEventos implements IControladorEventos {
             throw new EdicionNoExiste(nomEdicion);
 
         return edicion.getDT();
+    }
+
+    public DTPatrocinio getPatrocinio(String nomEdicion, String nomPatrocinio) throws EdicionNoExiste, PatrocinioNoExiste {
+    	ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+
+    	Edicion edicion = manejadorEventos.getEdicion(nomEdicion);
+    	if (edicion == null) {
+    		throw new EdicionNoExiste(nomEdicion);
+    	}
+    	
+    	Patrocinio patrocinio = edicion.getPatrocinios().get(nomPatrocinio);
+    	if (patrocinio == null) {
+    		throw new PatrocinioNoExiste(nomEdicion, nomPatrocinio);
+    	}
+    	
+    	return patrocinio.getDT();
     }
 
     public List<String> listarEdiciones() {

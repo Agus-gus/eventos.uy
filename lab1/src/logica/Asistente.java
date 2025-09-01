@@ -89,4 +89,12 @@ public class Asistente extends Usuario {
         String nombre = registro.getEdicion().getNombre();
         this.registros.put(nombre, registro);
     }
+
+    public void modificar(DTAsistente dtAsistente) {
+        this.apellido = dtAsistente.getApellido();
+        this.fechaNacimiento = dtAsistente.getFechaNacimiento();
+        this.nombre = dtAsistente.getNombre();
+        this.fechaNacimiento = dtAsistente.getFechaNacimiento();
+    }
+
 }

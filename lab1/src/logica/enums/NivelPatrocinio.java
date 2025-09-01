@@ -8,10 +8,10 @@ public enum NivelPatrocinio {
 
     public static NivelPatrocinio parseNivel (String arg) {
         switch (arg) {
-            case "platino": return Platino;
-            case "oro": return Oro;
-            case "plata": return Plata;
-            case "bronce": return Bronce;
+            case "Platino": return Platino;
+            case "Oro": return Oro;
+            case "Plata": return Plata;
+            case "Bronce": return Bronce;
         }
 
         return null;
