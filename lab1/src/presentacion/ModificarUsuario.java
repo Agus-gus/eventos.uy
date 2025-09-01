@@ -113,11 +113,11 @@ public class ModificarUsuario extends JInternalFrame {
 							txtpLink.setVisible(true);
 						}
 					} catch (UsuarioNoExiste error) {
-						JOptionPane.showMessageDialog(null, error.getMessage(), "Consulta de Usuario",
+						JOptionPane.showMessageDialog(null, error.getMessage(), "Modificar Usuario",
 								JOptionPane.ERROR_MESSAGE);
 					} catch (Exception error) {
 						JOptionPane.showMessageDialog(null, "Error al consultar el usuario: " + error.getMessage(),
-								"Consulta de Usuario", JOptionPane.ERROR_MESSAGE);
+								"Modificar Usuario", JOptionPane.ERROR_MESSAGE);
 					}
 				} else {
 					limpiarCampos();
@@ -284,9 +284,6 @@ public class ModificarUsuario extends JInternalFrame {
         btnAceptar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 modificarUsuario();
-                limpiarCampos();
-                Usuarios.setSelectedIndex(-1);
-                setVisible(false);
             }
         });
 
@@ -353,11 +350,6 @@ public class ModificarUsuario extends JInternalFrame {
                             JOptionPane.ERROR_MESSAGE);
                     valido = false;
                 }
-                if (txtpLink.getText().trim().isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "Debe ingresar un link", "Error en la entrada",
-                            JOptionPane.ERROR_MESSAGE);
-                    valido = false;
-                }
             }
         }
         return valido;
@@ -387,7 +379,7 @@ public class ModificarUsuario extends JInternalFrame {
             if (!txtpDescripcion.getText().trim().equals(organizador.getDescripcion())) {
                 igual = false;
             }
-            if (!txtpLink.getText().trim().equals(organizador.getLink())) {
+            if (!(txtpLink.getText().trim().equals(organizador.getLink()) || txtpLink.getText() == "" && organizador.getLink() == null)) {
                 igual = false;
             }
         }
@@ -413,6 +405,9 @@ public class ModificarUsuario extends JInternalFrame {
                     icu.modificarUsuario(dtu);
 					JOptionPane.showMessageDialog(this, "Usuario modificado con éxito", "Modificar Usuario",
 							JOptionPane.INFORMATION_MESSAGE);
+					limpiarCampos();
+					Usuarios.setSelectedIndex(-1);
+					setVisible(false);
 				} catch (Exception ex) {
 					JOptionPane.showMessageDialog(this, "Error al modificar el usuario: " + ex.getMessage(),
 							"Modificar Usuario", JOptionPane.ERROR_MESSAGE);
