@@ -6,6 +6,8 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.beans.PropertyVetoException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
@@ -31,6 +33,8 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 
     private IControladorEventos controlEvt;
     private ConsultaDeTipoDeRegistro consultaTDR;
+
+    private DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private GridBagLayout gridBagLayout;
 
@@ -68,7 +72,8 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     private JButton btnConsultaDeTipoDeRegistro;
     private JButton btnCancelar;
 
-    public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDeR, ConsultaDePatrocinio consultaP) {
+    public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDeR,
+            ConsultaDePatrocinio consultaP) {
         controlEvt = ice;
         this.consultaTDR = consultaTDeR;
 
@@ -415,10 +420,21 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             this.lblNombreSigla.setText(edicion.getSigla());
             this.lblNombreCiudad.setText(edicion.getCiudad());
             this.lblNombrePais.setText(edicion.getPais());
-            this.lblValorFechaDeInicio.setText(edicion.getFechaInicio());
-            this.lblValorFechaDeFin.setText(edicion.getFechaFin());
-            this.lblValorFechaDeAlta.setText(edicion.getFechaAlta());
             this.lblOrgNickname.setText(edicion.getOrganizador());
+
+            String fechaInicio = LocalDate
+                    .parse(edicion.getFechaInicio())
+                    .format(format);
+            String fechaFin = LocalDate
+                    .parse(edicion.getFechaFin())
+                    .format(format);
+            String fechaAlta = LocalDate
+                    .parse(edicion.getFechaAlta())
+                    .format(format);
+
+            this.lblValorFechaDeInicio.setText(fechaInicio);
+            this.lblValorFechaDeFin.setText(fechaFin);
+            this.lblValorFechaDeAlta.setText(fechaAlta);
 
             DefaultListModel<String> model_tipos_reg = (DefaultListModel<String>) this.listTipoDeRegistro.getModel();
             model_tipos_reg.clear();
