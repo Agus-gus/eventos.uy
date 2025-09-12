@@ -253,8 +253,6 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
                     "Registro a Edicion de Evento",
                     JOptionPane.ERROR_MESSAGE
                 );
-                
-                e.printStackTrace();
             }
         }
     }

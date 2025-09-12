@@ -227,7 +227,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
         TipoRegistro tipoRegistro_obj = edicion_obj.getTipoRegistroObj(tipoRegistro);
         if (tipoRegistro_obj == null)
             throw new TipoRegistroNoExiste(tipoRegistro);
-        if (tipoRegistro_obj.getAnotados() == tipoRegistro_obj.getCupo())
+        if (tipoRegistro_obj.getAnotados() >= tipoRegistro_obj.getCupo())
         	throw new TipoRegistroSinCupo(tipoRegistro, edicion);
 
         Set<String> ediciones = asistente_obj.getRegistros().keySet();

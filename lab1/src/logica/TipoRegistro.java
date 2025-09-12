@@ -81,6 +81,8 @@ public class TipoRegistro {
     public void addRegistro(Registro registro) {
         String nickname = registro.getAsistente().getNickname();
         this.registros.put(nickname, registro);
+        
+        ++this.anotados;
     }
 
     public void addPatrocinio(Patrocinio patrocinio) {
