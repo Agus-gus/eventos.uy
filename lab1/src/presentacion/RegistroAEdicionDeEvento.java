@@ -85,6 +85,9 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
                 if (comboBoxEvento.getSelectedIndex() > 0) {
                     String nomEvento = (String) comboBoxEvento.getSelectedItem();
                     populateEdiciones(nomEvento);
+                } else {
+                    comboBoxEdicion.removeAllItems();
+                    comboBoxTipoDeRegistro.removeAllItems();
                 }
             }
         });
@@ -112,6 +115,8 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
                 if (comboBoxEdicion.getSelectedIndex() > 0) {
                     String nomEdicion = (String) comboBoxEdicion.getSelectedItem();
                     populateTipoDeRegistros(nomEdicion);
+                } else {
+                    comboBoxTipoDeRegistro.removeAllItems();
                 }
             }
         });
@@ -161,9 +166,9 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         btnAceptar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-            	if (checkForm()) {
-            		cmdRegistroAEdicionDeEventoActionPerformed(e);
-            	}
+                if (checkForm()) {
+                    cmdRegistroAEdicionDeEventoActionPerformed(e);
+                }
             }
         });
 
@@ -222,37 +227,34 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         String edicion = (String) comboBoxEdicion.getSelectedItem();
         String tipoRegistro = (String) comboBoxTipoDeRegistro.getSelectedItem();
         String asistente = (String) comboBoxAsistente.getSelectedItem();
-        
 
         if (checkForm()) {
             try {
-				DTTipoRegistro dt_tipoRegistro = this.controlEvt.getTipoRegistro(edicion, tipoRegistro);
+                DTTipoRegistro dt_tipoRegistro = this.controlEvt.getTipoRegistro(edicion, tipoRegistro);
 
-				DTRegistro dt_registro = new DTRegistro();
-				dt_registro.setAsistente(asistente);
-				dt_registro.setEdicion(edicion);
-				dt_registro.setTipoRegistro(tipoRegistro);
-				dt_registro.setCosto(dt_tipoRegistro.getCosto());
-				dt_registro.setFechaAlta(LocalDate.now());
+                DTRegistro dt_registro = new DTRegistro();
+                dt_registro.setAsistente(asistente);
+                dt_registro.setEdicion(edicion);
+                dt_registro.setTipoRegistro(tipoRegistro);
+                dt_registro.setCosto(dt_tipoRegistro.getCosto());
+                dt_registro.setFechaAlta(LocalDate.now());
 
                 controlUsr.registrarUsuarioAEvento(dt_registro);
 
                 JOptionPane.showMessageDialog(
-                    this,
-                    "El registro fue realizado con exito.",
-                    "Registro a Edicion de Evento",
-                    JOptionPane.INFORMATION_MESSAGE
-                );
+                        this,
+                        "El registro fue realizado con exito.",
+                        "Registro a Edicion de Evento",
+                        JOptionPane.INFORMATION_MESSAGE);
 
                 this.setVisible(false);
                 clearForm();
-            } catch(Exception e) {
+            } catch (Exception e) {
                 JOptionPane.showMessageDialog(
-                    this,
-                    e.getMessage(),
-                    "Registro a Edicion de Evento",
-                    JOptionPane.ERROR_MESSAGE
-                );
+                        this,
+                        e.getMessage(),
+                        "Registro a Edicion de Evento",
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }
@@ -311,8 +313,9 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
                 ediciones_str = new String[1];
                 ediciones_str[0] = "--- Seleccionar Ediciones ---";
             }
-            
+
             this.comboBoxEdicion.setModel(new DefaultComboBoxModel<>(ediciones_str));
+            this.comboBoxTipoDeRegistro.removeAllItems();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
                     this,
@@ -336,7 +339,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
                 tiposRegistros_str = new String[1];
                 tiposRegistros_str[0] = "--- Seleccionar Tipo de Registro ---";
             }
-            
+
             this.comboBoxTipoDeRegistro.setModel(new DefaultComboBoxModel<>(tiposRegistros_str));
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
