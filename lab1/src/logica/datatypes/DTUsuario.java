@@ -5,6 +5,7 @@ public abstract class DTUsuario{
     private String nickname;
     private String email;
     private String nombre;
+    private String password;
 
     //Creadores
 
@@ -25,6 +26,9 @@ public abstract class DTUsuario{
         return nombre;
     }
 
+    public String getPassword() {
+        return password;
+    }
     //Setters
 
     public void setNickname(String nickname) {
@@ -37,5 +41,9 @@ public abstract class DTUsuario{
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

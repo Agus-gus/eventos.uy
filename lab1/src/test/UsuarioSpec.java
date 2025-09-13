@@ -49,6 +49,7 @@ class UsuarioSpec {
 			crearAsistente.setEmail("marcos@gmail.com");
 			crearAsistente.setNombre("Marcos");
 			crearAsistente.setApellido("Madera");
+			crearAsistente.setPassword("123456");
 			crearAsistente.setFechaNacimiento(LocalDate.of(1999, 1, 1));
 			crearAsistente.setInstitucion("Primera");
 			
@@ -59,6 +60,7 @@ class UsuarioSpec {
 			assertEquals(crearAsistente.getNickname(), asistente.getNickname());
 			assertEquals(crearAsistente.getEmail(), asistente.getEmail());
 			assertEquals(crearAsistente.getNombre(), asistente.getNombre());
+			assertEquals(crearAsistente.getPassword(), asistente.getPassword());
 			assertEquals(crearAsistente.getApellido(), asistente.getApellido());
 			assertEquals(crearAsistente.getFechaNacimiento().toString(), asistente.getFechaNacimiento().toString());
 			assertEquals(crearAsistente.getInstitucion(), asistente.getInstitucion());
@@ -68,6 +70,7 @@ class UsuarioSpec {
 			crearOrganizador.setNickname("org01");
 			crearOrganizador.setEmail("org@gmail.com");
 			crearOrganizador.setNombre("Org");
+			crearOrganizador.setPassword("password");
 			crearOrganizador.setDescripcion("Organizo eventos");
 			crearOrganizador.setLink("www.org.com");
 			
@@ -77,6 +80,7 @@ class UsuarioSpec {
 			assertEquals(crearOrganizador.getNickname(), organizador.getNickname());
 			assertEquals(crearOrganizador.getEmail(), organizador.getEmail());
 			assertEquals(crearOrganizador.getNombre(), organizador.getNombre());
+			assertEquals(crearOrganizador.getPassword(), organizador.getPassword());
 			assertEquals(crearOrganizador.getDescripcion(), organizador.getDescripcion());
 			assertEquals(crearOrganizador.getLink(), organizador.getLink());
 			assertEquals(0, organizador.getEdiciones().size());

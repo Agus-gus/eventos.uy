@@ -78,6 +78,7 @@ public class Asistente extends Usuario {
         ret.setNickname(nickname);
         ret.setEmail(email);
         ret.setNombre(nombre);
+        ret.setPassword(password);
         ret.setApellido(apellido);
         ret.setFechaNacimiento(fechaNacimiento);
         ret.setInstitucion(institucion);
