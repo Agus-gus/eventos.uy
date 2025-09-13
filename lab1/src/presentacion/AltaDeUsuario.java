@@ -41,9 +41,13 @@ public class AltaDeUsuario extends JInternalFrame {
     private JTextField textFieldNickname;
     private JTextField textFieldEmail;
     private JTextField textFieldNombre;
+    private JTextField textFieldPassword;
+    private JTextField textFieldConfirmePassword;
     private JLabel lblIngreseNickname;
     private JLabel lblIngreseEmail;
     private JLabel lblIngreseNombre;
+    private JLabel lblIngresePassword;
+    private JLabel lblConfirmePassword;
 
     private JLabel lblTipoUsuario;
     private JButton btnAsistente;
@@ -82,7 +86,7 @@ public class AltaDeUsuario extends JInternalFrame {
         setClosable(true);
         setTitle("Alta de Usuario");
         setBounds(10, 40, 360, 150);
-        setSize(460, 300);
+        setSize(480, 360);
 
         // En este caso utilizaremos el GridBagLayout que permite armar una grilla
         // en donde las filas y columnas no son uniformes.
@@ -90,7 +94,7 @@ public class AltaDeUsuario extends JInternalFrame {
         // manipular los valores para ajustar alguna cosa.
         GridBagLayout gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 100, 175, 175 };
-        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 0, 0 };
+        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 30, 30 };
         gridBagLayout.columnWeights = new double[] { 0.0, 0.0, 0.0, Double.MIN_VALUE };
         gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
         getContentPane().setLayout(gridBagLayout);
@@ -158,12 +162,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblIngreseNombre.gridy = 2;
         getContentPane().add(lblIngreseNombre, gbc_lblIngreseNombre);
 
-        // Una campo de texto (JTextField) para ingresar el nombre del usuario.
-        // Por defecto es posible ingresar cualquier string.
-        // Al campo se le incluye un Tooltip que, al pasar el mouse por encima,
-        // despliega un mensaje.
         textFieldNombre = new JTextField();
-        // textFieldNombre.setToolTipText("Ingrese un número sin puntos ni guiones");
         textFieldNombre.setColumns(10);
         GridBagConstraints gbc_textFieldNombre = new GridBagConstraints();
         gbc_textFieldNombre.gridwidth = 2;
@@ -173,13 +172,51 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_textFieldNombre.gridy = 2;
         getContentPane().add(textFieldNombre, gbc_textFieldNombre);
 
+        lblIngresePassword = new JLabel("Contraseña:");
+        lblIngresePassword.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngresePassword = new GridBagConstraints();
+        gbc_lblIngresePassword.fill = GridBagConstraints.BOTH;
+        gbc_lblIngresePassword.insets = new Insets(5, 5, 5, 5);
+        gbc_lblIngresePassword.gridx = 0;
+        gbc_lblIngresePassword.gridy = 3;
+        getContentPane().add(lblIngresePassword, gbc_lblIngresePassword);
+
+        textFieldPassword = new JTextField();
+        textFieldPassword.setColumns(10);
+        GridBagConstraints gbc_textFieldPassword = new GridBagConstraints();
+        gbc_textFieldPassword.gridwidth = 2;
+        gbc_textFieldPassword.fill = GridBagConstraints.BOTH;
+        gbc_textFieldPassword.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldPassword.gridx = 1;
+        gbc_textFieldPassword.gridy = 3;
+        getContentPane().add(textFieldPassword, gbc_textFieldPassword);
+
+        lblConfirmePassword = new JLabel("Confirme contraseña:");
+        lblConfirmePassword.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblConfirmePassword = new GridBagConstraints();
+        gbc_lblConfirmePassword.fill = GridBagConstraints.HORIZONTAL;
+        gbc_lblConfirmePassword.insets = new Insets(5, 5, 5, 5);
+        gbc_lblConfirmePassword.gridx = 0;
+        gbc_lblConfirmePassword.gridy = 4;
+        getContentPane().add(lblConfirmePassword, gbc_lblConfirmePassword);
+
+        textFieldConfirmePassword = new JTextField();
+        textFieldConfirmePassword.setColumns(10);
+        GridBagConstraints gbc_textFieldConfirmePassword = new GridBagConstraints();
+        gbc_textFieldConfirmePassword.gridwidth = 2;
+        gbc_textFieldConfirmePassword.fill = GridBagConstraints.HORIZONTAL;
+        gbc_textFieldConfirmePassword.insets = new Insets(5, 5, 5, 15);
+        gbc_textFieldConfirmePassword.gridx = 1;
+        gbc_textFieldConfirmePassword.gridy = 4;
+        getContentPane().add(textFieldConfirmePassword, gbc_textFieldConfirmePassword);
+
         lblTipoUsuario = new JLabel("Tipo de Usuario:");
         lblTipoUsuario.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblTipoUsuario = new GridBagConstraints();
         gbc_lblTipoUsuario.fill = GridBagConstraints.BOTH;
         gbc_lblTipoUsuario.insets = new Insets(5, 20, 5, 5);
         gbc_lblTipoUsuario.gridx = 0;
-        gbc_lblTipoUsuario.gridy = 3;
+        gbc_lblTipoUsuario.gridy = 5;
         getContentPane().add(lblTipoUsuario, gbc_lblTipoUsuario);
 
         btnAsistente = new JButton("Asistente");
@@ -215,7 +252,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_btnAsistente.fill = GridBagConstraints.BOTH;
         gbc_btnAsistente.insets = new Insets(5, 5, 5, 5);
         gbc_btnAsistente.gridx = 1;
-        gbc_btnAsistente.gridy = 3;
+        gbc_btnAsistente.gridy = 5;
         getContentPane().add(btnAsistente, gbc_btnAsistente);
 
         btnOrganizador = new JButton("Organizador");
@@ -251,7 +288,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_btnOrganizador.fill = GridBagConstraints.BOTH;
         gbc_btnOrganizador.insets = new Insets(5, 5, 5, 15);
         gbc_btnOrganizador.gridx = 2;
-        gbc_btnOrganizador.gridy = 3;
+        gbc_btnOrganizador.gridy = 5;
         getContentPane().add(btnOrganizador, gbc_btnOrganizador);
 
         // CAMPOS ASISTENTE
@@ -262,7 +299,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblApellido.fill = GridBagConstraints.HORIZONTAL;
         gbc_lblApellido.insets = new Insets(5, 5, 5, 5);
         gbc_lblApellido.gridx = 0;
-        gbc_lblApellido.gridy = 4;
+        gbc_lblApellido.gridy = 6;
         getContentPane().add(lblApellido, gbc_lblApellido);
 
         textFieldApellido = new JTextField();
@@ -273,7 +310,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_textFieldApellido.fill = GridBagConstraints.HORIZONTAL;
         gbc_textFieldApellido.insets = new Insets(5, 5, 5, 15);
         gbc_textFieldApellido.gridx = 1;
-        gbc_textFieldApellido.gridy = 4;
+        gbc_textFieldApellido.gridy = 6;
         getContentPane().add(textFieldApellido, gbc_textFieldApellido);
 
         lblFechaNacimiento = new JLabel("Fecha nacimiento:");
@@ -283,7 +320,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblfechanacimiento.fill = GridBagConstraints.BOTH;
         gbc_lblfechanacimiento.insets = new Insets(5, 5, 5, 5);
         gbc_lblfechanacimiento.gridx = 0;
-        gbc_lblfechanacimiento.gridy = 5;
+        gbc_lblfechanacimiento.gridy = 7;
         getContentPane().add(lblFechaNacimiento, gbc_lblfechanacimiento);
 
         SpinnerDateModel model = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
@@ -297,7 +334,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_dateSpinner.anchor = GridBagConstraints.WEST;
         gbc_dateSpinner.insets = new Insets(5, 5, 5, 15);
         gbc_dateSpinner.gridx = 1;
-        gbc_dateSpinner.gridy = 5;
+        gbc_dateSpinner.gridy = 7;
         getContentPane().add(dateSpinner, gbc_dateSpinner);
 
         lblInstitucion = new JLabel("Institución:");
@@ -307,7 +344,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblInstitucion.fill = GridBagConstraints.BOTH;
         gbc_lblInstitucion.insets = new Insets(5, 5, 5, 5);
         gbc_lblInstitucion.gridx = 0;
-        gbc_lblInstitucion.gridy = 6;
+        gbc_lblInstitucion.gridy = 8;
         getContentPane().add(lblInstitucion, gbc_lblInstitucion);
 
         comboBoxInstitucion = new JComboBox<>();
@@ -317,7 +354,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_comboBoxInstitucion.fill = GridBagConstraints.BOTH;
         gbc_comboBoxInstitucion.insets = new Insets(5, 5, 5, 15);
         gbc_comboBoxInstitucion.gridx = 1;
-        gbc_comboBoxInstitucion.gridy = 6;
+        gbc_comboBoxInstitucion.gridy = 8;
         getContentPane().add(comboBoxInstitucion, gbc_comboBoxInstitucion);
 
         // CAMPOS ORGANIZADOR
@@ -328,7 +365,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblDescripcion.fill = GridBagConstraints.BOTH;
         gbc_lblDescripcion.insets = new Insets(5, 5, 5, 5);
         gbc_lblDescripcion.gridx = 0;
-        gbc_lblDescripcion.gridy = 4;
+        gbc_lblDescripcion.gridy = 6;
         getContentPane().add(lblDescripcion, gbc_lblDescripcion);
 
         textFieldDescripcion = new JTextField();
@@ -339,7 +376,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_textFieldDescripcion.fill = GridBagConstraints.BOTH;
         gbc_textFieldDescripcion.insets = new Insets(5, 5, 5, 15);
         gbc_textFieldDescripcion.gridx = 1;
-        gbc_textFieldDescripcion.gridy = 4;
+        gbc_textFieldDescripcion.gridy = 6;
         getContentPane().add(textFieldDescripcion, gbc_textFieldDescripcion);
 
         lblLink = new JLabel("Link:");
@@ -349,7 +386,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_lblLink.fill = GridBagConstraints.BOTH;
         gbc_lblLink.insets = new Insets(5, 5, 5, 5);
         gbc_lblLink.gridx = 0;
-        gbc_lblLink.gridy = 5;
+        gbc_lblLink.gridy = 7;
         getContentPane().add(lblLink, gbc_lblLink);
 
         textFieldLink = new JTextField();
@@ -360,7 +397,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_textFieldLink.fill = GridBagConstraints.BOTH;
         gbc_textFieldLink.insets = new Insets(5, 5, 5, 15);
         gbc_textFieldLink.gridx = 1;
-        gbc_textFieldLink.gridy = 5;
+        gbc_textFieldLink.gridy = 7;
         getContentPane().add(textFieldLink, gbc_textFieldLink);
 
         btnAceptar = new JButton("Aceptar");
@@ -375,7 +412,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
         gbc_btnAceptar.insets = new Insets(5, 5, 5, 5);
         gbc_btnAceptar.gridx = 1;
-        gbc_btnAceptar.gridy = 7;
+        gbc_btnAceptar.gridy = 9;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
 
         btnCancelar = new JButton("Cancelar");
@@ -389,7 +426,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.insets = new Insets(5, 5, 5, 15);
         gbc_btnCancelar.gridx = 2;
-        gbc_btnCancelar.gridy = 7;
+        gbc_btnCancelar.gridy = 9;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
         
         this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
@@ -403,6 +440,7 @@ public class AltaDeUsuario extends JInternalFrame {
         String nickname = this.textFieldNickname.getText();
         String email = this.textFieldEmail.getText();
         String nombre = this.textFieldNombre.getText();
+        String password = this.textFieldPassword.getText();
 
         if (checkFormulario()) {
             try {
@@ -416,6 +454,7 @@ public class AltaDeUsuario extends JInternalFrame {
 					dtAsist.setNickname(nickname);
 					dtAsist.setEmail(email);
 					dtAsist.setNombre(nombre);
+					dtAsist.setPassword(password);
 					dtAsist.setApellido(apellido);
 					dtAsist.setFechaNacimiento(fechaNacimiento);
                     if (this.comboBoxInstitucion.getSelectedIndex() > 0) {
@@ -430,6 +469,7 @@ public class AltaDeUsuario extends JInternalFrame {
 					dtOrg.setNickname(nickname);
 					dtOrg.setEmail(email);
 					dtOrg.setNombre(nombre);
+					dtOrg.setPassword(password);
 					dtOrg.setDescripcion(descripcion);
 					dtOrg.setLink(link);
                     
@@ -458,6 +498,8 @@ public class AltaDeUsuario extends JInternalFrame {
         String nickname = this.textFieldNickname.getText();
         String email = this.textFieldEmail.getText();
         String nombre = this.textFieldNombre.getText();
+        String password = this.textFieldPassword.getText();
+        String confirmePassword = this.textFieldConfirmePassword.getText();
         // Asistente
         String apellido = this.textFieldApellido.getText();
         // Organizador
@@ -473,6 +515,12 @@ public class AltaDeUsuario extends JInternalFrame {
         }
         if (nombre.equals("")) {
             campos.add("Nombre");
+        }
+        if (password.equals("")) {
+            campos.add("Contraseña");
+        }
+        if (confirmePassword.equals("")) {
+            campos.add("Confirmación de Contraseña");
         }
 
         if (creandoAsistente) {
@@ -497,18 +545,12 @@ public class AltaDeUsuario extends JInternalFrame {
                     JOptionPane.ERROR_MESSAGE);
             return false;
         }
-
-        /*
-         * type checking?
-         * try {
-         * Integer.parseInt(ciU);
-         * } catch (NumberFormatException e) {
-         * JOptionPane.showMessageDialog(this, "La CI debe ser un numero",
-         * "Registrar Usuario",
-         * JOptionPane.ERROR_MESSAGE);
-         * return false;
-         * }
-         */
+        if (!password.equals(confirmePassword)) {
+            JOptionPane.showMessageDialog(this, "La contraseña y su confirmación no coinciden",
+                    "Registrar Usuario",
+                    JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
 
         return true;
     }
@@ -518,6 +560,8 @@ public class AltaDeUsuario extends JInternalFrame {
         textFieldEmail.setText("");
         textFieldNombre.setText("");
         textFieldApellido.setText("");
+        textFieldPassword.setText("");
+        textFieldConfirmePassword.setText("");
         dateSpinner.setValue(new Date());
         textFieldDescripcion.setText("");
         textFieldLink.setText("");
