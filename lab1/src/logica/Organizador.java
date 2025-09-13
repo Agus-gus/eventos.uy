@@ -63,6 +63,7 @@ public class Organizador extends Usuario {
         ret.setNickname(nickname);
         ret.setEmail(email);
         ret.setNombre(nombre);
+        ret.setPassword(password);
         ret.setDescripcion(descripcion);
         ret.setLink(link);
         ret.setEdiciones(ediciones);
