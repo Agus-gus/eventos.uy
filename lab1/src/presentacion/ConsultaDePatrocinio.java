@@ -18,6 +18,8 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
@@ -47,6 +49,7 @@ public class ConsultaDePatrocinio extends JInternalFrame {
     private JLabel lblValorMonto;
     private JLabel lblValorCodigo;
     private JLabel lblValorFechaAlta;
+    private DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private JLabel lblValorNivel;
 
     private JButton btnCancelar;
@@ -271,9 +274,11 @@ public class ConsultaDePatrocinio extends JInternalFrame {
 			
 			String cantidadReg = String.valueOf(patrocinio.getCantidadRegistros());
 			this.lblValorCantidadRegistros.setText(cantidadReg);
-			
+            
 			this.lblValorCodigo.setText(patrocinio.getCodigo());
-			this.lblValorFechaAlta.setText(patrocinio.getFechaAlta().toString());
+			
+            String fechaAltaStr = patrocinio.getFechaAlta().format(format);
+            this.lblValorFechaAlta.setText(fechaAltaStr);
 			
 			String monto = String.valueOf(patrocinio.getMonto());
 			this.lblValorMonto.setText(monto);

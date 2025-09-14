@@ -63,14 +63,13 @@ public class ModificarUsuario extends JInternalFrame {
 		setMaximizable(true);
 		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 		setClosable(true);
-		setBounds(30, 40, 380, 450);
+		setBounds(30, 40, 380, 320);
 
 		GridBagLayout gridBagLayout = new GridBagLayout();
 		gridBagLayout.columnWidths = new int[] { 100, 100, 0, 80, 0 };
-		gridBagLayout.rowHeights = new int[] { 30, 30, 33, 32, 30, 30, 30, 0, 30, 30, 0, 0, 0 };
+		gridBagLayout.rowHeights = new int[] { 30, 30, 33, 32, 30, 30, 30, 0, 30};
 		gridBagLayout.columnWeights = new double[] { 0.0, 1.0, 0.0, 0.0, 0.0 };
-		gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0,
-				Double.MIN_VALUE };
+		gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
 		getContentPane().setLayout(gridBagLayout);
 
 		lblUsuarios = new JLabel("Usuarios existentes:");
@@ -167,7 +166,7 @@ public class ModificarUsuario extends JInternalFrame {
 						gbc_lblDescripcion.fill = GridBagConstraints.BOTH;
 						gbc_lblDescripcion.insets = new Insets(5, 5, 5, 5);
 						gbc_lblDescripcion.gridx = 0;
-						gbc_lblDescripcion.gridy = 3;
+						gbc_lblDescripcion.gridy = 2;
 						getContentPane().add(lblDescripcion, gbc_lblDescripcion);
 		
 				// link
@@ -183,14 +182,14 @@ public class ModificarUsuario extends JInternalFrame {
 								gbc_txtpDescripcion.fill = GridBagConstraints.BOTH;
 								gbc_txtpDescripcion.insets = new Insets(5, 5, 5, 15);
 								gbc_txtpDescripcion.gridx = 1;
-								gbc_txtpDescripcion.gridy = 3;
+								gbc_txtpDescripcion.gridy = 2;
 								getContentPane().add(txtpDescripcion, gbc_txtpDescripcion);
 				
 						GridBagConstraints gbc_lblLink = new GridBagConstraints();
 						gbc_lblLink.fill = GridBagConstraints.BOTH;
 						gbc_lblLink.insets = new Insets(5, 5, 5, 5);
 						gbc_lblLink.gridx = 0;
-						gbc_lblLink.gridy = 4;
+						gbc_lblLink.gridy = 3;
 						getContentPane().add(lblLink, gbc_lblLink);
 
 		// CAMPOS ASISTENTE
@@ -246,6 +245,31 @@ public class ModificarUsuario extends JInternalFrame {
 		gbc_txtpApellido.gridy = 2;
 		getContentPane().add(txtpApellido, gbc_txtpApellido);
         
+        txtpLink = new JTextField();
+        txtpLink.setColumns(10);
+        txtpLink.setVisible(false);
+        GridBagConstraints gbc_txtpLink = new GridBagConstraints();
+        gbc_txtpLink.gridwidth = 3;
+        gbc_txtpLink.fill = GridBagConstraints.BOTH;
+        gbc_txtpLink.insets = new Insets(5, 5, 5, 15);
+        gbc_txtpLink.gridx = 1;
+        gbc_txtpLink.gridy = 3;
+        getContentPane().add(txtpLink, gbc_txtpLink);
+        
+        btnAceptar = new JButton("Aceptar");
+        GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
+        gbc_btnAceptar.fill = GridBagConstraints.HORIZONTAL;
+        gbc_btnAceptar.insets = new Insets(5, 5, 5, 5);
+        gbc_btnAceptar.gridx = 2;
+        gbc_btnAceptar.gridy = 7;
+        getContentPane().add(btnAceptar, gbc_btnAceptar);
+        btnAceptar.setVisible(false);
+        btnAceptar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                modificarUsuario();
+            }
+        });
+        
         btnCancelar = new JButton("Cancelar");
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
@@ -259,31 +283,6 @@ public class ModificarUsuario extends JInternalFrame {
                 Usuarios.setSelectedIndex(-1);
                 ;
                 setVisible(false);
-            }
-        });
-        
-        txtpLink = new JTextField();
-        txtpLink.setColumns(10);
-        txtpLink.setVisible(false);
-        GridBagConstraints gbc_txtpLink = new GridBagConstraints();
-        gbc_txtpLink.gridwidth = 3;
-        gbc_txtpLink.fill = GridBagConstraints.BOTH;
-        gbc_txtpLink.insets = new Insets(5, 5, 5, 15);
-        gbc_txtpLink.gridx = 1;
-        gbc_txtpLink.gridy = 4;
-        getContentPane().add(txtpLink, gbc_txtpLink);
-        
-        btnAceptar = new JButton("Aceptar");
-        GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
-        gbc_btnAceptar.fill = GridBagConstraints.HORIZONTAL;
-        gbc_btnAceptar.insets = new Insets(0, 5, 5, 5);
-        gbc_btnAceptar.gridx = 2;
-        gbc_btnAceptar.gridy = 7;
-        getContentPane().add(btnAceptar, gbc_btnAceptar);
-        btnAceptar.setVisible(false);
-        btnAceptar.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                modificarUsuario();
             }
         });
 
