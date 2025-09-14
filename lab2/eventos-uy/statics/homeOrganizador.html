@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eventos.uy</title>
+<link rel="stylesheet" href="templates/style.css" />
+</head>
+
+<body>
+	<div id="header-placeholder">
+		<object type="text/html" data="template/header.html"></object>
+	</div>
+
+	<div class="container-fluid">
+
+		<div class="row">
+			<div id="sidebar-placeholder" class="col-md-2"></div>
+
+			<div class="col-md-8">
+				<div class="card mb-3 mt-3">
+					<div class="card-body">
+						<h5 class="card-title">Titulo</h5>
+						<p class="card-text">Lorem ipsum dolor sit amet, consectetur
+							adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+							dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+							exercitation ullamco laboris nisi ut aliquip ex ea commodo
+							consequat. Duis aute irure dolor in reprehenderit in voluptate
+							velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
+							occaecat cupidatat non proident, sunt in culpa qui officia
+							deserunt mollit anim id est laborum</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<div id="footer-placeholder"></div>
+
+	<script>
+            fetch('templates/headerOrganizador.html')
+                .then((resp) => resp.text())
+                .then((data) => {
+                    document.getElementById('header-placeholder').innerHTML =
+                        data
+                })
+            fetch('templates/sidebarOrganizador.html')
+                .then((resp) => resp.text())
+                .then((data) => {
+                    document.getElementById('sidebar-placeholder').innerHTML =
+                        data
+                })
+            fetch('templates/footer.html')
+                .then((resp) => resp.text())
+                .then((data) => {
+                    document.getElementById('footer-placeholder').innerHTML =
+                        data
+                })
+            fetch('templates/head.html')
+                .then((response) => response.text())
+                .then((data) => {
+                    const tempDiv = document.createElement('div')
+                    tempDiv.innerHTML = data
+                    const head = document.head
+                    Array.from(tempDiv.children).forEach((el) =>
+                        head.appendChild(el)
+                    )
+                })
+                .catch((err) =>
+                    console.error('Failed to load head snippet', err)
+                )
+        </script>
+
+	<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

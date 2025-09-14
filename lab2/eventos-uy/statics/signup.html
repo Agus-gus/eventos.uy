@@ -163,18 +163,17 @@
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="image" class="form-label">
-                            Foto
-                        </label>
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="image"
-                            name="Image"
-                            placeholder="Cargamela nery"
-                        />
-                    </div>
+					<div class="mb-3">
+						<label for="imagen" class="form-label"
+							>Imagen (opcional)</label
+						>
+						<input
+							class="form-control"
+							type="file"
+							id="imagen"
+							accept="image/*"
+						/>
+					</div>
 
                     <div class="mb-3">
                         <label for="password" class="form-label">
@@ -253,34 +252,35 @@
                             Por favor ingrese un apellido
                         </div>
 
-					<!-- TODO: input fecha-->
-					    <div class="mb-3">
-						  <label for="nacimiento" class="form-label">Fecha de Nacimiento</label>
-						  <input
-						    type="text"
-						    class="form-control"
-						    id="nacimiento"
-						    name="nacimiento"
-						    placeholder="Ayuda"
-						    required
-						  />
-					    </div>
-                        <div class="error-message" id="sign-up-error">
-                            Por favor ingrese la fecha de nacimiento
-                        </div>
+						<div class="mb-3">
+							<label for="nacimiento" class="form-label"
+								>Fecha de inicio
+								<span class="text-danger"
+									>*</span
+								></label
+							>
+							<input
+								type="date"
+								class="form-control"
+								id="nacimiento"
+								required
+							/>
+							<div class="error-message" id="sign-up-error">
+								Por favor ingrese la fecha de nacimiento
+							</div>
+						</div>
 
-					<!-- TODO: make it a dropdown with the static values given on monday -->
-					    <div class="mb-3">
+						<div class="mb-3">
 						  <label for="institucion" class="form-label">Institución</label>
-						  <input
-						    type="text"
-						    class="form-control"
-						    id="institucion"
-						    name="institucion"
-						    placeholder="Institución"
-						  />
-					    </div>
-					</div>
+						  <select class="form-control" id="institucion" name="institucion" required>
+							<option value="">Seleccione una institución</option>
+							<option value="Facultad de Ingeniería">Facultad de Ingeniería</option>
+							<option value="ORT Uruguay">ORT Uruguay</option>
+							<option value="Universidad Católica del Uruguay">Universidad Católica del Uruguay</option>
+							<option value="Antel">Antel</option>
+							<option value="Agencia Nacional de Investigación e Innovación (ANII)">Agencia Nacional de Investigación e Innovación (ANII)</option>
+						  </select>
+						</div>
 					
 					<!-- Campos específicos para Organizador -->
 					<div id="organizador-form" class="role-form" style="display:none;">
