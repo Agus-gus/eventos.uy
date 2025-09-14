@@ -20,6 +20,7 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 
 import excepciones.EdicionNoExiste;
+import excepciones.PatrocinioNoExiste;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTEdicion;
@@ -421,7 +422,7 @@ public class AltaPatrocinio extends JInternalFrame {
 	private void cargarTipoRegistros(String nomEdicion) {
 		try {
 			DTEdicion dtEdicion = this.ice.getEdicion(nomEdicion);
-			List<String> registros = dtEdicion.getTiposRegistro();
+			List<String> registros = dtEdicion.getTiposRegistro();	
 			String[] registros_str;
 
 			if (registros == null || registros.isEmpty()) {
@@ -482,6 +483,22 @@ public class AltaPatrocinio extends JInternalFrame {
 		setVisible(false);
 	}
 
+	private boolean patrocinioRepetido() {
+		try{
+			DTEdicion dtEdicion = ice.getEdicion((String) comboBoxEdiciones.getSelectedItem());
+			for (String nomPatrocinio : dtEdicion.getPatrocinios()) {
+				try {
+					DTPatrocinio patrocinio = ice.getPatrocinio((String) comboBoxEdiciones.getSelectedItem(), nomPatrocinio);
+					if (patrocinio.getTipoRegistro().equals((String) comboBoxTipoRegistros.getSelectedItem()))
+						return true;
+				} catch (PatrocinioNoExiste e) {
+				}
+			}
+		} catch (EdicionNoExiste e) {
+		}
+		return false;
+	}
+
 	private boolean validarCampos() {
 		if (comboBoxEventos.getSelectedIndex() <= 0) {
 			JOptionPane.showMessageDialog(this, "Debe seleccionar un evento", "Error en la selección",
@@ -500,6 +517,10 @@ public class AltaPatrocinio extends JInternalFrame {
 		}
 		if (comboBoxTipoRegistros.getSelectedIndex() <= 0) {
 			JOptionPane.showMessageDialog(this, "Debe seleccionar un tipo de registro", "Error en la selección",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}else if (patrocinioRepetido()) {
+			JOptionPane.showMessageDialog(this, "Ya existe un patrocinio para el tipo de registro seleccionado", "Error en la selección",
 					JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
