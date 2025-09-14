@@ -173,7 +173,7 @@
                                 
                                 <div class="d-flex justify-content-end gap-2">
                                     <a
-                                        href="/eventos-uy/statics/home.html"
+                                        href="/eventos-uy/statics/homeOrganizador.html"
                                         type="reset"
                                         class="btn btn-outline-secondary"
                                     >
@@ -218,12 +218,12 @@
 
     <script>
         // Cargar templates
-        fetch('templates/header.html')
+        fetch('templates/headerOrganizador.html')
             .then((resp) => resp.text())
             .then((data) => {
                 document.getElementById('header-placeholder').innerHTML = data
             })
-        fetch('templates/sidebar.html')
+        fetch('templates/sidebarOrganizador.html')
             .then((resp) => resp.text())
             .then((data) => {
                 document.getElementById('sidebar-placeholder').innerHTML = data
