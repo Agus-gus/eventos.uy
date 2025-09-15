@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Eventos.uy - Consulta de Tipo de Registro</title>
+        <link rel="stylesheet" href="templates/style.css" />
+    </head>
+
+    <body>
+        <div id="header-placeholder">
+            <object type="text/html" data="template/header.html"></object>
+        </div>
+        
+        <div class="container-fluid">
+            <div class="row">
+                <div id="sidebar-placeholder" class="col-md-2"></div>
+
+                <div class="col-md-8">
+                    <!-- Información del tipo de registro -->
+                    <div class="card mb-3 mt-3">
+                        <div class="card-body d-flex align-items-start">
+                            <div class="flex-grow-1">
+                                <h5 class="card-title mb-3">Corredor 42KM</h5>
+                                <p class="card-text">
+                                    <strong>Descripción:</strong><br>
+                                    Inscripción a la maratón completa.
+                                </p>
+                                <p class="card-text">
+                                    <strong>Costo:</strong> $1100.0<br />
+                                    <strong>Cupos:</strong> 450<br />
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <!-- Patrocinios -->
+                    <div class="card mb-3 mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Patrocinios</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="footer-placeholder"></div>
+    </body>
+
+    <script>
+        // Cargar templates
+        fetch('templates/header.html')
+            .then((resp) => resp.text())
+            .then((data) => {
+                document.getElementById('header-placeholder').innerHTML = data
+            })
+        fetch('templates/sidebar.html')
+            .then((resp) => resp.text())
+            .then((data) => {
+                document.getElementById('sidebar-placeholder').innerHTML = data
+            })
+        fetch('templates/footer.html')
+            .then((resp) => resp.text())
+            .then((data) => {
+                document.getElementById('footer-placeholder').innerHTML = data
+            })
+        fetch('templates/head.html')
+            .then((response) => response.text())
+            .then((data) => {
+                const tempDiv = document.createElement('div')
+                tempDiv.innerHTML = data
+                const head = document.head
+                Array.from(tempDiv.children).forEach((el) =>
+                    head.appendChild(el)
+                )
+            })
+            .catch((err) => console.error('Failed to load head snippet', err))
+
+        // Lógica para navegación a ediciones
+        document.addEventListener('DOMContentLoaded', function() {
+            const edicionesItems = document.querySelectorAll('.list-group-item-action');
+            
+            edicionesItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const edicionNombre = this.querySelector('strong').textContent;
+                    alert(`Redirigiendo a consulta de edición: ${edicionNombre}`);
+                    // Aquí se redirigiría a consultaEdicionDeEvento.html con parámetros
+                    // window.location.href = `consultaEdicionDeEvento.html?edicion=${edicionNombre}`;
+                });
+            });
+        });
+    </script>
+</html>
