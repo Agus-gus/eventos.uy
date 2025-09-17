@@ -1,176 +1,111 @@
 <!doctype html>
 <html>
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Eventos.uy - Login</title>
-        <link rel="stylesheet" href="templates/style.css" />
-    </head>
 
-    <body>
-        <div id="header-placeholder">
-            <object type="text/html" data="template/header.html"></object>
-        </div>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventos.uy - Login</title>
+    <link rel="stylesheet" href="templates/style.css" />
+</head>
 
-        <div class="container-fluid">
-            <div class="row">
-                <div id="sidebar-placeholder" class="col-md-2"></div>
+<body>
+    <div id="header-placeholder">
+        <object type="text/html" data="template/header.html"></object>
+    </div>
 
-                <div class="col-md-8">
-                    <div class="card mb-3 mt-3">
-                        <div class="card-body">
-                            <h5 class="card-title mb-3">Nueva Edición</h5>
-                            <form>
-                                <div class="mb-3">
-                                    <label for="nombre" class="form-label"
-                                        >Nombre
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
-                                    >
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="nombre"
-                                        placeholder="Nombre"
-                                        required
-                                    />
-                                </div>
-                                <div class="mb-3">
-                                    <label for="sigla" class="form-label"
-                                        >Sigla
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
-                                    >
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="sigla"
-                                        placeholder="Sigla"
-                                        required
-                                    />
-                                </div>
-                                <div class="mb-3">
-                                    <label for="ciudad" class="form-label"
-                                        >Ciudad
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
-                                    >
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="ciudad"
-                                        placeholder="Ciudad"
-                                        required
-                                    />
-                                </div>
-                                <div class="mb-3">
-                                    <label for="pais" class="form-label"
-                                        >País
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
-                                    >
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="pais"
-                                        placeholder="Pais"
-                                        required
-                                    />
-                                </div>
-                                <div class="mb-3">
-                                    <label for="fechaInicio" class="form-label"
-                                        >Fecha de inicio
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
-                                    >
-                                    <input
-                                        type="date"
-                                        class="form-control"
-                                        id="fechaInicio"
-                                        required
-                                    />
-                                </div>
-                                <div class="mb-3">
-                                    <label for="fechaFin" class="form-label"
-                                        >Fecha de fin
-                                        <span class="text-danger"
-                                            >*</span
-                                        ></label
-                                    >
-                                    <input
-                                        type="date"
-                                        class="form-control"
-                                        id="fechaFin"
-                                        required
-                                    />
-                                </div>
-                                <div class="mb-3">
-                                    <label for="imagen" class="form-label"
-                                        >Imagen (opcional)</label
-                                    >
-                                    <input
-                                        class="form-control"
-                                        type="file"
-                                        id="imagen"
-                                        accept="image/*"
-                                    />
-                                </div>
-                                <div class="d-flex justify-content-end gap-2">
-                                    <a
-                                        href="/eventos-uy/statics/homeOrganizador.html"
-                                        type="reset"
-                                        class="btn btn-outline-secondary"
-                                    >
-                                        Cancelar
-                                    </a>
-                                    <button
-                                        type="submit"
-                                        class="btn btn-primary"
-                                    >
-                                        Guardar
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div id="sidebar-placeholder" class="col-md-2"></div>
+
+            <div class="col-md-8">
+                <div class="card mb-3 mt-3">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Nueva Edición</h5>
+                        <form>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre
+                                    <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="nombre" placeholder="Nombre" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="sigla" class="form-label">Sigla
+                                    <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="sigla" placeholder="Sigla" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="ciudad" class="form-label">Ciudad
+                                    <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="ciudad" placeholder="Ciudad" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="pais" class="form-label">País
+                                    <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="pais" placeholder="Pais" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="fechaInicio" class="form-label">Fecha de inicio
+                                    <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="fechaInicio" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="fechaFin" class="form-label">Fecha de fin
+                                    <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="fechaFin" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="imagen" class="form-label">Imagen (opcional)</label>
+                                <input class="form-control" type="file" id="imagen" accept="image/*" />
+                            </div>
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="/eventos-uy/statics/homeOrganizador.html" type="reset"
+                                    class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div id="footer-placeholder"></div>
-    </body>
+    <!-- Footer Template-->
+    <footer class="footer text-center">
+        <p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
+    </footer>
+    <!-- End Footer Template-->
+</body>
 
-    <script>
-        fetch('templates/headerOrganizador.html')
-            .then((resp) => resp.text())
-            .then((data) => {
-                document.getElementById('header-placeholder').innerHTML = data
-            })
-        fetch('templates/sidebarOrganizador.html')
-            .then((resp) => resp.text())
-            .then((data) => {
-                document.getElementById('sidebar-placeholder').innerHTML = data
-            })
-        fetch('templates/footer.html')
-            .then((resp) => resp.text())
-            .then((data) => {
-                document.getElementById('footer-placeholder').innerHTML = data
-            })
-        fetch('templates/head.html')
-            .then((response) => response.text())
-            .then((data) => {
-                const tempDiv = document.createElement('div')
-                tempDiv.innerHTML = data
-                const head = document.head
-                Array.from(tempDiv.children).forEach((el) =>
-                    head.appendChild(el)
-                )
-            })
-            .catch((err) => console.error('Failed to load head snippet', err))
-    </script>
+<script>
+    fetch('templates/headerOrganizador.html')
+        .then((resp) => resp.text())
+        .then((data) => {
+            document.getElementById('header-placeholder').innerHTML = data
+        })
+    fetch('templates/sidebarOrganizador.html')
+        .then((resp) => resp.text())
+        .then((data) => {
+            document.getElementById('sidebar-placeholder').innerHTML = data
+        })
+    fetch('templates/footer.html')
+        .then((resp) => resp.text())
+        .then((data) => {
+            document.getElementById('footer-placeholder').innerHTML = data
+        })
+    fetch('templates/head.html')
+        .then((response) => response.text())
+        .then((data) => {
+            const tempDiv = document.createElement('div')
+            tempDiv.innerHTML = data
+            const head = document.head
+            Array.from(tempDiv.children).forEach((el) =>
+                head.appendChild(el)
+            )
+        })
+        .catch((err) => console.error('Failed to load head snippet', err))
+</script>
+
 </html>
