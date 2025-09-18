@@ -17,7 +17,7 @@
 	<!-- Header Template-->
 	<nav class="navbar navbar-light" id="header">
 		<div class="container-fluid">
-			<a class="navbar-brand btn-link" href="/eventos-uy/statics/home.html">
+			<a class="navbar-brand btn-link" href="home.html">
 				Eventos.uy </a>
 			<form class="d-flex w-50" role="search">
 				<input class="form-control me-2" type="search"
@@ -26,8 +26,8 @@
 					Buscar</button>
 			</form>
 			<div class="d-flex">
-				<a href="/eventos-uy/statics/login.html" class="btn btn-link">
-					Iniciar Sesión </a> <a href="/eventos-uy/statics/signup.html"
+				<a href="login.html" class="btn btn-link">
+					Iniciar Sesión </a> <a href="signup.html"
 					class="btn btn-link"> Registrarme </a>
 			</div>
 		</div>
@@ -39,45 +39,13 @@
 			<div id="sidebar-placeholder" class="col-md-2">
 				<!-- Sidebar Template-->
 				<div class="card mb-3 mt-3">
-					<div class="card-body">
-						<h5 class="card-title">Categorias</h5>
-					</div>
-					<ul class="list-group list-group-flush">
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Tecnología</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Innovación</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Literatura</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Cultura</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Música</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Deporte</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Salud</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Entretenimiento</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Agro</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Negocios</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Moda</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Investigación</li>
-					</ul>
-				</div>
-
-				<div class="card mb-3 mt-3">
 					<div class="col-md-12">
 						<div class="card-body">
 							<h5 class="card-title">Usuarios</h5>
 							<ul class="list-group list-group-flush">
 								<li
 									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaUsuario.html'>Consulta de
+									href='consultaUsuario.html'>Consulta de
 										Usuario</a></li>
 							</ul>
 						</div>
@@ -91,15 +59,15 @@
 							<ul class="list-group list-group-flush">
 								<li
 									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaEvento.html'>Consulta de
+									href='consultaEvento.html'>Consulta de
 										Evento</a></li>
 								<li
 									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaEdicionDeEvento.html'>Consulta
+									href='consultaEdicionDeEvento.html'>Consulta
 										de Edición de Evento</a></li>
 								<li
 									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaTipoDeRegistro.html'>Consulta
+									href='consultaTipoDeRegistro.html'>Consulta
 										de Tipo de Registro</a></li>
 							</ul>
 						</div>
@@ -113,7 +81,7 @@
 							<ul class="list-group list-group-flush">
 								<li
 									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaPatrocinio.html'>Consulta
+									href='consultaPatrocinio.html'>Consulta
 										de Patrocinio</a></li>
 							</ul>
 						</div>
@@ -148,16 +116,6 @@
 							role="tab" aria-controls="profile" aria-selected="true">
 							Perfil</button>
 					</li>
-					<li class="nav-item" role="presentation">
-						<button class="nav-link" id="reservas-tab" data-bs-toggle="tab"
-							data-bs-target="#reservas" type="button" role="tab"
-							aria-controls="reservas" aria-selected="false">Reservas</button>
-					</li>
-					<li class="nav-item" role="presentation">
-						<button class="nav-link" id="edit-tab" data-bs-toggle="tab"
-							data-bs-target="#edit" type="button" role="tab"
-							aria-controls="edit" aria-selected="false">Editar Perfil</button>
-					</li>
 				</ul>
 
 				<div class="tab-content mt-3" id="profileTabsContent">
@@ -184,29 +142,6 @@
 								<strong>Institución: </strong>Facultad de Ingeniería
 							</p>
 						</div>
-					</div>
-
-					<div class="tab-pane fade" id="reservas" role="tabpanel"
-						aria-labelledby="reservas-tab">
-						<div class="row">
-							<div class="col-12">
-								<div class="d-flex align-items-center mb-3">
-									<img src="templates/images/IMG-EDEV03" class="img-fluid" alt=""
-										style="width: 150px; height: auto" /> <a href=""
-										class="btn btn-link ms-3"> Maratón de Montevideo 2024 </a>
-								</div>
-								<div class="d-flex align-items-center mb-3">
-									<img src="templates/images/IMG-EDEV10" class="img-fluid" alt=""
-										style="width: 150px; height: auto" /> <a href=""
-										class="btn btn-link ms-3"> Web Summit 2026 </a>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<div class="tab-pane fade" id="edit" role="tabpanel"
-						aria-labelledby="edit-tab">
-						<!-- Form or content for editing profile goes here -->
 					</div>
 				</div>
 			</div>
