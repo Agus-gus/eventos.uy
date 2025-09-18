@@ -60,42 +60,6 @@
 		<p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
 	</footer>
 	<!-- End Footer Template-->
-
-	<script>
-        fetch('templates/headerAsistente.html')
-            .then((resp) => resp.text())
-            .then((data) => {
-                document.getElementById('header-placeholder').innerHTML =
-                    data
-            })
-        fetch('templates/sidebarAsistente.html')
-            .then((resp) => resp.text())
-            .then((data) => {
-                document.getElementById('sidebar-placeholder').innerHTML =
-                    data
-            })
-        fetch('templates/footer.html')
-            .then((resp) => resp.text())
-            .then((data) => {
-                document.getElementById('footer-placeholder').innerHTML =
-                    data
-            })
-        fetch('templates/head.html')
-            .then((response) => response.text())
-            .then((data) => {
-                const tempDiv = document.createElement('div')
-                tempDiv.innerHTML = data
-                const head = document.head
-                Array.from(tempDiv.children).forEach((el) =>
-                    head.appendChild(el)
-                )
-            })
-            .catch((err) =>
-                console.error('Failed to load head snippet', err)
-            )
-    </script>
-
 	<script src="js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

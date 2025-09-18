@@ -164,27 +164,5 @@ body {
 			</form>
 		</div>
 	</div>
-
-	<script>
-            fetch('templates/header.html')
-                .then((resp) => resp.text())
-                .then((data) => {
-                    document.getElementById('header-placeholder').innerHTML =
-                        data
-                })
-            fetch('templates/head.html')
-                .then((response) => response.text())
-                .then((data) => {
-                    const tempDiv = document.createElement('div')
-                    tempDiv.innerHTML = data
-                    const head = document.head
-                    Array.from(tempDiv.children).forEach((el) =>
-                        head.appendChild(el)
-                    )
-                })
-                .catch((err) =>
-                    console.error('Failed to load head snippet', err)
-                )
-        </script>
 </body>
 </html>

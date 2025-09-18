@@ -158,9 +158,8 @@ body {
 				</div>
 
 				<div class="mb-3">
-					<label for="imagen" class="form-label">Imagen
-						(opcional)</label> <input class="form-control" type="file" id="imagen"
-						accept="image/*" />
+					<label for="imagen" class="form-label">Imagen (opcional)</label> <input
+						class="form-control" type="file" id="imagen" accept="image/*" />
 				</div>
 
 				<div class="mb-3">
@@ -205,8 +204,8 @@ body {
 						ingrese un apellido</div>
 
 					<div class="mb-3">
-						<label for="nacimiento" class="form-label">Fecha
-							de inicio <span class="text-danger">*</span>
+						<label for="nacimiento" class="form-label">Fecha de inicio
+							<span class="text-danger">*</span>
 						</label> <input type="date" class="form-control" id="nacimiento" required />
 						<div class="error-message" id="sign-up-error">Por favor
 							ingrese la fecha de nacimiento</div>
@@ -227,59 +226,36 @@ body {
 								Nacional de Investigación e Innovación (ANII)</option>
 						</select>
 					</div>
+				</div>
 
-					<!-- Campos específicos para Organizador -->
-					<div id="organizador-form" class="role-form" style="display: none;">
-						<div class="mb-3">
-							<label for="descripcion" class="form-label">Descripción</label> <input
-								type="text" class="form-control" id="descripcion"
-								name="descripcion" placeholder="Descripción" required />
-						</div>
-						<div class="error-message" id="sign-up-error">Por favor
-							ingrese una descripción</div>
+				<!-- Campos específicos para Organizador -->
+				<div id="organizador-form" class="role-form" style="display: none;">
+					<div class="mb-3">
+						<label for="descripcion" class="form-label">Descripción</label> <input
+							type="text" class="form-control" id="descripcion"
+							name="descripcion" placeholder="Descripción" required />
+					</div>
+					<div class="error-message" id="sign-up-error">Por favor
+						ingrese una descripción</div>
 
-						<div class="mb-3">
-							<label for="link" class="form-label">Link</label> <input
-								type="text" class="form-control" id="link" name="link"
-								placeholder="www.organizador.com" />
-						</div>
+					<div class="mb-3">
+						<label for="link" class="form-label">Link</label> <input
+							type="text" class="form-control" id="link" name="link"
+							placeholder="www.organizador.com" />
 					</div>
+				</div>
 
-					<div class="login-link">
-						<button type="submit" class="btn btn-primary">Aceptar</button>
+				<div class="login-link">
+					<button type="submit" class="btn btn-primary">Aceptar</button>
+				</div>
+				<div class="login-link">
+					<div class="d-flex flex-column align-items-end">
+						<a href="/eventos-uy/statics/login.html">Ya estas registrado?</a>
 					</div>
-					<div class="login-link">
-						<div class="d-flex flex-column align-items-end">
-							<a href="/eventos-uy/statics/login.html">Ya
-								estas registrado?</a>
-						</div>
-					</div>
+				</div>
 			</form>
 		</div>
 	</div>
-
-	<script>
-            fetch('templates/header.html')
-                .then((resp) => resp.text())
-                .then((data) => {
-                    document.getElementById('header-placeholder').innerHTML =
-                        data
-                })
-            fetch('templates/head.html')
-                .then((response) => response.text())
-                .then((data) => {
-                    const tempDiv = document.createElement('div')
-                    tempDiv.innerHTML = data
-                    const head = document.head
-                    Array.from(tempDiv.children).forEach((el) =>
-                        head.appendChild(el)
-                    )
-                })
-                .catch((err) =>
-                    console.error('Failed to load head snippet', err)
-                )
-        </script>
-
 	<script>
 	    	const roleRadios = document.querySelectorAll('input[name="rol"]');
 	    	const asistenteForm = document.getElementById('asistente-form');
@@ -297,6 +273,5 @@ body {
 			  });
 			});
 	    </script>
-
 </body>
 </html>
