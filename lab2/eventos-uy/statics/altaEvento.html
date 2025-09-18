@@ -2,204 +2,199 @@
 <html>
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eventos.uy - Alta de Evento</title>
-    <link rel="stylesheet" href="templates/style.css" />
+<title>Eventos.uy - Alta de Evento</title>
+
+<!-- Head Template-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-language" content="es" />
+<link rel="stylesheet" href="templates/style.css" />
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<!-- End Head Template-->
+
 </head>
 
 <body>
-    <div id="header-placeholder">
-        <object type="text/html" data="template/header.html"></object>
-    </div>
+	<div id="header-placeholder">
+		<object type="text/html" data="template/header.html"></object>
+	</div>
 
-    <div class="container-fluid">
-        <div class="row">
-            <div id="sidebar-placeholder" class="col-md-2"></div>
+	<div class="container-fluid">
+		<div class="row">
+			<div id="sidebar-placeholder" class="col-md-2"></div>
 
-            <div class="col-md-8">
-                <div class="card mb-3 mt-3">
-                    <div class="card-body">
-                        <h5 class="card-title mb-3">Nuevo Evento</h5>
-                        <form id="altaEventoForm">
-                            <div class="mb-3">
-                                <label for="nombre" class="form-label">Nombre
-                                    <span class="text-danger">*</span>
-                                </label>
-                                <input type="text" class="form-control" id="nombre"
-                                    placeholder="Nombre del evento (único en la plataforma)" required />
-                                <div id="nombreError" class="text-danger mt-1" style="display: none;">
-                                    Ya existe un evento con este nombre
-                                </div>
-                            </div>
+			<div class="col-md-8">
+				<div class="card mb-3 mt-3">
+					<div class="card-body">
+						<h5 class="card-title mb-3">Nuevo Evento</h5>
+						<form id="altaEventoForm">
+							<div class="mb-3">
+								<label for="nombre" class="form-label">Nombre <span
+									class="text-danger">*</span>
+								</label> <input type="text" class="form-control" id="nombre"
+									placeholder="Nombre del evento (único en la plataforma)"
+									required />
+								<div id="nombreError" class="text-danger mt-1"
+									style="display: none;">Ya existe un evento con este
+									nombre</div>
+							</div>
 
-                            <div class="mb-3">
-                                <label for="descripcion" class="form-label">Descripción
-                                    <span class="text-danger">*</span>
-                                </label>
-                                <textarea class="form-control" id="descripcion" rows="4"
-                                    placeholder="Descripción del evento" required></textarea>
-                            </div>
+							<div class="mb-3">
+								<label for="descripcion" class="form-label">Descripción
+									<span class="text-danger">*</span>
+								</label>
+								<textarea class="form-control" id="descripcion" rows="4"
+									placeholder="Descripción del evento" required></textarea>
+							</div>
 
-                            <div class="mb-3">
-                                <label for="sigla" class="form-label">Sigla
-                                    <span class="text-danger">*</span>
-                                </label>
-                                <input type="text" class="form-control" id="sigla" placeholder="Sigla del evento"
-                                    required />
-                            </div>
+							<div class="mb-3">
+								<label for="sigla" class="form-label">Sigla <span
+									class="text-danger">*</span>
+								</label> <input type="text" class="form-control" id="sigla"
+									placeholder="Sigla del evento" required />
+							</div>
 
-                            <div class="mb-3">
-                                <label for="categorias" class="form-label">Categorías
-                                    <span class="text-danger">*</span>
-                                </label>
-                                <div class="form-check-container"
-                                    style="max-height: 200px; overflow-y: auto; border: 1px solid #ced4da; border-radius: 0.375rem; padding: 10px;">
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox"
-                                            value="Tecnología" id="cat-tecnologia">
-                                        <label class="form-check-label" for="cat-tecnologia">
-                                            Tecnología
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox"
-                                            value="Innovación" id="cat-innovacion">
-                                        <label class="form-check-label" for="cat-innovacion">
-                                            Innovación
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox"
-                                            value="Literatura" id="cat-literatura">
-                                        <label class="form-check-label" for="cat-literatura">
-                                            Literatura
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox" value="Cultura"
-                                            id="cat-cultura">
-                                        <label class="form-check-label" for="cat-cultura">
-                                            Cultura
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox" value="Música"
-                                            id="cat-musica">
-                                        <label class="form-check-label" for="cat-musica">
-                                            Música
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox" value="Deporte"
-                                            id="cat-deporte">
-                                        <label class="form-check-label" for="cat-deporte">
-                                            Deporte
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox" value="Salud"
-                                            id="cat-salud">
-                                        <label class="form-check-label" for="cat-salud">
-                                            Salud
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox"
-                                            value="Entretenimiento" id="cat-entretenimiento">
-                                        <label class="form-check-label" for="cat-entretenimiento">
-                                            Entretenimiento
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox" value="Agro"
-                                            id="cat-agro">
-                                        <label class="form-check-label" for="cat-agro">
-                                            Agro
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox" value="Negocios"
-                                            id="cat-negocios">
-                                        <label class="form-check-label" for="cat-negocios">
-                                            Negocios
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox" value="Moda"
-                                            id="cat-moda">
-                                        <label class="form-check-label" for="cat-moda">
-                                            Moda
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input categoria-check" type="checkbox"
-                                            value="Investigación" id="cat-investigacion">
-                                        <label class="form-check-label" for="cat-investigacion">
-                                            Investigación
-                                        </label>
-                                    </div>
-                                </div>
-                                <div id="categoriasError" class="text-danger mt-1" style="display: none;">
-                                    Debe seleccionar al menos una categoría
-                                </div>
-                            </div>
+							<div class="mb-3">
+								<label for="categorias" class="form-label">Categorías <span
+									class="text-danger">*</span>
+								</label>
+								<div class="form-check-container"
+									style="max-height: 200px; overflow-y: auto; border: 1px solid #ced4da; border-radius: 0.375rem; padding: 10px;">
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Tecnología" id="cat-tecnologia">
+										<label class="form-check-label" for="cat-tecnologia">
+											Tecnología </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Innovación" id="cat-innovacion">
+										<label class="form-check-label" for="cat-innovacion">
+											Innovación </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Literatura" id="cat-literatura">
+										<label class="form-check-label" for="cat-literatura">
+											Literatura </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Cultura" id="cat-cultura"> <label
+											class="form-check-label" for="cat-cultura"> Cultura </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Música" id="cat-musica"> <label
+											class="form-check-label" for="cat-musica"> Música </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Deporte" id="cat-deporte"> <label
+											class="form-check-label" for="cat-deporte"> Deporte </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Salud" id="cat-salud"> <label
+											class="form-check-label" for="cat-salud"> Salud </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Entretenimiento"
+											id="cat-entretenimiento"> <label
+											class="form-check-label" for="cat-entretenimiento">
+											Entretenimiento </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Agro" id="cat-agro"> <label
+											class="form-check-label" for="cat-agro"> Agro </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Negocios" id="cat-negocios"> <label
+											class="form-check-label" for="cat-negocios"> Negocios
+										</label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Moda" id="cat-moda"> <label
+											class="form-check-label" for="cat-moda"> Moda </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input categoria-check"
+											type="checkbox" value="Investigación" id="cat-investigacion">
+										<label class="form-check-label" for="cat-investigacion">
+											Investigación </label>
+									</div>
+								</div>
+								<div id="categoriasError" class="text-danger mt-1"
+									style="display: none;">Debe seleccionar al menos una
+									categoría</div>
+							</div>
 
-                            <div class="mb-3">
-                                <label for="imagen" class="form-label">Imagen (opcional)</label>
-                                <input class="form-control" type="file" id="imagen" accept="image/*" />
-                                <div class="form-text">
-                                    Formatos soportados: JPG, PNG, GIF. Tamaño máximo: 5MB
-                                </div>
-                            </div>
+							<div class="mb-3">
+								<label for="imagen" class="form-label">Imagen (opcional)</label>
+								<input class="form-control" type="file" id="imagen"
+									accept="image/*" />
+								<div class="form-text">Formatos soportados: JPG, PNG, GIF.
+									Tamaño máximo: 5MB</div>
+							</div>
 
-                            <div class="mb-3">
-                                <div class="form-text">
-                                    <strong>Fecha de alta:</strong> Se registrará automáticamente la fecha actual
-                                </div>
-                            </div>
+							<div class="mb-3">
+								<div class="form-text">
+									<strong>Fecha de alta:</strong> Se registrará automáticamente
+									la fecha actual
+								</div>
+							</div>
 
-                            <div class="d-flex justify-content-end gap-2">
-                                <a href="/eventos-uy/statics/homeOrganizador.html" type="reset"
-                                    class="btn btn-outline-secondary">
-                                    Cancelar
-                                </a>
-                                <button type="submit" class="btn btn-primary" id="guardarBtn">
-                                    Guardar Evento
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+							<div class="d-flex justify-content-end gap-2">
+								<a href="/eventos-uy/statics/homeOrganizador.html" type="reset"
+									class="btn btn-outline-secondary"> Cancelar </a>
+								<button type="submit" class="btn btn-primary" id="guardarBtn">
+									Guardar Evento</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
-    <!-- Footer Template-->
-    <footer class="footer text-center">
-        <p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
-    </footer>
-    <!-- End Footer Template-->
+	<!-- Footer Template-->
+	<footer class="footer text-center">
+		<p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
+	</footer>
+	<!-- End Footer Template-->
 
-    <!-- Modal de confirmación -->
-    <div class="modal fade" id="confirmacionModal" tabindex="-1" aria-labelledby="confirmacionModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="confirmacionModalLabel">Evento creado exitosamente</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>El evento "<span id="eventoCreado"></span>" ha sido dado de alta correctamente.</p>
-                    <p><strong>Fecha de alta:</strong> <span id="fechaAlta"></span></p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
-                </div>
-            </div>
-        </div>
-    </div>
+	<!-- Modal de confirmación -->
+	<div class="modal fade" id="confirmacionModal" tabindex="-1"
+		aria-labelledby="confirmacionModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="confirmacionModalLabel">Evento
+						creado exitosamente</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<p>
+						El evento "<span id="eventoCreado"></span>" ha sido dado de alta
+						correctamente.
+					</p>
+					<p>
+						<strong>Fecha de alta:</strong> <span id="fechaAlta"></span>
+					</p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-primary"
+						data-bs-dismiss="modal">Aceptar</button>
+				</div>
+			</div>
+		</div>
+	</div>
 </body>
 
 <script>
