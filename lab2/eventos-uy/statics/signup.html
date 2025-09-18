@@ -124,9 +124,25 @@ body {
 </head>
 
 <body>
-	<div id="header-placeholder">
-		<object type="text/html" data="template/header.html"></object>
-	</div>
+	<!-- Header Template-->
+	<nav class="navbar navbar-light" id="header">
+		<div class="container-fluid">
+			<a class="navbar-brand btn-link" href="/eventos-uy/statics/home.html">
+				Eventos.uy </a>
+			<form class="d-flex w-50" role="search">
+				<input class="form-control me-2" type="search"
+					placeholder="Usuario, Evento, Edición" aria-label="Search" />
+				<button class="btn btn-outline-primary" type="submit">
+					Buscar</button>
+			</form>
+			<div class="d-flex">
+				<a href="/eventos-uy/statics/login.html" class="btn btn-link">
+					Iniciar Sesión </a> <a href="/eventos-uy/statics/signup.html"
+					class="btn btn-link"> Registrarme </a>
+			</div>
+		</div>
+	</nav>
+	<!-- End Header Template-->
 
 	<div class="sign-up-wrapper">
 		<div class="sign-up-container">

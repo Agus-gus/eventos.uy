@@ -129,9 +129,25 @@ body {
 </head>
 
 <body>
-	<div id="header-placeholder">
-		<object type="text/html" data="template/header.html"></object>
-	</div>
+	<!-- Header Template-->
+	<nav class="navbar navbar-light" id="header">
+		<div class="container-fluid">
+			<a class="navbar-brand btn-link" href="/eventos-uy/statics/home.html">
+				Eventos.uy </a>
+			<form class="d-flex w-50" role="search">
+				<input class="form-control me-2" type="search"
+					placeholder="Usuario, Evento, Edición" aria-label="Search" />
+				<button class="btn btn-outline-primary" type="submit">
+					Buscar</button>
+			</form>
+			<div class="d-flex">
+				<a href="/eventos-uy/statics/login.html" class="btn btn-link">
+					Iniciar Sesión </a> <a href="/eventos-uy/statics/signup.html"
+					class="btn btn-link"> Registrarme </a>
+			</div>
+		</div>
+	</nav>
+	<!-- End Header Template-->
 
 	<div class="login-wrapper">
 		<div class="login-container">
@@ -145,9 +161,9 @@ body {
 						un email o nickname válido</div>
 				</div>
 				<div class="mb-3">
-					<label for="password" class="form-label">Contraseña</label>
-					<input type="password" class="form-control" id="password"
-						name="password" placeholder="**********" required />
+					<label for="password" class="form-label">Contraseña</label> <input
+						type="password" class="form-control" id="password" name="password"
+						placeholder="**********" required />
 					<div class="error-message" id="password-error">La contraseña
 						es requerida</div>
 				</div>
@@ -157,8 +173,7 @@ body {
 				</div>
 				<div class="register-link">
 					<div class="d-flex flex-column align-items-end">
-						<a href="/eventos-uy/statics/signup.html">Regístrate
-							aquí</a>
+						<a href="/eventos-uy/statics/signup.html">Regístrate aquí</a>
 					</div>
 				</div>
 			</form>
