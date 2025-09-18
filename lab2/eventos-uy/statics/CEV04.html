@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+
+<head>
+<title>Eventos.uy - Consulta de Evento</title>
+<!-- Head Template-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-language" content="es" />
+<link rel="stylesheet" href="templates/style.css" />
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<!-- End Head Template-->
+</head>
+
+<body>
+	<div id="header-placeholder">
+		<object type="text/html" data="template/header.html"></object>
+	</div>
+
+	<div class="container-fluid">
+		<div class="row">
+			<div id="sidebar-placeholder" class="col-md-2"></div>
+
+			<div class="col-md-8">
+				<!-- Información del evento -->
+				<div class="card mb-3 mt-3">
+					<div class="card-body d-flex align-items-start">
+						<img
+							src="/eventos-uy/statics/templates/images/IMG-EV04.png"
+							alt="Maratón de Montevideo" style="width: 160px; height: auto"
+							class="me-3" />
+						<div class="flex-grow-1">
+							<h5 class="card-title mb-3">Maratón de Montevideo</h5>
+							<p class="card-text">
+								<strong>Descripción:</strong><br> Competencia deportiva anual en la capital
+							</p>
+							<p class="card-text">
+								<strong>Sigla:</strong> MARATON<br /> <strong>Categorías:</strong>
+								Deporte, Salud<br /> <strong>Fecha
+									de Alta:</strong> 01/01/2022
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-2">
+				<!-- Ediciones -->
+				<div class="card mb-3 mt-3">
+					<div class="card-body">
+						<h5 class="card-title">Ediciones</h5>
+					</div>
+					<ul class="list-group list-group-flush">
+						<li class="list-group-item list-group-item-action edicion-item"
+							style="cursor: pointer;" data-estado="Aceptada">
+							<strong>Maratón de Montevideo 2024</strong><br> 
+							<small class="text-muted">MARATON24</small><br>
+							<span class="badge bg-success">Aceptada</span>
+						</li>
+						<li class="list-group-item list-group-item-action edicion-item"
+							style="cursor: pointer;" data-estado="Rechazada">
+							<strong>Maratón de Montevideo 2022</strong><br> 
+							<small class="text-muted">MARATON22</small><br>
+							<span class="badge bg-danger">Rechazada</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="footer-placeholder"></div>
+	<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+<script>
+    // Cargar templates genéricos
+    fetch('templates/header.html')
+        .then((resp) => resp.text())
+        .then((data) => {
+            document.getElementById('header-placeholder').innerHTML = data
+        })
+    fetch('templates/sidebar.html')
+        .then((resp) => resp.text())
+        .then((data) => {
+            document.getElementById('sidebar-placeholder').innerHTML = data
+        })
+    fetch('templates/footer.html')
+        .then((resp) => resp.text())
+        .then((data) => {
+            document.getElementById('footer-placeholder').innerHTML = data
+        })
+    fetch('templates/head.html')
+        .then((response) => response.text())
+        .then((data) => {
+            const tempDiv = document.createElement('div')
+            tempDiv.innerHTML = data
+            const head = document.head
+            Array.from(tempDiv.children).forEach((el) =>
+                head.appendChild(el)
+            )
+        })
+        .catch((err) => console.error('Failed to load head snippet', err))
+
+    // Lógica para navegación a ediciones
+    document.addEventListener('DOMContentLoaded', function () {
+        const edicionesItems = document.querySelectorAll('.edicion-item');
+
+        edicionesItems.forEach(item => {
+            item.addEventListener('click', function () {
+                const edicionNombre = this.querySelector('strong').textContent;
+                const estado = this.dataset.estado;
+                
+                if (estado === 'Rechazada') {
+                    alert(`La edición "${edicionNombre}" fue rechazada y no está disponible para consulta.`);
+                } else {
+                    alert(`Redirigiendo a consulta de edición: ${edicionNombre}`);
+                    // Aquí se redirigiría a consultaEdicionDeEvento.html con parámetros
+                    // window.location.href = `consultaEdicionDeEvento.html?edicion=${edicionNombre}`;
+                }
+            });
+        });
+    });
+</script>
+</html>
