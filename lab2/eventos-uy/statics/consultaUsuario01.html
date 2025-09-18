@@ -153,11 +153,11 @@
 							data-bs-target="#reservas" type="button" role="tab"
 							aria-controls="reservas" aria-selected="false">Reservas</button>
 					</li>
-					<li class="nav-item" role="presentation"><a class="nav-link"
-						id="edit"
-						href="usuarios?usuario=<%=usr.getNickname()%>&consulta=yes"
-						role="tab" aria-controls="edit" aria-selected="false"> Editar
-							Perfil </a></li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="edit-tab" data-bs-toggle="tab"
+							data-bs-target="#edit" type="button" role="tab"
+							aria-controls="edit" aria-selected="false">Editar Perfil</button>
+					</li>
 				</ul>
 
 				<div class="tab-content mt-3" id="profileTabsContent">
@@ -203,6 +203,11 @@
 							</div>
 						</div>
 					</div>
+
+					<div class="tab-pane fade" id="edit" role="tabpanel"
+						aria-labelledby="edit-tab">
+						<!-- Form or content for editing profile goes here -->
+					</div>
 				</div>
 			</div>
 		</div>
@@ -213,5 +218,6 @@
 		<p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
 	</footer>
 	<!-- End Footer Template-->
+	<script src="js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
