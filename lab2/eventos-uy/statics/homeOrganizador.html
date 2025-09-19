@@ -1,26 +1,178 @@
 <!doctype html>
 <html lang="es">
     <head>
+        <title>Eventos.uy</title>
+        <!-- Head Template-->
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Eventos.uy</title>
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+        <meta http-equiv="Content-language" content="es" />
         <link rel="stylesheet" href="templates/style.css" />
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <!-- End Head Template-->
     </head>
 
     <body>
-        <div id="header-placeholder">
-            <object type="text/html" data="template/header.html"></object>
-        </div>
+        <!-- Header Organizador Template-->
+        <nav class="navbar navbar-light" id="header">
+            <div class="container-fluid">
+                <a class="navbar-brand btn-link" href="./homeOrganizador.html">
+                    Eventos.uy
+                </a>
+                <form class="d-flex w-50" role="search">
+                    <input
+                        class="form-control me-2"
+                        type="search"
+                        placeholder="Usuario, Evento, Edición"
+                        aria-label="Search"
+                    />
+                    <button class="btn btn-outline-primary" type="submit">
+                        Buscar
+                    </button>
+                </form>
+                <div class="d-flex">
+                    <a href="./consultaUsuario04Org.html" class="btn btn-link">
+                        MisEventos
+                    </a>
+                    <a href="./home.html" class="btn btn-link">
+                        Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <!-- End Header Organizador Template-->
 
         <div class="container-fluid">
             <div class="row">
-                <div id="sidebar-placeholder" class="col-md-2"></div>
+                <div id="sidebar-placeholder" class="col-md-2">
+                    <!-- Sidebar Organizador Template-->
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Mi Perfil</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaEvento.html"
+                                            >Alta de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaEdicionDeEvento.html"
+                                            >Alta de Edición de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaTipoDeRegistro.html"
+                                            >Alta de Tipo de Registro</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaRegistroOrg.html"
+                                            >Consulta de Registro a Edición de
+                                            Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaInstitucion.html"
+                                            >Alta de Institución</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaPatrocinioOrg.html"
+                                            >Alta de Patrocinio</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Usuarios</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaUsuarioListaOrg.html"
+                                            >Consulta de Usuario</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Eventos</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaEventoOrg.html"
+                                            >Consulta de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a
+                                            href="./consultaEdicionDeEventoOrg.html"
+                                            >Consulta de Edición de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a
+                                            href="./consultaTipoDeRegistroOrg.html"
+                                            >Consulta de Tipo de Registro</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Patrocinios</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaPatrocinioOrg.html"
+                                            >Consulta de Patrocinio</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Sidebar Organizador Template-->
+                </div>
 
                 <div class="col-md-8">
                     <div class="card mb-3 mt-3">
                         <div class="card-body d-flex">
                             <img
-                                src="/eventos-uy/statics/templates/images/IMG-EV04.png"
+                                src="./templates/images/IMG-EV04.png"
                                 alt="Maratón de Montevideo"
                                 style="width: 160px; height: auto"
                                 class="me-2 p-3"
@@ -43,7 +195,7 @@
                     <div class="card mb-3 mt-3">
                         <div class="card-body d-flex">
                             <img
-                                src="/eventos-uy/statics/templates/placeholders/placeholder.jpg"
+                                src="./templates/placeholders/placeholder.jpg"
                                 alt="placeholder"
                                 style="width: 160px; height: auto"
                                 class="me-2 p-3"
@@ -63,44 +215,84 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="col-md-2">
+                    <div class="card mb-3 mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Categorias</h5>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Tecnología
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Innovación
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Literatura
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Cultura
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Música
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Deporte
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Salud
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Entretenimiento
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Agro
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Negocios
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Moda
+                            </li>
+                            <li
+                                class="list-group-item list-group-item-action list-group-flush"
+                            >
+                                Investigación
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
-        <div id="footer-placeholder"></div>
-
-        <script>
-            fetch('templates/headerOrganizador.html')
-                .then((resp) => resp.text())
-                .then((data) => {
-                    document.getElementById('header-placeholder').innerHTML =
-                        data
-                })
-            fetch('templates/sidebarOrganizador.html')
-                .then((resp) => resp.text())
-                .then((data) => {
-                    document.getElementById('sidebar-placeholder').innerHTML =
-                        data
-                })
-            fetch('templates/footer.html')
-                .then((resp) => resp.text())
-                .then((data) => {
-                    document.getElementById('footer-placeholder').innerHTML =
-                        data
-                })
-            fetch('templates/head.html')
-                .then((response) => response.text())
-                .then((data) => {
-                    const tempDiv = document.createElement('div')
-                    tempDiv.innerHTML = data
-                    const head = document.head
-                    Array.from(tempDiv.children).forEach((el) =>
-                        head.appendChild(el)
-                    )
-                })
-                .catch((err) =>
-                    console.error('Failed to load head snippet', err)
-                )
-        </script>
-
+        <!-- Footer Template-->
+        <footer class="footer text-center">
+            <p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
+        </footer>
+        <!-- End Footer Template-->
         <script src="js/bootstrap.bundle.min.js"></script>
     </body>
 </html>
+

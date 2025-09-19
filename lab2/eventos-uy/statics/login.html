@@ -1,15 +1,22 @@
 <!doctype html>
 <html lang="es">
     <head>
+        <title>Eventos.uy - Login</title>
+        <!-- Head Template-->
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Eventos.uy - Login</title>
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+        <meta http-equiv="Content-language" content="es" />
+        <link rel="stylesheet" href="./templates/style.css" />
+        <link rel="stylesheet" href="./css/bootstrap.min.css" />
+        <!-- End Head Template-->
         <style>
             body {
                 margin: 0;
                 min-height: 100vh;
                 position: relative;
             }
+
             .login-wrapper {
                 position: absolute;
                 top: 0;
@@ -22,6 +29,7 @@
                 padding: 20px;
                 pointer-events: none;
             }
+
             .login-container {
                 background: #fff;
                 padding: 2.5rem;
@@ -32,33 +40,38 @@
                 transform: translateY(-20px);
                 pointer-events: auto;
             }
+
             .login-container h3 {
                 text-align: center;
                 margin-bottom: 25px;
                 color: #333;
             }
+
             .form-label {
                 font-weight: 600;
                 margin-bottom: 8px;
                 display: block;
                 color: #444;
             }
+
             .form-control {
                 width: 100%;
-                padding: 12px 15px;
                 border: 1px solid #ddd;
                 border-radius: 6px;
                 font-size: 16px;
                 transition: border-color 0.3s;
             }
+
             .form-control:focus {
                 border-color: #007bff;
                 outline: none;
                 box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
             }
+
             .input-error {
                 border-color: #dc3545;
             }
+
             .btn-primary {
                 background-color: #007bff;
                 color: white;
@@ -70,9 +83,11 @@
                 transition: background-color 0.3s;
                 width: 100%;
             }
+
             .btn-primary:hover {
                 background-color: #0069d9;
             }
+
             .register-link {
                 display: flex;
                 flex-direction: column;
@@ -80,37 +95,66 @@
                 gap: 15px;
                 margin-top: 20px;
             }
+
             .register-link a {
                 text-decoration: none;
                 color: #007bff;
                 font-weight: 500;
             }
+
             .register-link a:hover {
                 text-decoration: underline;
             }
+
             .error-message {
                 color: #dc3545;
                 font-size: 14px;
                 margin-top: 5px;
                 display: none;
             }
+
             @media (max-width: 480px) {
                 .login-container {
                     padding: 1.5rem;
                 }
             }
+
             .align-items-end {
                 align-items: center !important;
                 text-align: center;
             }
         </style>
-        <link rel="stylesheet" href="templates/style.css" />
     </head>
 
     <body>
-        <div id="header-placeholder">
-            <object type="text/html" data="template/header.html"></object>
-        </div>
+        <!-- Header Template-->
+        <nav class="navbar navbar-light" id="header">
+            <div class="container-fluid">
+                <a class="navbar-brand btn-link" href="./home.html">
+                    Eventos.uy
+                </a>
+                <form class="d-flex w-50" role="search">
+                    <input
+                        class="form-control me-2"
+                        type="search"
+                        placeholder="Usuario, Evento, Edición"
+                        aria-label="Search"
+                    />
+                    <button class="btn btn-outline-primary" type="submit">
+                        Buscar
+                    </button>
+                </form>
+                <div class="d-flex">
+                    <a href="./login.html" class="btn btn-link">
+                        Iniciar Sesión
+                    </a>
+                    <a href="./signup.html" class="btn btn-link">
+                        Registrarme
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <!-- End Header Template-->
 
         <div class="login-wrapper">
             <div class="login-container">
@@ -155,35 +199,12 @@
                     </div>
                     <div class="register-link">
                         <div class="d-flex flex-column align-items-end">
-                            <a href="/eventos-uy/statics/signup.html"
-                                >Regístrate aquí</a
-                            >
+                            <a href="./signup.html">Regístrate aquí</a>
                         </div>
                     </div>
                 </form>
             </div>
         </div>
-
-        <script>
-            fetch('templates/header.html')
-                .then((resp) => resp.text())
-                .then((data) => {
-                    document.getElementById('header-placeholder').innerHTML =
-                        data
-                })
-            fetch('templates/head.html')
-                .then((response) => response.text())
-                .then((data) => {
-                    const tempDiv = document.createElement('div')
-                    tempDiv.innerHTML = data
-                    const head = document.head
-                    Array.from(tempDiv.children).forEach((el) =>
-                        head.appendChild(el)
-                    )
-                })
-                .catch((err) =>
-                    console.error('Failed to load head snippet', err)
-                )
-        </script>
+        <script src="./js/bootstrap.bundle.min.js"></script>
     </body>
 </html>
