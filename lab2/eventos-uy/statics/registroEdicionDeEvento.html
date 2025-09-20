@@ -1,225 +1,297 @@
 <!doctype html>
 <html>
+    <head>
+        <title>Eventos.uy - Registro</title>
+        <!-- Head Template-->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+        <meta http-equiv="Content-language" content="es" />
+        <link rel="stylesheet" href="templates/style.css" />
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <!-- End Head Template-->
+    </head>
 
-<head>
-<title>Eventos.uy - Registro</title>
-<!-- Head Template-->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
-<meta http-equiv="Content-language" content="es" />
-<link rel="stylesheet" href="templates/style.css" />
-<link rel="stylesheet" href="css/bootstrap.min.css">
-<!-- End Head Template-->
-</head>
+    <body>
+        <!-- Header Asistente Template-->
+        <nav class="navbar navbar-light" id="header">
+            <div class="container-fluid">
+                <a class="navbar-brand btn-link" href="homeAsistente.html">
+                    Eventos.uy
+                </a>
+                <form class="d-flex w-50" role="search">
+                    <input
+                        class="form-control me-2"
+                        type="search"
+                        placeholder="Usuario, Evento, Edición"
+                        aria-label="Search"
+                    />
+                    <button class="btn btn-outline-primary" type="submit">
+                        Buscar
+                    </button>
+                </form>
 
-<body>
-	<!-- Header Asistente Template-->
-	<nav class="navbar navbar-light" id="header">
-		<div class="container-fluid">
-			<a class="navbar-brand btn-link"
-				href="/eventos-uy/statics/homeAsistente.html"> Eventos.uy </a>
-			<form class="d-flex w-50" role="search">
-				<input class="form-control me-2" type="search"
-					placeholder="Usuario, Evento, Edición" aria-label="Search" />
-				<button class="btn btn-outline-primary" type="submit">
-					Buscar</button>
-			</form>
-			<div class="d-flex">
-				<a href="/eventos-uy/statics/consultaUsuario01Asi.html"
-					class="btn btn-link"> Ana Torres </a> <a
-					href="/eventos-uy/statics/home.html" class="btn btn-link">
-					Cerrar Sesión </a>
-			</div>
-		</div>
-	</nav>
-	<!-- End Header Asistente Template-->
+                <div class="d-flex justify-content-center align-items-center">
+                    <a href="./home.html" class="btn btn-link">
+                        Cerrar Sesión
+                    </a>
 
+                    <a href="./consultaUsuario01Asi.html" class="btn btn-link">
+                        Ana Torres
+                    </a>
+                    <img
+                        src="./templates/images/IMG-US01.jpg"
+                        alt="User icon"
+                        style="width: 50px; height: auto"
+                        class="ms-2 rounded-circle"
+                    />
+                </div>
+            </div>
+        </nav>
+        <!-- End Header Asistente Template-->
 
-	<div class="container-fluid">
-		<div class="row">
-			<div id="sidebar-placeholder" class="col-md-2">
-				<!-- Sidebar Asistente Template-->
-				<div class="card mb-3 mt-3">
-					<div class="col-md-12">
-						<div class="card-body">
-							<h5 class="card-title">Mi Perfil</h5>
-							<ul class="list-group list-group-flush">
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/altaRegistro.html'>Registro a
-										Edición de Evento</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaRegistroAsi.html'>Consulta
-										de Registro a Edición de Evento</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
+        <div class="container-fluid">
+            <div class="row">
+                <div id="sidebar-placeholder" class="col-md-2">
+                    <!-- Sidebar Asistente Template-->
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Mi Perfil</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./registroEdicionDeEvento.html"
+                                            >Registro a Edición de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaRegistroAsi.html"
+                                            >Consulta de Registro a Edición de
+                                            Evento</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
-				<div class="card mb-3 mt-3">
-					<div class="card-body">
-						<h5 class="card-title">Categorias</h5>
-					</div>
-					<ul class="list-group list-group-flush">
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Tecnología</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Innovación</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Literatura</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Cultura</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Música</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Deporte</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Salud</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Entretenimiento</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Agro</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Negocios</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Moda</li>
-						<li
-							class="list-group-item list-group-item-action list-group-flush">Investigación</li>
-					</ul>
-				</div>
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Usuarios</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaUsuarioListaAsi.html"
+                                            >Consulta de Usuario</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
-				<div class="card mb-3 mt-3">
-					<div class="col-md-12">
-						<div class="card-body">
-							<h5 class="card-title">Usuarios</h5>
-							<ul class="list-group list-group-flush">
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaUsuarioListaAsi.html'>Consulta
-										de Usuario</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Eventos</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaEventoAsi.html"
+                                            >Consulta de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a
+                                            href="./consultaEdicionDeEventoListaAsistente.html"
+                                            >Consulta de Edición de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaTipoRegistroAsi.html"
+                                            >Consulta de Tipo de Registro</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
-				<div class="card mb-3 mt-3">
-					<div class="col-md-12">
-						<div class="card-body">
-							<h5 class="card-title">Eventos</h5>
-							<ul class="list-group list-group-flush">
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaEventoAsi.html'>Consulta de
-										Evento</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaEdicionDeEventoAsi.html'>Consulta
-										de Edición de Evento</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaTipoRegistroAsi.html'>Consulta
-										de Tipo de Registro</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Patrocinios</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaPatrocinio1Asi.html"
+                                            >Consulta de Patrocinio</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Sidebar Asistente Template-->
+                </div>
 
-				<div class="card mb-3 mt-3">
-					<div class="col-md-12">
-						<div class="card-body">
-							<h5 class="card-title">Patrocinios</h5>
-							<ul class="list-group list-group-flush">
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='/eventos-uy/statics/consultaPatrocinio.html'>Consulta
-										de Patrocinio</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-				<!-- End Sidebar Asistente Template-->
+                <div class="col-md-8">
+                    <div class="card mb-3 mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Registro a Edición</h5>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="evento" class="form-label"
+                                        >Evento
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <select
+                                        class="form-select"
+                                        id="evento"
+                                        required
+                                    >
+                                        <option selected disabled value="">
+                                            Seleccione un evento
+                                        </option>
+                                        <option>Maratón de Montevideo</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="edicion" class="form-label"
+                                        >Edición
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <select
+                                        class="form-select"
+                                        id="edicion"
+                                        required
+                                    >
+                                        <option selected disabled value="">
+                                            Seleccione una edición
+                                        </option>
+                                        <option>Maratón 2025</option>
+                                        <option>Maratón 2022</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="tipoRegistro" class="form-label"
+                                        >Tipo de registro
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <select
+                                        class="form-select"
+                                        id="tipoRegistro"
+                                        required
+                                    >
+                                        <option selected disabled value="">
+                                            Seleccione un tipo
+                                        </option>
+                                        <option>General</option>
+                                        <option>Estudiante</option>
+                                        <option>Elite</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="precio" class="form-label"
+                                        >Precio</label
+                                    >
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="precio"
+                                        value="$ -"
+                                        disabled
+                                    />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label"
+                                        >Forma de registro
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <div class="form-check">
+                                        <input
+                                            class="form-check-input"
+                                            type="radio"
+                                            name="formaRegistro"
+                                            id="general"
+                                            value="general"
+                                            required
+                                        />
+                                        <label
+                                            class="form-check-label"
+                                            for="general"
+                                            >General</label
+                                        >
+                                    </div>
+                                    <div class="form-check">
+                                        <input
+                                            class="form-check-input"
+                                            type="radio"
+                                            name="formaRegistro"
+                                            id="patrocinio"
+                                            value="patrocinio"
+                                        />
+                                        <label
+                                            class="form-check-label"
+                                            for="patrocinio"
+                                            >Patrocinio</label
+                                        >
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="codigo" class="form-label"
+                                        >Código de patrocinio</label
+                                    >
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="codigo"
+                                        placeholder="Ingrese código si corresponde"
+                                    />
+                                </div>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a
+                                        href="home.html"
+                                        class="btn btn-outline-secondary"
+                                        >Cancelar</a
+                                    >
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary"
+                                    >
+                                        Confirmar Registro
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-			</div>
-
-			<div class="col-md-8">
-				<div class="card mb-3 mt-3">
-					<div class="card-body">
-						<h5 class="card-title mb-3">Registro a Edición</h5>
-						<form>
-							<div class="mb-3">
-								<label for="evento" class="form-label">Evento <span
-									class="text-danger">*</span></label> <select class="form-select"
-									id="evento" required>
-									<option selected disabled value="">Seleccione un
-										evento</option>
-									<option>Maratón de Montevideo</option>
-								</select>
-							</div>
-							<div class="mb-3">
-								<label for="edicion" class="form-label">Edición <span
-									class="text-danger">*</span></label> <select class="form-select"
-									id="edicion" required>
-									<option selected disabled value="">Seleccione una
-										edición</option>
-									<option>Maratón 2025</option>
-									<option>Maratón 2022</option>
-								</select>
-							</div>
-							<div class="mb-3">
-								<label for="tipoRegistro" class="form-label">Tipo de
-									registro <span class="text-danger">*</span>
-								</label> <select class="form-select" id="tipoRegistro" required>
-									<option selected disabled value="">Seleccione un tipo
-									</option>
-									<option>General</option>
-									<option>Estudiante</option>
-									<option>Elite</option>
-								</select>
-							</div>
-							<div class="mb-3">
-								<label for="precio" class="form-label">Precio</label> <input
-									type="text" class="form-control" id="precio" value="$ -"
-									disabled />
-							</div>
-							<div class="mb-3">
-								<label class="form-label">Forma de registro <span
-									class="text-danger">*</span></label>
-								<div class="form-check">
-									<input class="form-check-input" type="radio"
-										name="formaRegistro" id="general" value="general" required />
-									<label class="form-check-label" for="general">General</label>
-								</div>
-								<div class="form-check">
-									<input class="form-check-input" type="radio"
-										name="formaRegistro" id="patrocinio" value="patrocinio" /> <label
-										class="form-check-label" for="patrocinio">Patrocinio</label>
-								</div>
-							</div>
-							<div class="mb-3">
-								<label for="codigo" class="form-label">Código de
-									patrocinio</label> <input type="text" class="form-control" id="codigo"
-									placeholder="Ingrese código si corresponde" />
-							</div>
-							<div class="d-flex justify-content-end gap-2">
-								<a href="/eventos-uy/statics/home.html"
-									class="btn btn-outline-secondary">Cancelar</a>
-								<button type="submit" class="btn btn-primary">
-									Confirmar Registro</button>
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Footer Template-->
-	<footer class="footer text-center">
-		<p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
-	</footer>
-	<!-- End Footer Template-->
-	<script src="js/bootstrap.bundle.min.js"></script>
-</body>
+        <!-- Footer Template-->
+        <footer class="footer text-center">
+            <p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
+        </footer>
+        <!-- End Footer Template-->
+        <script src="js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>
