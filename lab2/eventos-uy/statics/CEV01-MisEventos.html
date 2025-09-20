@@ -14,31 +14,148 @@
 </head>
 
 <body>
-	<div id="header-placeholder">
-		<object type="text/html" data="template/header.html"></object>
-	</div>
+	<!-- Header Organizador Template-->
+	<nav class="navbar navbar-light" id="header">
+		<div class="container-fluid">
+			<a class="navbar-brand btn-link" href="./homeOrganizador.html">
+				Eventos.uy </a>
+			<form class="d-flex w-50" role="search">
+				<input class="form-control me-2" type="search"
+					placeholder="Usuario, Evento, Edición" aria-label="Search" />
+				<button class="btn btn-outline-primary" type="submit">
+					Buscar</button>
+			</form>
+			<div class="d-flex">
+				<a href="./home.html" class="btn btn-link"> Cerrar Sesión </a> <a
+					href="./consultaUsuario04Org.html" class="btn btn-link">
+					MisEventos </a> <img src="./templates/images/IMG-US04.jpeg"
+					alt="User icon" style="width: 50px; height: auto"
+					class="ms-2 rounded-circle" />
+			</div>
+		</div>
+	</nav>
+	<!-- End Header Organizador Template-->
+
 
 	<div class="container-fluid">
 		<div class="row">
-			<div id="sidebar-placeholder" class="col-md-2"></div>
+			<div id="sidebar-placeholder" class="col-md-2">
+				<!-- Sidebar Organizador Template-->
+				<div class="card mb-3 mt-3">
+					<div class="col-md-12">
+						<div class="card-body">
+							<h5 class="card-title">Mi Perfil</h5>
+							<ul class="list-group list-group-flush">
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="altaEvento.html">Alta de
+										Evento</a>
+								</li>
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="altaEdicionDeEvento.html">Alta
+										de Edición de Evento</a>
+								</li>
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="altaTipoDeRegistro.html">Alta
+										de Tipo de Registro</a>
+								</li>
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="consultaRegistroOrg.html">Consulta
+										de Registro a Edición de Evento</a>
+								</li>
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="altaInstitucion.html">Alta
+										de Institución</a>
+								</li>
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="altaPatrocinio.html">Alta
+										de Patrocinio</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="card mb-3 mt-3">
+					<div class="col-md-12">
+						<div class="card-body">
+							<h5 class="card-title">Usuarios</h5>
+							<ul class="list-group list-group-flush">
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="consultaUsuarioListaOrg.html">Consulta
+										de Usuario</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="card mb-3 mt-3">
+					<div class="col-md-12">
+						<div class="card-body">
+							<h5 class="card-title">Eventos</h5>
+							<ul class="list-group list-group-flush">
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="consultaEventoOrg.html">Consulta
+										de Evento</a>
+								</li>
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="consultaEdicionDeEventoOrg.html">Consulta
+										de Edición de Evento</a>
+								</li>
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="consultaTipoDeRegistroOrg.html">Consulta
+										de Tipo de Registro</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="card mb-3 mt-3">
+					<div class="col-md-12">
+						<div class="card-body">
+							<h5 class="card-title">Patrocinios</h5>
+							<ul class="list-group list-group-flush">
+								<li
+									class="list-group-item list-group-item-action list-group-flush">
+									<a href="consultaPatrocinio1Org.html">Consulta
+										de Patrocinio</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<!-- End Sidebar Organizador Template-->
+
+			</div>
 
 			<div class="col-md-8">
 				<!-- Información del evento -->
 				<div class="card mb-3 mt-3">
 					<div class="card-body d-flex align-items-start">
-						<img
-							src="templates/placeholders/placeholder.jpg"
-							alt="Conferencia de Tecnología" style="width: 160px; height: auto"
-							class="me-3" />
+						<img src="templates/placeholders/placeholder.jpg"
+							alt="Conferencia de Tecnología"
+							style="width: 160px; height: auto" class="me-3" />
 						<div class="flex-grow-1">
 							<h5 class="card-title mb-3">Conferencia de Tecnología</h5>
 							<p class="card-text">
-								<strong>Descripción:</strong><br> Evento sobre innovación tecnológica
+								<strong>Descripción:</strong><br> Evento sobre innovación
+								tecnológica
 							</p>
 							<p class="card-text">
 								<strong>Sigla:</strong> CONFTEC<br /> <strong>Categorías:</strong>
-								Tecnología, Innovación<br /> <strong>Fecha
-									de Alta:</strong> 10/01/2025
+								Tecnología, Innovación<br /> <strong>Fecha de Alta:</strong>
+								10/01/2025
 							</p>
 						</div>
 					</div>
@@ -53,56 +170,29 @@
 					</div>
 					<ul class="list-group list-group-flush">
 						<li class="list-group-item list-group-item-action edicion-item"
-							style="cursor: pointer;" data-estado="Aceptada">
-							<strong>Tecnología Punta del Este 2026</strong><br> 
-							<small class="text-muted">CONFTECH26</small><br>
-							<span class="badge bg-success">Aceptada</span>
-						</li>
+							style="cursor: pointer;" data-estado="Aceptada"><strong>Tecnología
+								Punta del Este 2026</strong><br> <small class="text-muted">CONFTECH26</small><br>
+							<span class="badge bg-success">Aceptada</span></li>
 						<li class="list-group-item list-group-item-action edicion-item"
-							style="cursor: pointer;" data-estado="Aceptada">
-							<strong>Web Summit 2026</strong><br> 
-							<small class="text-muted">WS26</small><br>
-							<span class="badge bg-success">Aceptada</span>
-						</li>
+							style="cursor: pointer;" data-estado="Aceptada"><strong>Web
+								Summit 2026</strong><br> <small class="text-muted">WS26</small><br>
+							<span class="badge bg-success">Aceptada</span></li>
 					</ul>
 				</div>
 			</div>
 		</div>
 	</div>
 
-	<div id="footer-placeholder"></div>
+	<!-- Footer Template-->
+	<footer class="footer text-center">
+		<p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
+	</footer>
+	<!-- End Footer Template-->
+
 	<script src="js/bootstrap.bundle.min.js"></script>
 </body>
 
 <script>
-    // Cargar templates específicos para Organizador (MisEventos)
-    fetch('templates/headerOrganizador.html')
-        .then((resp) => resp.text())
-        .then((data) => {
-            document.getElementById('header-placeholder').innerHTML = data
-        })
-    fetch('templates/sidebarOrganizador.html')
-        .then((resp) => resp.text())
-        .then((data) => {
-            document.getElementById('sidebar-placeholder').innerHTML = data
-        })
-    fetch('templates/footer.html')
-        .then((resp) => resp.text())
-        .then((data) => {
-            document.getElementById('footer-placeholder').innerHTML = data
-        })
-    fetch('templates/head.html')
-        .then((response) => response.text())
-        .then((data) => {
-            const tempDiv = document.createElement('div')
-            tempDiv.innerHTML = data
-            const head = document.head
-            Array.from(tempDiv.children).forEach((el) =>
-                head.appendChild(el)
-            )
-        })
-        .catch((err) => console.error('Failed to load head snippet', err))
-
     // Lógica para navegación a ediciones
     document.addEventListener('DOMContentLoaded', function () {
         const edicionesItems = document.querySelectorAll('.list-group-item-action');
