@@ -130,4 +130,27 @@
 	<!-- End Footer Template-->
 	<script src="js/bootstrap.bundle.min.js"></script>
 </body>
+
+<script>
+	window.onload = function(){
+		const edicion = localStorage.getItem('edicion');
+		if(edicion === 'Tecnología Punta del Este 2026'){
+			document.getElementById('Tecnología Punta del Este 2026').style.display = 'block';
+			document.getElementById('Maratón de Montevideo 2024').style.display = 'none';
+			document.getElementById('Web Summit 2026').style.display = 'none';
+		} else if (edicion === 'Maratón de Montevideo 2024'){
+			document.getElementById('Tecnología Punta del Este 2026').style.display = 'none';
+			document.getElementById('Maratón de Montevideo 2024').style.display = 'block';
+			document.getElementById('Web Summit 2026').style.display = 'none';
+		} else if (edicion === 'Web Summit 2026'){
+			document.getElementById('Tecnología Punta del Este 2026').style.display = 'none';
+			document.getElementById('Maratón de Montevideo 2024').style.display = 'none';
+			document.getElementById('Web Summit 2026').style.display = 'block';
+		} else {
+			document.getElementById('Tecnología Punta del Este 2026').style.display = 'none';
+			document.getElementById('Maratón de Montevideo 2024').style.display = 'none';
+			document.getElementById('Web Summit 2026').style.display = 'none';
+		}
+	};
+</script>
 </html>
