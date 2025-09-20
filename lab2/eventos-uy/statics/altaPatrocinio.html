@@ -117,11 +117,18 @@
                 <form>
                     <!-- Dropdowns -->
                     <div class="mb-3">
+                        <label for="evento" class="form-label">Eventos</label>
+                        <select class="form-select" id="evento" required>
+                            <option value="" selected disabled>--- Seleccionar Evento ---</option>
+                            <option>Conferencia de Tecnología</option>
+                            <option>Maratón de Montevideo</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
                         <label for="edicion" class="form-label">Ediciones</label>
                         <select class="form-select" id="edicion" required>
                             <option value="" selected disabled>--- Seleccionar Edición ---</option>
-                            <option>2024</option>
-                            <option>2025</option>
                         </select>
                     </div>
 
@@ -130,7 +137,6 @@
                         <select class="form-select" id="institucion" required>
                             <option value="" selected disabled>--- Seleccionar Institución ---</option>
                             <option>Facultad de Ingeniería</option>
-                            <option>Universidad ORT</option>
                         </select>
                     </div>
 
@@ -138,8 +144,6 @@
                         <label for="tipoRegistro" class="form-label">Tipo de Registro</label>
                         <select class="form-select" id="tipoRegistro" required>
                             <option value="" selected disabled>--- Seleccionar Tipo ---</option>
-                            <option>Individual</option>
-                            <option>Corporativo</option>
                         </select>
                     </div>
 
@@ -191,9 +195,40 @@
                         <button type="submit" class="btn btn-primary">Aceptar</button>
                         <button type="reset" class="btn btn-secondary">Cancelar</button>
                     </div>
+
+
                 </form>
             </div>
 
+            <!-- Script dinámico -->
+            <script>
+                const edicionSelect = document.getElementById('edicion');
+                const tipoRegistroSelect = document.getElementById('tipoRegistro');
+
+                edicionSelect.addEventListener('change', function () {
+                    const selected = this.value;
+                    tipoRegistroSelect.innerHTML = ''; // Clear options
+
+                    if (selected === 'Tecnología Punta del Este 2026') {
+                        tipoRegistroSelect.disabled = false;
+                        tipoRegistroSelect.innerHTML = `
+                        <option value="" selected disabled>--- Seleccionar Tipo ---</option>
+                        <option>Estudiante</option>
+                        `;
+                    } else if (selected === 'Mobile World Congress 2025') {
+                        tipoRegistroSelect.disabled = false;
+                        tipoRegistroSelect.innerHTML = `
+                        <option value="" selected disabled>--- Seleccionar Tipo ---</option>
+                        <option>Full</option>
+                        `;
+                    } else {
+                        tipoRegistroSelect.disabled = true;
+                        tipoRegistroSelect.innerHTML = `
+                        <option value="" selected disabled>--- Seleccionar Tipo ---</option>
+                        `;
+                    }
+                });
+            </script>
 
         </div>
     </div>
