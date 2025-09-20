@@ -1,192 +1,309 @@
 <!doctype html>
 <html>
+    <head>
+        <title>Eventos.uy - Login</title>
 
-<head>
-<title>Eventos.uy - Login</title>
+        <!-- Head Template-->
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="templates/style.css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+        <meta http-equiv="Content-language" content="es" />
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <!-- End Head Template-->
+    </head>
 
-<!-- Head Template-->
-<meta charset="UTF-8">
-<link rel="stylesheet" href="templates/style.css" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
-<meta http-equiv="Content-language" content="es" />
-<link rel="stylesheet" href="css/bootstrap.min.css">
-<!-- End Head Template-->
+    <body>
+        <!-- Header Organizador Template-->
+        <nav class="navbar navbar-light" id="header">
+            <div class="container-fluid">
+                <a class="navbar-brand btn-link" href="./homeOrganizador.html">
+                    Eventos.uy
+                </a>
+                <form class="d-flex w-50" role="search">
+                    <input
+                        class="form-control me-2"
+                        type="search"
+                        placeholder="Usuario, Evento, Edición"
+                        aria-label="Search"
+                    />
+                    <button class="btn btn-outline-primary" type="submit">
+                        Buscar
+                    </button>
+                </form>
+                <div class="d-flex">
+                    <a href="./home.html" class="btn btn-link">
+                        Cerrar Sesión
+                    </a>
+                    <a href="./consultaUsuario04Org.html" class="btn btn-link">
+                        MisEventos
+                    </a>
+                    <img
+                        src="./templates/images/IMG-US04.jpeg"
+                        alt="User icon"
+                        style="width: 50px; height: auto"
+                        class="ms-2 rounded-circle"
+                    />
+                </div>
+            </div>
+        </nav>
+        <!-- End Header Organizador Template-->
 
-</head>
+        <div class="container-fluid">
+            <div class="row">
+                <div id="sidebar-placeholder" class="col-md-2">
+                    <!-- Sidebar Organizador Template-->
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Mi Perfil</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaEvento.html"
+                                            >Alta de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaEdicionDeEvento.html"
+                                            >Alta de Edición de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaTipoDeRegistro.html"
+                                            >Alta de Tipo de Registro</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaRegistroOrg.html"
+                                            >Consulta de Registro a Edición de
+                                            Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaInstitucion.html"
+                                            >Alta de Institución</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./altaPatrocinio.html"
+                                            >Alta de Patrocinio</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
-<body>
-	<!-- Header Organizador Template-->
-	<nav class="navbar navbar-light" id="header">
-		<div class="container-fluid">
-			<a class="navbar-brand btn-link"
-				href="homeOrganizador.html"> Eventos.uy </a>
-			<form class="d-flex w-50" role="search">
-				<input class="form-control me-2" type="search"
-					placeholder="Usuario, Evento, Edición" aria-label="Search" />
-				<button class="btn btn-outline-primary" type="submit">
-					Buscar</button>
-			</form>
-			<div class="d-flex">
-				<a href="consultaUsuario04Org.html"
-					class="btn btn-link"> MisEventos </a> <a
-					href="home.html" class="btn btn-link">
-					Cerrar Sesión </a>
-			</div>
-		</div>
-	</nav>
-	<!-- End Header Organizador Template-->
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Usuarios</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaUsuarioListaOrg.html"
+                                            >Consulta de Usuario</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Eventos</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaEventoOrg.html"
+                                            >Consulta de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a
+                                            href="./consultaEdicionDeEventoOrg.html"
+                                            >Consulta de Edición de Evento</a
+                                        >
+                                    </li>
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a
+                                            href="./consultaTipoDeRegistroOrg.html"
+                                            >Consulta de Tipo de Registro</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
-	<div class="container-fluid">
-		<div class="row">
-			<div id="sidebar-placeholder" class="col-md-2">
-				<!-- Sidebar Organizador Template-->
-				<div class="card mb-3 mt-3">
-					<div class="col-md-12">
-						<div class="card-body">
-							<h5 class="card-title">Mi Perfil</h5>
-							<ul class="list-group list-group-flush">
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='altaEvento.html'>Alta de Evento</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='altaEdicionDeEvento.html'>Alta de
-										Edición de Evento</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='altaTipoDeRegistro.html'>Alta de
-										Tipo de Registro</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='consultaRegistroOrg.html'>Consulta
-										de Registro a Edición de Evento</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='altaInstitucion.html'>Alta de
-										Institución</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='altaPatrocinio.html'>Alta de
-										Patrocinio</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
+                    <div class="card mb-3 mt-3">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Patrocinios</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li
+                                        class="list-group-item list-group-item-action list-group-flush"
+                                    >
+                                        <a href="./consultaPatrocinio.html"
+                                            >Consulta de Patrocinio</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Sidebar Organizador Template-->
+                </div>
 
-				<div class="card mb-3 mt-3">
-					<div class="col-md-12">
-						<div class="card-body">
-							<h5 class="card-title">Usuarios</h5>
-							<ul class="list-group list-group-flush">
-							<ul class="list-group list-group-flush">
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='consultaUsuarioListaOrg.html'>Consulta
-										de Usuario</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
+                <div class="col-md-8">
+                    <div class="card mb-3 mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Nueva Edición</h5>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label"
+                                        >Nombre
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="nombre"
+                                        placeholder="Nombre"
+                                        required
+                                    />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="sigla" class="form-label"
+                                        >Sigla
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="sigla"
+                                        placeholder="Sigla"
+                                        required
+                                    />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="ciudad" class="form-label"
+                                        >Ciudad
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="ciudad"
+                                        placeholder="Ciudad"
+                                        required
+                                    />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="pais" class="form-label"
+                                        >País
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="pais"
+                                        placeholder="Pais"
+                                        required
+                                    />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="fechaInicio" class="form-label"
+                                        >Fecha de inicio
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input
+                                        type="date"
+                                        class="form-control"
+                                        id="fechaInicio"
+                                        required
+                                    />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="fechaFin" class="form-label"
+                                        >Fecha de fin
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <input
+                                        type="date"
+                                        class="form-control"
+                                        id="fechaFin"
+                                        required
+                                    />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="imagen" class="form-label"
+                                        >Imagen (opcional)</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="file"
+                                        id="imagen"
+                                        accept="image/*"
+                                    />
+                                </div>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a
+                                        href="./homeOrganizador.html"
+                                        type="reset"
+                                        class="btn btn-outline-secondary"
+                                    >
+                                        Cancelar
+                                    </a>
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary"
+                                    >
+                                        Guardar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-				<div class="card mb-3 mt-3">
-					<div class="col-md-12">
-						<div class="card-body">
-							<h5 class="card-title">Eventos</h5>
-							<ul class="list-group list-group-flush">
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='consultaEventoOrg.html'>Consulta de
-										Evento</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='consultaEdicionDeEventoOrg.html'>Consulta
-										de Edición de Evento</a></li>
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='consultaTipoDeRegistroOrg.html'>Consulta
-										de Tipo de Registro</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-
-				<div class="card mb-3 mt-3">
-					<div class="col-md-12">
-						<div class="card-body">
-							<h5 class="card-title">Patrocinios</h5>
-							<ul class="list-group list-group-flush">
-								<li
-									class="list-group-item list-group-item-action list-group-flush"><a
-									href='consultaPatrocinio1.html'>Consulta
-										de Patrocinio</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-				<!-- End Sidebar Organizador Template-->
-
-			</div>
-
-			<div class="col-md-8">
-				<div class="card mb-3 mt-3">
-					<div class="card-body">
-						<h5 class="card-title mb-3">Nueva Edición</h5>
-						<form>
-							<div class="mb-3">
-								<label for="nombre" class="form-label">Nombre <span
-									class="text-danger">*</span></label> <input type="text"
-									class="form-control" id="nombre" placeholder="Nombre" required />
-							</div>
-							<div class="mb-3">
-								<label for="sigla" class="form-label">Sigla <span
-									class="text-danger">*</span></label> <input type="text"
-									class="form-control" id="sigla" placeholder="Sigla" required />
-							</div>
-							<div class="mb-3">
-								<label for="ciudad" class="form-label">Ciudad <span
-									class="text-danger">*</span></label> <input type="text"
-									class="form-control" id="ciudad" placeholder="Ciudad" required />
-							</div>
-							<div class="mb-3">
-								<label for="pais" class="form-label">País <span
-									class="text-danger">*</span></label> <input type="text"
-									class="form-control" id="pais" placeholder="Pais" required />
-							</div>
-							<div class="mb-3">
-								<label for="fechaInicio" class="form-label">Fecha de
-									inicio <span class="text-danger">*</span>
-								</label> <input type="date" class="form-control" id="fechaInicio"
-									required />
-							</div>
-							<div class="mb-3">
-								<label for="fechaFin" class="form-label">Fecha de fin <span
-									class="text-danger">*</span></label> <input type="date"
-									class="form-control" id="fechaFin" required />
-							</div>
-							<div class="mb-3">
-								<label for="imagen" class="form-label">Imagen (opcional)</label>
-								<input class="form-control" type="file" id="imagen"
-									accept="image/*" />
-							</div>
-							<div class="d-flex justify-content-end gap-2">
-								<a href="homeOrganizador.html" type="reset"
-									class="btn btn-outline-secondary"> Cancelar </a>
-								<button type="submit" class="btn btn-primary">Guardar</button>
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Footer Template-->
-	<footer class="footer text-center">
-		<p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
-	</footer>
-	<!-- End Footer Template-->
-	<script src="js/bootstrap.bundle.min.js"></script>
-</body>
+        <!-- Footer Template-->
+        <footer class="footer text-center">
+            <p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
+        </footer>
+        <!-- End Footer Template-->
+        <script src="js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>
