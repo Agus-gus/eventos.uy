@@ -10,6 +10,7 @@ public class DTEvento {
     private String descripcion;
     private String sigla;
     private String fechaAlta;
+    private String image;
     private ArrayList<String> categorias;
 
     private ArrayList<String> ediciones;
@@ -44,6 +45,10 @@ public class DTEvento {
         return this.categorias;
     }
 
+    public String getImage() {
+        return this.image;
+    }
+
     // Setters
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -67,5 +72,9 @@ public class DTEvento {
 
     public void setCategorias(List<String> categorias) {
         this.categorias = (ArrayList<String>)categorias;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
     }
 }

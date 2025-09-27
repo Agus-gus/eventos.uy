@@ -1,4 +1,4 @@
-package com.eventosuy.model.datatypes;
+package logica.datatypes;
 
 public abstract class DTUsuario{
         
@@ -6,6 +6,7 @@ public abstract class DTUsuario{
     private String email;
     private String nombre;
     private String password;
+    private String image;
 
     //Creadores
 
@@ -29,6 +30,10 @@ public abstract class DTUsuario{
     public String getPassword() {
         return password;
     }
+
+    public String getImage() {
+        return image;
+    }
     //Setters
 
     public void setNickname(String nickname) {
@@ -45,5 +50,9 @@ public abstract class DTUsuario{
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
     }
 }

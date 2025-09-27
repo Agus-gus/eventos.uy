@@ -55,6 +55,8 @@ public class Organizador extends Usuario {
         String nombre = this.getNombre();
         String descripcion = this.getDescripcion();
         String link = this.getLink();
+        String password = this.getPassword();
+        String image = this.getImage();
         List<String> ediciones = new ArrayList<>();
         for (Edicion edicion : this.getEdiciones().values()) {
             ediciones.add(edicion.getNombre());
@@ -67,6 +69,7 @@ public class Organizador extends Usuario {
         ret.setDescripcion(descripcion);
         ret.setLink(link);
         ret.setEdiciones(ediciones);
+        ret.setImage(image);
         return ret;
     }
 

@@ -38,6 +38,7 @@ public class EventoTest {
 		dt_evento.setSigla("e");
 		dt_evento.setFechaAlta(LocalDate.of(1, 1, 1));
 		dt_evento.setDescripcion("descripcion");
+		dt_evento.setImage("imagen.png");
 		
 		List<String> cats = new ArrayList<String>();
 		cats.add("Deporte");
@@ -52,6 +53,7 @@ public class EventoTest {
 		assertEquals(consulta.getFechaAlta().toString(), "0001-01-01");
 		assertEquals(consulta.getDescripcion(), "descripcion");
 		assertTrue(consulta.getCategorias().contains("Deporte"));
+		assertEquals(consulta.getImage(), "imagen.png");
 	}
 	
 	@Test

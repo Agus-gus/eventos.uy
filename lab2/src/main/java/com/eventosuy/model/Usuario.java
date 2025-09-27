@@ -1,6 +1,6 @@
-package com.eventosuy.model;
+package logica;
 
-import com.eventosuy.model.datatypes.DTUsuario;
+import logica.datatypes.DTUsuario;
 
 public abstract class Usuario {
 
@@ -8,12 +8,14 @@ public abstract class Usuario {
     protected String nombre;
     protected String email;
     protected String password;
+    protected String image;
 
     protected Usuario(DTUsuario usuario) {
         this.nickname = usuario.getNickname();
         this.email = usuario.getEmail();
         this.nombre = usuario.getNombre();
         this.password = usuario.getPassword();
+        this.image = usuario.getImage();
     }
 
     public String getNickname() {
@@ -30,6 +32,10 @@ public abstract class Usuario {
 
     public String getPassword() {
         return password;
+    }
+
+    public String getImage() {
+        return image;
     }
 
     public abstract DTUsuario getDT();

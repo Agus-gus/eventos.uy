@@ -1,4 +1,4 @@
-package com.eventosuy.model;
+package logica;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -6,8 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.eventosuy.model.datatypes.DTEdicion;
-import com.eventosuy.model.datatypes.DTTipoRegistro;
+import logica.datatypes.DTEdicion;
+import logica.datatypes.DTTipoRegistro;
 
 public class Edicion {
 
@@ -18,6 +18,7 @@ public class Edicion {
     private LocalDate fechaAlta;
     private LocalDate fechaFin;
     private LocalDate fechaInicio;
+    private String image;
 
     private Evento evento;
     private Organizador organizador;
@@ -34,6 +35,7 @@ public class Edicion {
         this.fechaAlta = LocalDate.parse(edicion.getFechaAlta());
         this.ciudad = edicion.getCiudad();
         this.pais = edicion.getPais();
+        this.image = edicion.getImage();
 
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
@@ -93,6 +95,10 @@ public class Edicion {
         return this.nombre;
     }
 
+    public String getImage() {
+        return this.image;
+    }
+
     public DTTipoRegistro getTipoRegistro(String tipoRegistro) {
         TipoRegistro tRegistro =  this.tiposRegistro.get(tipoRegistro);
 
@@ -115,6 +121,7 @@ public class Edicion {
         dtEdicion.setPais(this.pais);
         dtEdicion.setEvento(this.evento.getNombre());
         dtEdicion.setOrganizador(this.organizador.getNickname());
+        dtEdicion.setImage(this.image);
 
         List<String> tiposRegistro = new ArrayList<String>();
         for (String tipoReg : this.tiposRegistro.keySet())

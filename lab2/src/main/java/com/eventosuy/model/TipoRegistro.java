@@ -1,11 +1,11 @@
-package com.eventosuy.model;
+package logica;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
 
-import com.eventosuy.model.datatypes.DTTipoRegistro;
+import logica.datatypes.DTTipoRegistro;
 
 public class TipoRegistro {
 

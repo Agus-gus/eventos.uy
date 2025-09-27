@@ -73,5 +73,4 @@ public class DTTipoRegistro {
     public void setRegistros(List<String> registros) {
         this.registros = registros;
     }
-
 }

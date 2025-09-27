@@ -1,23 +1,23 @@
-package com.eventosuy.model.controladores;
+package logica.controladores;
 
 import java.util.List;
 
-import com.eventosuy.exceptions.AsistenteNoExiste;
-import com.eventosuy.exceptions.EdicionNoExiste;
-import com.eventosuy.exceptions.InstitucionNoExiste;
-import com.eventosuy.exceptions.InstitucionYaExiste;
-import com.eventosuy.exceptions.OrganizadorNoExiste;
-import com.eventosuy.exceptions.RegistroNoExiste;
-import com.eventosuy.exceptions.RegistroYaExiste;
-import com.eventosuy.exceptions.TipoRegistroNoExiste;
-import com.eventosuy.exceptions.TipoRegistroSinCupo;
-import com.eventosuy.exceptions.UsuarioEmailRepetido;
-import com.eventosuy.exceptions.UsuarioNicknameRepetido;
-import com.eventosuy.exceptions.UsuarioNoExiste;
-import com.eventosuy.model.datatypes.DTInstitucion;
-import com.eventosuy.model.datatypes.DTOrganizador;
-import com.eventosuy.model.datatypes.DTUsuario;
-import com.eventosuy.model.datatypes.DTRegistro;
+import excepciones.AsistenteNoExiste;
+import excepciones.EdicionNoExiste;
+import excepciones.InstitucionNoExiste;
+import excepciones.InstitucionYaExiste;
+import excepciones.OrganizadorNoExiste;
+import excepciones.RegistroNoExiste;
+import excepciones.RegistroYaExiste;
+import excepciones.TipoRegistroNoExiste;
+import excepciones.TipoRegistroSinCupo;
+import excepciones.UsuarioEmailRepetido;
+import excepciones.UsuarioNicknameRepetido;
+import excepciones.UsuarioNoExiste;
+import logica.datatypes.DTInstitucion;
+import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTUsuario;
+import logica.datatypes.DTRegistro;
 
 public abstract interface IControladorUsuarios {
 

@@ -34,6 +34,7 @@ class UsuarioSpec {
 		institucion1.setNombre("Primera");
 		institucion1.setDescripcion("Primera Institucion");
 		institucion1.setLink("www.primera.com.uy");
+		institucion1.setImage("imagen.png");
 		try {
 			contrUsr.altaInstitucion(institucion1);
 		} catch (InstitucionYaExiste err) {
@@ -52,6 +53,7 @@ class UsuarioSpec {
 			crearAsistente.setPassword("123456");
 			crearAsistente.setFechaNacimiento(LocalDate.of(1999, 1, 1));
 			crearAsistente.setInstitucion("Primera");
+			crearAsistente.setImage("imagen1.png");
 			
 		try {
 			contrUsr.altaUsuario(crearAsistente);
@@ -64,6 +66,7 @@ class UsuarioSpec {
 			assertEquals(crearAsistente.getApellido(), asistente.getApellido());
 			assertEquals(crearAsistente.getFechaNacimiento().toString(), asistente.getFechaNacimiento().toString());
 			assertEquals(crearAsistente.getInstitucion(), asistente.getInstitucion());
+			assertEquals(crearAsistente.getImage(), asistente.getImage());
 			assertEquals(0, asistente.getRegistros().size());
 			
 			DTOrganizador crearOrganizador = new DTOrganizador();
@@ -73,6 +76,7 @@ class UsuarioSpec {
 			crearOrganizador.setPassword("password");
 			crearOrganizador.setDescripcion("Organizo eventos");
 			crearOrganizador.setLink("www.org.com");
+			crearOrganizador.setImage("imagen2.png");
 			
 			contrUsr.altaUsuario(crearOrganizador);
 			DTOrganizador organizador = (DTOrganizador) contrUsr.getUsuario(crearOrganizador.getNickname());
@@ -84,6 +88,7 @@ class UsuarioSpec {
 			assertEquals(crearOrganizador.getDescripcion(), organizador.getDescripcion());
 			assertEquals(crearOrganizador.getLink(), organizador.getLink());
 			assertEquals(0, organizador.getEdiciones().size());
+			assertEquals(crearOrganizador.getImage(), organizador.getImage());
 		} catch(Exception err) {
 			fail("No deberia haber tirado error");
 		}
@@ -99,7 +104,8 @@ class UsuarioSpec {
 		crearAsistente.setApellido("Madera");
 		crearAsistente.setFechaNacimiento(LocalDate.of(1999, 1, 1));
 		crearAsistente.setInstitucion("Primera");
-		
+		crearAsistente.setImage("imagen1.png");
+
 		try {
 			contrUsr.altaUsuario(crearAsistente);
 			fail("Deberia haber fallado al crear un usuario con nickname repetido");
@@ -162,6 +168,7 @@ class UsuarioSpec {
 		crearInstitucion.setNombre(institucion1.getNombre());
 		crearInstitucion.setDescripcion("La Segunda");
 		crearInstitucion.setLink("www.segunda.com.ar");
+		crearInstitucion.setImage("imagen2.png");
 		
 		try {
 			contrUsr.altaInstitucion(crearInstitucion);
@@ -177,6 +184,7 @@ class UsuarioSpec {
 			assertEquals(crearInstitucion.getNombre(), institucion.getNombre());
 			assertEquals(crearInstitucion.getDescripcion(), institucion.getDescripcion());
 			assertEquals(crearInstitucion.getLink(), institucion.getLink());
+			assertEquals(crearInstitucion.getImage(), institucion.getImage());
 			
 			List<String> instituciones = contrUsr.listarInstituciones();
 			assertNotNull(instituciones);

@@ -1,4 +1,4 @@
-package com.eventosuy.model.datatypes;
+package logica.datatypes;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,6 +14,7 @@ public class DTEdicion {
     private String pais;
     private String organizador;
     private String evento;
+    private String image;
 
     private List<String> tiposRegistro;
     private List<String> registros; // nicks de los asistentes registrados
@@ -73,6 +74,10 @@ public class DTEdicion {
         return this.patrocinios;
     }
 
+    public String getImage() {
+        return this.image;
+    }
+
     // Setters
     public void setEvento(String evento) {
         this.evento = evento;
@@ -122,4 +127,7 @@ public class DTEdicion {
         this.patrocinios = patrocinios;
     }
 
+    public void setImage(String image) {
+        this.image = image;
+    }
 }

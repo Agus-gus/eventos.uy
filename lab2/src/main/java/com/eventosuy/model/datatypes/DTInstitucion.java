@@ -1,10 +1,11 @@
-package com.eventosuy.model.datatypes;
+package logica.datatypes;
 
 public class DTInstitucion {
 
     private String nombre;
     private String descripcion;
     private String link;
+    private String image;
 
     //Creadores
     public DTInstitucion() {
@@ -24,6 +25,10 @@ public class DTInstitucion {
         return link;
     }
 
+    public String getImage() {
+        return image;
+    }
+
     // Setters
 
     public void setNombre(String nombre) {
@@ -36,5 +41,9 @@ public class DTInstitucion {
 
     public void setLink(String link) {
         this.link = link;
+    }
+
+    public String getImage() {
+        return this.image;
     }
 }

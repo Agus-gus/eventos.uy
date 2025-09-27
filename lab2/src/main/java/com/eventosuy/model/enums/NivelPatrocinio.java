@@ -1,4 +1,4 @@
-package com.eventosuy.model.enums;
+package logica.enums;
 
 public enum NivelPatrocinio {
     Platino,

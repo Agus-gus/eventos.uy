@@ -1,15 +1,16 @@
-package com.eventosuy.model;
+package logica;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.eventosuy.model.datatypes.DTInstitucion;
+import logica.datatypes.DTInstitucion;
 
 public class Institucion {
 
     private String nombre;
     private String descripcion;
     private String link;
+    private String image;
 
     private Map<String, Asistente> integrantes; // key nickname Asistente
     private Map<String, Patrocinio> patrocinios; // key nombre TipoRegistro
@@ -20,6 +21,7 @@ public class Institucion {
         this.link = institucion.getLink();
         this.integrantes = new HashMap<String, Asistente>();
         this.patrocinios = new HashMap<String, Patrocinio>();
+        this.image = institucion.getImage();
     }
 
     public String getNombre() {
@@ -53,5 +55,9 @@ public class Institucion {
     public void addPatrocinio(Patrocinio patrocinio) {
         String tipoRegistro = patrocinio.getTipoDeRegistro().getNombre();
         this.patrocinios.put(tipoRegistro, patrocinio);
+    }
+
+    public String getImage() {
+        return this.image;
     }
 }

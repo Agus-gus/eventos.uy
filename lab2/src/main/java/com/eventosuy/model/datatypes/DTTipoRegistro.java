@@ -1,4 +1,4 @@
-package com.eventosuy.model.datatypes;
+package logica.datatypes;
 
 import java.util.List;
 
@@ -73,5 +73,4 @@ public class DTTipoRegistro {
     public void setRegistros(List<String> registros) {
         this.registros = registros;
     }
-
 }

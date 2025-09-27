@@ -1,4 +1,4 @@
-package com.eventosuy.model.datatypes;
+package logica.datatypes;
 
 import java.time.LocalDate;
 

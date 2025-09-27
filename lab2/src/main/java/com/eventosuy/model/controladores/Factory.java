@@ -1,4 +1,4 @@
-package com.eventosuy.model.controladores;
+package logica.controladores;
 
 //TODO: singleton? ejemplo de swing tiene singleton para la factory pero no veo el porque, also confirm private constructor is ok
 public class Factory {

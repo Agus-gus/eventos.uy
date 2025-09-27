@@ -1,4 +1,4 @@
-package com.eventosuy.model;
+package logica;
 
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -6,8 +6,8 @@ import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
 
-import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTRegistro;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTRegistro;
 
 public class Asistente extends Usuario {
 
@@ -66,6 +66,8 @@ public class Asistente extends Usuario {
         String nombre = this.getNombre();
         String apellido = this.getApellido();
         String institucion = null;
+        String password = this.getPassword();
+        String image = this.getImage();
         if (this.institucion != null)
             institucion = this.getInstitucion().getNombre();
 
@@ -83,6 +85,7 @@ public class Asistente extends Usuario {
         ret.setFechaNacimiento(fechaNacimiento);
         ret.setInstitucion(institucion);
         ret.setRegistros(registros);
+        ret.setImage(image);
         return ret;
     }
 

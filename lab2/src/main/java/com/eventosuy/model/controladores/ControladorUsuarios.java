@@ -1,37 +1,37 @@
-package com.eventosuy.model.controladores;
+package logica.controladores;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import com.eventosuy.exceptions.AsistenteNoExiste;
-import com.eventosuy.exceptions.EdicionNoExiste;
-import com.eventosuy.exceptions.InstitucionNoExiste;
-import com.eventosuy.exceptions.InstitucionYaExiste;
-import com.eventosuy.exceptions.OrganizadorNoExiste;
-import com.eventosuy.exceptions.RegistroNoExiste;
-import com.eventosuy.exceptions.RegistroYaExiste;
-import com.eventosuy.exceptions.TipoRegistroNoExiste;
-import com.eventosuy.exceptions.TipoRegistroSinCupo;
-import com.eventosuy.exceptions.UsuarioEmailRepetido;
-import com.eventosuy.exceptions.UsuarioNicknameRepetido;
-import com.eventosuy.exceptions.UsuarioNoExiste;
+import excepciones.AsistenteNoExiste;
+import excepciones.EdicionNoExiste;
+import excepciones.InstitucionNoExiste;
+import excepciones.InstitucionYaExiste;
+import excepciones.OrganizadorNoExiste;
+import excepciones.RegistroNoExiste;
+import excepciones.RegistroYaExiste;
+import excepciones.TipoRegistroNoExiste;
+import excepciones.TipoRegistroSinCupo;
+import excepciones.UsuarioEmailRepetido;
+import excepciones.UsuarioNicknameRepetido;
+import excepciones.UsuarioNoExiste;
 
-import com.eventosuy.model.Asistente;
-import com.eventosuy.model.Edicion;
-import com.eventosuy.model.Institucion;
-import com.eventosuy.model.ManejadorEventos;
-import com.eventosuy.model.ManejadorUsuarios;
-import com.eventosuy.model.Organizador;
-import com.eventosuy.model.Registro;
-import com.eventosuy.model.TipoRegistro;
-import com.eventosuy.model.Usuario;
+import logica.Asistente;
+import logica.Edicion;
+import logica.Institucion;
+import logica.ManejadorEventos;
+import logica.ManejadorUsuarios;
+import logica.Organizador;
+import logica.Registro;
+import logica.TipoRegistro;
+import logica.Usuario;
 
-import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTInstitucion;
-import com.eventosuy.model.datatypes.DTOrganizador;
-import com.eventosuy.model.datatypes.DTRegistro;
-import com.eventosuy.model.datatypes.DTUsuario;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTInstitucion;
+import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTRegistro;
+import logica.datatypes.DTUsuario;
 
 public class ControladorUsuarios implements IControladorUsuarios {
     public ControladorUsuarios() {

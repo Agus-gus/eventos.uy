@@ -1,10 +1,10 @@
-package com.eventosuy.model.datatypes;
+package logica.datatypes;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 
-import com.eventosuy.model.enums.NivelPatrocinio;
+import logica.enums.NivelPatrocinio;
 
 public class DTPatrocinio{
     private String codigo;

@@ -14,6 +14,7 @@ public class Evento {
     private String sigla;
     private String descripcion;
     private LocalDate fechaAlta;
+    private String image;
 
     private List<Categoria> categorias;
     private Map<String, Edicion> ediciones;
@@ -25,6 +26,7 @@ public class Evento {
         this.descripcion = dtEvento.getDescripcion();
         this.fechaAlta = dtEvento.getFechaAlta();
         this.categorias = new ArrayList<>();
+        this.image = dtEvento.getImage();
         for (String nomCategoria : dtEvento.getCategorias()) {
             Categoria categoria = MEV.getCategoria(nomCategoria);
             if (categoria != null) {
@@ -54,12 +56,17 @@ public class Evento {
         return this.nombre;
     }
 
+    public String getImage() {
+        return this.image;
+    }
+
     public DTEvento getDT() {
         DTEvento dt = new DTEvento();
         dt.setNombre(nombre);
         dt.setDescripcion(descripcion);
         dt.setSigla(sigla);
         dt.setFechaAlta(fechaAlta);
+        dt.setImage(image);
         ArrayList<String> listEdiciones = new ArrayList<String>();
         for (Edicion edicion : ediciones.values()) {
         	listEdiciones.add(edicion.getNombre());

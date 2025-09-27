@@ -1,4 +1,4 @@
-package com.eventosuy.model;
+package logica;
 
 import java.util.HashMap;
 import java.util.Map;
