@@ -43,7 +43,7 @@ public class DTInstitucion {
         this.link = link;
     }
 
-    public String getImage() {
-        return this.image;
+    public void setImage(String image) {
+        this.image = image;
     }
 }
