@@ -1,8 +1,8 @@
-package logica;
+package com.eventosuy.model;
 
 import java.time.LocalDate;
 
-import logica.datatypes.DTRegistro;
+import com.eventosuy.model.datatypes.DTRegistro;
 
 
 public class Registro {

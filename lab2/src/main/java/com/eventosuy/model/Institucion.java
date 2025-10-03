@@ -1,9 +1,9 @@
-package logica;
+package com.eventosuy.model;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import logica.datatypes.DTInstitucion;
+import com.eventosuy.model.datatypes.DTInstitucion;
 
 public class Institucion {
 

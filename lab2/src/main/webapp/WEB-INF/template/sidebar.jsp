@@ -1,3 +1,8 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
+<%@page import="com.eventosuy.model.datatypes.DTAsistente"%>
+<%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
+
 <!-- Sidebar Template-->
 <div class="card mb-3 mt-3">
     <div class="col-md-12">
@@ -25,7 +30,7 @@
                     class="list-group-item list-group-item-action list-group-flush"
                 >
                     <a href="./consultaEdicionDeEventoLista.html"
-                        >Consulta de Edición de Evento</a
+                        >Consulta de EdiciÃ³n de Evento</a
                     >
                 </li>
                 <li

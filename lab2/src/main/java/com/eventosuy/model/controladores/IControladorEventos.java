@@ -1,23 +1,22 @@
-package logica.controladores;
+package com.eventosuy.model.controladores;
 
 import java.util.List;
 
-import excepciones.CategoriaYaExiste;
-import excepciones.EdicionNoExiste;
-import excepciones.EdicionYaExiste;
-import excepciones.EventoNoExiste;
-import excepciones.EventoYaExiste;
-import excepciones.InstitucionNoExiste;
-import excepciones.OrganizadorNoExiste;
-import excepciones.PatrocinioNoExiste;
-import excepciones.TipoRegistroNoExiste;
-import excepciones.TipoRegistroYaExiste;
-import excepciones.CostoRegistrosGratuitos;
-
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTEvento;
-import logica.datatypes.DTPatrocinio;
-import logica.datatypes.DTTipoRegistro;
+import com.eventosuy.exceptions.CategoriaYaExiste;
+import com.eventosuy.exceptions.CostoRegistrosGratuitos;
+import com.eventosuy.exceptions.EdicionNoExiste;
+import com.eventosuy.exceptions.EdicionYaExiste;
+import com.eventosuy.exceptions.EventoNoExiste;
+import com.eventosuy.exceptions.EventoYaExiste;
+import com.eventosuy.exceptions.InstitucionNoExiste;
+import com.eventosuy.exceptions.OrganizadorNoExiste;
+import com.eventosuy.exceptions.PatrocinioNoExiste;
+import com.eventosuy.exceptions.TipoRegistroNoExiste;
+import com.eventosuy.exceptions.TipoRegistroYaExiste;
+import com.eventosuy.model.datatypes.DTEdicion;
+import com.eventosuy.model.datatypes.DTEvento;
+import com.eventosuy.model.datatypes.DTPatrocinio;
+import com.eventosuy.model.datatypes.DTTipoRegistro;
 
 public interface IControladorEventos {
 	

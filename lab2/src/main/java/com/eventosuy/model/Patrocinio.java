@@ -1,8 +1,8 @@
-package logica;
+package com.eventosuy.model;
 
-import logica.enums.NivelPatrocinio;
-import logica.datatypes.DTPatrocinio;
-import logica.datatypes.DTRegistro;
+import com.eventosuy.model.enums.NivelPatrocinio;
+import com.eventosuy.model.datatypes.DTPatrocinio;
+import com.eventosuy.model.datatypes.DTRegistro;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

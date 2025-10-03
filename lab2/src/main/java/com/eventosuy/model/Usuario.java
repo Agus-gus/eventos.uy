@@ -1,6 +1,6 @@
-package logica;
+package com.eventosuy.model;
 
-import logica.datatypes.DTUsuario;
+import com.eventosuy.model.datatypes.DTUsuario;
 
 public abstract class Usuario {
 

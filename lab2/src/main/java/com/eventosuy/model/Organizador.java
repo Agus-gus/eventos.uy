@@ -1,12 +1,12 @@
-package logica;
+package com.eventosuy.model;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
 
-import logica.datatypes.DTOrganizador;
-import logica.datatypes.DTEdicion;
+import com.eventosuy.model.datatypes.DTOrganizador;
+import com.eventosuy.model.datatypes.DTEdicion;
 
 public class Organizador extends Usuario {
 

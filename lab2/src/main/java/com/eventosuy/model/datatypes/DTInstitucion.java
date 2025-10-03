@@ -1,4 +1,4 @@
-package logica.datatypes;
+package com.eventosuy.model.datatypes;
 
 public class DTInstitucion {
 

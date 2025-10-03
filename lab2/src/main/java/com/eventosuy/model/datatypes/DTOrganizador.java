@@ -1,4 +1,4 @@
-package logica.datatypes;
+package com.eventosuy.model.datatypes;
 
 import java.util.ArrayList;
 import java.util.List;

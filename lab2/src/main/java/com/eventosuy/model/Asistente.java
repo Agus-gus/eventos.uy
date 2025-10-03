@@ -1,4 +1,4 @@
-package logica;
+package com.eventosuy.model;
 
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -6,8 +6,8 @@ import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
 
-import logica.datatypes.DTAsistente;
-import logica.datatypes.DTRegistro;
+import com.eventosuy.model.datatypes.DTAsistente;
+import com.eventosuy.model.datatypes.DTRegistro;
 
 public class Asistente extends Usuario {
 
