@@ -1,0 +1,63 @@
+package com.eventosuy.model;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import com.eventosuy.model.datatypes.DTInstitucion;
+
+public class Institucion {
+
+    private String nombre;
+    private String descripcion;
+    private String link;
+    private String image;
+
+    private Map<String, Asistente> integrantes; // key nickname Asistente
+    private Map<String, Patrocinio> patrocinios; // key nombre TipoRegistro
+
+    public Institucion(DTInstitucion institucion) {
+        this.nombre = institucion.getNombre();
+        this.descripcion = institucion.getDescripcion();
+        this.link = institucion.getLink();
+        this.integrantes = new HashMap<String, Asistente>();
+        this.patrocinios = new HashMap<String, Patrocinio>();
+        this.image = institucion.getImage();
+    }
+
+    public String getNombre() {
+        return this.nombre;
+    }
+
+    public String getDesc() {
+        return this.descripcion;
+    }
+
+    public String getlink() {
+        return this.link;
+    }
+
+    public Map<String, Asistente> getIntegrantes() {
+        return this.integrantes;
+    }
+
+    public Map<String, Patrocinio> getPatrocinios() {
+        return this.patrocinios;
+    }
+
+    public DTInstitucion getDT() {
+        DTInstitucion dt = new DTInstitucion();
+        dt.setNombre(nombre);
+        dt.setDescripcion(descripcion);
+        dt.setLink(link);
+        return dt;
+    }
+
+    public void addPatrocinio(Patrocinio patrocinio) {
+        String tipoRegistro = patrocinio.getTipoDeRegistro().getNombre();
+        this.patrocinios.put(tipoRegistro, patrocinio);
+    }
+
+    public String getImage() {
+        return this.image;
+    }
+}
