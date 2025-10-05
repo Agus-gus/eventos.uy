@@ -1,4 +1,4 @@
-package com.eventosuy.model.enums;
+package java.com.eventosuy.model.enums;
 
 public enum NivelPatrocinio {
     Platino,

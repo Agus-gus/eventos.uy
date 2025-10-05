@@ -1,11 +1,11 @@
-package com.eventosuy.model;
+package java.com.eventosuy.model;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
 
-import com.eventosuy.model.datatypes.DTTipoRegistro;
+import java.com.eventosuy.model.datatypes.DTTipoRegistro;
 
 public class TipoRegistro {
 

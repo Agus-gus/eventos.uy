@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="com.eventosuy.model.datatypes.DTEvento"%>
+<%@page import="java.com.eventosuy.model.datatypes.DTEvento"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html lang="es">

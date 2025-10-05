@@ -1,4 +1,4 @@
-package com.eventosuy.model;
+package java.com.eventosuy.model;
 
 import java.util.HashMap;
 import java.util.Map;

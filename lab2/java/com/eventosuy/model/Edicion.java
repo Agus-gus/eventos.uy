@@ -1,4 +1,4 @@
-package com.eventosuy.model;
+package java.com.eventosuy.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -6,8 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.eventosuy.model.datatypes.DTEdicion;
-import com.eventosuy.model.datatypes.DTTipoRegistro;
+import java.com.eventosuy.model.datatypes.DTEdicion;
+import java.com.eventosuy.model.datatypes.DTTipoRegistro;
 
 public class Edicion {
 

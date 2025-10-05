@@ -1,4 +1,4 @@
-package com.eventosuy.model.datatypes;
+package java.com.eventosuy.model.datatypes;
 
 import java.time.LocalDate;
 import java.util.List;

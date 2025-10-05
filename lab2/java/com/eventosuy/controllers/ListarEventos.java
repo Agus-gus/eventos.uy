@@ -1,13 +1,13 @@
-package com.eventosuy.controllers;
+package java.com.eventosuy.controllers;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.datatypes.DTEvento;
-import com.eventosuy.model.controladores.Factory;
+import java.com.eventosuy.model.controladores.IControladorEventos;
+import java.com.eventosuy.model.datatypes.DTEvento;
+import java.com.eventosuy.model.controladores.Factory;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

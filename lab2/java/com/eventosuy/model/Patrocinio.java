@@ -1,8 +1,8 @@
-package com.eventosuy.model;
+package java.com.eventosuy.model;
 
-import com.eventosuy.model.enums.NivelPatrocinio;
-import com.eventosuy.model.datatypes.DTPatrocinio;
-import com.eventosuy.model.datatypes.DTRegistro;
+import java.com.eventosuy.model.enums.NivelPatrocinio;
+import java.com.eventosuy.model.datatypes.DTPatrocinio;
+import java.com.eventosuy.model.datatypes.DTRegistro;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

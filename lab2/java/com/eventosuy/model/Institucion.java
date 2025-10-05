@@ -1,9 +1,9 @@
-package com.eventosuy.model;
+package java.com.eventosuy.model;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.eventosuy.model.datatypes.DTInstitucion;
+import java.com.eventosuy.model.datatypes.DTInstitucion;
 
 public class Institucion {
 

@@ -1,4 +1,4 @@
-package com.eventosuy.model;
+package java.com.eventosuy.model;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.eventosuy.model.datatypes.DTEvento;
+import java.com.eventosuy.model.datatypes.DTEvento;
 
 public class Evento {
 

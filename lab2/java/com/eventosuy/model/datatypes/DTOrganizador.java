@@ -1,4 +1,4 @@
-package com.eventosuy.model.datatypes;
+package java.com.eventosuy.model.datatypes;
 
 import java.util.ArrayList;
 import java.util.List;

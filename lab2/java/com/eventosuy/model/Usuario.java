@@ -1,6 +1,6 @@
-package com.eventosuy.model;
+package java.com.eventosuy.model;
 
-import com.eventosuy.model.datatypes.DTUsuario;
+import java.com.eventosuy.model.datatypes.DTUsuario;
 
 public abstract class Usuario {
 

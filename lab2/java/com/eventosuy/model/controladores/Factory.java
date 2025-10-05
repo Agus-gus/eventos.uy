@@ -1,4 +1,4 @@
-package com.eventosuy.model.controladores;
+package java.com.eventosuy.model.controladores;
 
 public class Factory {
     private Factory() {};

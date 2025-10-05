@@ -1,7 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
-<%@page import="com.eventosuy.model.datatypes.DTAsistente"%>
-<%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
+<%@page import="java.com.eventosuy.model.datatypes.DTUsuario"%>
+<%@page import="java.com.eventosuy.model.datatypes.DTAsistente"%>
+<%@page import="java.com.eventosuy.model.datatypes.DTOrganizador"%>
 
 <!-- Sidebar Template-->
 <div class="card mb-3 mt-3">

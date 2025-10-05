@@ -1,35 +1,35 @@
-package com.eventosuy.model.controladores;
+package java.com.eventosuy.model.controladores;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import com.eventosuy.exceptions.AsistenteNoExiste;
-import com.eventosuy.exceptions.EdicionNoExiste;
-import com.eventosuy.exceptions.InstitucionNoExiste;
-import com.eventosuy.exceptions.InstitucionYaExiste;
-import com.eventosuy.exceptions.OrganizadorNoExiste;
-import com.eventosuy.exceptions.RegistroNoExiste;
-import com.eventosuy.exceptions.RegistroYaExiste;
-import com.eventosuy.exceptions.TipoRegistroNoExiste;
-import com.eventosuy.exceptions.TipoRegistroSinCupo;
-import com.eventosuy.exceptions.UsuarioEmailRepetido;
-import com.eventosuy.exceptions.UsuarioNicknameRepetido;
-import com.eventosuy.exceptions.UsuarioNoExiste;
-import com.eventosuy.model.Asistente;
-import com.eventosuy.model.Edicion;
-import com.eventosuy.model.Institucion;
-import com.eventosuy.model.ManejadorEventos;
-import com.eventosuy.model.ManejadorUsuarios;
-import com.eventosuy.model.Organizador;
-import com.eventosuy.model.Registro;
-import com.eventosuy.model.TipoRegistro;
-import com.eventosuy.model.Usuario;
-import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTInstitucion;
-import com.eventosuy.model.datatypes.DTOrganizador;
-import com.eventosuy.model.datatypes.DTRegistro;
-import com.eventosuy.model.datatypes.DTUsuario;
+import java.com.eventosuy.exceptions.AsistenteNoExiste;
+import java.com.eventosuy.exceptions.EdicionNoExiste;
+import java.com.eventosuy.exceptions.InstitucionNoExiste;
+import java.com.eventosuy.exceptions.InstitucionYaExiste;
+import java.com.eventosuy.exceptions.OrganizadorNoExiste;
+import java.com.eventosuy.exceptions.RegistroNoExiste;
+import java.com.eventosuy.exceptions.RegistroYaExiste;
+import java.com.eventosuy.exceptions.TipoRegistroNoExiste;
+import java.com.eventosuy.exceptions.TipoRegistroSinCupo;
+import java.com.eventosuy.exceptions.UsuarioEmailRepetido;
+import java.com.eventosuy.exceptions.UsuarioNicknameRepetido;
+import java.com.eventosuy.exceptions.UsuarioNoExiste;
+import java.com.eventosuy.model.Asistente;
+import java.com.eventosuy.model.Edicion;
+import java.com.eventosuy.model.Institucion;
+import java.com.eventosuy.model.ManejadorEventos;
+import java.com.eventosuy.model.ManejadorUsuarios;
+import java.com.eventosuy.model.Organizador;
+import java.com.eventosuy.model.Registro;
+import java.com.eventosuy.model.TipoRegistro;
+import java.com.eventosuy.model.Usuario;
+import java.com.eventosuy.model.datatypes.DTAsistente;
+import java.com.eventosuy.model.datatypes.DTInstitucion;
+import java.com.eventosuy.model.datatypes.DTOrganizador;
+import java.com.eventosuy.model.datatypes.DTRegistro;
+import java.com.eventosuy.model.datatypes.DTUsuario;
 
 public class ControladorUsuarios implements IControladorUsuarios {
     public ControladorUsuarios() {

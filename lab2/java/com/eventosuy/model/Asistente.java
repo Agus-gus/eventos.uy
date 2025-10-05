@@ -1,4 +1,4 @@
-package com.eventosuy.model;
+package java.com.eventosuy.model;
 
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -6,8 +6,8 @@ import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
 
-import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTRegistro;
+import java.com.eventosuy.model.datatypes.DTAsistente;
+import java.com.eventosuy.model.datatypes.DTRegistro;
 
 public class Asistente extends Usuario {
 

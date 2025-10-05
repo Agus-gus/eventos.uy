@@ -1,4 +1,4 @@
-package com.eventosuy.exceptions;
+package java.com.eventosuy.exceptions;
 
 @SuppressWarnings("serial")
 public class PatrocinioNoExiste extends Exception {
