@@ -5,6 +5,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.eventosuy.model.EstadoSesion;
+import com.eventosuy.model.controladores.Factory;
+import com.eventosuy.model.datatypes.DTEvento;
+import com.eventosuy.model.controladores.IControladorEventos;
+
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -60,55 +66,29 @@ public class Home extends HttpServlet {
 	initSession(req, resp);
 
 	if (!getCond(req)) {
-	    resp.sendRedirect("/fing-overflow/init");
+	    resp.sendRedirect("/eventosuy/init");
 	    return;
 	}
 
 	String category = req.getParameter("category");
-	List<DtInfoRutaDeVuelo> rdvs_cat = new ArrayList<>();
-	publicar.WebServicesService service = new publicar.WebServicesService();
-	publicar.WebServices port = service.getWebServicesPort();
+	List<DTEvento> eventos_cats = new ArrayList<>();
+	IControladorEventos ICE = Factory.getIControladorEventos();
 
-	List<String> rdvs = port.listarRutasDeVuelo().getArr();
-	for (String rdv : rdvs) {
-	    String aero = port.getNombreAerolineaDeRuta(rdv);
-	    try {
-		DtInfoRutaDeVuelo dt_rdv = port.getInfoRDV(aero, rdv);
-		List<String> cats = dt_rdv.getCats();
+	List<DTEvento> eventos = ICE.listarDTEventos();
+	for (DTEvento evento : eventos) {
+		List<String> cats = evento.getCategorias();
 		if (category == null || cats.contains(category)) {
-		    rdvs_cat.add(dt_rdv);
+		    eventos_cats.add(evento);
 		}
-	    } catch (RutaDeVueloException_Exception err) {
-		req.setAttribute("error", "Ruta de vuelo no encontrada");
-	    }
+		
+	    
 	}
-	req.setAttribute("rdvs_cat", rdvs_cat);
+	req.setAttribute("eventos", eventos_cats);
 
-	// Rutas publicadas por el usuario
-	List<String> rutasUsr = new ArrayList<>();
-	DtUsuario usr = (DtUsuario) req.getSession().getAttribute("usuario_logueado");
-	if (usr instanceof DtAerolinea) {
-	    List<DtInfoRutaDeVuelo> rutas = ((DtAerolinea) usr).getRutas();
-	    for (DtInfoRutaDeVuelo rdvdt : rutas) {
-		rutasUsr.add(rdvdt.getNombre());
-	    }
-	}
-	req.setAttribute("rutas_user", rutasUsr);
-
-	switch (getEstado(req)) {
-	case NO_LOGIN:
-	    // hace que se ejecute el jsp sin cambiar la url
-	    req.getRequestDispatcher("/WEB-INF/home/index.jsp").forward(req, resp);
-	    break;
-	case LOGIN_INCORRECTO:
-	    // hace que se ejecute el jsp sin cambiar la url
-	    req.getRequestDispatcher("/WEB-INF/home/index.jsp").forward(req, resp);
-	    break;
-	case LOGIN_CORRECTO:
-	    // manda una redirección a otra URL (cambia la URL)
-	    req.getRequestDispatcher("/WEB-INF/home/index.jsp").forward(req, resp);
-	    break;
-	}
+	
+	req.getRequestDispatcher("/WEB-INF/home/index.jsp").forward(req, resp);
+	    
+	
     }
 
     /**
