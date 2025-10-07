@@ -1,0 +1,91 @@
+package com.eventosuy.controllers;
+
+import java.io.IOException;
+import java.util.List;
+
+import com.eventosuy.model.EstadoSesion;
+import com.eventosuy.model.controladores.IControladorUsuarios;
+import com.eventosuy.model.datatypes.DTUsuario;
+import com.eventosuy.model.controladores.Factory;
+import com.eventosuy.exceptions.LoginYaExiste;
+import com.eventosuy.exceptions.UsuarioNoExiste;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+@WebServlet("/login")
+public class Login extends HttpServlet {
+
+	public Login() {
+		super();
+	}
+
+	public static EstadoSesion getEstadoSesion(HttpServletRequest request) {
+		return (EstadoSesion) request.getSession().getAttribute("estado_sesion");
+	}
+	
+	private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+		HttpSession session = req.getSession();
+		String login = req.getParameter("login");
+		String psswd = req.getParameter("passwd");
+		
+		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+		
+		try {
+			DTUsuario usuario = ICU.getUsuario(login);
+			
+			if (usuario.getPassword() != null && usuario.getPassword().equals(psswd)) {
+				session.setAttribute("estado_sesion", EstadoSesion.LOGIN_CORRECTO);
+
+				String error = (String) session.getAttribute("error");
+				if (error != null && ( error.equals("ContrasenaIncorrecta") || error.equals("UsuarioNoExiste"))) {
+					session.setAttribute("error", null);
+				}
+
+				resp.sendRedirect("/eventos-uy/home");
+				return;
+			} else {
+				req.setAttribute("error", "ContrasenaIncorrecta");
+				session.setAttribute("estado_sesion", EstadoSesion.LOGIN_INCORRECTO);
+				req.getRequestDispatcher("/WEB-INF/login/index.jsp").forward(req, resp);
+			}
+		} catch (UsuarioNoExiste e) {
+			req.setAttribute("error", "UsuarioNoExiste");
+			session.setAttribute("estado_sesion", EstadoSesion.LOGIN_INCORRECTO);
+			req.getRequestDispatcher("/WEB-INF/login/index.jsp").forward(req, resp);
+		}
+	}
+
+	/**
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse
+	 *      response)
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		HttpSession session = request.getSession();
+		EstadoSesion estado = (EstadoSesion) session.getAttribute("estado_sesion");
+
+		if (estado != null && estado.equals(EstadoSesion.LOGIN_CORRECTO)) {
+			response.sendRedirect("/eventos-uy/home");
+			return;
+		}
+		
+		request
+			.getRequestDispatcher("/WEB-INF/login/index.jsp")
+			.forward(request, response);
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
+	 *      response)
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		processRequest(request, response);
+	}
+}

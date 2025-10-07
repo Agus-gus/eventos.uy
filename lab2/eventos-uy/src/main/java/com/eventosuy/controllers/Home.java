@@ -5,10 +5,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.eventosuy.exceptions.EventoNoExiste;
+import com.eventosuy.exceptions.UsuarioNoExiste;
 import com.eventosuy.model.EstadoSesion;
 import com.eventosuy.model.controladores.Factory;
 import com.eventosuy.model.datatypes.DTEvento;
+import com.eventosuy.model.datatypes.DTUsuario;
 import com.eventosuy.model.controladores.IControladorEventos;
+import com.eventosuy.model.controladores.IControladorUsuarios;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -68,7 +71,7 @@ public class Home extends HttpServlet {
 			resp.sendRedirect("/eventos-uy/init");
 			return;
 		}
-
+		
 		String category = req.getParameter("category");
 		List<DTEvento> eventos_cats = new ArrayList<>();
 		IControladorEventos ICE = Factory.getIControladorEventos();

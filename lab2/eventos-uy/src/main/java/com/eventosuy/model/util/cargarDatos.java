@@ -15,6 +15,7 @@ import com.eventosuy.model.datatypes.DTOrganizador;
 import com.eventosuy.model.datatypes.DTPatrocinio;
 import com.eventosuy.model.datatypes.DTRegistro;
 import com.eventosuy.model.datatypes.DTTipoRegistro;
+import com.eventosuy.model.datatypes.DTUsuario;
 import com.eventosuy.model.enums.NivelPatrocinio;
 
 import com.eventosuy.model.util.fileReader;
@@ -169,7 +170,7 @@ public class cargarDatos {
 
             for (int i = 1; i < usuarios_row; i++) {
                 String[] line = csv_usuarios[i];
-
+                
                 switch (line[tipo_u]) {
                     case "A": {
                         int ref_as = buscarRef(line[ref], csv_asistente);
@@ -181,6 +182,7 @@ public class cargarDatos {
                         dt_asistente.setNickname(csv_usuarios[i][nickname_u]);
                         dt_asistente.setEmail(csv_usuarios[i][correo_u]);
                         dt_asistente.setNombre(csv_usuarios[i][nombre_u]);
+                        dt_asistente.setPassword("queso");
 
                         dt_asistente.setApellido(dat[apellido_a]);
 
@@ -207,6 +209,7 @@ public class cargarDatos {
                         dt_organizador.setNickname(csv_usuarios[i][nickname_u]);
                         dt_organizador.setEmail(csv_usuarios[i][correo_u]);
                         dt_organizador.setNombre(csv_usuarios[i][nombre_u]);
+                        dt_organizador.setPassword("queso");
 
                         dt_organizador.setDescripcion(dat[descripcion_o]);
                         dt_organizador.setLink(dat[sitioWeb_o]);
@@ -216,7 +219,7 @@ public class cargarDatos {
                         break;
                 }
             }
-
+            
             InputStream inputEventos = getClass()
                     .getResourceAsStream("/datosCSV/2025Eventos.csv");
             if (inputEventos == null) {
