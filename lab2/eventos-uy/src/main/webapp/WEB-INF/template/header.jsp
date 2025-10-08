@@ -26,7 +26,7 @@
         </a> 
         <!-- TODO: logout -->
         <a
-                href="/eventos-uy/home" class="btn btn-link">
+                href="/eventos-uy/home" class="btn btn-link" id="cerrar_sesion">
                 Cerrar Sesion 
         </a>
         </div>
@@ -38,4 +38,15 @@
         <% } %>
     </div>
 </nav>
+
+<script>
+	document.getElementById("cerrar_sesion").addEventListener("click", function (e) {
+		e.preventDefault();	
+		
+	    fetch("<%=request.getContextPath()%>/login", { method: "DELETE" })
+	      .then(() => {
+	        window.location.href = "<%=request.getContextPath()%>/home";
+	      })
+	      .catch(err => console.error("Logout failed:", err));	});
+</script>
 <!-- End Header Template-->

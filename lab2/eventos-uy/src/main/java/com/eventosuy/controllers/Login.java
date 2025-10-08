@@ -89,4 +89,22 @@ public class Login extends HttpServlet {
 			throws ServletException, IOException {
 		processRequest(request, response);
 	}
+	
+	/*
+	 * NOTE: No recuerdo si esto lo haciamos asi o que onda
+	 */
+	protected void doDelete(HttpServletRequest request, HttpServletResponse response) 
+			throws ServletException, IOException {
+		// Cerrar Sesion
+		HttpSession session = request.getSession(false);
+		if (session != null) {
+			EstadoSesion estado = (EstadoSesion) session.getAttribute("estado_sesion");
+
+			if (estado.equals(EstadoSesion.LOGIN_CORRECTO)) {
+				session.invalidate();
+			}
+		}
+
+		response.sendRedirect("/eventos-uy/home");
+	}
 }
