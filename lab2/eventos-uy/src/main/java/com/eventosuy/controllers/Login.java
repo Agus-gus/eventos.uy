@@ -47,6 +47,7 @@ public class Login extends HttpServlet {
 					session.setAttribute("error", null);
 				}
 
+				session.setAttribute("usuario", usuario);
 				resp.sendRedirect("/eventos-uy/home");
 				return;
 			} else {

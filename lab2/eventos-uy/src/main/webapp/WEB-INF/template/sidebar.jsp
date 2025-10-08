@@ -123,7 +123,10 @@ if (usr != null) {
 						>
 							<a href="altaPatrocinio.html">Alta de Patrocinio</a>
 						</li>
-					<% } %>
+					<% 
+							} 
+						} 
+					%>
 				</ul>
 			</div>
 		</div>

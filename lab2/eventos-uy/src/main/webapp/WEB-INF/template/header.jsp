@@ -1,5 +1,6 @@
 <!-- Header Template-->
 <%@ page import="com.eventosuy.model.EstadoSesion" %>
+<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
 <nav class="navbar navbar-light" id="header">
     <div class="container-fluid">
         <a class="navbar-brand btn-link" href="/eventos-uy/home"> Eventos.uy </a>
@@ -14,10 +15,10 @@
                 Buscar
             </button>
         </form>
-      <%
-        DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
-        if (usr != null) {
-      %>
+		<%
+			DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
+			if (usr != null) {
+		%>
         <div class="d-flex">
         <a 
                 href="perfil?usuario=<%=usr.getNickname()%>"
@@ -26,10 +27,10 @@
         <!-- TODO: logout -->
         <a
                 href="/eventos-uy/home" class="btn btn-link">
-                Cerrar Sesión 
+                Cerrar Sesion 
         </a>
         </div>
-      <%  } else { %>
+        <% } else { %>
         <div class="d-flex">
 			<a href="/eventos-uy/login" class="btn btn-link"> Iniciar Sesion </a>
             <a href="/eventos-uy/sign-up" class="btn btn-link"> Registrarme </a>
