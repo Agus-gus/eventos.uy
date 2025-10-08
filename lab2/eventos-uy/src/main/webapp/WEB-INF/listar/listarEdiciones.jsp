@@ -44,7 +44,7 @@
 						<div class="col-md-8">
 							<div class="card-body">
 								<form action="listarTiposRegistro" method="GET">
-									<input type="hidden" name="evento"
+									<input type="hidden" name="edicion"
 										value="<%=edicion.getNombre()%>">
 									<button type="submit" class="btn btn-link"
 										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>

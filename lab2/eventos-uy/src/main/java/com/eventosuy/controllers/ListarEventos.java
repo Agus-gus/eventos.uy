@@ -19,17 +19,23 @@ public class ListarEventos extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     public ListarEventos() {
-	super();
+    	super();
     }
 
-    private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {;
-	IControladorEventos ICE = Factory.getIControladorEventos();
-	List<DTEvento> eventos = ICE.listarDTEventos();
-		String action = req.getParameter("action");
-		if (action != null && action.equals("ConsultaTipoRegistro"))
+    private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		IControladorEventos ICE = Factory.getIControladorEventos();
+		List<String> eventos_str = ICE.listarEventos();
+		List<DTEvento> eventos = new ArrayList<DTEvento>();
+		for(String evento : eventos_str) {
+			eventos.add(ICE.getEvento(evento));
+		}
+		String action = (String)req.getParameter("action");
+		if (action != null && action.equals("ConsultaTipoRegistro")) {
 			req.setAttribute("eventos", eventos);
+			req.setAttribute("action", action);
+		}
 
-	    req.getRequestDispatcher("/WEB-INF/listar/listadoEventos.jsp").forward(req, resp);
+	    req.getRequestDispatcher("/WEB-INF/listar/listarEventos.jsp").forward(req, resp);
 	}
     
 

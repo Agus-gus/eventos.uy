@@ -33,7 +33,6 @@ public interface IControladorEventos {
     public DTPatrocinio getPatrocinio(String nomEdicion, String nomPatrocinio) throws EdicionNoExiste, PatrocinioNoExiste;
 
     public List<String> listarEventos();
-    public List<DTEvento> listarDTEventos();
     public List<String> listarEdiciones();
     public List<String> listarCategorias();
 }

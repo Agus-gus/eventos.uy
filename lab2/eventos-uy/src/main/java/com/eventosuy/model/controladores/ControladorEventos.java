@@ -133,20 +133,6 @@ public class ControladorEventos implements IControladorEventos {
         return ret;
     }
 
-    public List<DTEvento> listarDTEventos() {
-        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
-        Evento[] eventos = manejadorEventos.getEventos();
-
-        List<DTEvento> ret = new ArrayList<DTEvento>();
-        if (eventos == null || eventos.length == 0)
-            return ret;
-
-        for (Evento evento : eventos)
-            ret.add(evento.getDT());
-
-        return ret;
-    }
-
     public DTEvento getEvento(String nomEvento) throws EventoNoExiste {
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         Evento evento = manejadorEventos.getEvento(nomEvento);

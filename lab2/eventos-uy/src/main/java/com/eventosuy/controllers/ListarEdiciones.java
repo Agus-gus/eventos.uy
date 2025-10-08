@@ -6,7 +6,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.datatypes.DTEvento;
+import com.eventosuy.model.controladores.IControladorUsuarios;
+import com.eventosuy.model.datatypes.DTEdicion;
 import com.eventosuy.model.controladores.Factory;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -24,22 +25,27 @@ public class ListarEdiciones extends HttpServlet {
 
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {;
 	    IControladorEventos ICE = Factory.getIControladorEventos();
-	    List<DTEvento> eventos = ICE.listarDTEventos();
-        List<DTEdicion> ediciones = new ArrayList<>();
-	    String evento = (String)req.getParameter("evento");
+	    IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+	    String evento = (String)req.getAttribute("evento"); /* usar setParameter porque es String? */
+	    List<String> ediciones_str = new ArrayList<>();
         if(evento != null && !evento.isEmpty()){
-            ediciones = ICE.listarDTEdiciones(evento);  
+            ediciones_str = ICE.getEvento(evento).getEdiciones();  
         } else {
-            String organizador = (String)req.getParameter("organizador");
+            String organizador = (String)req.getAttribute("organizador");
             if(organizador != null && !organizador.isEmpty()){
-                ediciones = ICE.listarDTEdicionesOrganizador(organizador);
+                ediciones_str = ICU.getOrganizador(organizador).getEdiciones();
             } else{
-                ediciones = ICE.listarDTEdiciones();
+                ediciones_str = ICE.listarEdiciones();
             }    
         }
+        List<DTEdicion> ediciones = new ArrayList<DTEdicion>();
+        for(String edicion : ediciones_str) {
+        	ediciones.add(ICE.getEdicion(edicion));
+        }
+        
         req.setAttribute("ediciones", ediciones);
 
-	    req.getRequestDispatcher("/WEB-INF/listar/listadoEdiciones.jsp").forward(req, resp);
+	    req.getRequestDispatcher("/WEB-INF/listar/listarEdiciones.jsp").forward(req, resp);
 	}
     
 

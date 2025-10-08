@@ -1,0 +1,81 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="com.eventosuy.model.datatypes.DTTIpoRegistro"%>
+<%@ page import="java.util.List"%>
+<!doctype html>
+<html lang="es">
+<head>
+	<jsp:include page="/WEB-INF/template/head.jsp" />
+</head>
+
+<body>
+	<jsp:include page="/WEB-INF/template/header.jsp" />
+	<div class="container-fluid">
+		<div class="row">
+			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
+			<%
+				List<DTTipoRegistro> tiposRegistro = (List<DTTipoRegistro>) request.getAttribute("tiposRegistro");
+			%>
+
+			<div class="col-md-8 listings-container">
+				<%
+				String error = (String) session.getAttribute("error");
+				if (error != null) {
+				%>
+				<div>
+					<h5 class="text-center" style="color: #dc3545;"><%=error%></h5>
+				</div>
+				<%
+					session.setAttribute("error", null);
+				}
+				%>
+				<%
+				if (tiposRegistro != null) {
+					for (DTTipoRegistro tipoRegistro : tiposRegistro) {
+				%>
+				<div class="flight-info card mb-3">
+					<div class="row g-0">
+						<div class="col-md-8">
+							<div class="card-body">
+								<form action="consultarTipoRegistro" method="GET">
+									<input type="hidden" name="tipoRegistro"
+										value="<%=tipoRegistro.getNombre()%>">
+									<input type="hidden" name="edicion"
+										value="<%=tipoRegistro.getEdicion()%>">
+									<button type="submit" class="btn btn-link"
+										style="text-align: left; padding-left: 0px;"><%=tipoRegistro.getNombre()%></button>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+				<%
+					}
+				}
+				%>
+			</div>
+		</div>
+		<jsp:include page="/WEB-INF/template/footer.jsp" />
+	</div>
+
+	<script>
+            function errorFunction(error){
+                alert(error);
+            }
+    
+            // Check if there is an error message and display it
+            <%
+              var errorMessage = request.getAttribute("error");
+			  if (errorMessage != null) {
+			%>
+                errorFunction("<%=errorMessage%>");
+			<%
+			  }
+			%>
+	</script>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+		
+	</script>
+</body>
+</html>
