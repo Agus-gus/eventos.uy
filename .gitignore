@@ -7,3 +7,5 @@
 lab2/.settings/
 
 .settings/
+
+*.class
