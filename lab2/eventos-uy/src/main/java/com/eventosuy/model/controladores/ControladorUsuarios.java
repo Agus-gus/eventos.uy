@@ -113,11 +113,25 @@ public class ControladorUsuarios implements IControladorUsuarios {
         return ret;
     }
 
-    /*
-     * TODO: Implementar
-     * public List<DTUsuario> getDTUsuarios() {
-     * }
-     */
+    public List<DTUsuario> listarDTUsuarios() {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+
+        Asistente[] usuarios = manejadorUsuarios.getAsistentes();
+        List<DTUsuario> ret = new ArrayList<>();
+        if (usuarios != null) {
+            for (Asistente asistente : usuarios) {
+                ret.add(asistente.getDT());
+            }
+        }
+
+        Organizador[] organizadores = manejadorUsuarios.getOrganizadores();
+        if (organizadores != null) {
+            for (Organizador organizador : organizadores) {
+                ret.add(organizador.getDT());
+            }
+        }
+        return ret;
+    }
 
     public void altaInstitucion(DTInstitucion institucion) throws InstitucionYaExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();

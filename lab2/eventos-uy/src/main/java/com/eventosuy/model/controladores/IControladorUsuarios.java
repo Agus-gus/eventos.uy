@@ -33,6 +33,7 @@ public abstract interface IControladorUsuarios {
     public List<String> listarInstituciones();
     public List<String> listarOrganizadores();
     public List<String> listarUsuarios();
+    public List<DTUsuario> listarDTUsuarios();
     public List<String> listarRegistrosDe(String nickname);
 
     public void registrarUsuarioAEvento(DTRegistro registro) throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo;

@@ -1,8 +1,6 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import com.eventosuy.model.controladores.IControladorUsuarios;
@@ -27,7 +25,7 @@ public class Usuarios extends HttpServlet {
 	    throws ServletException, IOException 
 	{
 		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-		List<DTUsuario> usuarios = ICU.listarUsuarios();
+		List<DTUsuario> usuarios = ICU.listarDTUsuarios();
 
 		request.setAttribute("usuarios", usuarios);
 		request.getRequestDispatcher("/WEB-INF/usuario/ConsultaUsuarioLista.jsp").forward(request, response);
