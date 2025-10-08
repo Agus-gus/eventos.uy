@@ -14,10 +14,27 @@
                 Buscar
             </button>
         </form>
+      <%
+        DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
+        if (usr != null) {
+      %>
+        <div class="d-flex">
+        <a 
+                href="perfil?usuario=<%=usr.getNickname()%>"
+                class="btn btn-link"> <%=usr.getNombre()%> 
+        </a> 
+        <!-- TODO: logout -->
+        <a
+                href="/eventos-uy/home" class="btn btn-link">
+                Cerrar Sesión 
+        </a>
+        </div>
+      <%  } else { %>
         <div class="d-flex">
 			<a href="/eventos-uy/login" class="btn btn-link"> Iniciar Sesion </a>
-            <a href="./signup.html" class="btn btn-link"> Registrarme </a>
+            <a href="/eventos-uy/sign-up" class="btn btn-link"> Registrarme </a>
         </div>
+        <% } %>
     </div>
 </nav>
 <!-- End Header Template-->

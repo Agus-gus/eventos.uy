@@ -4,6 +4,17 @@
 <%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
 
 <!-- Sidebar Template-->
+<%
+Boolean esAsistente = false;
+Boolean esOrganizador = false;
+DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
+if (usr != null) {
+    if (usr instanceof DTAsistente) {
+        esAsistente = true;
+    } else if (usr instanceof DTOrganizador) {
+        esOrganizador = true;
+    }
+%>
 <div class="col-md-2">
 	<div class="card mb-3 mt-3">
 		<div class="col-md-12">
@@ -13,7 +24,7 @@
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="./consultaUsuarioLista.html"
+						<a href="/eventos-uy/usuarios"
 							>Consulta de Usuario</a
 						>
 					</li>
@@ -30,7 +41,7 @@
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="./consultaEdicionDeEventoLista.html"
+						<a href="/eventos-uy/consultaEdicionDeEventoLista.html"
 							>Consulta de Edicion de Evento</a
 						>
 					</li>
@@ -41,6 +52,49 @@
 							>Consulta de Tipo de Registro</a
 						>
 					</li>
+					<% if (esOrganizador) { %>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="altaEvento.html">Alta de Evento</a>
+						</li>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="altaEdicionDeEvento.html"
+								>Alta de Edición de Evento</a
+							>
+						</li>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="altaTipoDeRegistro.html"
+								>Alta de Tipo de Registro</a
+							>
+						</li>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="consultaRegistroOrg.html"
+								>Consulta de Registro a Edición de Evento</a
+							>
+						</li>
+					<% }  else if (esAsistente) {%>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="./registroEdicionDeEvento.html"
+								>Registro a Edición de Evento</a
+							>
+						</li>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="./consultaRegistroAsi.html"
+								>Consulta de Registro a Edición de Evento</a
+							>
+						</li>
+					<% } %>
 				</ul>
 			</div>
 		</div>
@@ -58,6 +112,18 @@
 							>Consulta de Patrocinio</a
 						>
 					</li>
+					<% if (esOrganizador) { %>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="altaInstitucion.html">Alta de Institución</a>
+						</li>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="altaPatrocinio.html">Alta de Patrocinio</a>
+						</li>
+					<% } %>
 				</ul>
 			</div>
 		</div>

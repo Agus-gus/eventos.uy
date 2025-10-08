@@ -1,7 +1,7 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
-import java.util.List;
+import java.time.LocalDate;
 
 import com.eventosuy.model.EstadoSesion;
 import com.eventosuy.model.controladores.IControladorUsuarios;
@@ -56,7 +56,8 @@ public class SignUp extends HttpServlet {
 		if (esAsistente != null && esAsistente.equals("on")) {
 			DTAsistente asistente = new DTAsistente();
 			asistente.setApellido(request.getParameter("apellido"));
-			asistente.setNacimiento(request.getParameter("nacimiento"));
+			LocalDate fechaNac = LocalDate.parse(request.getParameter("nacimiento"));
+			asistente.setFechaNacimiento(fechaNac);
 			asistente.setInstitucion(request.getParameter("institucion"));
 			usuario = asistente;
 		} else {
