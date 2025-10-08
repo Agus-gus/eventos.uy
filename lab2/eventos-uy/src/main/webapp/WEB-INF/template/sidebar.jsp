@@ -14,7 +14,7 @@ if (usr != null) {
     } else if (usr instanceof DTOrganizador) {
         esOrganizador = true;
     }
-%>
+}%>
 <div class="col-md-2">
 	<div class="card mb-3 mt-3">
 		<div class="col-md-12">
@@ -123,10 +123,7 @@ if (usr != null) {
 						>
 							<a href="altaPatrocinio.html">Alta de Patrocinio</a>
 						</li>
-					<% 
-							} 
-						} 
-					%>
+					<% } %>
 				</ul>
 			</div>
 		</div>
