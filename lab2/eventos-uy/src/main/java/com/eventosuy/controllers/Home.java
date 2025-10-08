@@ -76,14 +76,17 @@ public class Home extends HttpServlet {
 		List<DTEvento> eventos_cats = new ArrayList<>();
 		IControladorEventos ICE = Factory.getIControladorEventos();
 
-		List<DTEvento> eventos = ICE.listarDTEventos();
-		for (DTEvento evento : eventos) {
-
-			List<String> cats = evento.getCategorias();
-			if (category == null || cats.contains(category)) {
-				eventos_cats.add(evento);
+		List<String> eventos_str = ICE.listarEventos(); 
+		for(String evento : eventos_str) {
+			try {
+				DTEvento evento_dt = ICE.getEvento(evento);
+				List<String> cats = evento_dt.getCategorias();
+				if (category == null || cats.contains(category)) {
+					eventos_cats.add(evento_dt);
+				}
+			}catch(Exception e ) {
+				
 			}
-
 		}
 		req.setAttribute("eventos", eventos_cats);
 
