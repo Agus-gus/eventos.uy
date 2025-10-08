@@ -1,0 +1,139 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@page import="com.eventosuy.model.datatypes.DTEvento"%>
+<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
+<%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
+<!doctype html>
+<html>
+
+<head>
+<title>Eventos.uy - Consulta de Edición de Evento</title>
+
+<jsp:include page="/WEB-INF/template/head.jsp" />
+</head>
+
+<body>
+	<%
+		DTEdicion edicion = (DTEdicion) session.getAttribute("edicion");
+		DTEvento evento = (DTEvento) session.getAttribute("evento");
+		DTOrganizador organizador = (DTOrganizador) session.getAttribute("organizador_edicion");
+	%>
+	<jsp:include page="/WEB-INF/template/header.jsp" />
+	<div class="container-fluid">
+		<div class="row">
+			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
+
+			<div class="col-md-8">
+				<div class="card mb-3 mt-3">
+					<img
+						src="templates/placeholders/placeholder.jpg"
+						alt="Maratón de Montevideo" style="width: 160px; height: auto"
+						class="me-2" />
+					<div class="card-body d-flex align-items-end">
+						<h5 class="card-title mb-0">Maratón de Montevideo</h5>
+					</div>
+					<div class="card-body">
+						<p class="card-text">
+							<strong>Ciudad:</strong> <%= edicion.getCiudad() %><br />
+							<strong>Pais:</strong> <%= edicion.getPais() %><br />
+							<strong>Sigla:</strong> <%= edicion.getSigla() %><br />
+							<strong>Fecha Inicio:</strong> <%= edicion.getFechaInicio() %><br />
+							<strong>Fecha Fin:</strong> <%= edicion.getFechaFin() %><br />
+							<strong>Fecha Alta:</strong> <%= edicion.getFechaAlta() %>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-2">
+				<div class="card mb-3 mt-3">
+					<div class="card-body">
+						<h5 class="card-title">Evento</h5>
+					</div>
+					<ul class="list-group list-group-flush">
+						<li class="list-group-item p-0">
+							<a
+								class="list-group-item list-group-item-action list-group-flush"
+								href="/eventos-uy/consulta-evento?nombre-evento=<%=java.net.URLEncoder.encode(edicion.getEvento(), "UTF-8") %>"
+								>
+								<img
+									src="resources/img/<%= evento.getImage() %>"
+									onerror="resources/img/placeholder.jpg"
+									class="img-fluid mb-2"
+									alt="Maratón 2022" 
+									style="max-width: 60%"
+								/>
+								<br /> <%= edicion.getEvento() %>
+							</a>
+						</li>
+					</ul>
+				</div>
+
+				<div class="card mb-3 mt-3">
+					<div class="card-body">
+						<h5 class="card-title">Organizador</h5>
+					</div>
+					<ul class="list-group list-group-flush">
+						<li class="list-group-item p-0">
+							<a
+								class="list-group-item list-group-item-action list-group-flush"
+								href="/eventos-uy/consulta-usuario?nickname=<%= java.net.URLEncoder.encode(edicion.getOrganizador(), "UTF-8") %>"
+							>
+								<img
+									src="resources/img/<%= organizador.getImage() %>"
+									onerror="resources/img/placeholder.jpg"
+									class="img-fluid mb-2" 
+									alt="<%= organizador.getNombre() %>" 
+									style="max-width: 60%" 
+								/> <br />
+								<%= organizador.getNombre() %>
+							</a>
+						</li>
+					</ul>
+				</div>
+
+				<div class="card mb-3 mt-3">
+					<div class="card-body">
+						<h5 class="card-title">Tipos Registro</h5>
+					</div>
+					<ul class="list-group list-group-flush">
+					<%
+						for (String tipoRegistro : edicion.getTiposRegistro()) {
+					%>
+						<li class="list-group-item list-group-item-action list-group-flush">
+							<a
+								class="text-decoration-none text-dark"
+								href="/eventos-uy/consulta-tipoRegistro?nombre=<%= java.net.URLEncoder.encode(tipoRegistro, "UTF-8") %>"
+							>
+								<%= tipoRegistro %>
+							</a>
+						</li>
+					<% } %>
+					</ul>
+				</div>
+
+				<div class="card mb-3 mt-3">
+					<div class="card-body">
+						<h5 class="card-title">Patrocinios</h5>
+					</div>
+					<ul class="list-group list-group-flush">
+					<%
+						for (String patrocinio : edicion.getPatrocinios()) {
+					%>
+						<li class="list-group-item list-group-item-action list-group-flush">
+							<a
+								class="text-decoration-none text-dark"
+								href="/eventos-uy/consulta-patrocinio?nombre=<%= java.net.URLEncoder.encode(patrocinio, "UTF-8") %>"
+							>
+								<%= patrocinio %>
+							</a>
+						</li>
+					<% } %>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<jsp:include page="/WEB-INF/template/footer.jsp" />
+	<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

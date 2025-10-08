@@ -31,7 +31,7 @@
 				<%
 				if (ediciones != null) {
 					for (DTEdicion edicion : ediciones) {
-						if (edicion.getTipoRegistros().size() != 0) {
+						if (edicion.getTiposRegistro().size() != 0) {
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">

@@ -124,6 +124,7 @@ public class Edicion {
         dtEdicion.setEvento(this.evento.getNombre());
         dtEdicion.setOrganizador(this.organizador.getNickname());
         dtEdicion.setImage(this.image);
+        dtEdicion.setEstado(this.estado.toString());
 
         List<String> tiposRegistro = new ArrayList<String>();
         for (String tipoReg : this.tiposRegistro.keySet())
