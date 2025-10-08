@@ -181,10 +181,6 @@
                         <label for="password" class="form-label"
                             >Contraseña</label
                         >
-                        <% 
-							EstadoSesion estado = (EstadoSesion) request.getAttribute("estado_sesion");
-							if (estado != null && !estado.equals(EstadoSesion.LOGIN_INCORRECTO)) {
-                        %>
 							<input
 								type="password"
 								class="form-control"
@@ -193,16 +189,6 @@
 								placeholder="**********"
 								required
 							/>
-                        <% } else { %>
-							<input
-								type="password"
-								class="form-control"
-								id="passwd"
-								name="passwd"
-								placeholder="Queso"
-								required
-							/>
-                        <% } %>
 						<div class="error-message" id="password-error">
 							La contraseña es requerida
 						</div>

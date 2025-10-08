@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.eventosuy.model.EstadoEdicion;
 import com.eventosuy.model.controladores.IControladorEventos;
 import com.eventosuy.model.controladores.IControladorUsuarios;
 import com.eventosuy.model.datatypes.DTAsistente;
@@ -40,6 +41,8 @@ public class cargarDatos {
     public static final int nickname_u = 2;
     public static final int nombre_u = 3;
     public static final int correo_u = 4;
+    public static final int passwd_u = 5;
+    public static final int imagen_u = 6;
 
     // Tabla Usuarios-Asistentes
     public static final int apellido_a = 1;
@@ -56,6 +59,7 @@ public class cargarDatos {
     public static final int sigla_ev = 3;
     public static final int fechaAlta_ev = 4;
     public static final int categorias_ev = 5;
+    public static final int imagen_ev = 6;
 
     // Tabla Ediciones de Eventos
     public static final int evento_ed = 1;
@@ -67,6 +71,8 @@ public class cargarDatos {
     public static final int fechaInicio_ed = 7;
     public static final int fechaFin_ed = 8;
     public static final int fechaAlta_ed = 9;
+    public static final int estado_ed = 10;
+    public static final int imagen_ed = 11;
 
     // Tabla Tipos de Registro
     public static final int edicionEvento_tr = 1;
@@ -76,12 +82,12 @@ public class cargarDatos {
     public static final int cupo_tr = 5;
 
     // Tabla Regisros
-    public static final int edicionEvento_re = 2;
     public static final int usuario_re = 1;
+    public static final int edicionEvento_re = 2;
     public static final int tipoRegistro_re = 3;
     public static final int fechaRegistro_re = 4;
     public static final int costo_re = 5;
-    public static final int fechaInicio_re = 6;
+    public static final int patrocinio_re = 6;
 
     // Tabla Patrocinios
     public static final int edicionEvento_p = 1;
@@ -182,7 +188,9 @@ public class cargarDatos {
                         dt_asistente.setNickname(csv_usuarios[i][nickname_u]);
                         dt_asistente.setEmail(csv_usuarios[i][correo_u]);
                         dt_asistente.setNombre(csv_usuarios[i][nombre_u]);
-                        dt_asistente.setPassword("queso");
+                        dt_asistente.setPassword(csv_usuarios[i][passwd_u]);
+                        String img_path = csv_usuarios[i][imagen_u].equals("-") ? "placeholder.jpg" : csv_usuarios[i][imagen_u];
+                        dt_asistente.setImage(img_path);
 
                         dt_asistente.setApellido(dat[apellido_a]);
 
@@ -247,6 +255,8 @@ public class cargarDatos {
                 dt_evento.setDescripcion(line[descripcion_ev]);
                 dt_evento.setSigla(line[sigla_ev]);
                 dt_evento.setFechaAlta(stoLocalDate(line[fechaAlta_ev]));
+                String img_path = line[imagen_ev].equals("-") ? "placeholder.jpg" : line[imagen_ev];
+                dt_evento.setImage(img_path);
 
                 String[] ref_cats = line[categorias_ev].split(", ");
                 List<String> cats = new ArrayList<String>();
@@ -294,6 +304,10 @@ public class cargarDatos {
 
                 LocalDate fechaAlta = stoLocalDate(line[fechaAlta_ed]);
                 dt_edicion.setFechaAlta(fechaAlta);
+                
+                dt_edicion.setEstado(line[estado_ed]);
+                String img_path = line[imagen_ed].equals("-") ? "placeholder.png" : line[imagen_ed];
+                dt_edicion.setImage(img_path);
 
                 ICE.altaEdicion(dt_edicion);
             }
@@ -323,43 +337,6 @@ public class cargarDatos {
                 dt_tipoRegistro.setCupo(Integer.parseInt(line[cupo_tr]));
 
                 ICE.altaTipoRegistro(dt_tipoRegistro);
-            }
-
-            InputStream inputRegistros = getClass().getResourceAsStream("/datosCSV/2025Registros.csv");
-            if (inputRegistros == null) {
-                System.out.println("No se encontro el archivo 2025Registros.csv");
-                return;
-            }
-            reader.setFile(inputRegistros);
-            String[][] csv_registros = reader.loadFile(sep);
-            int registros_row = reader.cantLineas();
-
-            for (int i = 1; i < registros_row; ++i) {
-                String[] line = csv_registros[i];
-
-                DTRegistro dt_registro = new DTRegistro();
-
-                String ref_ed = line[edicionEvento_re];
-                int idx_ed = buscarRef(ref_ed, csv_edicion);
-                String edicion = csv_edicion[idx_ed][nombre_ed];
-                dt_registro.setEdicion(edicion);
-
-                String ref_as = line[usuario_re];
-                int idx_as = buscarRef(ref_as, csv_usuarios);
-                String asistente = csv_usuarios[idx_as][nickname_u];
-                dt_registro.setAsistente(asistente);
-
-                String ref_tr = line[tipoRegistro_re];
-                int idx_tr = buscarRef(ref_tr, csv_tipoRegistro);
-                String tipoRegistro = csv_tipoRegistro[idx_tr][nombre_tr];
-                dt_registro.setTipoRegistro(tipoRegistro);
-
-                LocalDate fechaAlta = stoLocalDate(line[fechaRegistro_re]);
-                dt_registro.setFechaAlta(fechaAlta);
-
-                dt_registro.setCosto(Float.parseFloat(line[costo_re]));
-
-                ICU.registrarUsuarioAEvento(dt_registro);
             }
 
             InputStream inputPatrocinios = getClass().getResourceAsStream("/datosCSV/2025Patrocinios.csv");
@@ -398,6 +375,50 @@ public class cargarDatos {
                 ICE.altaPatrocinio(dt_patrocinio);
             }
 
+            InputStream inputRegistros = getClass().getResourceAsStream("/datosCSV/2025Registros.csv");
+            if (inputRegistros == null) {
+                System.out.println("No se encontro el archivo 2025Registros.csv");
+                return;
+            }
+            reader.setFile(inputRegistros);
+            String[][] csv_registros = reader.loadFile(sep);
+            int registros_row = reader.cantLineas();
+
+            for (int i = 1; i < registros_row; ++i) {
+                String[] line = csv_registros[i];
+
+                DTRegistro dt_registro = new DTRegistro();
+
+                String ref_ed = line[edicionEvento_re];
+                int idx_ed = buscarRef(ref_ed, csv_edicion);
+                String edicion = csv_edicion[idx_ed][nombre_ed];
+                dt_registro.setEdicion(edicion);
+
+                String ref_as = line[usuario_re];
+                int idx_as = buscarRef(ref_as, csv_usuarios);
+                String asistente = csv_usuarios[idx_as][nickname_u];
+                dt_registro.setAsistente(asistente);
+
+                String ref_tr = line[tipoRegistro_re];
+                int idx_tr = buscarRef(ref_tr, csv_tipoRegistro);
+                String tipoRegistro = csv_tipoRegistro[idx_tr][nombre_tr];
+                dt_registro.setTipoRegistro(tipoRegistro);
+
+                LocalDate fechaAlta = stoLocalDate(line[fechaRegistro_re]);
+                dt_registro.setFechaAlta(fechaAlta);
+
+                dt_registro.setCosto(Float.parseFloat(line[costo_re]));
+                
+                String ref_pat = line[patrocinio_re];
+                if (ref_pat != null && !ref_pat.equals("")) {
+					String ref_ins = csv_patrocinios[buscarRef(ref_pat, csv_patrocinios)][institucion_p];
+					String nombre_ins = csv_instituciones[buscarRef(ref_ins, csv_instituciones)][nombre_in];
+					dt_registro.setNombreInstitucion(nombre_ins);
+                }
+
+                ICU.registrarUsuarioAEvento(dt_registro);
+            }
+
             inputInstituciones.close();
             inputUsuario.close();
             inputAsistente.close();
@@ -406,6 +427,8 @@ public class cargarDatos {
             inputCategorias.close();
             inputEdicion.close();
             inputTipoRegistro.close();
+            inputRegistros.close();
+            inputPatrocinios.close();
         } catch (Exception e) {
             e.printStackTrace();
         }

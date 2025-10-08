@@ -5,13 +5,13 @@ import com.eventosuy.model.controladores.IControladorUsuarios;
 import com.eventosuy.model.util.cargarDatos;
 
 @SuppressWarnings("serial")
-public class CargarDatos {
+public class CargarDatosWrapper {
     private IControladorEventos ICE;
     private IControladorUsuarios ICU;
     private cargarDatos cDatos;
     private boolean ejec;
 
-    public CargarDatos(IControladorEventos ICE, IControladorUsuarios ICU) {
+    public CargarDatosWrapper(IControladorEventos ICE, IControladorUsuarios ICU) {
         this.ICE = ICE;
         this.ICU = ICU;
         this.ejec = false;

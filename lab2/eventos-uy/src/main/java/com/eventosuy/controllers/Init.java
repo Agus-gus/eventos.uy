@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.eventosuy.model.util.CargarDatos;
+import com.eventosuy.model.util.CargarDatosWrapper;
 import com.eventosuy.exceptions.UsuarioNoExiste;
 import com.eventosuy.model.controladores.Factory;
 import com.eventosuy.model.controladores.IControladorEventos;
@@ -37,7 +37,7 @@ public class Init extends HttpServlet {
 		IControladorEventos ICE = Factory.getIControladorEventos();
 		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
 
-		CargarDatos cDatos = new CargarDatos(ICE, ICU);
+		CargarDatosWrapper cDatos = new CargarDatosWrapper(ICE, ICU);
 		cDatos.ejec();
 
 		resp.sendRedirect("/eventos-uy/home");

@@ -36,9 +36,10 @@
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
 						<div class="col-md-3">
-							<img src=<%="resources/img/" + evento.getImage()%>
+							<img 
+								src="<%="resources/img/" + evento.getImage()%>"
 								class="img-fluid rounded-start" alt=""
-								onerror="this.src='resources/img/placeholderRuta.jpeg';"
+								onerror="this.src='resources/img/placeholder.jpg';"
 								style="width: 300px; height: 150px" />
 						</div>
 						<div class="col-md-8">

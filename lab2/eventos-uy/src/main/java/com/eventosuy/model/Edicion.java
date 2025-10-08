@@ -19,6 +19,7 @@ public class Edicion {
     private LocalDate fechaFin;
     private LocalDate fechaInicio;
     private String image;
+    private EstadoEdicion estado;
 
     private Evento evento;
     private Organizador organizador;
@@ -36,6 +37,7 @@ public class Edicion {
         this.ciudad = edicion.getCiudad();
         this.pais = edicion.getPais();
         this.image = edicion.getImage();
+        this.estado = EstadoEdicion.parseString(edicion.getEstado());
 
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
