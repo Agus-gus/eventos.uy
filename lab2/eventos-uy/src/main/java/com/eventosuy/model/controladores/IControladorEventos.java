@@ -35,6 +35,4 @@ public interface IControladorEventos {
     public List<String> listarEventos();
     public List<String> listarEdiciones();
     public List<String> listarCategorias();
-
-    public List<DTEvento> listarDTEventos();
 }
