@@ -27,9 +27,9 @@ public class ListarTiposRegistro extends HttpServlet {
 
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
-    	String action = (String) req.getAttribute("action");
+    	String action = (String) req.getParameter("action");
 		IControladorEventos ICE = Factory.getIControladorEventos();
-		String edicion = (String)req.getAttribute("edicion");
+		String edicion = (String)req.getParameter("edicion");
 		List<String> tiposRegistro_str = new ArrayList<>();
 		try {
 			tiposRegistro_str = ICE.getEdicion(edicion).getTiposRegistro();

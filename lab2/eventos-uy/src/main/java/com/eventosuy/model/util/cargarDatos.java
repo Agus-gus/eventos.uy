@@ -217,7 +217,7 @@ public class cargarDatos {
                         dt_organizador.setNickname(csv_usuarios[i][nickname_u]);
                         dt_organizador.setEmail(csv_usuarios[i][correo_u]);
                         dt_organizador.setNombre(csv_usuarios[i][nombre_u]);
-                        dt_organizador.setPassword(csv_usuarios[i][nombre_u]);
+                        dt_organizador.setPassword(csv_usuarios[i][passwd_u]);
 
                         dt_organizador.setDescripcion(dat[descripcion_o]);
                         dt_organizador.setLink(dat[sitioWeb_o]);
