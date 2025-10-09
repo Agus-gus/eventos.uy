@@ -30,10 +30,10 @@ public class ListarEdiciones extends HttpServlet {
 
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
-    	String action = (String) req.getAttribute("action");
+    	String action = (String) req.getParameter("action");
 	    IControladorEventos ICE = Factory.getIControladorEventos();
 	    IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-	    String evento = (String)req.getAttribute("evento"); /* usar setParameter porque es String? */
+	    String evento = (String)req.getParameter("evento"); /* usar setParameter porque es String? */
 	    List<String> ediciones_str = new ArrayList<>();
 	    try {
 	        if(evento != null && !evento.isEmpty()){
@@ -49,8 +49,8 @@ public class ListarEdiciones extends HttpServlet {
 	        List<DTEdicion> ediciones = new ArrayList<DTEdicion>();
 	        for(String edicion : ediciones_str) {
 	        	DTEdicion edicion_dt = ICE.getEdicion(edicion);
-	        	if(edicion_dt.getEstado().equals(EstadoEdicion.ACEPTADA))
-	        		ediciones.add(edicion_dt);
+	        	if(edicion_dt.getEstado() == EstadoEdicion.ACEPTADA.toString())
+	        	ediciones.add(edicion_dt);
 	        }
 
 	        req.setAttribute("ediciones", ediciones);

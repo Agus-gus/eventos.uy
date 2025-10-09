@@ -51,7 +51,7 @@
 									<input type="hidden" name="evento"
 										value="<%=evento.getNombre()%>">
 									<input type="hidden" name="action"
-										value="ConsultarTipoRegistro">
+										value="ConsultaTipoRegistro">
 									<button type="submit" class="btn btn-link"
 										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
 								</form>
