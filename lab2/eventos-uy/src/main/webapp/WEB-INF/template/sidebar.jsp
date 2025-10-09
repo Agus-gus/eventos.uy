@@ -56,7 +56,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="altaEvento.html">Alta de Evento</a>
+							<a href="<%=request.getContextPath()%>/altaEvento">Alta de Evento</a>
 						</li>
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
