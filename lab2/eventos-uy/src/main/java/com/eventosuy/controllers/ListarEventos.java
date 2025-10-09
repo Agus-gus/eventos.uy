@@ -25,7 +25,7 @@ public class ListarEventos extends HttpServlet {
 
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
-    	String action = (String)req.getParameter("action");
+    	String action = req.getParameter("action");
 		IControladorEventos ICE = Factory.getIControladorEventos();
 		List<DTEvento> eventos = new ArrayList<DTEvento>();
 		if (action != null && action.equals("ConsultaTipoRegistro")) {

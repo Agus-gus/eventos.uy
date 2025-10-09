@@ -38,7 +38,7 @@ public class ConsultaTipoRegistro extends HttpServlet {
 		try {
 			DTTipoRegistro dt_tipoRegistro = ICE.getTipoRegistro(edicion, tipoRegistro);
 
-			session.setAttribute("tipoRegistro", dt_tipoRegistro);
+			req.setAttribute("tipoRegistro", dt_tipoRegistro);
 
 			req.getRequestDispatcher("/WEB-INF/consultar/consultaTipoRegistro.jsp").forward(req, resp);
 		} catch (TipoRegistroNoExiste e) {
