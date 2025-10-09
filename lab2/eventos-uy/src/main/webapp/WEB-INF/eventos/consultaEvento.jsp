@@ -208,7 +208,7 @@
 				item.addEventListener('click', function () {
 					const edicionNombre = this.dataset.edicion;
 					// Redirigir a consulta de edición de evento
-					window.location.href = '<%=request.getContextPath()%>/consultaEdicionDeEvento?edicion=' + encodeURIComponent(edicionNombre);
+					window.location.href = '<%=request.getContextPath()%>/consulta-edicion?nombre_edicion=' + encodeURIComponent(edicionNombre);
 				});
 			});
 

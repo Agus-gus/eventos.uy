@@ -10,6 +10,7 @@ import com.eventosuy.model.datatypes.DTAsistente;
 import com.eventosuy.model.datatypes.DTOrganizador;
 import com.eventosuy.model.controladores.Factory;
 import com.eventosuy.exceptions.UsuarioNicknameRepetido;
+import com.eventosuy.exceptions.InstitucionNoExiste;
 import com.eventosuy.exceptions.UsuarioEmailRepetido;
 
 import jakarta.servlet.ServletException;
@@ -83,6 +84,9 @@ public class SignUp extends HttpServlet {
 		} catch (UsuarioEmailRepetido e) {
 			request.setAttribute("error", "UsuarioEmailRepetido");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
+		} catch (InstitucionNoExiste e) {
+			// TODO: Martin amigo del alma hace algo con esto hace el favor
+			e.printStackTrace();
 		}
 	}
 }

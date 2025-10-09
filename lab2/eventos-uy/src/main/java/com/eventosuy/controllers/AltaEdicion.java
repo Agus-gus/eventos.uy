@@ -28,9 +28,10 @@ import jakarta.servlet.http.Part;
 @MultipartConfig // para la imagen, hecho por el compa
 public class AltaEdicion extends HttpServlet {
 
-	private void processRequest(HttpServletRequest req, HttpServletResponse resp)
-			throws IOException, ServletException {
-		
+	private static final long serialVersionUID = 1L;
+
+	public AltaEdicion() {
+		super();
 	}
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) 

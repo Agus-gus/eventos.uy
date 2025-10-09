@@ -24,6 +24,12 @@ import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/consulta-edicion")
 public class ConsultaEdicion extends HttpServlet {
+	
+	private static final long serialVersionUID = 1L;
+
+	public ConsultaEdicion() {
+		super();
+	}
 
 	private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException {
 		
