@@ -32,6 +32,20 @@ import com.eventosuy.model.datatypes.DTTipoRegistro;
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
     }
+    
+    public List<DTEvento> listarDTEventos() {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Evento[] eventos = manejadorEventos.getEventos();
+
+        List<DTEvento> ret = new ArrayList<DTEvento>();
+        if (eventos == null || eventos.length == 0)
+            return ret;
+
+        for (Evento evento : eventos)
+            ret.add(evento.getDT());
+
+        return ret;
+    }
 
     public void altaTipoRegistro(DTTipoRegistro tipoRegistro)
             throws TipoRegistroYaExiste, EdicionNoExiste {
