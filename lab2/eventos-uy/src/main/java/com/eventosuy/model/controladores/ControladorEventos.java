@@ -209,4 +209,18 @@ public class ControladorEventos implements IControladorEventos {
 
         return ret;
     }
+
+    public List<DTEvento> listarDtEventos() {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Evento[] eventos = manejadorEventos.getEventos();
+
+        List<DTEvento> ret = new ArrayList<DTEvento>();
+        if (eventos == null || eventos.length == 0)
+            return ret;
+
+        for (Evento evento : eventos)
+            ret.add(evento.getDT());
+
+        return ret;
+    }
 }

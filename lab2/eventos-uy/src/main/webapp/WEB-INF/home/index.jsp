@@ -50,11 +50,12 @@
 								<p class="card-text">
 									<%=evento.getDescripcion()%>
 								</p>
-								<form action="consulta-evento" method="GET">
-									<input type="hidden" name="nombre"
+								<form action="<%=request.getContextPath()%>/consultaEvento" method="GET">
+									<input type="hidden" name="evento"
 										value="<%=evento.getNombre()%>">
-									<button type="submit" class="btn btn-link"
-										style="text-align: left; padding-left: 0px;">Leer mas</button>
+									<button type="submit" class="btn btn-primary">
+										Leer más
+									</button>
 								</form>
 							</div>
 						</div>
