@@ -16,7 +16,7 @@
 				List<DTEvento> eventos = (List<DTEvento>) request.getAttribute("eventos");
 			%>
 
-			<div class="col-md-8 listings-container">
+			<div class="col-md-8 listings-container mt-3">
 				<%
 				String error = (String) session.getAttribute("error");
 				if (error != null) {
@@ -31,7 +31,7 @@
 				<%
 				if (eventos != null) {
 					for (DTEvento evento : eventos) {
-						if (evento.getEdiciones().size() != 0) {
+						//if (evento.getEdiciones().size() != 0) {
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
@@ -62,7 +62,7 @@
 					</div>
 				</div>
 				<%
-						}
+						//}
 					}
 				}
 				%>
