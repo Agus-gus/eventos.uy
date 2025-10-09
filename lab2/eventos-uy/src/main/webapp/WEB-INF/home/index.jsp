@@ -16,7 +16,7 @@
 				List<DTEvento> eventos = (List<DTEvento>) request.getAttribute("eventos");
 			%>
 
-			<div class="col-md-8 listings-container">
+			<div class="col-md-8 listings-container mt-3">
 				<%
 				String error = (String) session.getAttribute("error");
 				if (error != null) {
@@ -31,7 +31,7 @@
 				<%
 				if (eventos != null) {
 					for (DTEvento evento : eventos) {
-						if (evento.getEdiciones().size() != 0) {
+						//if (evento.getEdiciones().size() != 0) {
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
@@ -50,18 +50,19 @@
 								<p class="card-text">
 									<%=evento.getDescripcion()%>
 								</p>
-								<form action="consulta-evento" method="GET">
-									<input type="hidden" name="nombre"
+								<form action="<%=request.getContextPath()%>/consultaEvento" method="GET">
+									<input type="hidden" name="evento"
 										value="<%=evento.getNombre()%>">
-									<button type="submit" class="btn btn-link"
-										style="text-align: left; padding-left: 0px;">Leer mas</button>
+									<button type="submit" class="btn btn-primary">
+										Leer más
+									</button>
 								</form>
 							</div>
 						</div>
 					</div>
 				</div>
 				<%
-						}
+						//}
 					}
 				}
 				%>
