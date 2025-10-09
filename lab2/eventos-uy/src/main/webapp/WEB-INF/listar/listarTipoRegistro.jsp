@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="com.eventosuy.model.datatypes.DTTIpoRegistro"%>
+<%@page import="com.eventosuy.model.datatypes.DTTipoRegistro"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html lang="es">
@@ -14,6 +14,7 @@
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			<%
 				List<DTTipoRegistro> tiposRegistro = (List<DTTipoRegistro>) request.getAttribute("tiposRegistro");
+				String action = (String) request.getAttribute("action");
 			%>
 
 			<div class="col-md-8 listings-container">
@@ -36,7 +37,10 @@
 					<div class="row g-0">
 						<div class="col-md-8">
 							<div class="card-body">
-								<form action="consultarTipoRegistro" method="GET">
+							<%
+							if(action.equals("ConsultaTipoRegistro")){ 
+							%>
+								<form action="consultaTipoRegistro" method="GET">
 									<input type="hidden" name="tipoRegistro"
 										value="<%=tipoRegistro.getNombre()%>">
 									<input type="hidden" name="edicion"
@@ -44,6 +48,9 @@
 									<button type="submit" class="btn btn-link"
 										style="text-align: left; padding-left: 0px;"><%=tipoRegistro.getNombre()%></button>
 								</form>
+							<%
+							}
+							%>
 							</div>
 						</div>
 					</div>

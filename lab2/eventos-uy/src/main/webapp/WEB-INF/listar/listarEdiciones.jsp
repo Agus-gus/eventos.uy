@@ -14,6 +14,7 @@
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			<%
 				List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones");
+				String action = (String) request.getAttribute("action");
 			%>
 
 			<div class="col-md-8 listings-container">
@@ -43,12 +44,18 @@
 						</div>
 						<div class="col-md-8">
 							<div class="card-body">
+								<%
+								if (action.equals("ConsultaTipoRegistro")){ 
+								%>
 								<form action="listarTiposRegistro" method="GET">
 									<input type="hidden" name="edicion"
 										value="<%=edicion.getNombre()%>">
 									<button type="submit" class="btn btn-link"
 										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
 								</form>
+								<%
+								} 
+								%>
 							</div>
 						</div>
 					</div>

@@ -48,7 +48,7 @@ if (usr != null) {
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="./TRListarEventos.html"
+						<a href="./listarEventos?action=ConsultaTipoRegistro"
 							>Consulta de Tipo de Registro</a
 						>
 					</li>
