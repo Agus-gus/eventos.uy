@@ -22,7 +22,7 @@
                             <form 
                             	id="form"
                             	method="POST"
-                            	action="/alta-edicion"
+                            	action="/eventos-uy/alta-edicion"
                             	enctype="multipart/form-data"
                             >
                             	<input type="hidden" name="evento" id="evento" />
@@ -37,6 +37,7 @@
                                         type="text"
                                         class="form-control"
                                         id="nombre"
+                                        name="nombre"
                                         placeholder="Nombre"
                                         required
                                     />
@@ -52,6 +53,7 @@
                                         type="text"
                                         class="form-control"
                                         id="sigla"
+                                        name="sigla"
                                         placeholder="Sigla"
                                         required
                                     />
@@ -67,6 +69,7 @@
                                         type="text"
                                         class="form-control"
                                         id="ciudad"
+                                        name="ciudad"
                                         placeholder="Ciudad"
                                         required
                                     />
@@ -82,6 +85,7 @@
                                         type="text"
                                         class="form-control"
                                         id="pais"
+                                        name="pais"
                                         placeholder="Pais"
                                         required
                                     />
@@ -95,6 +99,7 @@
                                         type="date"
                                         class="form-control"
                                         id="fechaInicio"
+                                        name="fechaInicio"
                                         required
                                     />
                                 </div>
@@ -109,6 +114,7 @@
                                         type="date"
                                         class="form-control"
                                         id="fechaFin"
+                                        name="fechaFin"
                                         required
                                     />
                                 </div>
@@ -120,6 +126,7 @@
                                         class="form-control"
                                         type="file"
                                         id="imagen"
+                                        name="imagen"
                                         accept="image/*"
                                     />
                                 </div>
@@ -171,7 +178,7 @@
 
 					fechaFin.classList.remove("is-invalid");
 
-					if (fechaInicio.value && fechaFin.value && fin <= inicio) {
+					if (fechaInicio.value && fechaFin.value && fin < inicio) {
 						event.preventDefault();
 						fechaFin.classList.add("is-invalid");
 						fechaFin.focus();
@@ -183,7 +190,7 @@
 					const fin = new Date(fechaFin.value);
 					fechaFin.classList.remove("is-invalid");
 
-					if (fechaInicio.value && fechaFin.value && fin <= inicio) {
+					if (fechaInicio.value && fechaFin.value && fin < inicio) {
 						fechaFin.classList.add("is-invalid");
 					}
 				});

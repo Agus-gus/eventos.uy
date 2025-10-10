@@ -41,7 +41,7 @@ if (usr != null) {
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="/eventos-uy/consultaEdicionDeEventoLista.html"
+						<a href="/eventos-uy/listarEventos?action=ConsultaEdicion"
 							>Consulta de Edicion de Evento</a
 						>
 					</li>
@@ -61,7 +61,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="altaEdicionDeEvento.html"
+							<a href="/eventos-uy/listarEventos?action=AltaEdicion"
 								>Alta de Edición de Evento</a
 							>
 						</li>

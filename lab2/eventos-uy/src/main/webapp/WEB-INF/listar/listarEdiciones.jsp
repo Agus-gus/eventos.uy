@@ -56,8 +56,7 @@
 										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
 								</form>
 								<%
-								} else{
-									if(action.equals("AltaTipoRegistro")){	
+								} else if(action.equals("AltaTipoRegistro")) {
 								%>
 								<form action="altaTipoRegistro" method="GET">
 									<input type="hidden" name="edicion"
@@ -66,7 +65,23 @@
 										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
 								</form>
 								<%
-									}
+								} else if(action.equals("ConsultaEdicion")) {
+								%>
+								<form action="consulta-edicion" method="GET">
+									<input 
+										type="hidden" 
+										name="nombre_edicion" 
+										value="<%=edicion.getNombre()%>"
+									>
+									<button 
+										type="submit" 
+										class="btn btn-link" 
+										style="text-align: left; padding-left: 0px;"
+									>
+										<%=edicion.getNombre()%>
+									</button>
+								</form>
+								<%
 								}
 								%>
 							</div>
