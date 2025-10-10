@@ -75,7 +75,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="consultaRegistroOrg.html"
+							<a href="./listarEdiciones?organizador=<%=usr.getNickname()%>&action=ConsultarRegistro"
 								>Consulta de Registro a Edición de Evento</a
 							>
 						</li>
@@ -90,7 +90,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="./consultaRegistroAsi.html"
+							<a href="./listarRegistro"
 								>Consulta de Registro a Edición de Evento</a
 							>
 						</li>
