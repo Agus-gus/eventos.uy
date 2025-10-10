@@ -9,6 +9,7 @@ import com.eventosuy.exceptions.EdicionNoExiste;
 import com.eventosuy.exceptions.InstitucionNoExiste;
 import com.eventosuy.exceptions.InstitucionYaExiste;
 import com.eventosuy.exceptions.OrganizadorNoExiste;
+import com.eventosuy.exceptions.PatrocinioNoExiste;
 import com.eventosuy.exceptions.RegistroNoExiste;
 import com.eventosuy.exceptions.RegistroYaExiste;
 import com.eventosuy.exceptions.TipoRegistroNoExiste;
@@ -23,6 +24,7 @@ import com.eventosuy.model.Institucion;
 import com.eventosuy.model.ManejadorEventos;
 import com.eventosuy.model.ManejadorUsuarios;
 import com.eventosuy.model.Organizador;
+import com.eventosuy.model.Patrocinio;
 import com.eventosuy.model.Registro;
 import com.eventosuy.model.TipoRegistro;
 import com.eventosuy.model.Usuario;
@@ -222,7 +224,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     public void registrarUsuarioAEvento(DTRegistro registro)
-            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo {
+            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo, PatrocinioNoExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         
@@ -244,6 +246,14 @@ public class ControladorUsuarios implements IControladorUsuarios {
         if (tipoRegistro_obj.getAnotados() >= tipoRegistro_obj.getCupo())
         	throw new TipoRegistroSinCupo(tipoRegistro, edicion);
 
+        Patrocinio patrocinio_obj = null;
+        if (registro.getNombreInstitucion() != null) {
+			patrocinio_obj = tipoRegistro_obj.getPatrocinio(registro.getNombreInstitucion());
+			if (patrocinio_obj == null) {
+				throw new PatrocinioNoExiste(registro.getNombreInstitucion(), tipoRegistro_obj.getNombre());
+			}
+        }
+
         Set<String> ediciones = asistente_obj.getRegistros().keySet();
         Set<String> asistentes = edicion_obj.getRegistros().keySet();
 
@@ -255,22 +265,14 @@ public class ControladorUsuarios implements IControladorUsuarios {
             if (nickAsist.equals(asistente))
                 throw new RegistroYaExiste(edicion, asistente);
 
-        /*
-         * TODO: Hay que agregar lógica para checkear al precio, si hay patrocinio
-         * deberia ser 0. Ademas, en caso de que exista se debe settear el patorcinio en
-         * el registro.
-         *
-         * TODO: DESCOMENTAR ESTO EN EL LAB SIGUIENTE??
-         * String nomInstitucion = asistente_obj.getInstitucion().getNombre();
-         * String codigo = edicion_obj.getPatrocinio().getCodigo();
-         * Patrocinio patrocinio_obj = edicion_obj.getPatrocinio(nomInstitucion);
-         */
         Registro registro_obj = new Registro(registro);
 
         asistente_obj.addRegistro(registro_obj);
         edicion_obj.addRegistro(registro_obj);
         tipoRegistro_obj.addRegistro(registro_obj);
-        // patrocinio_obj.addRegistro(registro);
+        if (patrocinio_obj != null) {
+			patrocinio_obj.addRegistro(registro_obj);
+        }
     }
 
     public void modificarUsuario(DTUsuario usuario) {

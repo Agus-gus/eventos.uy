@@ -83,29 +83,29 @@ public class Perfil extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/usuario/perfil.jsp").forward(request, response);
     }
 
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String nombre = request.getParameter("nombre");
-        String apellido = request.getParameter("apellido");
-        String fechaStr = request.getParameter("fechaNacimiento");
-        String password = request.getParameter("password");
-
-        LocalDate fechaNacimiento = LocalDate.parse(fechaStr);
-
-        DTUsuario usuarioModificado = new DTUsuario();
-        usuarioModificado.setNickname(usr.getNickname());
-        usuarioModificado.setNombre(nombre);
-        usuarioModificado.setPassword(password);
-
-        if (usr instanceof DTAsistente) {
-          ((DTAsistente) usuarioModificado).setApellido(apellido);
-          ((DTAsistente) usuarioModificado).setFechaNacimiento(fechaNacimiento);
-        }else if (usr instanceof DTOrganizador) {
-          
-        }
-
-        IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-        ICU.modificarUsuario(usuarioModificado);
-
-        response.sendRedirect("usuarios?usuario=" + nickname);
-    }
+//    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+//        String nombre = request.getParameter("nombre");
+//        String apellido = request.getParameter("apellido");
+//        String fechaStr = request.getParameter("fechaNacimiento");
+//        String password = request.getParameter("password");
+//
+//        LocalDate fechaNacimiento = LocalDate.parse(fechaStr);
+//
+//        DTUsuario usuarioModificado = new DTUsuario();
+//        usuarioModificado.setNickname(usr.getNickname());
+//        usuarioModificado.setNombre(nombre);
+//        usuarioModificado.setPassword(password);
+//
+//        if (usr instanceof DTAsistente) {
+//          ((DTAsistente) usuarioModificado).setApellido(apellido);
+//          ((DTAsistente) usuarioModificado).setFechaNacimiento(fechaNacimiento);
+//        }else if (usr instanceof DTOrganizador) {
+//          
+//        }
+//
+//        IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+//        ICU.modificarUsuario(usuarioModificado);
+//
+//        response.sendRedirect("usuarios?usuario=" + nickname);
+//    }
 }

@@ -24,8 +24,10 @@ public class Registro {
         this.codigo = registro.getCodigo();
         this.fechaAlta = registro.getFechaReg();
         this.costo = registro.getCosto();
+
         ManejadorUsuarios mU = ManejadorUsuarios.getInstancia();
         ManejadorEventos mE = ManejadorEventos.getInstancia();
+
         this.asistente = mU.getAsistente(registro.getAsistente());
         this.edicion = mE.getEdicion(registro.getEdicion());
         this.tipoRegistro = this.edicion.getTipoRegistroObj(registro.getTipoRegistro());
