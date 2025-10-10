@@ -128,7 +128,7 @@ body {
                 	if (error != null) {
                 %>
                 <div class="alert alert-error">
-					<h5 class="text-center" style="color: #dc3545;"><%=error.message%></h5>
+					<h5 class="text-center" style="color: #dc3545;"><%=error%></h5>
                 </div>
                 <% }
                 	session.setAttribute("error", null);

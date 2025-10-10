@@ -13,7 +13,6 @@ import com.eventosuy.model.controladores.Factory;
 import com.eventosuy.exceptions.UsuarioNicknameRepetido;
 import com.eventosuy.exceptions.InstitucionNoExiste;
 import com.eventosuy.exceptions.UsuarioEmailRepetido;
-import com.eventosuy.exceptions.InstitucionNoExiste;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -84,13 +83,13 @@ public class SignUp extends HttpServlet {
 			session.setAttribute("usuario", usuario);
 			response.sendRedirect("/eventos-uy/home");
 		} catch (UsuarioNicknameRepetido e) {
-			request.setAttribute("error", "UsuarioNicknameRepetido");
+			request.setAttribute("error", "El nickname ya esta en uso");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
 		} catch (UsuarioEmailRepetido e) {
-			request.setAttribute("error", "UsuarioEmailRepetido");
+			request.setAttribute("error", "El email ya esta en uso");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
 		} catch (InstitucionNoExiste e) {
-			request.setAttribute("error", "InstitucionNoExiste");
+			request.setAttribute("error", "La institucion no existe.");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
 		}
 	}
