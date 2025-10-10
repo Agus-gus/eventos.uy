@@ -159,20 +159,82 @@
 				const form = document.getElementById("form");
 				const fechaInicio = document.getElementById("fechaInicio");
 				const fechaFin = document.getElementById("fechaFin");
-			    const eventoInput = document.getElementById("evento");
+				const eventoInput = document.getElementById("evento");
+				const nombreInput = document.getElementById("nombre");
 
-				const errorMsg = document.createElement("div");
-				errorMsg.className = "invalid-feedback";
-				errorMsg.textContent = "La fecha de fin debe ser posterior a la fecha de inicio.";
-				fechaFin.parentNode.appendChild(errorMsg);
-				
-			    const params = new URLSearchParams(window.location.search);
-			    const eventoValue = params.get("evento");
-			    if (eventoValue) {
-			        eventoInput.value = eventoValue;
-			    }
+				// Get evento value from URL parameter
+				const params = new URLSearchParams(window.location.search);
+				const eventoValue = params.get("evento");
+				if (eventoValue) {
+					eventoInput.value = eventoValue;
+				}
 
+				// Error message for date validation
+				const dateErrorMsg = document.createElement("div");
+				dateErrorMsg.className = "invalid-feedback";
+				dateErrorMsg.textContent = "La fecha de fin debe ser posterior a la fecha de inicio.";
+				fechaFin.parentNode.appendChild(dateErrorMsg);
+
+				// Error message for nombre validation
+				const nombreErrorMsg = document.createElement("div");
+				nombreErrorMsg.className = "invalid-feedback";
+				nombreErrorMsg.id = "nombreAjaxError";
+				nombreErrorMsg.textContent = "Ya existe una edición con este nombre para el evento seleccionado.";
+				nombreInput.parentNode.appendChild(nombreErrorMsg);
+
+				// AJAX validation for nombre field
+				let checkTimeout;
+				nombreInput.addEventListener("input", function () {
+					clearTimeout(checkTimeout);
+					
+					// Reset validation state
+					nombreInput.classList.remove("is-invalid", "is-valid");
+					
+					// Only check if both nombre and evento have values
+					if (!nombreInput.value.trim() || !eventoInput.value) {
+						return;
+					}
+
+					// Debounce the AJAX call (wait 500ms after user stops typing)
+					checkTimeout = setTimeout(function () {
+						const nombre = encodeURIComponent(nombreInput.value);
+						const evento = encodeURIComponent(eventoInput.value);
+						const url = "/eventos-uy/alta-edicion?check_nombre=true&nombre=" + nombre + "&evento=" + evento;
+						
+						fetch(url)
+							.then(function(response) {
+								return response.json();
+							})
+							.then(function(data) {
+								nombreInput.classList.remove("is-invalid", "is-valid");
+								if (data.exists) {
+									nombreInput.classList.add("is-invalid");
+								} else {
+									nombreInput.classList.add("is-valid");
+								}
+							})
+							.catch(function(error) {
+								console.error("Error checking nombre:", error);
+							});
+					}, 500);
+				});
+
+				// Date validation on change
+				fechaFin.addEventListener("change", function () {
+					const inicio = new Date(fechaInicio.value);
+					const fin = new Date(fechaFin.value);
+					fechaFin.classList.remove("is-invalid");
+
+					if (fechaInicio.value && fechaFin.value && fin < inicio) {
+						fechaFin.classList.add("is-invalid");
+					}
+				});
+
+				// Form submission validation
 				form.addEventListener("submit", function (event) {
+					let esValido = true;
+
+					// Validate dates
 					const inicio = new Date(fechaInicio.value);
 					const fin = new Date(fechaFin.value);
 
@@ -182,16 +244,22 @@
 						event.preventDefault();
 						fechaFin.classList.add("is-invalid");
 						fechaFin.focus();
+						esValido = false;
 					}
-				});
 
-				fechaFin.addEventListener("change", function () {
-					const inicio = new Date(fechaInicio.value);
-					const fin = new Date(fechaFin.value);
-					fechaFin.classList.remove("is-invalid");
+					// Prevent submission if nombre is invalid
+					if (nombreInput.classList.contains("is-invalid")) {
+						event.preventDefault();
+						nombreInput.focus();
+						esValido = false;
+					}
 
-					if (fechaInicio.value && fechaFin.value && fin < inicio) {
-						fechaFin.classList.add("is-invalid");
+					if (!esValido) {
+						// Scroll to first error
+						const primerError = document.querySelector(".is-invalid");
+						if (primerError) {
+							primerError.scrollIntoView({ behavior: "smooth", block: "center" });
+						}
 					}
 				});
 			});

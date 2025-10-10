@@ -33,10 +33,37 @@ public class AltaEdicion extends HttpServlet {
 	public AltaEdicion() {
 		super();
 	}
+	
+	private void checkForm(HttpServletRequest request, HttpServletResponse response)
+			throws IOException, ServletException {
+        String nombre = request.getParameter("nombre");
+        String evento = request.getParameter("evento");
+        boolean exists = false;
+
+        IControladorEventos ctrlEventos = Factory.getIControladorEventos();
+        try {
+            DTEdicion dtEdicion = ctrlEventos.getEdicion(nombre);
+            if (dtEdicion != null && dtEdicion.getEvento().equals(evento)) {
+                exists = true;
+            }
+        } catch (Exception e) {
+            exists = false;
+        }
+
+        response.setContentType("application/json");
+        response.getWriter().write("{\"exists\": " + exists + "}");
+        return;
+	}
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
 			throws IOException, ServletException {
 		HttpSession session = request.getSession(false);
+		String check = request.getParameter("check_nombre");
+		
+		if (check != null && check.equals("true")) {
+			checkForm(request, response);
+			return;
+		}
 		
 		EstadoSesion estado_sesion = (EstadoSesion) session.getAttribute("estado_sesion");
 		if (estado_sesion == null || !estado_sesion.equals(EstadoSesion.LOGIN_CORRECTO)) {
@@ -58,7 +85,7 @@ public class AltaEdicion extends HttpServlet {
 		
 		String evento = request.getParameter("evento");
 		if (evento == null) {
-			session.setAttribute("error", "EventoNoExiste (desde /alta-edicion)");
+			session.setAttribute("error", "EventoNoExiste " + evento + " (desde /alta-edicion)");
 			request
 				.getRequestDispatcher("/WEB-INF/home/index.jsp")
 				.forward(request, response);
@@ -117,13 +144,10 @@ public class AltaEdicion extends HttpServlet {
 
 		try {
 			ctrlEventos.altaEdicion(edicion);
-			response.sendRedirect(request.getContextPath() + "/homeOrganizador.html");
 		} catch (EventoNoExiste | EdicionYaExiste | OrganizadorNoExiste e) {
 			request.setAttribute("error", e.getMessage());
 		} 
 
-		request
-			.getRequestDispatcher("/WEB-INF/home/index.jsp")
-			.forward(request, response);
+		response.sendRedirect("/eventos-uy/home");
 	}
 }

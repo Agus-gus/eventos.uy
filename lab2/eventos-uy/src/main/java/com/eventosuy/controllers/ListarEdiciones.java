@@ -11,6 +11,7 @@ import com.eventosuy.exceptions.OrganizadorNoExiste;
 import com.eventosuy.model.controladores.IControladorEventos;
 import com.eventosuy.model.controladores.IControladorUsuarios;
 import com.eventosuy.model.datatypes.DTEdicion;
+import com.eventosuy.model.datatypes.DTUsuario;
 import com.eventosuy.model.EstadoEdicion;
 import com.eventosuy.model.controladores.Factory;
 import jakarta.servlet.ServletException;
@@ -33,6 +34,7 @@ public class ListarEdiciones extends HttpServlet {
     	String action = req.getParameter("action");
 	    IControladorEventos ICE = Factory.getIControladorEventos();
 	    IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+	    DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
 	    String evento = req.getParameter("evento"); /* usar setParameter porque es String? */
 	    List<String> ediciones_str = new ArrayList<>();
 	    try {
@@ -49,8 +51,9 @@ public class ListarEdiciones extends HttpServlet {
 	        List<DTEdicion> ediciones = new ArrayList<DTEdicion>();
 	        for(String edicion : ediciones_str) {
 	        	DTEdicion edicion_dt = ICE.getEdicion(edicion);
-	        	if(edicion_dt.getEstado() == EstadoEdicion.ACEPTADA.toString())
-	        	ediciones.add(edicion_dt);
+	        	if(edicion_dt.getEstado().equals(EstadoEdicion.ACEPTADA.toString()) 
+	        			|| usuario.getNickname().equals(edicion_dt.getOrganizador()))
+					ediciones.add(edicion_dt);
 	        }
 
 	        req.setAttribute("ediciones", ediciones);
