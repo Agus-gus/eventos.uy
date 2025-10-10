@@ -2,6 +2,7 @@
 <%@page import="com.eventosuy.model.datatypes.DTEvento"%>
 <%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
 <%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
+<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
 <!doctype html>
 <html>
 
@@ -16,6 +17,12 @@
 		DTEdicion edicion = (DTEdicion) session.getAttribute("edicion");
 		DTEvento evento = (DTEvento) session.getAttribute("evento");
 		DTOrganizador organizador = (DTOrganizador) session.getAttribute("organizador_edicion");
+		DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
+
+	    boolean esOrganizador = false;
+	    if (usuario != null && organizador != null) {
+	        esOrganizador = usuario.getNickname().equals(organizador.getNickname());
+	    }
 	%>
 	<jsp:include page="/WEB-INF/template/header.jsp" />
 	<div class="container-fluid">
@@ -118,7 +125,7 @@
 						for (String tipoRegistro : edicion.getTiposRegistro()) {
 					%>
 						<li class="list-group-item list-group-item-action list-group-flush">
-							<a
+							
 								class="text-decoration-none text-dark"
 								href="/eventos-uy/consultaTipoRegistro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8")%>&tipoRegistro=<%= java.net.URLEncoder.encode(tipoRegistro, "UTF-8") %>"
 							>
@@ -126,9 +133,18 @@
 							</a>
 						</li>
 					<% } %>
+					<% if (esOrganizador) { %>
+						<li class="list-group-item list-group-item-action list-group-flush">
+							<a	
+								class="text-decoration-none text-primary"
+								href="/eventos-uy/alta-tipo-registro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
+							>
+								<i class="bi bi-plus-circle"></i> Agregar tipo de registro...
+							</a>
+						</li>
+					<% } %>
 					</ul>
 				</div>
-
 				<div class="card mb-3 mt-3">
 					<div class="card-body">
 						<h5 class="card-title">Patrocinios</h5>
@@ -139,7 +155,7 @@
 							for (String patrocinio : edicion.getPatrocinios()) {
 					%>
 						<li class="list-group-item list-group-item-action list-group-flush">
-							<a
+							
 								class="text-decoration-none text-dark"
 								href="/eventos-uy/consulta-patrocinio?nombre=<%= java.net.URLEncoder.encode(patrocinio, "UTF-8") %>"
 							>
@@ -151,7 +167,17 @@
 						} else {
 					%>
 						<li class="list-group-item list-group-flush">
-						N/C
+							N/C
+						</li>
+					<% } %>
+					<% if (esOrganizador) { %>
+						<li class="list-group-item list-group-item-action list-group-flush">
+							<a	
+								class="text-decoration-none text-primary"
+								href="/eventos-uy/alta-patrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
+							>
+								<i class="bi bi-plus-circle"></i> Agregar patrocinio...
+							</a>
 						</li>
 					<% } %>
 					</ul>
