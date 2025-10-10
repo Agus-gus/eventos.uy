@@ -138,7 +138,7 @@ body {
 				<div class="mb-3">
 					<label for="nickname" class="form-label"> Nickname </label> <input
 						type="text" class="form-control" id="nickname" name="nickname"
-						placeholder="Nickname" required />
+						value= "${nickname != null ? nickname : ''}" placeholder="Nickname" required />
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese un nickname</div>
 				</div>
@@ -146,7 +146,7 @@ body {
 				<div class="mb-3">
 					<label for="email" class="form-label"> Email </label> <input
 						type="text" class="form-control" id="email" name="email"
-						placeholder="name@example.com" required />
+						value="${email != null ? email : ''}" placeholder="name@example.com" required />
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese un email</div>
 				</div>
@@ -154,7 +154,7 @@ body {
 				<div class="mb-3">
 					<label for="nombre" class="form-label"> Nombre </label> <input
 						type="text" class="form-control" id="nombre" name="nombre"
-						placeholder="Nombre" required />
+						value="${nombre != null ? nombre : ''}" placeholder="Nombre" required />
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese un nombre</div>
 				</div>
@@ -184,13 +184,15 @@ body {
 					<label class="form-label d-block">Tipo de Usuario</label>
 					<div class="form-check form-check-inline">
 						<input class="form-check-input" type="radio" name="rol"
-							id="rolAsistente" value="asistente" required /> <label
+							id="rolAsistente" value="asistente" value="asistente" 
+       						${rol == 'asistente' ? 'checked' : ''} required /> <label
 							class="form-check-label" for="rolAsistente">Asistente</label>
 					</div>
 
 					<div class="form-check form-check-inline">
 						<input class="form-check-input" type="radio" name="rol"
-							id="rolOrganizador" value="organizador" required /> <label
+							id="rolOrganizador" value="organizador"
+       						${rol == 'organizador' ? 'checked' : ''} required /> <label
 							class="form-check-label" for="rolOrganizador">Organizador</label>
 					</div>
 				</div>
@@ -200,7 +202,7 @@ body {
 					<div class="mb-3">
 						<label for="apellido" class="form-label">Apellido</label> <input
 							type="text" class="form-control" id="apellido" name="apellido"
-							placeholder="Apellido" required />
+							value="${apellido != null ? apellido : ''}" placeholder="Apellido" required />
 					</div>
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese un apellido</div>
@@ -208,7 +210,7 @@ body {
 					<div class="mb-3">
 						<label for="nacimiento" class="form-label">Fecha de Nacimiento
 							<span class="text-danger">*</span>
-						</label> <input type="date" class="form-control" id="nacimiento" name="nacimiento" required/>
+						</label> <input type="date" class="form-control" id="nacimiento" name="nacimiento" value="${nacimiento != null ? nacimiento : ''}" required/>
 						<div class="error-message" id="sign-up-error">Por favor
 							ingrese la fecha de nacimiento</div>
 					</div>
@@ -231,9 +233,9 @@ body {
 				<!-- Campos específicos para Organizador -->
 				<div id="organizador-form" class="role-form" style="display: none;">
 					<div class="mb-3">
-						<label for="descripcion" class="form-label">Descripción</label> <input
+						<label for="descripcion" class="form-label">Descripcion</label> <input
 							type="text" class="form-control" id="descripcion"
-							name="descripcion" placeholder="Descripción" required />
+							name="descripcion" value="${descripcion != null ? descripcion : ''}" placeholder="Descripcion" required />
 					</div>
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese una descripcion</div>
@@ -241,12 +243,12 @@ body {
 					<div class="mb-3">
 						<label for="link" class="form-label">Link</label> <input
 							type="text" class="form-control" id="link" name="link"
-							placeholder="www.organizador.com" />
+							value="${link != null ? link : ''}" placeholder="www.organizador.com" />
 					</div>
 				</div>
 
 				<div class="login-link">
-					<button type="submit" class="btn btn-primary">Aceptar</button>
+					<button type="submit" class="btn btn-primary">Aceptar</button> CHECK IF THE CONTRASENIAS COINCIDEN
 				</div>
 				<div class="login-link">
 					<div class="d-flex flex-column align-items-end">
