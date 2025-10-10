@@ -30,10 +30,4 @@ public class Usuarios extends HttpServlet {
 		request.setAttribute("usuarios", usuarios);
 		request.getRequestDispatcher("/WEB-INF/usuario/ConsultaUsuarioLista.jsp").forward(request, response);
     }
-
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-	    throws ServletException, IOException 
-{
-			 // TODO: implement register user
-    }
 }

@@ -2,6 +2,7 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 
 import com.eventosuy.model.EstadoSesion;
 import com.eventosuy.model.controladores.IControladorUsuarios;
@@ -12,6 +13,7 @@ import com.eventosuy.model.controladores.Factory;
 import com.eventosuy.exceptions.UsuarioNicknameRepetido;
 import com.eventosuy.exceptions.InstitucionNoExiste;
 import com.eventosuy.exceptions.UsuarioEmailRepetido;
+import com.eventosuy.exceptions.InstitucionNoExiste;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -39,6 +41,9 @@ public class SignUp extends HttpServlet {
 			response.sendRedirect("/eventos-uy/home");
 			return;
 		}
+		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+		List<String> instituciones = ICU.listarInstituciones();
+		request.setAttribute("instituciones", instituciones);
 		
 		request
 			.getRequestDispatcher("/WEB-INF/login/signup.jsp")
@@ -85,8 +90,8 @@ public class SignUp extends HttpServlet {
 			request.setAttribute("error", "UsuarioEmailRepetido");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
 		} catch (InstitucionNoExiste e) {
-			// TODO: Martin amigo del alma hace algo con esto hace el favor
-			e.printStackTrace();
+			request.setAttribute("error", "InstitucionNoExiste");
+			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
 		}
 	}
 }
