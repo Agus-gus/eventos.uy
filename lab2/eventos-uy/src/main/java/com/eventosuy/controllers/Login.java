@@ -97,6 +97,8 @@ public class Login extends HttpServlet {
 			throws ServletException, IOException {
 		// Cerrar Sesion
 		HttpSession session = request.getSession(false);
+		Object init_datos = session.getAttribute("init_datos");
+		
 		if (session != null) {
 			EstadoSesion estado = (EstadoSesion) session.getAttribute("estado_sesion");
 
@@ -104,6 +106,10 @@ public class Login extends HttpServlet {
 				session.invalidate();
 			}
 		}
+
+		session = request.getSession();
+		session.setAttribute("init_datos", init_datos);
+		session.setAttribute("estado_sesion", EstadoSesion.NO_LOGIN);
 
 		response.sendRedirect("/eventos-uy/home");
 	}
