@@ -83,14 +83,30 @@ public class SignUp extends HttpServlet {
 			session.setAttribute("usuario", usuario);
 			response.sendRedirect("/eventos-uy/home");
 		} catch (UsuarioNicknameRepetido e) {
+			saveFormData(request);
 			request.setAttribute("error", "El nickname ya esta en uso");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
 		} catch (UsuarioEmailRepetido e) {
+			saveFormData(request);
 			request.setAttribute("error", "El email ya esta en uso");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
 		} catch (InstitucionNoExiste e) {
+			saveFormData(request);
 			request.setAttribute("error", "La institucion no existe.");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
 		}
+	}
+	
+	private void saveFormData(HttpServletRequest request) {
+	    request.setAttribute("asistente", request.getParameter("rolAsistente"));
+	    request.setAttribute("organizador", request.getParameter("rolOrganizador"));
+	    request.setAttribute("nickname", request.getParameter("nickname"));
+	    request.setAttribute("email", request.getParameter("email"));
+	    request.setAttribute("nombre", request.getParameter("nombre"));
+	    request.setAttribute("apellido", request.getParameter("apellido"));
+	    request.setAttribute("nacimiento", request.getParameter("nacimiento"));
+	    request.setAttribute("institucion", request.getParameter("institucion"));
+	    request.setAttribute("descripcion", request.getParameter("descripcion"));
+	    request.setAttribute("link", request.getParameter("link"));
 	}
 }

@@ -108,7 +108,7 @@ if (usr != null) {
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="./consultaPatrocinio1.html"
+						<a href="/eventos-uy/consultaPatrocinio1"
 							>Consulta de Patrocinio</a
 						>
 					</li>
@@ -116,12 +116,12 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="altaInstitucion.html">Alta de Institución</a>
+							<a href="/eventos-uy/altaInstitucion">Alta de Institución</a>
 						</li>
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="altaPatrocinio.html">Alta de Patrocinio</a>
+							<a href="/eventos-uy/altaPatrocinio">Alta de Patrocinio</a>
 						</li>
 					<% } %>
 				</ul>
