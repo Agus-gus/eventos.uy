@@ -64,8 +64,15 @@
 										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
 								</form>
 							<%
-							}
+							} else if (action.equals("AltaPatrocinio")){
 							%>
+								<form action="alta-patrocinio" method="GET">
+									<input type="hidden" name="evento"
+										value="<%=evento.getNombre()%>">
+									<button type="submit" class="btn btn-link"
+										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
+								</form>
+							<% } %>
 							</div>
 						</div>
 					</div>

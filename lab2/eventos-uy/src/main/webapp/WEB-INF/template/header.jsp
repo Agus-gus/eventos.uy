@@ -21,7 +21,7 @@
 		%>
         <div class="d-flex">
         <a 
-                href="perfil?usuario=<%=usr.getNickname()%>"
+                href="perfil?nickname=<%=usr.getNickname()%>"
                 class="btn btn-link"> <%=usr.getNombre()%> 
         </a> 
         <!-- TODO: logout -->
