@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import logica.exceptions.EventoYaExiste;
+import logica.excepciones.EventoYaExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEvento;

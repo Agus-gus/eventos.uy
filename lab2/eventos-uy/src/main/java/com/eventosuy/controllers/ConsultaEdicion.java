@@ -2,9 +2,9 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import logica.exceptions.EdicionNoExiste;
-import logica.exceptions.EventoNoExiste;
-import logica.exceptions.OrganizadorNoExiste;
+import logica.excepciones.EdicionNoExiste;
+import logica.excepciones.EventoNoExiste;
+import logica.excepciones.OrganizadorNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;

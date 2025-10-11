@@ -7,9 +7,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import logica.exceptions.EdicionNoExiste;
-import logica.exceptions.RegistroNoExiste;
-import logica.exceptions.UsuarioNoExiste;
+import logica.excepciones.EdicionNoExiste;
+import logica.excepciones.RegistroNoExiste;
+import logica.excepciones.UsuarioNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;

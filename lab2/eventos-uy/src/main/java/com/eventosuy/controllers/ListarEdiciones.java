@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import logica.exceptions.EdicionNoExiste;
-import logica.exceptions.EventoNoExiste;
-import logica.exceptions.OrganizadorNoExiste;
+import logica.excepciones.EdicionNoExiste;
+import logica.excepciones.EventoNoExiste;
+import logica.excepciones.OrganizadorNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;

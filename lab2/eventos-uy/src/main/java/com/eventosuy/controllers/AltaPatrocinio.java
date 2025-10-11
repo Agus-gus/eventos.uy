@@ -4,11 +4,11 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import logica.exceptions.CostoRegistrosGratuitos;
-import logica.exceptions.EdicionNoExiste;
-import logica.exceptions.EventoNoExiste;
-import logica.exceptions.InstitucionNoExiste;
-import logica.exceptions.TipoRegistroNoExiste;
+import logica.excepciones.CostoRegistrosGratuitos;
+import logica.excepciones.EdicionNoExiste;
+import logica.excepciones.EventoNoExiste;
+import logica.excepciones.InstitucionNoExiste;
+import logica.excepciones.TipoRegistroNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;

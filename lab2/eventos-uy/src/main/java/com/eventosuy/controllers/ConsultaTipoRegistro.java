@@ -2,8 +2,8 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import logica.exceptions.EdicionNoExiste;
-import logica.exceptions.TipoRegistroNoExiste;
+import logica.excepciones.EdicionNoExiste;
+import logica.excepciones.TipoRegistroNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTTipoRegistro;

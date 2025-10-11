@@ -3,9 +3,9 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.time.LocalDate;
 
-import logica.exceptions.EdicionYaExiste;
-import logica.exceptions.EventoNoExiste;
-import logica.exceptions.OrganizadorNoExiste;
+import logica.excepciones.EdicionYaExiste;
+import logica.excepciones.EventoNoExiste;
+import logica.excepciones.OrganizadorNoExiste;
 import logica.enums.EstadoSesion;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;

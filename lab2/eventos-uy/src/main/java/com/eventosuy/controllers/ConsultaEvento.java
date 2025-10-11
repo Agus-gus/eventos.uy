@@ -3,7 +3,7 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.List;
 
-import logica.exceptions.EventoNoExiste;
+import logica.excepciones.EventoNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEvento;

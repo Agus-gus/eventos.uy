@@ -2,7 +2,7 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import logica.exceptions.InstitucionYaExiste;
+import logica.excepciones.InstitucionYaExiste;
 import logica.enums.EstadoSesion;
 import logica.controladores.Factory;
 import logica.controladores.IControladorUsuarios;
