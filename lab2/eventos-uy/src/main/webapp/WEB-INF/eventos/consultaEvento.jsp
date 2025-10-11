@@ -1,5 +1,10 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<<<<<<< HEAD
 <%@page import="logica.datatypes.DTEvento"%>
+=======
+<%@page import="com.eventosuy.model.datatypes.DTEvento"%>
+<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
+>>>>>>> ccafa13 (PMD y Ceckstyle)
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html lang="es">
@@ -81,27 +86,31 @@
 				</div>
 
 				<div class="col-md-2">
-					<!-- Ediciones -->
+					<!-- Ediciones Confirmadas -->
 					<div class="card mb-3 mt-3">
 						<div class="card-body">
 							<h5 class="card-title">Ediciones</h5>
 						</div>
 						<%
-							List<String> ediciones = evento.getEdiciones();
-							if (ediciones != null && !ediciones.isEmpty()) {
+							List<DTEdicion> edicionesConfirmadas = (List<DTEdicion>) request.getAttribute("edicionesConfirmadas");
+							if (edicionesConfirmadas != null && !edicionesConfirmadas.isEmpty()) {
 						%>
 							<ul class="list-group list-group-flush">
-								<% for (String edicion : ediciones) { %>
+								<% for (DTEdicion edicion : edicionesConfirmadas) { %>
 									<li class="list-group-item list-group-item-action edicion-item"
 										style="cursor: pointer;" 
-										data-edicion="<%= edicion %>">
-										<strong><%= edicion %></strong>
+										data-edicion="<%= edicion.getNombre() %>">
+										<strong><%= edicion.getNombre() %></strong>
+										<br>
+										<small class="text-muted">
+											<%= edicion.getFechaInicio() %>
+										</small>
 									</li>
 								<% } %>
 							</ul>
 						<% } else { %>
 							<div class="card-body">
-								<p class="text-muted mb-0">No hay ediciones disponibles</p>
+								<p class="text-muted mb-0">No hay ediciones confirmadas</p>
 							</div>
 						<% } %>
 					</div>
