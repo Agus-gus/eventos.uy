@@ -180,12 +180,12 @@
 
 						<div class="mb-3">
 							<label for="nickname" class="form-label">Nickname</label>
-							<input type="text" class="form-control" id="nickname" name="nickname" value= <%= usuario.getNickname() %> readonly required>
+							<input type="text" class="form-control" id="nickname" name="nickname" value= "<%= usuario.getNickname() %>" readonly required>
 						</div>
 
 						<div class="mb-3">
 							<label for="nombre" class="form-label">Nombre</label>
-							<input type="text" class="form-control" id="nombre" name="nombre" value= <%= usuario.getNombre() %> required>
+							<input type="text" class="form-control" id="nombre" name="nombre" value= "<%= usuario.getNombre() %>" required>
 						</div>
 						
 						<%if (usuario instanceof DTAsistente) {
