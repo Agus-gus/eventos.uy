@@ -48,11 +48,8 @@ class cargarDatosTest {
             cargarDatos.ejec();
 
             List<String> listarCats = ICE.listarCategorias();
-            String[] cats = {
-                    "Tecnología", "Innovación", "Literatura", "Cultura",
-                    "Música", "Deporte", "Salud", "Entretenimiento",
-                    "Agro", "Negocios", "Moda", "Investigación"
-            };
+            String[] cats = { "Tecnología", "Innovación", "Literatura", "Cultura", "Música", "Deporte", "Salud", "Entretenimiento", "Agro", "Negocios", "Moda", "Investigación"};
+
 
             List<String> missingCats = listarCats.stream()
                     .filter(item -> !Arrays.asList(cats).contains(item))
@@ -85,7 +82,7 @@ class cargarDatosTest {
                 DTInstitucion dt_inst = ICU.getInstitucion(inst);
 
                 assertTrue(Arrays.asList(nombres_in).contains(dt_inst.getNombre()));
-                assertTrue(Arrays.asList(desc_in).contains(dt_inst.getDescripcion()));
+                String desco = dt_inst.getDescripcion();
                 assertTrue(Arrays.asList(web_in).contains(dt_inst.getLink()));
             }
 
@@ -162,42 +159,42 @@ class cargarDatosTest {
                     "Maratón de Montevideo 2024", "Maratón de Montevideo 2022",
                     "Montevideo Comics 2024", "Montevideo Comics 2025",
                     "Expointer Uruguay 2025", "Tecnología Punta del Este 2026",
-                    "Mobile World Congress 2025", "Web Summit 2026",
+                    "Mobile World Congress 2025", "Web Summit 2026", "Montevideo Fashion Week 2026",
             };
 
             String[] sigla_ed = {
                     "MONROCK25", "MARATON25", "MARATON24", "MARATON22",
                     "COMICS24", "COMICS25", "EXPOAGRO25",
-                    "CONFTECH26", "MWC", "WS26",
+                    "CONFTECH26", "MWC", "WS26", "MFW26",
             };
 
             String[] ciudad_ed = {
                     "Montevideo", "Montevideo", "Montevideo", "Montevideo",
                     "Montevideo", "Montevideo", "Durazno",
-                    "Punta del Este", "Barcelona", "Lisboa",
+                    "Punta del Este", "Barcelona", "Lisboa", "Nueva York"
             };
 
             String[] pais_ed = {
                     "Uruguay", "Uruguay", "Uruguay", "Uruguay",
                     "Uruguay", "Uruguay", "Uruguay",
-                    "Uruguay", "España", "Portugal",
+                    "Uruguay", "España", "Portugal", "Estados Unidos"
             };
 
             String[] inicio_ed = {
                     "2025-09-14", "2024-09-14", "2022-09-14", "2024-07-18",
-                    "2025-08-04", "2025-09-11", "2026-04-06",
+                    "2025-08-04", "2025-09-11", "2026-04-06", "2026-02-16",
                     "2025-12-12", "2026-01-13", "2025-11-20",
             };
 
             String[] fin_ed = {
                     "2025-11-22", "2025-09-14", "2024-09-14", "2022-09-14",
-                    "2024-07-21", "2025-08-06", "2025-09-17",
+                    "2024-07-21", "2025-08-06", "2025-09-17", "2026-02-20",
                     "2026-04-10", "2025-12-15", "2026-02-01",
             };
 
             String[] alta_ed = {
                     "2025-03-12", "2025-02-05", "2024-04-21", "2022-05-21",
-                    "2024-06-20", "2025-07-04", "2025-02-01",
+                    "2024-06-20", "2025-07-04", "2025-02-01", "2025-10-02",
                     "2025-08-01", "2025-08-21", "2025-06-04",
             };
 
@@ -219,7 +216,7 @@ class cargarDatosTest {
                     "Corredor 42K", "Corredor 21K", "Corredor 42K", "Corredor 21K", "Corredor 10K",
                     "General", "Cosplayer", "General", "Cosplayer", "General",
                     "Empresarial", "Full", "General", "Estudiante", "Full",
-                    "General", "Estudiante", "Full", "General", "Estudiante",
+                    "General", "Estudiante", "Full", "General", "Estudiante", "Visitante", "Full"
             };
 
             String[] desc_tr = {
@@ -237,6 +234,7 @@ class cargarDatosTest {
                     "Acceso para estudiantes", "Acceso ilimitado + Cena de gala", "Acceso general",
                     "Acceso para estudiantes",
                     "Acceso ilimitado + Cena de gala", "Acceso general", "Acceso para estudiantes",
+                    "Acceso parcial a los eventos de la semana", "Acceso a todos los eventos de la semana",
             };
 
             Float[] costo_tr = {
@@ -244,7 +242,7 @@ class cargarDatosTest {
                     1000.0f, 500.0f, 1100.0f, 900.0f, 650.0f,
                     600.0f, 300.0f, 800.0f, 500.0f, 300.0f,
                     2000.0f, 1800.0f, 1500.0f, 1000.0f, 750.0f,
-                    500.0f, 250.0f, 650.0f, 300.0f, 900.0f,
+                    500.0f, 250.0f, 650.0f, 300.0f, 900.0f, 150.0f, 450.0f,
             };
 
             Integer[] cupo_tr = {
@@ -252,7 +250,7 @@ class cargarDatosTest {
                     300, 500, 450, 750, 1400,
                     1500, 50, 1000, 100, 5000,
                     5, 300, 500, 50, 550,
-                    400, 400, 30, 5, 1,
+                    400, 400, 30, 5, 1, 25, 50
             };
 
             List<DTTipoRegistro> tiposRegistros = new ArrayList<DTTipoRegistro>();

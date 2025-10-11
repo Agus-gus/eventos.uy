@@ -26,7 +26,12 @@ public class Evento {
         this.descripcion = dtEvento.getDescripcion();
         this.fechaAlta = dtEvento.getFechaAlta();
         this.categorias = new ArrayList<>();
-        this.image = dtEvento.getImage();
+
+        if (dtEvento.getImage() != null)
+			this.image = dtEvento.getImage();
+        else
+        	this.image = "placeholder.jpg";
+
         for (String nomCategoria : dtEvento.getCategorias()) {
             Categoria categoria = MEV.getCategoria(nomCategoria);
             if (categoria != null) {

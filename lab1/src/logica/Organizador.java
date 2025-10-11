@@ -81,5 +81,7 @@ public class Organizador extends Usuario {
         this.descripcion = dtOrganizador.getDescripcion();
         this.link = dtOrganizador.getLink();
         this.nombre = dtOrganizador.getNombre();
+        this.password = dtOrganizador.getPassword();
+        this.image = dtOrganizador.getImage();
     }
 }

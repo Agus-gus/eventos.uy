@@ -36,6 +36,7 @@ public class Principal {
     private ConsultaDeRegistro consultaDeRegistroInternalFrame;
     private CargarDatos cargarDatos;
     private ConsultaDePatrocinio consultaDePatrocinioInternalFrame;
+    private ModificarEstado modificarEstadoInternalFrame;
 
     /*
      * Launch the application.
@@ -109,6 +110,9 @@ public class Principal {
         
         consultaDePatrocinioInternalFrame = new ConsultaDePatrocinio(ICE);
         consultaDePatrocinioInternalFrame.setVisible(false);
+        
+        modificarEstadoInternalFrame = new ModificarEstado(ICE);
+        modificarEstadoInternalFrame.setVisible(false);
 
         consultaDeEdicionDeEventoInternalFrame = new ConsultaDeEdicionDeEvento(
         		ICE,
@@ -137,6 +141,7 @@ public class Principal {
         frmGestionDeUsuarios.getContentPane().add(consultaDePatrocinioInternalFrame);
         frmGestionDeUsuarios.getContentPane().add(registroAEdicionDeEvento);
         frmGestionDeUsuarios.getContentPane().add(cargarDatos);
+        frmGestionDeUsuarios.getContentPane().add(modificarEstadoInternalFrame);
     }
 
     /*
@@ -315,5 +320,14 @@ public class Principal {
         	}
         });
         menuEventos.add(menuItemConsultaDePatrocinio);
+        
+        JMenuItem menuItemModificarDatos = new JMenuItem("Modificar Datos");
+        menuItemModificarDatos.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		modificarEstadoInternalFrame.populateComboBoxes();
+        		modificarEstadoInternalFrame.setVisible(true);
+        	}
+        });
+        menuEventos.add(menuItemModificarDatos);
     }
 }

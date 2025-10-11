@@ -5,10 +5,12 @@ import java.util.List;
 import java.util.Set;
 
 import excepciones.AsistenteNoExiste;
+import excepciones.CodigoIncorrecto;
 import excepciones.EdicionNoExiste;
 import excepciones.InstitucionNoExiste;
 import excepciones.InstitucionYaExiste;
 import excepciones.OrganizadorNoExiste;
+import excepciones.PatrocinioNoExiste;
 import excepciones.RegistroNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
@@ -23,6 +25,7 @@ import logica.Institucion;
 import logica.ManejadorEventos;
 import logica.ManejadorUsuarios;
 import logica.Organizador;
+import logica.Patrocinio;
 import logica.Registro;
 import logica.TipoRegistro;
 import logica.Usuario;
@@ -113,11 +116,25 @@ public class ControladorUsuarios implements IControladorUsuarios {
         return ret;
     }
 
-    /*
-     * TODO: Implementar
-     * public List<DTUsuario> getDTUsuarios() {
-     * }
-     */
+    public List<DTUsuario> listarDTUsuarios() {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+
+        Asistente[] usuarios = manejadorUsuarios.getAsistentes();
+        List<DTUsuario> ret = new ArrayList<>();
+        if (usuarios != null) {
+            for (Asistente asistente : usuarios) {
+                ret.add(asistente.getDT());
+            }
+        }
+
+        Organizador[] organizadores = manejadorUsuarios.getOrganizadores();
+        if (organizadores != null) {
+            for (Organizador organizador : organizadores) {
+                ret.add(organizador.getDT());
+            }
+        }
+        return ret;
+    }
 
     public void altaInstitucion(DTInstitucion institucion) throws InstitucionYaExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
@@ -190,8 +207,12 @@ public class ControladorUsuarios implements IControladorUsuarios {
     public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Organizador organizador = manejadorUsuarios.getOrganizador(nickname);
+        
+        if (organizador == null) {
+        	throw new OrganizadorNoExiste(nickname);
+        }
 
-        return organizador != null ? organizador.getDT() : null;
+        return organizador.getDT();
     }
 
     public DTRegistro getRegistro(String nickname, String nombreEdicion) throws UsuarioNoExiste, RegistroNoExiste {
@@ -208,7 +229,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     public void registrarUsuarioAEvento(DTRegistro registro)
-            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo {
+            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo, PatrocinioNoExiste, CodigoIncorrecto {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         
@@ -230,6 +251,17 @@ public class ControladorUsuarios implements IControladorUsuarios {
         if (tipoRegistro_obj.getAnotados() >= tipoRegistro_obj.getCupo())
         	throw new TipoRegistroSinCupo(tipoRegistro, edicion);
 
+        Patrocinio patrocinio_obj = null;
+        if (registro.getNombreInstitucion() != null) {
+			patrocinio_obj = tipoRegistro_obj.getPatrocinio(registro.getNombreInstitucion());
+			if (patrocinio_obj == null) {
+				throw new PatrocinioNoExiste(registro.getNombreInstitucion(), tipoRegistro_obj.getNombre());
+			}
+			if (!patrocinio_obj.getCodigo().equals(registro.getCodigo())) {
+				throw new CodigoIncorrecto(registro.getTipoRegistro(), registro.getCodigo());
+			}
+        }
+
         Set<String> ediciones = asistente_obj.getRegistros().keySet();
         Set<String> asistentes = edicion_obj.getRegistros().keySet();
 
@@ -241,22 +273,14 @@ public class ControladorUsuarios implements IControladorUsuarios {
             if (nickAsist.equals(asistente))
                 throw new RegistroYaExiste(edicion, asistente);
 
-        /*
-         * TODO: Hay que agregar lógica para checkear al precio, si hay patrocinio
-         * deberia ser 0. Ademas, en caso de que exista se debe settear el patorcinio en
-         * el registro.
-         *
-         * TODO: DESCOMENTAR ESTO EN EL LAB SIGUIENTE??
-         * String nomInstitucion = asistente_obj.getInstitucion().getNombre();
-         * String codigo = edicion_obj.getPatrocinio().getCodigo();
-         * Patrocinio patrocinio_obj = edicion_obj.getPatrocinio(nomInstitucion);
-         */
         Registro registro_obj = new Registro(registro);
 
         asistente_obj.addRegistro(registro_obj);
         edicion_obj.addRegistro(registro_obj);
         tipoRegistro_obj.addRegistro(registro_obj);
-        // patrocinio_obj.addRegistro(registro);
+        if (patrocinio_obj != null) {
+			patrocinio_obj.addRegistro(registro_obj);
+        }
     }
 
     public void modificarUsuario(DTUsuario usuario) {
@@ -265,14 +289,14 @@ public class ControladorUsuarios implements IControladorUsuarios {
         if (usuario instanceof DTAsistente) {
             usuario_obj = manejadorUsuarios.getAsistente(usuario.getNickname());
             if (usuario_obj != null) {
-                usuario_obj = (Asistente) usuario_obj;
-                ((Asistente) usuario_obj).modificar((DTAsistente) usuario);
+                Asistente asist_obj = (Asistente) usuario_obj;
+                asist_obj.modificar((DTAsistente) usuario);
             }
         } else if (usuario instanceof DTOrganizador) {
             usuario_obj = manejadorUsuarios.getOrganizador(usuario.getNickname());
             if (usuario_obj != null) {
-                usuario_obj = (Organizador) usuario_obj;
-                ((Organizador) usuario_obj).modificar((DTOrganizador) usuario);
+                Organizador org_obj = (Organizador) usuario_obj;
+                org_obj.modificar((DTOrganizador) usuario);
             }
         }
     }

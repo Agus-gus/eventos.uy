@@ -5,6 +5,7 @@ import java.util.List;
 import excepciones.CategoriaYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.EdicionYaExiste;
+import excepciones.EstadoNoExiste;
 import excepciones.EventoNoExiste;
 import excepciones.EventoYaExiste;
 import excepciones.InstitucionNoExiste;
@@ -35,4 +36,8 @@ public interface IControladorEventos {
     public List<String> listarEventos();
     public List<String> listarEdiciones();
     public List<String> listarCategorias();
+
+    public List<DTEvento> listarDTEventos();
+
+	public void setEstado(String nombre_edicion, String estado) throws EdicionNoExiste, EstadoNoExiste;
 }

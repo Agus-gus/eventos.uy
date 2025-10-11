@@ -10,6 +10,7 @@ import excepciones.EdicionNoExiste;
 import excepciones.EdicionYaExiste;
 import excepciones.EventoNoExiste;
 import excepciones.OrganizadorNoExiste;
+import logica.EstadoEdicion;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEdicion;
@@ -44,6 +45,8 @@ public class EdicionDeEventoTest {
 		dt_edicion.setFechaAlta(LocalDate.of(1, 1, 1));
 		dt_edicion.setFechaInicio(LocalDate.of(1, 1, 2));
 		dt_edicion.setFechaFin(LocalDate.of(1, 1, 3));
+		dt_edicion.setEstado(EstadoEdicion.INGRESADA.toString());
+		dt_edicion.setImage("placeholder.png");
 
 		ICE.altaEdicion(dt_edicion);
 
@@ -51,12 +54,14 @@ public class EdicionDeEventoTest {
 		assertEquals(consulta_ed.getEvento(), "Conferencia de Tecnología");
 		assertEquals(consulta_ed.getOrganizador(), "mec");
 		assertEquals(consulta_ed.getNombre(), "edicion");
-		assertEquals(dt_edicion.getSigla(), "e");
-		assertEquals(dt_edicion.getPais(), "p");
-		assertEquals(dt_edicion.getCiudad(), "c");
-		assertEquals(dt_edicion.getFechaAlta().toString(), "0001-01-01");
-		assertEquals(dt_edicion.getFechaInicio().toString(), "0001-01-02");
-		assertEquals(dt_edicion.getFechaFin().toString(), "0001-01-03");
+		assertEquals(consulta_ed.getSigla(), "e");
+		assertEquals(consulta_ed.getPais(), "p");
+		assertEquals(consulta_ed.getCiudad(), "c");
+		assertEquals(consulta_ed.getFechaAlta().toString(), "0001-01-01");
+		assertEquals(consulta_ed.getFechaInicio().toString(), "0001-01-02");
+		assertEquals(consulta_ed.getFechaFin().toString(), "0001-01-03");
+		assertEquals(consulta_ed.getEstado(), EstadoEdicion.INGRESADA.toString());
+		assertEquals(consulta_ed.getImage(), "placeholder.png");
 		
 		List<String> ediciones = ICE.listarEdiciones();
 		assertTrue(ediciones.contains("edicion"));

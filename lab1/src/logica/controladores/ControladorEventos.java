@@ -6,6 +6,7 @@ import java.util.List;
 import excepciones.CategoriaYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.EdicionYaExiste;
+import excepciones.EstadoNoExiste;
 import excepciones.EventoNoExiste;
 import excepciones.EventoYaExiste;
 import excepciones.InstitucionNoExiste;
@@ -17,6 +18,7 @@ import excepciones.CostoRegistrosGratuitos;
 
 import logica.Categoria;
 import logica.Edicion;
+import logica.EstadoEdicion;
 import logica.Evento;
 import logica.Institucion;
 import logica.ManejadorEventos;
@@ -31,6 +33,20 @@ import logica.datatypes.DTTipoRegistro;
 
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {
+    }
+    
+    public List<DTEvento> listarDTEventos() {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Evento[] eventos = manejadorEventos.getEventos();
+
+        List<DTEvento> ret = new ArrayList<DTEvento>();
+        if (eventos == null || eventos.length == 0)
+            return ret;
+
+        for (Evento evento : eventos)
+            ret.add(evento.getDT());
+
+        return ret;
     }
 
     public void altaTipoRegistro(DTTipoRegistro tipoRegistro)
@@ -209,4 +225,20 @@ public class ControladorEventos implements IControladorEventos {
 
         return ret;
     }
+
+	public void setEstado(String nombre_edicion, String estado) throws EdicionNoExiste, EstadoNoExiste {
+		ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+		Edicion edicion = manejadorEventos.getEdicion(nombre_edicion);
+		
+		if (edicion == null) {
+			throw new EdicionNoExiste(nombre_edicion);
+		}
+		
+		EstadoEdicion estado_edicion = EstadoEdicion.parseString(estado);
+		if (estado_edicion == null) {
+			throw new EstadoNoExiste(estado);
+		}
+		
+		edicion.setEstado(estado_edicion);
+	}
 }

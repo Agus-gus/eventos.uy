@@ -511,4 +511,5 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         comboBoxEventos.setModel(new DefaultComboBoxModel<>(str_evts));
         comboBoxOrganizadores.setModel(new DefaultComboBoxModel<>(str_orgs));
     }
+
 }

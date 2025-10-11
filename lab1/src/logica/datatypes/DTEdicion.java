@@ -15,6 +15,7 @@ public class DTEdicion {
     private String organizador;
     private String evento;
     private String image;
+    private String estado;
 
     private List<String> tiposRegistro;
     private List<String> registros; // nicks de los asistentes registrados
@@ -77,6 +78,10 @@ public class DTEdicion {
     public String getImage() {
         return this.image;
     }
+    
+    public String getEstado() {
+    	return this.estado;
+    }
 
     // Setters
     public void setEvento(String evento) {
@@ -129,5 +134,9 @@ public class DTEdicion {
 
     public void setImage(String image) {
         this.image = image;
+    }
+    
+    public void setEstado(String estado) {
+    	this.estado = estado;
     }
 }

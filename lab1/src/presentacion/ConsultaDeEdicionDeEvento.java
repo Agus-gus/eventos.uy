@@ -71,6 +71,8 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     private JButton btnConsultaDePatrocinio;
     private JButton btnConsultaDeTipoDeRegistro;
     private JButton btnCancelar;
+    private JLabel lblEstado;
+    private JLabel lblNombreEstado;
 
     public ConsultaDeEdicionDeEvento(IControladorEventos ice, ConsultaDeTipoDeRegistro consultaTDeR,
             ConsultaDePatrocinio consultaP) {
@@ -164,6 +166,22 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         gbc_lblNombreSigla.gridx = 1;
         gbc_lblNombreSigla.gridy = 2;
         getContentPane().add(lblNombreSigla, gbc_lblNombreSigla);
+        
+        lblEstado = new JLabel("Estado:");
+        GridBagConstraints gbc_lblEstado = new GridBagConstraints();
+        gbc_lblEstado.anchor = GridBagConstraints.EAST;
+        gbc_lblEstado.insets = new Insets(0, 0, 5, 5);
+        gbc_lblEstado.gridx = 2;
+        gbc_lblEstado.gridy = 2;
+        getContentPane().add(lblEstado, gbc_lblEstado);
+        
+        lblNombreEstado = new JLabel("");
+        GridBagConstraints gbc_lblNombreEstado = new GridBagConstraints();
+        gbc_lblNombreEstado.anchor = GridBagConstraints.WEST;
+        gbc_lblNombreEstado.insets = new Insets(0, 0, 5, 0);
+        gbc_lblNombreEstado.gridx = 3;
+        gbc_lblNombreEstado.gridy = 2;
+        getContentPane().add(lblNombreEstado, gbc_lblNombreEstado);
 
         lblCiudad = new JLabel("Ciudad:");
         GridBagConstraints gbc_lblCiudad = new GridBagConstraints();
@@ -421,6 +439,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             this.lblNombreCiudad.setText(edicion.getCiudad());
             this.lblNombrePais.setText(edicion.getPais());
             this.lblOrgNickname.setText(edicion.getOrganizador());
+            this.lblNombreEstado.setText(edicion.getEstado());
 
             String fechaInicio = LocalDate
                     .parse(edicion.getFechaInicio())

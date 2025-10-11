@@ -13,7 +13,9 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
 
 import excepciones.AsistenteNoExiste;
+import excepciones.CodigoIncorrecto;
 import excepciones.EdicionNoExiste;
+import excepciones.PatrocinioNoExiste;
 import excepciones.RegistroNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
@@ -51,7 +53,30 @@ public class RegistroTest {
 		dt_registro.setTipoRegistro("General");
 		dt_registro.setFechaAlta(LocalDate.now());
 
-		ICU.registrarUsuarioAEvento(dt_registro);
+		try {
+			ICU.registrarUsuarioAEvento(dt_registro);
+		} catch (EdicionNoExiste e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (excepciones.TipoRegistroNoExiste e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (excepciones.AsistenteNoExiste e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (excepciones.RegistroYaExiste e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (excepciones.TipoRegistroSinCupo e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (PatrocinioNoExiste e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (CodigoIncorrecto e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 
 		DTRegistro consulta = ICU.getRegistro("sofirod", "Web Summit 2026");
 

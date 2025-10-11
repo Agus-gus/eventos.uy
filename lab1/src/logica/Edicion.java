@@ -19,6 +19,7 @@ public class Edicion {
     private LocalDate fechaFin;
     private LocalDate fechaInicio;
     private String image;
+    private EstadoEdicion estado;
 
     private Evento evento;
     private Organizador organizador;
@@ -36,6 +37,7 @@ public class Edicion {
         this.ciudad = edicion.getCiudad();
         this.pais = edicion.getPais();
         this.image = edicion.getImage();
+        this.estado = EstadoEdicion.parseString(edicion.getEstado());
 
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
@@ -122,6 +124,7 @@ public class Edicion {
         dtEdicion.setEvento(this.evento.getNombre());
         dtEdicion.setOrganizador(this.organizador.getNickname());
         dtEdicion.setImage(this.image);
+        dtEdicion.setEstado(this.estado.toString());
 
         List<String> tiposRegistro = new ArrayList<String>();
         for (String tipoReg : this.tiposRegistro.keySet())
@@ -158,4 +161,8 @@ public class Edicion {
 
         this.patrocinios.put(institucion + tipoRegistro, patrocinio);
     }
+
+	public void setEstado(EstadoEdicion estado_edicion) {
+		this.estado = estado_edicion;
+	}
 }

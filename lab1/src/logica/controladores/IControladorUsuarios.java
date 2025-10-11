@@ -3,10 +3,12 @@ package logica.controladores;
 import java.util.List;
 
 import excepciones.AsistenteNoExiste;
+import excepciones.CodigoIncorrecto;
 import excepciones.EdicionNoExiste;
 import excepciones.InstitucionNoExiste;
 import excepciones.InstitucionYaExiste;
 import excepciones.OrganizadorNoExiste;
+import excepciones.PatrocinioNoExiste;
 import excepciones.RegistroNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
@@ -33,8 +35,9 @@ public abstract interface IControladorUsuarios {
     public List<String> listarInstituciones();
     public List<String> listarOrganizadores();
     public List<String> listarUsuarios();
+    public List<DTUsuario> listarDTUsuarios();
     public List<String> listarRegistrosDe(String nickname);
 
-    public void registrarUsuarioAEvento(DTRegistro registro) throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo;
+    public void registrarUsuarioAEvento(DTRegistro registro) throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo, PatrocinioNoExiste, CodigoIncorrecto;
     public void modificarUsuario(DTUsuario usuario);
 }

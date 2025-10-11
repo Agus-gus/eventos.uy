@@ -98,7 +98,8 @@ public class Asistente extends Usuario {
         this.apellido = dtAsistente.getApellido();
         this.fechaNacimiento = dtAsistente.getFechaNacimiento();
         this.nombre = dtAsistente.getNombre();
-        this.fechaNacimiento = dtAsistente.getFechaNacimiento();
+        this.password = dtAsistente.getPassword();
+        this.image = dtAsistente.getImage();
     }
 
 }
