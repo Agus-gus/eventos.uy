@@ -218,7 +218,7 @@ body {
 					<div class="mb-3">
 						<label for="institucion" class="form-label">Institucion</label> <select
 							class="form-control" id="institucion" name="institucion">
-							<option value=null>Seleccione una institucion</option>
+							<option value="">Seleccione una institucion</option>
 							<%
 							List<String> instituciones = (List<String>) request.getAttribute("instituciones");
 							if (instituciones != null) {
