@@ -52,9 +52,11 @@ public class ListarRegistros extends HttpServlet {
 	    			DTAsistente asistente_edi = (DTAsistente)ICU.getUsuario(registro);
 	    			registros_asi.add(asistente_edi);
 	    		}
+	    		req.setAttribute("nombre_edicion", edicion);
 		        req.setAttribute("registros_asi", registros_asi);
-		        req.setAttribute("edicion", edicion);
+		        
 	    	}
+	    	req.getRequestDispatcher("/WEB-INF/listar/listarRegistros.jsp").forward(req, resp);
 	
 	    } catch(UsuarioNoExiste e) {
 	    	session.setAttribute("error", "UsuarioNoExiste");
@@ -64,7 +66,6 @@ public class ListarRegistros extends HttpServlet {
 			resp.sendRedirect("/eventos-uy/home");
 	    }
 
-	    req.getRequestDispatcher("/WEB-INF/listar/listarRegistros.jsp").forward(req, resp);
 	}
     
 

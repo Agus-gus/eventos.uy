@@ -41,12 +41,13 @@ public class ConsultaRegistro extends HttpServlet {
 	    		req.setAttribute("registro", registro);
 	    	} else {
 	    		String edicion = req.getParameter("edicion");
-	    		DTEdicion edicion_dt = ICE.getEdicion(edicion);
 	    		String asistente = req.getParameter("asistente");
+				DTEdicion edicion_dt = ICE.getEdicion(edicion);
 	    		DTRegistro registro = ICU.getRegistro(asistente, edicion);
 		        req.setAttribute("registro", registro);
 		        req.setAttribute("edicion", edicion_dt);
 	    	}
+	    req.getRequestDispatcher("/WEB-INF/tipoRegistro/consultaRegistro.jsp").forward(req, resp);
 	
 	    } catch(UsuarioNoExiste e) {
 	    	session.setAttribute("error", "UsuarioNoExiste");
@@ -59,7 +60,7 @@ public class ConsultaRegistro extends HttpServlet {
 			resp.sendRedirect("/eventos-uy/home");
 	    }
 
-	    req.getRequestDispatcher("/WEB-INF/consultar/consultaRegistro.jsp").forward(req, resp);
+	    
 	}
     
 

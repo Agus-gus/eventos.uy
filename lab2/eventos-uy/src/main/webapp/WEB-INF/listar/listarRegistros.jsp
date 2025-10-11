@@ -60,8 +60,8 @@
 						}
 					}
 				} else{
-					List<DTAsistente> ediciones_asi = (List<DTAsistente>) request.getAttribute("regsitros_asi");
-					String edicion = request.getParameter("edicion"); 
+					List<DTAsistente> ediciones_asi = (List<DTAsistente>) request.getAttribute("registros_asi");
+					String edicion = request.getParameter("nombre_edicion"); 
 					if(ediciones_asi != null){
 						for(DTAsistente asistente : ediciones_asi){
 				%>
