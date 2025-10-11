@@ -121,7 +121,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="/eventos-uy/altaPatrocinio">Alta de Patrocinio</a>
+							<a href="/eventos-uy/listarEventos?action=AltaPatrocinio">Alta de Patrocinio</a>
 						</li>
 					<% } %>
 				</ul>

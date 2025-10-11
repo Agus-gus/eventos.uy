@@ -1,3 +1,11 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
+<%@page import="com.eventosuy.model.datatypes.DTAsistente"%>
+<%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
+<%@page import="com.eventosuy.model.datatypes.DTEvento"%>
+<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
+<%@page import="com.eventosuy.model.datatypes.DTPatrocinio"%>
+<%@ page import="java.util.List"%>
 <!doctype html>
 <html>
 
@@ -15,69 +23,87 @@
 
             <div class="col-md-8 mt-4">
                 <h3>Alta de Patrocinio</h3>
-                <form>
-                    
+                <!-- Para preservar datos en caso de que haya un error del 20% -->
+                 <% DTPatrocinio patrocinio = (DTPatrocinio) request.getAttribute("patrocinio"); %>
 
+                <!-- Mensajes de éxito o error -->
+                <% if (request.getAttribute("exito") != null) { %>
+                    <div class="alert alert-success">
+                        <%= request.getAttribute("exito") %>
+                    </div>
+                    <script>
+                        setTimeout(function () { window.location.href = "home";}, 3000); // redirige al home en 3 segundos
+                    </script>
+                <% } %>
+                <% if (request.getAttribute("error") != null) { %>
+                    <div class="alert alert-danger">
+                        <%= request.getAttribute("error") %>
+                    </div>
+                <% } %>
+
+                <% DTEvento evento = (DTEvento) request.getAttribute("evento"); %>
+                <% DTEdicion edicion = (DTEdicion) request.getAttribute("edicion"); %>
+                <% List<String> instituciones = (List<String>) request.getAttribute("instituciones"); %>
+                <form action="altaPatrocinio" method="POST">
+                    <input type="hidden" name="edicion" value="<%= edicion.getNombre() %>">
                     <!-- Dropdowns -->
                     <div class="mb-3">
-                        <label for="evento" class="form-label">Eventos</label>
-                        <select class="form-select" id="evento" required>
-                            <option value="" selected disabled>--- Seleccionar Evento ---</option>
-                            <option>Conferencia de Tecnología</option>
-                            <option>Maratón de Montevideo</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="edicion" class="form-label">Ediciones</label>
-                        <select class="form-select" id="edicion" required>
-                            <option value="" selected disabled>--- Seleccionar Edición ---</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
                         <label for="institucion" class="form-label">Institución</label>
-                        <select class="form-select" id="institucion" required>
-                            <option value="" selected disabled>--- Seleccionar Institución ---</option>
-                            <option>Facultad de Ingeniería</option>
+                        <select class="form-select" id="institucion" name="institucion" required>
+                            <option value="" selected disabled>--- Seleccionar Institucion ---</option>
+                            <% for (String inst : instituciones) { %>
+                                <option value="<%= inst %>" <%= patrocinio != null && inst.equals(patrocinio.getInstitucion()) ? "selected" : "" %>>
+                                <%= inst %>
+                                </option>
+                            <% } %>
                         </select>
                     </div>
 
+                    
                     <div class="mb-3">
                         <label for="tipoRegistro" class="form-label">Tipo de Registro</label>
-                        <select class="form-select" id="tipoRegistro" required>
-                            <option value="" selected disabled>--- Seleccionar Tipo ---</option>
+                        <select class="form-select" id="tipoRegistro" name="tipoRegistro" required>
+                            <option value="" selected disabled>--- Seleccionar Tipo de Registro ---</option>
+                            <% for (String tipo : edicion.getTiposRegistro()) { %>
+                                <option value="<%= tipo %>" <%= patrocinio != null && tipo.equals(patrocinio.getTipoRegistro()) ? "selected" : "" %>>
+                                <%= tipo %>
+                                </option>
+                            <% } %>
                         </select>
                     </div>
 
                     <!-- Text Inputs -->
                     <div class="mb-3">
                         <label for="cantidad" class="form-label">Cantidad de Registros</label>
-                        <input type="number" class="form-control" id="cantidad" placeholder="Ej: 100" required>
+                        <input type="number" class="form-control" id="cantidad" name="cantidadRegistros" placeholder="Ej: 100" required>
                     </div>
 
                     <div class="mb-3">
                         <label for="monto" class="form-label">Monto</label>
-                        <input type="number" class="form-control" id="monto" placeholder="Ej: 50000" required>
+                        <input type="number" class="form-control" id="monto" name="monto" placeholder="Ej: 50000" required>
                     </div>
 
-                    <!-- Radio Buttons -->
+                    <!-- Botones Nivel de Patrocinio -->
                     <div class="mb-3">
                         <label class="form-label">Nivel de Patrocinio</label>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="nivel" id="bronce" required>
+                            <input class="form-check-input" type="radio" name="nivelPatrocinio" id="bronce" value="Bronce"
+                            <%= patrocinio != null && patrocinio.getNivelPatrocinio().name().equals("Bronce") ? "checked" : "" %> required>
                             <label class="form-check-label" for="bronce">Bronce</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="nivel" id="plata">
+                            <input class="form-check-input" type="radio" name="nivelPatrocinio" id="plata" value="Plata"
+                            <%= patrocinio != null && patrocinio.getNivelPatrocinio().name().equals("Plata") ? "checked" : "" %>>
                             <label class="form-check-label" for="plata">Plata</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="nivel" id="oro">
+                            <input class="form-check-input" type="radio" name="nivelPatrocinio" id="oro" value="Oro"
+                            <%= patrocinio != null && patrocinio.getNivelPatrocinio().name().equals("Oro") ? "checked" : "" %> required>
                             <label class="form-check-label" for="oro">Oro</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="nivel" id="platino">
+                            <input class="form-check-input" type="radio" name="nivelPatrocinio" id="platino" value="Platino"
+                            <%= patrocinio != null && patrocinio.getNivelPatrocinio().name().equals("Platino") ? "checked" : "" %>>
                             <label class="form-check-label" for="platino">Platino</label>
                         </div>
                     </div>
@@ -85,12 +111,16 @@
                     <!-- Código y Fecha -->
                     <div class="mb-3">
                         <label for="codigo" class="form-label">Código de Patrocinio</label>
-                        <input type="text" class="form-control" id="codigo" placeholder="Ej: CODIGO300" required>
+                        <input type="text" class="form-control" id="codigo" name="codigo"
+                        value="<%= patrocinio != null ? patrocinio.getCodigo() : "" %>"
+                        placeholder="Ej: CODIGO300" required>
+
                     </div>
 
                     <div class="mb-3">
                         <label for="fechaAlta" class="form-label">Fecha de Alta</label>
-                        <input type="date" class="form-control" id="fechaAlta" value="2000-01-01" required>
+                        <input type="date" class="form-control" id="fechaAlta" name="fechaAlta"
+                        value="<%= patrocinio != null ? patrocinio.getFechaAlta() : "" %>" required>
                     </div>
 
                     <!-- Buttons -->
@@ -99,49 +129,14 @@
                         <button type="reset" class="btn btn-secondary">Cancelar</button>
                     </div>
 
-
                 </form>
             </div>
-
-            <!-- Script dinámico -->
-            <script>
-                const edicionSelect = document.getElementById('edicion');
-                const tipoRegistroSelect = document.getElementById('tipoRegistro');
-
-                edicionSelect.addEventListener('change', function () {
-                    const selected = this.value;
-                    tipoRegistroSelect.innerHTML = ''; // Clear options
-
-                    if (selected === 'Tecnología Punta del Este 2026') {
-                        tipoRegistroSelect.disabled = false;
-                        tipoRegistroSelect.innerHTML = `
-                        <option value="" selected disabled>--- Seleccionar Tipo ---</option>
-                        <option>Estudiante</option>
-                        `;
-                    } else if (selected === 'Mobile World Congress 2025') {
-                        tipoRegistroSelect.disabled = false;
-                        tipoRegistroSelect.innerHTML = `
-                        <option value="" selected disabled>--- Seleccionar Tipo ---</option>
-                        <option>Full</option>
-                        `;
-                    } else {
-                        tipoRegistroSelect.disabled = true;
-                        tipoRegistroSelect.innerHTML = `
-                        <option value="" selected disabled>--- Seleccionar Tipo ---</option>
-                        `;
-                    }
-                });
-            </script>
 
         </div>
     </div>
 
-    <!-- Footer Template-->
-    <footer class="footer text-center">
-        <p>&copy; 2025 Eventos.uy - Todos los derechos reservados</p>
-    </footer>
-    <!-- End Footer Template-->
-    <script src="js/bootstrap.bundle.min.js"></script>
+    <jsp:include page="/WEB-INF/template/footer.jsp" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
