@@ -169,7 +169,7 @@
 					<!-- Editar Perfil -->
 					<% if (usr != null && usr.getNickname().equals(usuario.getNickname())) { %>
 					<div class="tab-pane fade" id="edit" role="tabpanel" aria-labelledby="edit-tab">
-					<form id="editProfileForm">
+					<form id="editProfileForm" method="POST" action="perfil">
 						<div class="mb-3">
 							<label for="imagen" class="form-label">Imagen</label>
 							<input class="form-control mb-2" type="file" id="imagen" accept="image/*" />
@@ -180,40 +180,40 @@
 
 						<div class="mb-3">
 							<label for="nickname" class="form-label">Nickname</label>
-							<input type="text" class="form-control" id="nickname" value= <%= usuario.getNickname() %> readonly required>
+							<input type="text" class="form-control" id="nickname" name="nickname" value= <%= usuario.getNickname() %> readonly required>
 						</div>
 
 						<div class="mb-3">
 							<label for="nombre" class="form-label">Nombre</label>
-							<input type="text" class="form-control" id="nombre" value= <%= usuario.getNombre() %> required>
+							<input type="text" class="form-control" id="nombre" name="nombre" value= <%= usuario.getNombre() %> required>
 						</div>
 						
 						<%if (usuario instanceof DTAsistente) {
 						%>
 						<div class="mb-3">
 							<label for="apellido" class="form-label">Apellido</label>
-							<input type="text" class="form-control" id="apellido" value= <%=((DTAsistente) usuario).getApellido() %> required>
+							<input type="text" class="form-control" id="apellido" name="apellido" value="<%=((DTAsistente) usuario).getApellido()" %> required>
 						</div>
 						<div class="mb-3">
 							<label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-							<input type="date" class="form-control" id="fechaNacimiento" value= <%= ((DTAsistente) usuario).getFechaNacimiento() %> required>
+							<input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" value="<%= ((DTAsistente) usuario).getFechaNacimiento() %>" required>
 						</div>
 						
 						<%} else {%>
 						
 						<div class="mb-3">
 							<label for="descripcion" class="form-label">Descripcion</label>
-							<input type="text" class="form-control" id="descripcion" value= "<%= ((DTOrganizador) usuario).getDescripcion() %>" required>
+							<input type="text" class="form-control" id="descripcion" name="descripcion" value= "<%= ((DTOrganizador) usuario).getDescripcion() %>" required>
 						</div>
 						<div class="mb-3">
 							<label for="link" class="form-label">Link</label>
-							<input type="text" class="form-control" id="link" value="<%= ((DTOrganizador) usuario).getLink() %>">
+							<input type="text" class="form-control" id="link" name="link" value="<%= ((DTOrganizador) usuario).getLink() %>">
 						</div>
 					
 						<%} %>
 						<div class="mb-3">
 							<label for="password" class="form-label">Nueva Contrasena</label>
-							<input type="password" class="form-control" id="password" placeholder="">
+							<input type="password" class="form-control" id="password" name="password" placeholder="">
 						</div>
 						
 						<div class="mb-3">

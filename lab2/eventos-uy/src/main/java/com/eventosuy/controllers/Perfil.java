@@ -106,7 +106,7 @@ public class Perfil extends HttpServlet {
         }
         usuarioModificado.setNickname((String) request.getAttribute("nickname"));
         usuarioModificado.setNombre(nombre);
-        if (password.equals("")) {
+        if (password != null && password.equals("")) {
         	usuarioModificado.setPassword(usr.getPassword());
         } else {
         	usuarioModificado.setPassword(password);
@@ -115,7 +115,6 @@ public class Perfil extends HttpServlet {
         ICU.modificarUsuario(usuarioModificado);
         
         try {
-        System.out.println("usuarioModificado: " + usuarioModificado);
         DTUsuario usuarioActualizado = ICU.getUsuario(usuarioModificado.getNickname());
         session.setAttribute("usuario", usuarioActualizado);
         response.sendRedirect("/eventos-uy/perfil?nickname=" + usuarioActualizado.getNickname());
