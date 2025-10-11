@@ -4,19 +4,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-<<<<<<< HEAD
 import excepciones.EventoNoExiste;
+import excepciones.EdicionNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEvento;
-=======
-import com.eventosuy.exceptions.EdicionNoExiste;
-import com.eventosuy.exceptions.EventoNoExiste;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.datatypes.DTEdicion;
-import com.eventosuy.model.datatypes.DTEvento;
->>>>>>> ccafa13 (PMD y Ceckstyle)
+import logica.datatypes.DTEdicion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
