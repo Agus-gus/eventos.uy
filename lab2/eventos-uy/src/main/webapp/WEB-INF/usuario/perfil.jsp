@@ -172,7 +172,7 @@
 					<form id="editProfileForm" method="POST" action="perfil">
 						<div class="mb-3">
 							<label for="imagen" class="form-label">Imagen</label>
-							<input class="form-control mb-2" type="file" id="imagen" accept="image/*" />
+							<input class="form-control mb-2" type="file" id="imagen" accept="image/*"/>
 							<div>
 								<button type="button" class="btn btn-danger">Borrar Imagen</button>
 							</div>
