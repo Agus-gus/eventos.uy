@@ -110,7 +110,14 @@ public class Perfil extends HttpServlet {
 
         IControladorUsuarios ICU = Factory.getIControladorUsuarios();
         ICU.modificarUsuario(usuarioModificado);
+        
+        try {
+        DTUsuario usuarioActualizado = ICU.getUsuario(usuarioModificado.getNickname());
+        session.setAttribute("usuario", usuarioActualizado);
+		} catch (UsuarioNoExiste err) {
+			err.printStackTrace();
+		}
 
-        response.sendRedirect("usuarios?usuario=" + usr.getNickname());
+        response.sendRedirect("/eventos-uy/perfil?nickname=" + usr.getNickname());
     }
 }
