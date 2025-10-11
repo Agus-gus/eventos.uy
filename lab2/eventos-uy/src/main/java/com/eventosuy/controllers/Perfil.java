@@ -106,8 +106,11 @@ public class Perfil extends HttpServlet {
         }
         usuarioModificado.setNickname(usr.getNickname());
         usuarioModificado.setNombre(nombre);
-        usuarioModificado.setPassword(password);
-
+        if (password.equals("")) {
+        	usuarioModificado.setPassword(usr.getPassword());
+        } else {
+        	usuarioModificado.setPassword(password);
+        }
         IControladorUsuarios ICU = Factory.getIControladorUsuarios();
         ICU.modificarUsuario(usuarioModificado);
         

@@ -59,7 +59,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
         // Ni el nickname ni el email están en uso, podemos dar de alta al usuario
         if (usuario instanceof DTAsistente) {
         	String nomInstitucion = ((DTAsistente) usuario).getInstitucion();
-        	if (nomInstitucion != null) {
+        	if (nomInstitucion != null && !nomInstitucion.equals("")) {
 				Institucion institucion = manejadorUsuarios.getInstitucion(nomInstitucion);
 				if (institucion == null)
 					throw new InstitucionNoExiste(nomInstitucion);

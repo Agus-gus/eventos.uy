@@ -169,7 +169,7 @@
 					<!-- Editar Perfil -->
 					<% if (usr != null && usr.getNickname().equals(usuario.getNickname())) { %>
 					<div class="tab-pane fade" id="edit" role="tabpanel" aria-labelledby="edit-tab">
-					<form>
+					<form id="editProfileForm">
 						<div class="mb-3">
 							<label for="imagen" class="form-label">Imagen</label>
 							<input class="form-control mb-2" type="file" id="imagen" accept="image/*" />
@@ -180,25 +180,45 @@
 
 						<div class="mb-3">
 							<label for="nickname" class="form-label">Nickname</label>
-							<p> <strong> <%= usuario.getNickname() %> </strong> </p>
+							<input type="text" class="form-control" id="nickname" value= <%= usuario.getNickname() %> readonly required>
 						</div>
 
 						<div class="mb-3">
 							<label for="nombre" class="form-label">Nombre</label>
-							<input type="text" class="form-control" id="nombre" value= "poner coso" required>
+							<input type="text" class="form-control" id="nombre" value= <%= usuario.getNombre() %> required>
 						</div>
+						
+						<%if (usuario instanceof DTAsistente) {
+						%>
 						<div class="mb-3">
 							<label for="apellido" class="form-label">Apellido</label>
-							<input type="text" class="form-control" id="apellido" value= "poner coso" required>
+							<input type="text" class="form-control" id="apellido" value= <%=((DTAsistente) usuario).getApellido() %> required>
 						</div>
 						<div class="mb-3">
 							<label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-							<input type="date" class="form-control" id="fechaNacimiento" value= "poner coso" required>
+							<input type="date" class="form-control" id="fechaNacimiento" value= <%= ((DTAsistente) usuario).getFechaNacimiento() %> required>
 						</div>
-
+						
+						<%} else {%>
+						
+						<div class="mb-3">
+							<label for="descripcion" class="form-label">Descripcion</label>
+							<input type="text" class="form-control" id="descripcion" value= "<%= ((DTOrganizador) usuario).getDescripcion() %>" required>
+						</div>
+						<div class="mb-3">
+							<label for="link" class="form-label">Link</label>
+							<input type="text" class="form-control" id="link" value="<%= ((DTOrganizador) usuario).getLink() %>">
+						</div>
+					
+						<%} %>
 						<div class="mb-3">
 							<label for="password" class="form-label">Nueva Contrasena</label>
-							<input type="password" class="form-control" id="password" placeholder="••••••••">
+							<input type="password" class="form-control" id="password" placeholder="">
+						</div>
+						
+						<div class="mb-3">
+							<label for="confirmarPassword" class="form-label">Confirmar Contrasena</label>
+							<input type="password" class="form-control" id="confirmarPassword" placeholder="">
 						</div>
 
 						<button type="submit" class="btn btn-primary">Guardar Cambios</button>
@@ -213,6 +233,25 @@
 	</div>
 
 	<jsp:include page="/WEB-INF/template/footer.jsp"></jsp:include>
+	
+	Copy
+
+	<script>
+	  document.addEventListener('DOMContentLoaded', function() {
+		document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+		  const password = document.getElementById('password').value;
+		  const confirmPassword = document.getElementById('confirmarPassword').value;
+
+		  if (password !== confirmPassword) {
+			e.preventDefault();
+			alert('Las contrase�as no coinciden. Por favor, verifica.');
+		  }
+		});
+	  });
+	</script>
+
+	
+	
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
 	</script>

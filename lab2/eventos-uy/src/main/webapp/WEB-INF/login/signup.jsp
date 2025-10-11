@@ -134,7 +134,7 @@ body {
                 	session.setAttribute("error", null);
                 	%>
 			
-			<form action="sign-up" method="POST">
+			<form action="sign-up" method="POST" id='editProfileForm'>
 				<div class="mb-3">
 					<label for="nickname" class="form-label"> Nickname </label> <input
 						type="text" class="form-control" id="nickname" name="nickname"
@@ -218,7 +218,7 @@ body {
 					<div class="mb-3">
 						<label for="institucion" class="form-label">Institucion</label> <select
 							class="form-control" id="institucion" name="institucion">
-							<option value="">Seleccione una institucion</option>
+							<option value=null>Seleccione una institucion</option>
 							<%
 							List<String> instituciones = (List<String>) request.getAttribute("instituciones");
 							if (instituciones != null) {
@@ -248,7 +248,7 @@ body {
 				</div>
 
 				<div class="login-link">
-					<button type="submit" class="btn btn-primary">Aceptar</button> CHECK IF THE CONTRASENIAS COINCIDEN
+					<button type="submit" class="btn btn-primary">Aceptar</button>
 				</div>
 				<div class="login-link">
 					<div class="d-flex flex-column align-items-end">
@@ -297,6 +297,21 @@ body {
 			  toggleForms();
 		});
 	    </script>
+
+	<script>
+	  document.addEventListener('DOMContentLoaded', function() {
+		document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+		  const password = document.getElementById('password').value;
+		  const confirmPassword = document.getElementById('confirmarPassword').value;
+
+		  if (password !== confirmPassword) {
+			e.preventDefault();
+			alert('Las contraseñas no coinciden. Por favor, verifica.');
+		  }
+		});
+	  });
+	</script>
+
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
 	</script>
