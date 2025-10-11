@@ -4,14 +4,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.eventosuy.exceptions.EventoNoExiste;
-import com.eventosuy.exceptions.UsuarioNoExiste;
 import com.eventosuy.model.EstadoSesion;
 import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.datatypes.DTEvento;
-import com.eventosuy.model.datatypes.DTUsuario;
 import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.controladores.IControladorUsuarios;
+import com.eventosuy.model.datatypes.DTEvento;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

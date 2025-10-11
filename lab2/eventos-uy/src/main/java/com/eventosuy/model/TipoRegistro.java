@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-
 import com.eventosuy.model.datatypes.DTTipoRegistro;
 
 public class TipoRegistro {

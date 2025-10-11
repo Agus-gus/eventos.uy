@@ -1,12 +1,12 @@
 package com.eventosuy.model;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-import com.eventosuy.model.datatypes.DTOrganizador;
 import com.eventosuy.model.datatypes.DTEdicion;
+import com.eventosuy.model.datatypes.DTOrganizador;
 
 public class Organizador extends Usuario {
 

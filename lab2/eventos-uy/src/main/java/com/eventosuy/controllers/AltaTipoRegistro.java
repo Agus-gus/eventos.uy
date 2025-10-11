@@ -2,13 +2,12 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import com.eventosuy.exceptions.EventoNoExiste;
 import com.eventosuy.exceptions.EdicionNoExiste;
+import com.eventosuy.exceptions.EventoNoExiste;
 import com.eventosuy.model.controladores.Factory;
 import com.eventosuy.model.controladores.IControladorEventos;
 import com.eventosuy.model.datatypes.DTEdicion;
 import com.eventosuy.model.datatypes.DTEvento;
-
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -60,6 +59,4 @@ public class AltaTipoRegistro extends HttpServlet {
 			resp.sendRedirect("/eventos-uy/home");
 		}
 	}
-	}
-
 }

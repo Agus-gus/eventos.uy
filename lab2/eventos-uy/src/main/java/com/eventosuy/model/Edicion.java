@@ -8,6 +8,7 @@ import java.util.Map;
 
 import com.eventosuy.model.datatypes.DTEdicion;
 import com.eventosuy.model.datatypes.DTTipoRegistro;
+import com.eventosuy.model.enums.EstadoEdicion;
 
 public class Edicion {
 

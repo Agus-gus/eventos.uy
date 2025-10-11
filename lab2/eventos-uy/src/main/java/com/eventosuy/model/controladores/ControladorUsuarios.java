@@ -18,7 +18,6 @@ import com.eventosuy.exceptions.TipoRegistroSinCupo;
 import com.eventosuy.exceptions.UsuarioEmailRepetido;
 import com.eventosuy.exceptions.UsuarioNicknameRepetido;
 import com.eventosuy.exceptions.UsuarioNoExiste;
-
 import com.eventosuy.model.Asistente;
 import com.eventosuy.model.Edicion;
 import com.eventosuy.model.Institucion;
@@ -29,7 +28,6 @@ import com.eventosuy.model.Patrocinio;
 import com.eventosuy.model.Registro;
 import com.eventosuy.model.TipoRegistro;
 import com.eventosuy.model.Usuario;
-
 import com.eventosuy.model.datatypes.DTAsistente;
 import com.eventosuy.model.datatypes.DTInstitucion;
 import com.eventosuy.model.datatypes.DTOrganizador;

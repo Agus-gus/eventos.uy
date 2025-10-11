@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.eventosuy.model.EstadoEdicion;
 import com.eventosuy.model.controladores.IControladorEventos;
 import com.eventosuy.model.controladores.IControladorUsuarios;
 import com.eventosuy.model.datatypes.DTAsistente;
@@ -16,10 +15,7 @@ import com.eventosuy.model.datatypes.DTOrganizador;
 import com.eventosuy.model.datatypes.DTPatrocinio;
 import com.eventosuy.model.datatypes.DTRegistro;
 import com.eventosuy.model.datatypes.DTTipoRegistro;
-import com.eventosuy.model.datatypes.DTUsuario;
 import com.eventosuy.model.enums.NivelPatrocinio;
-
-import com.eventosuy.model.util.fileReader;
 
 public class cargarDatos {
 

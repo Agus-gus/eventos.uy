@@ -2,7 +2,6 @@ package com.eventosuy.model.util;
 
 import com.eventosuy.model.controladores.IControladorEventos;
 import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.util.cargarDatos;
 
 @SuppressWarnings("serial")
 public class CargarDatosWrapper {

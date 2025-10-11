@@ -18,8 +18,8 @@ import com.eventosuy.exceptions.UsuarioNicknameRepetido;
 import com.eventosuy.exceptions.UsuarioNoExiste;
 import com.eventosuy.model.datatypes.DTInstitucion;
 import com.eventosuy.model.datatypes.DTOrganizador;
-import com.eventosuy.model.datatypes.DTUsuario;
 import com.eventosuy.model.datatypes.DTRegistro;
+import com.eventosuy.model.datatypes.DTUsuario;
 
 public abstract interface IControladorUsuarios {
 

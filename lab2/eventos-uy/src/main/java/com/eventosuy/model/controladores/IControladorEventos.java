@@ -3,6 +3,7 @@ package com.eventosuy.model.controladores;
 import java.util.List;
 
 import com.eventosuy.exceptions.CategoriaYaExiste;
+import com.eventosuy.exceptions.CostoRegistrosGratuitos;
 import com.eventosuy.exceptions.EdicionNoExiste;
 import com.eventosuy.exceptions.EdicionYaExiste;
 import com.eventosuy.exceptions.EventoNoExiste;
@@ -12,8 +13,6 @@ import com.eventosuy.exceptions.OrganizadorNoExiste;
 import com.eventosuy.exceptions.PatrocinioNoExiste;
 import com.eventosuy.exceptions.TipoRegistroNoExiste;
 import com.eventosuy.exceptions.TipoRegistroYaExiste;
-import com.eventosuy.exceptions.CostoRegistrosGratuitos;
-
 import com.eventosuy.model.datatypes.DTEdicion;
 import com.eventosuy.model.datatypes.DTEvento;
 import com.eventosuy.model.datatypes.DTPatrocinio;

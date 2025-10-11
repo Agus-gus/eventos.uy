@@ -1,21 +1,18 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
-import java.util.ArrayList;
 
-import java.util.List;
-
+import com.eventosuy.exceptions.EdicionNoExiste;
 import com.eventosuy.exceptions.RegistroNoExiste;
 import com.eventosuy.exceptions.UsuarioNoExiste;
-import com.eventosuy.exceptions.EdicionNoExiste;
+import com.eventosuy.model.controladores.Factory;
 import com.eventosuy.model.controladores.IControladorEventos;
 import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.datatypes.DTRegistro;
 import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTUsuario;
 import com.eventosuy.model.datatypes.DTEdicion;
-import com.eventosuy.model.EstadoEdicion;
-import com.eventosuy.model.controladores.Factory;
+import com.eventosuy.model.datatypes.DTRegistro;
+import com.eventosuy.model.datatypes.DTUsuario;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

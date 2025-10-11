@@ -1,4 +1,4 @@
-package com.eventosuy.model;
+package com.eventosuy.model.enums;
 
 public enum EstadoEdicion {
 	INGRESADA,

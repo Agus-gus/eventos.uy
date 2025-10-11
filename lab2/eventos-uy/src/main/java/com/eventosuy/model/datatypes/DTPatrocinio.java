@@ -3,7 +3,6 @@ package com.eventosuy.model.datatypes;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-
 import com.eventosuy.model.enums.NivelPatrocinio;
 
 public class DTPatrocinio{

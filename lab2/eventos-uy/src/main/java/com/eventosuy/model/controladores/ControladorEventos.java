@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.eventosuy.exceptions.CategoriaYaExiste;
+import com.eventosuy.exceptions.CostoRegistrosGratuitos;
 import com.eventosuy.exceptions.EdicionNoExiste;
 import com.eventosuy.exceptions.EdicionYaExiste;
 import com.eventosuy.exceptions.EventoNoExiste;
@@ -13,8 +14,6 @@ import com.eventosuy.exceptions.OrganizadorNoExiste;
 import com.eventosuy.exceptions.PatrocinioNoExiste;
 import com.eventosuy.exceptions.TipoRegistroNoExiste;
 import com.eventosuy.exceptions.TipoRegistroYaExiste;
-import com.eventosuy.exceptions.CostoRegistrosGratuitos;
-
 import com.eventosuy.model.Categoria;
 import com.eventosuy.model.Edicion;
 import com.eventosuy.model.Evento;
@@ -220,20 +219,6 @@ public class ControladorEventos implements IControladorEventos {
 
         for (Edicion edicion : ediciones)
             ret.add(edicion.getNombre());
-
-        return ret;
-    }
-
-    public List<DTEvento> listarDtEventos() {
-        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
-        Evento[] eventos = manejadorEventos.getEventos();
-
-        List<DTEvento> ret = new ArrayList<DTEvento>();
-        if (eventos == null || eventos.length == 0)
-            return ret;
-
-        for (Evento evento : eventos)
-            ret.add(evento.getDT());
 
         return ret;
     }

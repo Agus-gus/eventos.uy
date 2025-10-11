@@ -6,14 +6,13 @@ import java.time.LocalDate;
 import com.eventosuy.exceptions.EdicionYaExiste;
 import com.eventosuy.exceptions.EventoNoExiste;
 import com.eventosuy.exceptions.OrganizadorNoExiste;
-import com.eventosuy.model.EstadoEdicion;
 import com.eventosuy.model.EstadoSesion;
 import com.eventosuy.model.controladores.Factory;
 import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.datatypes.DTAsistente;
 import com.eventosuy.model.datatypes.DTEdicion;
 import com.eventosuy.model.datatypes.DTOrganizador;
 import com.eventosuy.model.datatypes.DTUsuario;
+import com.eventosuy.model.enums.EstadoEdicion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -22,7 +21,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import jakarta.servlet.http.Part;
 
 @WebServlet("/alta-edicion")
 @MultipartConfig // para la imagen, hecho por el compa

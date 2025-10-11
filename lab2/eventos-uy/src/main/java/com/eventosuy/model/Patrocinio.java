@@ -1,13 +1,13 @@
 package com.eventosuy.model;
 
-import com.eventosuy.model.enums.NivelPatrocinio;
-import com.eventosuy.model.datatypes.DTPatrocinio;
-import com.eventosuy.model.datatypes.DTRegistro;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+
+import com.eventosuy.model.datatypes.DTPatrocinio;
+import com.eventosuy.model.datatypes.DTRegistro;
+import com.eventosuy.model.enums.NivelPatrocinio;
 
 public class Patrocinio {
 
