@@ -84,15 +84,15 @@ public class Perfil extends HttpServlet {
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String nombre = request.getParameter("nombre");
-		String password = request.getParameter("password");
+        String nombre = (String) request.getAttribute("nombre");
+		String password = (String) request.getAttribute("password");
 
 		HttpSession session = request.getSession();
 		DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
         DTUsuario usuarioModificado;
         if (usr instanceof DTAsistente) {
-			String apellido = request.getParameter("apellido");
-			String fechaStr = request.getParameter("fechaNacimiento");
+			String apellido = (String) request.getAttribute("apellido");
+			String fechaStr = (String) request.getAttribute("fechaNacimiento");
 			LocalDate fechaNacimiento = LocalDate.parse(fechaStr);
         	DTAsistente asistente = new DTAsistente();
             asistente.setApellido(apellido);
@@ -100,11 +100,11 @@ public class Perfil extends HttpServlet {
           usuarioModificado = asistente;
         } else {
         	DTOrganizador organizador = new DTOrganizador();
-            organizador.setDescripcion(request.getParameter("descripcion"));
-            organizador.setLink(request.getParameter("link"));
+            organizador.setDescripcion((String) request.getAttribute("descripcion"));
+            organizador.setLink((String) request.getAttribute("link"));
             usuarioModificado = organizador;
         }
-        usuarioModificado.setNickname(usr.getNickname());
+        usuarioModificado.setNickname((String) request.getAttribute("nickname"));
         usuarioModificado.setNombre(nombre);
         if (password.equals("")) {
         	usuarioModificado.setPassword(usr.getPassword());
@@ -115,12 +115,12 @@ public class Perfil extends HttpServlet {
         ICU.modificarUsuario(usuarioModificado);
         
         try {
+        System.out.println("usuarioModificado: " + usuarioModificado);
         DTUsuario usuarioActualizado = ICU.getUsuario(usuarioModificado.getNickname());
         session.setAttribute("usuario", usuarioActualizado);
+        response.sendRedirect("/eventos-uy/perfil?nickname=" + usuarioActualizado.getNickname());
 		} catch (UsuarioNoExiste err) {
 			err.printStackTrace();
 		}
-
-        response.sendRedirect("/eventos-uy/perfil?nickname=" + usr.getNickname());
     }
 }
