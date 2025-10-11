@@ -84,15 +84,15 @@ public class Perfil extends HttpServlet {
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String nombre = (String) request.getAttribute("nombre");
-		String password = (String) request.getAttribute("password");
+        String nombre = (String) request.getParameter("nombre");
+		String password = (String) request.getParameter("password");
 
 		HttpSession session = request.getSession();
 		DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
         DTUsuario usuarioModificado;
         if (usr instanceof DTAsistente) {
-			String apellido = (String) request.getAttribute("apellido");
-			String fechaStr = (String) request.getAttribute("fechaNacimiento");
+			String apellido = (String) request.getParameter("apellido");
+			String fechaStr = (String) request.getParameter("fechaNacimiento");
 			LocalDate fechaNacimiento = LocalDate.parse(fechaStr);
         	DTAsistente asistente = new DTAsistente();
             asistente.setApellido(apellido);
@@ -100,11 +100,11 @@ public class Perfil extends HttpServlet {
           usuarioModificado = asistente;
         } else {
         	DTOrganizador organizador = new DTOrganizador();
-            organizador.setDescripcion((String) request.getAttribute("descripcion"));
-            organizador.setLink((String) request.getAttribute("link"));
+            organizador.setDescripcion((String) request.getParameter("descripcion"));
+            organizador.setLink((String) request.getParameter("link"));
             usuarioModificado = organizador;
         }
-        usuarioModificado.setNickname((String) request.getAttribute("nickname"));
+        usuarioModificado.setNickname((String) request.getParameter("nickname"));
         usuarioModificado.setNombre(nombre);
         if (password != null && password.equals("")) {
         	usuarioModificado.setPassword(usr.getPassword());
