@@ -18,7 +18,6 @@ import excepciones.CostoRegistrosGratuitos;
 
 import logica.Categoria;
 import logica.Edicion;
-import logica.EstadoEdicion;
 import logica.Evento;
 import logica.Institucion;
 import logica.ManejadorEventos;
@@ -30,6 +29,7 @@ import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTPatrocinio;
 import logica.datatypes.DTTipoRegistro;
+import logica.enums.EstadoEdicion;
 
 public class ControladorEventos implements IControladorEventos {
     public ControladorEventos() {

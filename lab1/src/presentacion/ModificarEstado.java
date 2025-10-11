@@ -16,10 +16,10 @@ import javax.swing.JOptionPane;
 
 import excepciones.EdicionNoExiste;
 import excepciones.EstadoNoExiste;
-import logica.EstadoEdicion;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
+import logica.enums.EstadoEdicion;
 
 @SuppressWarnings("serial")
 public class ModificarEstado extends JInternalFrame {

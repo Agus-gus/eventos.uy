@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import logica.EstadoEdicion;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTAsistente;
@@ -17,6 +16,7 @@ import logica.datatypes.DTPatrocinio;
 import logica.datatypes.DTRegistro;
 import logica.datatypes.DTTipoRegistro;
 import logica.datatypes.DTUsuario;
+import logica.enums.EstadoEdicion;
 import logica.enums.NivelPatrocinio;
 
 import reader.fileReader;

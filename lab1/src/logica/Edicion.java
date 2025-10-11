@@ -8,6 +8,7 @@ import java.util.Map;
 
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTTipoRegistro;
+import logica.enums.EstadoEdicion;
 
 public class Edicion {
 

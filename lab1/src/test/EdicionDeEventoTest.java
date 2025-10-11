@@ -10,10 +10,10 @@ import excepciones.EdicionNoExiste;
 import excepciones.EdicionYaExiste;
 import excepciones.EventoNoExiste;
 import excepciones.OrganizadorNoExiste;
-import logica.EstadoEdicion;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEdicion;
+import logica.enums.EstadoEdicion;
 
 import static org.junit.jupiter.api.Assertions.*;
 
