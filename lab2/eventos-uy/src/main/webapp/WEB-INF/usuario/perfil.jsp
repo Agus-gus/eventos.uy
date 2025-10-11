@@ -192,7 +192,7 @@
 						%>
 						<div class="mb-3">
 							<label for="apellido" class="form-label">Apellido</label>
-							<input type="text" class="form-control" id="apellido" name="apellido" value="<%=((DTAsistente) usuario).getApellido()" %> required>
+							<input type="text" class="form-control" id="apellido" name="apellido" value="<%=((DTAsistente) usuario).getApellido() %>" required />
 						</div>
 						<div class="mb-3">
 							<label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
