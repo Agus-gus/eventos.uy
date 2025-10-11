@@ -1,10 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<<<<<<< HEAD
 <%@page import="logica.datatypes.DTEvento"%>
-=======
-<%@page import="com.eventosuy.model.datatypes.DTEvento"%>
-<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
->>>>>>> ccafa13 (PMD y Ceckstyle)
+<%@page import="logica.datatypes.DTEdicion"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html lang="es">
