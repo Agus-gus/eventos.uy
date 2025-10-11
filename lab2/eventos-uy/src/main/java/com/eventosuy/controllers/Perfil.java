@@ -12,6 +12,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import com.eventosuy.model.controladores.IControladorUsuarios;
 import com.eventosuy.model.controladores.IControladorEventos;
@@ -39,12 +40,11 @@ public class Perfil extends HttpServlet {
 	{
 		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
         IControladorEventos ICE = Factory.getIControladorEventos();
-		List<DTUsuario> usuarios = ICU.listarDTUsuarios();
 
         String nickname = request.getParameter("nickname");
         try {
         	DTUsuario usuario = ICU.getUsuario(nickname);
-        request.setAttribute("usuario", usuario);
+			request.setAttribute("usuario", usuario);
 
         // Registros
         if (usuario instanceof DTAsistente) {
@@ -83,29 +83,34 @@ public class Perfil extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/usuario/perfil.jsp").forward(request, response);
     }
 
-//    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-//        String nombre = request.getParameter("nombre");
-//        String apellido = request.getParameter("apellido");
-//        String fechaStr = request.getParameter("fechaNacimiento");
-//        String password = request.getParameter("password");
-//
-//        LocalDate fechaNacimiento = LocalDate.parse(fechaStr);
-//
-//        DTUsuario usuarioModificado = new DTUsuario();
-//        usuarioModificado.setNickname(usr.getNickname());
-//        usuarioModificado.setNombre(nombre);
-//        usuarioModificado.setPassword(password);
-//
-//        if (usr instanceof DTAsistente) {
-//          ((DTAsistente) usuarioModificado).setApellido(apellido);
-//          ((DTAsistente) usuarioModificado).setFechaNacimiento(fechaNacimiento);
-//        }else if (usr instanceof DTOrganizador) {
-//          
-//        }
-//
-//        IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-//        ICU.modificarUsuario(usuarioModificado);
-//
-//        response.sendRedirect("usuarios?usuario=" + nickname);
-//    }
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String nombre = request.getParameter("nombre");
+		String password = request.getParameter("password");
+
+		HttpSession session = request.getSession();
+		DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
+        DTUsuario usuarioModificado;
+        if (usr instanceof DTAsistente) {
+			String apellido = request.getParameter("apellido");
+			String fechaStr = request.getParameter("fechaNacimiento");
+			LocalDate fechaNacimiento = LocalDate.parse(fechaStr);
+        	DTAsistente asistente = new DTAsistente();
+            asistente.setApellido(apellido);
+            asistente.setFechaNacimiento(fechaNacimiento);
+          usuarioModificado = asistente;
+        } else {
+        	DTOrganizador organizador = new DTOrganizador();
+            organizador.setDescripcion(request.getParameter("descripcion"));
+            organizador.setLink(request.getParameter("link"));
+            usuarioModificado = organizador;
+        }
+        usuarioModificado.setNickname(usr.getNickname());
+        usuarioModificado.setNombre(nombre);
+        usuarioModificado.setPassword(password);
+
+        IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+        ICU.modificarUsuario(usuarioModificado);
+
+        response.sendRedirect("usuarios?usuario=" + usr.getNickname());
+    }
 }
