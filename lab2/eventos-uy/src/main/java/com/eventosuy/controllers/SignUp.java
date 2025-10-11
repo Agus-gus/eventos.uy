@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import logica.excepciones.InstitucionNoExiste;
-import logica.excepciones.UsuarioEmailRepetido;
-import logica.excepciones.UsuarioNicknameRepetido;
+import excepciones.InstitucionNoExiste;
+import excepciones.UsuarioEmailRepetido;
+import excepciones.UsuarioNicknameRepetido;
 import logica.enums.EstadoSesion;
 import logica.controladores.Factory;
 import logica.controladores.IControladorUsuarios;

@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import logica.excepciones.EdicionNoExiste;
-import logica.excepciones.TipoRegistroNoExiste;
+import excepciones.EdicionNoExiste;
+import excepciones.TipoRegistroNoExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTTipoRegistro;
