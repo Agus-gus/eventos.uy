@@ -1,13 +1,11 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
-import java.util.List;
 
 import com.eventosuy.model.EstadoSesion;
 import com.eventosuy.model.controladores.IControladorUsuarios;
 import com.eventosuy.model.datatypes.DTUsuario;
 import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.exceptions.LoginYaExiste;
 import com.eventosuy.exceptions.UsuarioNoExiste;
 
 import jakarta.servlet.ServletException;
@@ -97,6 +95,8 @@ public class Login extends HttpServlet {
 			throws ServletException, IOException {
 		// Cerrar Sesion
 		HttpSession session = request.getSession(false);
+		Object init_datos = session.getAttribute("init_datos");
+		
 		if (session != null) {
 			EstadoSesion estado = (EstadoSesion) session.getAttribute("estado_sesion");
 
@@ -104,6 +104,10 @@ public class Login extends HttpServlet {
 				session.invalidate();
 			}
 		}
+
+		session = request.getSession();
+		session.setAttribute("init_datos", init_datos);
+		session.setAttribute("estado_sesion", EstadoSesion.NO_LOGIN);
 
 		response.sendRedirect("/eventos-uy/home");
 	}

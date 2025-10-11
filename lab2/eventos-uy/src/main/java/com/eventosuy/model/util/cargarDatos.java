@@ -218,6 +218,8 @@ public class cargarDatos {
                         dt_organizador.setEmail(csv_usuarios[i][correo_u]);
                         dt_organizador.setNombre(csv_usuarios[i][nombre_u]);
                         dt_organizador.setPassword(csv_usuarios[i][passwd_u]);
+                        String img_path = csv_usuarios[i][imagen_u].equals("-") ? "placeholder.jpg" : csv_usuarios[i][imagen_u];
+                        dt_organizador.setImage(img_path);
 
                         dt_organizador.setDescripcion(dat[descripcion_o]);
                         dt_organizador.setLink(dat[sitioWeb_o]);
@@ -306,7 +308,7 @@ public class cargarDatos {
                 dt_edicion.setFechaAlta(fechaAlta);
                 
                 dt_edicion.setEstado(line[estado_ed]);
-                String img_path = line[imagen_ed].equals("-") ? "placeholder.png" : line[imagen_ed];
+                String img_path = line[imagen_ed].equals("-") ? "placeholder.jpg" : line[imagen_ed];
                 dt_edicion.setImage(img_path);
 
                 ICE.altaEdicion(dt_edicion);
@@ -414,6 +416,7 @@ public class cargarDatos {
 					String ref_ins = csv_patrocinios[buscarRef(ref_pat, csv_patrocinios)][institucion_p];
 					String nombre_ins = csv_instituciones[buscarRef(ref_ins, csv_instituciones)][nombre_in];
 					dt_registro.setNombreInstitucion(nombre_ins);
+					dt_registro.setCodigo(csv_patrocinios[buscarRef(ref_pat, csv_patrocinios)][codigoPatrocinio_p]);
                 }
 
                 ICU.registrarUsuarioAEvento(dt_registro);

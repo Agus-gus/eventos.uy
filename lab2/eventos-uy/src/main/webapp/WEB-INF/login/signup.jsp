@@ -1,4 +1,5 @@
 <!doctype html>
+<%@ page import="java.util.List"%>
 <html lang="es">
 <head>
 <jsp:include page="/WEB-INF/template/head.jsp" />
@@ -116,35 +117,28 @@ body {
 </head>
 
 <body>
-	<!-- Header Template-->
-	<nav class="navbar navbar-light" id="header">
-		<div class="container-fluid">
-			<a class="navbar-brand btn-link" href="home.html">
-				Eventos.uy </a>
-			<form class="d-flex w-50" role="search">
-				<input class="form-control me-2" type="search"
-					placeholder="Usuario, Evento, Edición" aria-label="Search" />
-				<button class="btn btn-outline-primary" type="submit">
-					Buscar</button>
-			</form>
-			<div class="d-flex">
-				<a href="login.html" class="btn btn-link">
-					Iniciar Sesión </a> <a href="signup.html"
-					class="btn btn-link"> Registrarme </a>
-			</div>
-		</div>
-	</nav>
-	<!-- End Header Template-->
+	<jsp:include page="/WEB-INF/template/header.jsp"></jsp:include>
 
 	<div class="sign-up-wrapper">
 		<div class="sign-up-container">
 			<h3>Registrar Usuario</h3>
+			
+			  <%
+                	String error = (String) request.getAttribute("error");
+                	if (error != null) {
+                %>
+                <div class="alert alert-error">
+					<h5 class="text-center" style="color: #dc3545;"><%=error%></h5>
+                </div>
+                <% }
+                	session.setAttribute("error", null);
+                	%>
+			
 			<form action="sign-up" method="POST">
-
 				<div class="mb-3">
 					<label for="nickname" class="form-label"> Nickname </label> <input
 						type="text" class="form-control" id="nickname" name="nickname"
-						placeholder="Nickname" required />
+						value= "${nickname != null ? nickname : ''}" placeholder="Nickname" required />
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese un nickname</div>
 				</div>
@@ -152,7 +146,7 @@ body {
 				<div class="mb-3">
 					<label for="email" class="form-label"> Email </label> <input
 						type="text" class="form-control" id="email" name="email"
-						placeholder="name@example.com" required />
+						value="${email != null ? email : ''}" placeholder="name@example.com" required />
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese un email</div>
 				</div>
@@ -160,7 +154,7 @@ body {
 				<div class="mb-3">
 					<label for="nombre" class="form-label"> Nombre </label> <input
 						type="text" class="form-control" id="nombre" name="nombre"
-						placeholder="Nombre" required />
+						value="${nombre != null ? nombre : ''}" placeholder="Nombre" required />
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese un nombre</div>
 				</div>
@@ -171,32 +165,34 @@ body {
 				</div>
 
 				<div class="mb-3">
-					<label for="password" class="form-label"> Contraseña </label> <input
+					<label for="password" class="form-label"> Contrasena </label> <input
 						type="password" class="form-control" id="password" name="password"
 						placeholder="**********" required />
-					<div class="error-message" id="password-error">La contraseña
+					<div class="error-message" id="password-error">La contrasena
 						es requerida</div>
 				</div>
 				<div class="mb-3">
 					<label for="confirmPassword" class="form-label"> Confirme
-						la contraseña </label> <input type="password" class="form-control"
+						la contrasena </label> <input type="password" class="form-control"
 						id="confirmPassword" name="confirmPassword"
 						placeholder="**********" required />
 					<div class="error-message" id="password-error">Se debe
-						confirmar la contraseña</div>
+						confirmar la contrasena</div>
 				</div>
 
 				<div class="mb-3">
 					<label class="form-label d-block">Tipo de Usuario</label>
 					<div class="form-check form-check-inline">
 						<input class="form-check-input" type="radio" name="rol"
-							id="rolAsistente" value="asistente" required /> <label
+							id="rolAsistente" value="asistente" value="asistente" 
+       						${rol == 'asistente' ? 'checked' : ''} required /> <label
 							class="form-check-label" for="rolAsistente">Asistente</label>
 					</div>
 
 					<div class="form-check form-check-inline">
 						<input class="form-check-input" type="radio" name="rol"
-							id="rolOrganizador" value="organizador" required /> <label
+							id="rolOrganizador" value="organizador"
+       						${rol == 'organizador' ? 'checked' : ''} required /> <label
 							class="form-check-label" for="rolOrganizador">Organizador</label>
 					</div>
 				</div>
@@ -206,7 +202,7 @@ body {
 					<div class="mb-3">
 						<label for="apellido" class="form-label">Apellido</label> <input
 							type="text" class="form-control" id="apellido" name="apellido"
-							placeholder="Apellido" required />
+							value="${apellido != null ? apellido : ''}" placeholder="Apellido" required />
 					</div>
 					<div class="error-message" id="sign-up-error">Por favor
 						ingrese un apellido</div>
@@ -214,24 +210,22 @@ body {
 					<div class="mb-3">
 						<label for="nacimiento" class="form-label">Fecha de Nacimiento
 							<span class="text-danger">*</span>
-						</label> <input type="date" class="form-control" id="nacimiento" required />
+						</label> <input type="date" class="form-control" id="nacimiento" name="nacimiento" value="${nacimiento != null ? nacimiento : ''}" required/>
 						<div class="error-message" id="sign-up-error">Por favor
 							ingrese la fecha de nacimiento</div>
 					</div>
 
 					<div class="mb-3">
-						<label for="institucion" class="form-label">Institución</label> <select
-							class="form-control" id="institucion" name="institucion" required>
-							<option value="">Seleccione una institución</option>
-							<option value="Facultad de Ingeniería">Facultad de
-								Ingeniería</option>
-							<option value="ORT Uruguay">ORT Uruguay</option>
-							<option value="Universidad Católica del Uruguay">Universidad
-								Católica del Uruguay</option>
-							<option value="Antel">Antel</option>
-							<option
-								value="Agencia Nacional de Investigación e Innovación (ANII)">Agencia
-								Nacional de Investigación e Innovación (ANII)</option>
+						<label for="institucion" class="form-label">Institucion</label> <select
+							class="form-control" id="institucion" name="institucion">
+							<option value="">Seleccione una institucion</option>
+							<%
+							List<String> instituciones = (List<String>) request.getAttribute("instituciones");
+							if (instituciones != null) {
+								for (String institucion: instituciones) {
+							%>
+							<option value="<%=institucion%>"><%=institucion%></option>
+							<%}}%>
 						</select>
 					</div>
 				</div>
@@ -239,22 +233,22 @@ body {
 				<!-- Campos específicos para Organizador -->
 				<div id="organizador-form" class="role-form" style="display: none;">
 					<div class="mb-3">
-						<label for="descripcion" class="form-label">Descripción</label> <input
+						<label for="descripcion" class="form-label">Descripcion</label> <input
 							type="text" class="form-control" id="descripcion"
-							name="descripcion" placeholder="Descripción" required />
+							name="descripcion" value="${descripcion != null ? descripcion : ''}" placeholder="Descripcion" required />
 					</div>
 					<div class="error-message" id="sign-up-error">Por favor
-						ingrese una descripción</div>
+						ingrese una descripcion</div>
 
 					<div class="mb-3">
 						<label for="link" class="form-label">Link</label> <input
 							type="text" class="form-control" id="link" name="link"
-							placeholder="www.organizador.com" />
+							value="${link != null ? link : ''}" placeholder="www.organizador.com" />
 					</div>
 				</div>
 
 				<div class="login-link">
-					<button type="submit" class="btn btn-primary">Aceptar</button>
+					<button type="submit" class="btn btn-primary">Aceptar</button> CHECK IF THE CONTRASENIAS COINCIDEN
 				</div>
 				<div class="login-link">
 					<div class="d-flex flex-column align-items-end">
@@ -264,23 +258,47 @@ body {
 			</form>
 		</div>
 	</div>
-	<script>
-	    	const roleRadios = document.querySelectorAll('input[name="rol"]');
-	    	const asistenteForm = document.getElementById('asistente-form');
-	    	const organizadorForm = document.getElementById('organizador-form');
 
-			roleRadios.forEach(radio => {
-			  radio.addEventListener('change', function () {
-				if (this.value === 'asistente') {
-				  asistenteForm.style.display = 'block';
-				  organizadorForm.style.display = 'none';
-				} else if (this.value === 'organizador') {
-				  asistenteForm.style.display = 'none';
-				  organizadorForm.style.display = 'block';
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+			  const rolAsistente = document.getElementById("rolAsistente");
+			  const rolOrganizador = document.getElementById("rolOrganizador");
+			  const formAsistente = document.getElementById("asistente-form");
+			  const formOrganizador = document.getElementById("organizador-form");
+
+			  function toggleForms() {
+				if (rolAsistente.checked) {
+				  formAsistente.style.display = "block";
+				  formOrganizador.style.display = "none";
+				  const apellido = document.getElementById("apellido");
+				  const fechaNacimiento = document.getElementById("nacimiento");
+				  apellido.required = true;
+				  fechaNacimiento.required = true;
+
+				  formOrganizador.querySelectorAll("[name]").forEach(el => el.required = false);
+				} 
+				else if (rolOrganizador.checked) {
+				  formOrganizador.style.display = "block";
+				  formAsistente.style.display = "none";
+				  
+				  const descripcion = document.getElementById("descripcion");
+			      const link = document.getElementById("link");
+
+			      descripcion.required = true;
+			      link.required = false;
+
+				  formAsistente.querySelectorAll("[name]").forEach(el => el.required = false);
 				}
-			  });
-			});
+			  }
+
+			  rolAsistente.addEventListener("change", toggleForms);
+			  rolOrganizador.addEventListener("change", toggleForms);
+
+			  toggleForms();
+		});
 	    </script>
-	<script src="js/bootstrap.bundle.min.js"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+	</script>
 </body>
 </html>

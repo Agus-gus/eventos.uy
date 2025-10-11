@@ -41,7 +41,7 @@ if (usr != null) {
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="/eventos-uy/consultaEdicionDeEventoLista.html"
+						<a href="/eventos-uy/listarEventos?action=ConsultaEdicion"
 							>Consulta de Edicion de Evento</a
 						>
 					</li>
@@ -61,7 +61,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="altaEdicionDeEvento.html"
+							<a href="/eventos-uy/listarEventos?action=AltaEdicion"
 								>Alta de Edición de Evento</a
 							>
 						</li>
@@ -75,7 +75,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="consultaRegistroOrg.html"
+							<a href="./listarEdiciones?organizador=<%=usr.getNickname()%>&action=ConsultarRegistro"
 								>Consulta de Registro a Edición de Evento</a
 							>
 						</li>
@@ -83,14 +83,14 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="./registroEdicionDeEvento.html"
+							<a href="/eventos-uy/alta-registro"
 								>Registro a Edición de Evento</a
 							>
 						</li>
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="./consultaRegistroAsi.html"
+							<a href="./listarRegistro"
 								>Consulta de Registro a Edición de Evento</a
 							>
 						</li>
@@ -108,7 +108,7 @@ if (usr != null) {
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="./consultaPatrocinio1.html"
+						<a href="/eventos-uy/consultaPatrocinio1"
 							>Consulta de Patrocinio</a
 						>
 					</li>
@@ -116,12 +116,12 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="altaInstitucion.html">Alta de Institución</a>
+							<a href="/eventos-uy/altaInstitucion">Alta de Institución</a>
 						</li>
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="altaPatrocinio.html">Alta de Patrocinio</a>
+							<a href="/eventos-uy/listarEventos?action=AltaPatrocinio">Alta de Patrocinio</a>
 						</li>
 					<% } %>
 				</ul>

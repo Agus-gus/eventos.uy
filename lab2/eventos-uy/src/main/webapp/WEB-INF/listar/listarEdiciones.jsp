@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
+<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html lang="es">
@@ -15,6 +16,7 @@
 			<%
 				List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones");
 				String action = (String) request.getAttribute("action");
+				DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
 			%>
 
 			<div class="col-md-8 listings-container">
@@ -32,7 +34,6 @@
 				<%
 				if (ediciones != null) {
 					for (DTEdicion edicion : ediciones) {
-						if (edicion.getTiposRegistro().size() != 0) {
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
@@ -56,8 +57,7 @@
 										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
 								</form>
 								<%
-								} else{
-									if(action.equals("AltaTipoRegistro")){	
+								} else if(action.equals("AltaTipoRegistro")) {
 								%>
 								<form action="altaTipoRegistro" method="GET">
 									<input type="hidden" name="edicion"
@@ -66,15 +66,56 @@
 										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
 								</form>
 								<%
-									}
-								}
+								} else if(action.equals("ConsultaEdicion")) {
+								%>
+								<form action="consulta-edicion" method="GET">
+									<input 
+										type="hidden" 
+										name="nombre_edicion" 
+										value="<%=edicion.getNombre()%>"
+									>
+									<button 
+										type="submit" 
+										class="btn btn-link" 
+										style="text-align: left; padding-left: 0px;"
+									>
+										<%=edicion.getNombre()%>
+									</button>
+								</form>
+								<%
+								} else if(action.equals("ConsultarRegistro")){
+								%>
+								<form action="listarRegistro" method="GET">
+									<input 
+										type="hidden" 
+										name="nombre_edicion" 
+										value="<%=edicion.getNombre()%>"
+									>
+									<button 
+										type="submit" 
+										class="btn btn-link" 
+										style="text-align: left; padding-left: 0px;"
+									>
+										<%=edicion.getNombre()%>
+									</button>
+								</form>
+								<%
+								} else if(action.equals("AltaPatrocinio")){
+								%>
+								<form action="altaPatrocinio" method="GET">
+									<input type="hidden" name="edicion"
+										value="<%=edicion.getNombre()%>">
+									<button type="submit" class="btn btn-link"
+										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
+								</form>
+								<%
+								} 
 								%>
 							</div>
 						</div>
 					</div>
 				</div>
 				<%
-						}
 					}
 				}
 				%>

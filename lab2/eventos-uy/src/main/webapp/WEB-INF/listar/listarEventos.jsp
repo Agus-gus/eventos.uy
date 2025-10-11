@@ -32,7 +32,6 @@
 				<%
 				if (eventos != null) {
 					for (DTEvento evento : eventos) {
-						if (evento.getEdiciones().size() != 0) {
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
@@ -45,25 +44,33 @@
 						<div class="col-md-8">
 							<div class="card-body">
 							<%
-							if(action.equals("ConsultaTipoRegistro")){
+							if(action.equals("ConsultaTipoRegistro") || action.equals("ConsultaEdicion") || action.equals("AltaPatrocinio")){
 							%>
 								<form action="listarEdiciones" method="GET">
 									<input type="hidden" name="evento"
 										value="<%=evento.getNombre()%>">
 									<input type="hidden" name="action"
-										value="ConsultaTipoRegistro">
+										value="<%= action %>">
 									<button type="submit" class="btn btn-link"
 										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
 								</form>
 							<%
-							} 
+							} else if(action.equals("AltaEdicion")){
+							%>
+								<form action="alta-edicion" method="GET">
+									<input type="hidden" name="evento"
+										value="<%=evento.getNombre()%>">
+									<button type="submit" class="btn btn-link"
+										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
+								</form>
+							<%
+							}
 							%>
 							</div>
 						</div>
 					</div>
 				</div>
 				<%
-						}
 					}
 				}
 				%>

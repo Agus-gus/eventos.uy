@@ -158,7 +158,9 @@
                 		Contrasena Incorrecta. Intentelo de nuevo.
                 	<% } %>
                 </div>
-                <% } %>
+                <% } 
+				session.setAttribute("error", null);
+                %>
                 
                 <form action="login" method="POST">
                     <div class="mb-3">
@@ -200,7 +202,7 @@
                     </div>
                     <div class="register-link">
                         <div class="d-flex flex-column align-items-end">
-                            <a href="./signup.html">Regístrate aquí</a>
+                            <a href="/eventos-uy/signup">Regístrate aquí</a>
                         </div>
                     </div>
                 </form>

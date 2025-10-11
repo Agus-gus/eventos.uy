@@ -2,6 +2,7 @@
 <%@page import="com.eventosuy.model.datatypes.DTEvento"%>
 <%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
 <%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
+<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
 <!doctype html>
 <html>
 
@@ -13,9 +14,15 @@
 
 <body>
 	<%
-		DTEdicion edicion = (DTEdicion) session.getAttribute("edicion");
-		DTEvento evento = (DTEvento) session.getAttribute("evento");
-		DTOrganizador organizador = (DTOrganizador) session.getAttribute("organizador_edicion");
+		DTEdicion edicion = (DTEdicion) request.getAttribute("edicion");
+		DTEvento evento = (DTEvento) request.getAttribute("evento");
+		DTOrganizador organizador = (DTOrganizador) request.getAttribute("organizador_edicion");
+		DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
+
+	    boolean esOrganizador = false;
+	    if (usuario != null && organizador != null) {
+	        esOrganizador = usuario.getNickname().equals(organizador.getNickname());
+	    }
 	%>
 	<jsp:include page="/WEB-INF/template/header.jsp" />
 	<div class="container-fluid">
@@ -25,14 +32,32 @@
 			<div class="col-md-8">
 				<div class="card mb-3 mt-3">
 					<img
-						src="templates/placeholders/placeholder.jpg"
-						alt="Maratón de Montevideo" style="width: 160px; height: auto"
-						class="me-2" />
+						src="resources/img/<%= edicion.getImage() %>"
+						alt="<%= edicion.getNombre() %>" 
+						style="width: 240px; height: auto"
+						class="me-2"
+					/>
 					<div class="card-body d-flex align-items-end">
-						<h5 class="card-title mb-0">Maratón de Montevideo</h5>
+						<h5 class="card-title mb-0"><%= edicion.getNombre() %></h5>
 					</div>
 					<div class="card-body">
 						<p class="card-text">
+							<% 
+								if (edicion.getEstado().equals("Aceptada")) {
+							%>
+								<strong>Estado:</strong>
+								<span class="fw-bold text-success"><%= edicion.getEstado() %></span><br />
+							<%
+								} else if (edicion.getEstado().equals("Ingresada")) {
+							%>
+								<strong>Estado:</strong>
+								<span class="fw-bold text-warning"><%= edicion.getEstado() %></span><br />
+							<%
+								} else {
+							%>
+								<strong>Estado:</strong>
+								<span class="fw-bold text-danger"><%= edicion.getEstado() %></span><br />
+							<% } %>
 							<strong>Ciudad:</strong> <%= edicion.getCiudad() %><br />
 							<strong>Pais:</strong> <%= edicion.getPais() %><br />
 							<strong>Sigla:</strong> <%= edicion.getSigla() %><br />
@@ -53,7 +78,7 @@
 						<li class="list-group-item p-0">
 							<a
 								class="list-group-item list-group-item-action list-group-flush"
-								href="/eventos-uy/consulta-evento?nombre-evento=<%=java.net.URLEncoder.encode(edicion.getEvento(), "UTF-8") %>"
+								href="/eventos-uy/consultaEvento?evento=<%=java.net.URLEncoder.encode(edicion.getEvento(), "UTF-8") %>"
 								>
 								<img
 									src="resources/img/<%= evento.getImage() %>"
@@ -100,31 +125,58 @@
 						for (String tipoRegistro : edicion.getTiposRegistro()) {
 					%>
 						<li class="list-group-item list-group-item-action list-group-flush">
-							<a
+							<a	
 								class="text-decoration-none text-dark"
-								href="/eventos-uy/consulta-tipoRegistro?nombre=<%= java.net.URLEncoder.encode(tipoRegistro, "UTF-8") %>"
+								href="/eventos-uy/consultaTipoRegistro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8")%>&tipoRegistro=<%= java.net.URLEncoder.encode(tipoRegistro, "UTF-8") %>"
 							>
 								<%= tipoRegistro %>
 							</a>
 						</li>
 					<% } %>
+					<% if (esOrganizador) { %>
+						<li class="list-group-item list-group-item-action list-group-flush">
+							<a	
+								class="text-decoration-none text-primary"
+								href="/eventos-uy/alta-tipo-registro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
+							>
+								<i class="bi bi-plus-circle"></i> Agregar tipo de registro...
+							</a>
+						</li>
+					<% } %>
 					</ul>
 				</div>
-
 				<div class="card mb-3 mt-3">
 					<div class="card-body">
 						<h5 class="card-title">Patrocinios</h5>
 					</div>
 					<ul class="list-group list-group-flush">
 					<%
-						for (String patrocinio : edicion.getPatrocinios()) {
+						if (edicion.getPatrocinios().size() != 0) {
+							for (String patrocinio : edicion.getPatrocinios()) {
 					%>
 						<li class="list-group-item list-group-item-action list-group-flush">
-							<a
+							<a	
 								class="text-decoration-none text-dark"
 								href="/eventos-uy/consulta-patrocinio?nombre=<%= java.net.URLEncoder.encode(patrocinio, "UTF-8") %>"
 							>
 								<%= patrocinio %>
+							</a>
+						</li>
+					<% 
+							}
+						} else {
+					%>
+						<li class="list-group-item list-group-flush">
+							N/C
+						</li>
+					<% } %>
+					<% if (esOrganizador) { %>
+						<li class="list-group-item list-group-item-action list-group-flush">
+							<a	
+								class="text-decoration-none text-primary"
+								href="/eventos-uy/alta-patrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
+							>
+								<i class="bi bi-plus-circle"></i> Agregar patrocinio...
 							</a>
 						</li>
 					<% } %>
