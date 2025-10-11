@@ -101,7 +101,7 @@
 						<li class="list-group-item p-0">
 							<a
 								class="list-group-item list-group-item-action list-group-flush"
-								href="/eventos-uy/consulta-usuario?nickname=<%= java.net.URLEncoder.encode(edicion.getOrganizador(), "UTF-8") %>"
+								href="/eventos-uy/perfil?nickname=<%= java.net.URLEncoder.encode(edicion.getOrganizador(), "UTF-8") %>"
 							>
 								<img
 									src="resources/img/<%= organizador.getImage() %>"

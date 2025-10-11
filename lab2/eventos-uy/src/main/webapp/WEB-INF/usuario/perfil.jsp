@@ -146,7 +146,7 @@
 							<div class="col-12">
 								<% List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones"); %>
 								<% for (DTEdicion edicion : ediciones) { %>
-									<% if (usuario.getNickname().equals(usr.getNickname())) { %>
+									<% if (usr != null && usuario.getNickname().equals(usr.getNickname())) { %>
 										<div class="d-flex align-items-center mb-3">
 											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
 											<a href="LINK A CONSULTA DE EDICION" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
