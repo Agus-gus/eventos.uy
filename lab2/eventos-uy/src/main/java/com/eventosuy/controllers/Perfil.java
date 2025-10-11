@@ -86,6 +86,7 @@ public class Perfil extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String nombre = (String) request.getParameter("nombre");
 		String password = (String) request.getParameter("password");
+		String image = (String) request.getParameter("image");
 
 		HttpSession session = request.getSession();
 		DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
@@ -110,6 +111,12 @@ public class Perfil extends HttpServlet {
         	usuarioModificado.setPassword(usr.getPassword());
         } else {
         	usuarioModificado.setPassword(password);
+        }
+        System.out.println(image);
+        if (image == null || image != null && image.equals("")) {
+        	usuarioModificado.setImage(usr.getImage());
+        } else {
+        	usuarioModificado.setImage(image);
         }
         IControladorUsuarios ICU = Factory.getIControladorUsuarios();
         ICU.modificarUsuario(usuarioModificado);
