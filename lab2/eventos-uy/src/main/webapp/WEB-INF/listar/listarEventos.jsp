@@ -44,7 +44,7 @@
 						<div class="col-md-8">
 							<div class="card-body">
 							<%
-							if(action.equals("ConsultaTipoRegistro") || action.equals("ConsultaEdicion")){
+							if(action.equals("ConsultaTipoRegistro") || action.equals("ConsultaEdicion") || action.equals("AltaPatrocinio")){
 							%>
 								<form action="listarEdiciones" method="GET">
 									<input type="hidden" name="evento"
@@ -64,15 +64,8 @@
 										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
 								</form>
 							<%
-							} else if (action.equals("AltaPatrocinio")){
+							}
 							%>
-								<form action="alta-patrocinio" method="GET">
-									<input type="hidden" name="evento"
-										value="<%=evento.getNombre()%>">
-									<button type="submit" class="btn btn-link"
-										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
-								</form>
-							<% } %>
 							</div>
 						</div>
 					</div>
