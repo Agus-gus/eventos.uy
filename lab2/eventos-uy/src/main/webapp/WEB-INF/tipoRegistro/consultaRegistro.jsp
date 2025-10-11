@@ -1,6 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="com.eventosuy.model.datatypes.DTRegistro"%>
-<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
+<%@page import="logica.datatypes.DTRegistro"%>
+<%@page import="logica.datatypes.DTEdicion"%>
 
 <!doctype html>
 <html>

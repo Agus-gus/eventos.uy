@@ -1,7 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
-<%@page import="com.eventosuy.model.datatypes.DTAsistente"%>
-<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
+<%@page import="logica.datatypes.DTEdicion"%>
+<%@page import="logica.datatypes.DTAsistente"%>
+<%@page import="logica.datatypes.DTUsuario"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html lang="es">
@@ -32,7 +32,7 @@
 				%>
 				<%
 				if(user instanceof DTAsistente){
-					List<DTEdicion> ediciones_edi = (List<DTEdicion>) request.getAttribute("regsitros_edi");
+					List<DTEdicion> ediciones_edi = (List<DTEdicion>) request.getAttribute("registros_edi");
 					if (ediciones_edi != null) {
 						for (DTEdicion edicion : ediciones_edi) {
 				%>

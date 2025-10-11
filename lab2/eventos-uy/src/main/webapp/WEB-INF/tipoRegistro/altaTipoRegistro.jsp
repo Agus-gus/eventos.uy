@@ -1,7 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
-<%@page import="com.eventosuy.model.datatypes.DTEvento"%>
-<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
+<%@page import="logica.datatypes.DTEvento"%>
+<%@page import="logica.datatypes.DTEdicion"%>
 <!doctype html>
 <html lang="es">
 <head>

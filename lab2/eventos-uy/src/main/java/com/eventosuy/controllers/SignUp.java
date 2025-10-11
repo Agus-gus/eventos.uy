@@ -4,15 +4,15 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.eventosuy.exceptions.InstitucionNoExiste;
-import com.eventosuy.exceptions.UsuarioEmailRepetido;
-import com.eventosuy.exceptions.UsuarioNicknameRepetido;
-import com.eventosuy.model.EstadoSesion;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTOrganizador;
-import com.eventosuy.model.datatypes.DTUsuario;
+import excepciones.InstitucionNoExiste;
+import excepciones.UsuarioEmailRepetido;
+import excepciones.UsuarioNicknameRepetido;
+import logica.enums.EstadoSesion;
+import logica.controladores.Factory;
+import logica.controladores.IControladorUsuarios;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -57,13 +57,17 @@ public class SignUp extends HttpServlet {
 
 		DTUsuario usuario;
 
-		String esAsistente = request.getParameter("rolAsistente");
-		if (esAsistente != null && esAsistente.equals("on")) {
+		String rol = request.getParameter("rol");
+		if (rol != null && rol.equals("asistente")) {
 			DTAsistente asistente = new DTAsistente();
 			asistente.setApellido(request.getParameter("apellido"));
 			LocalDate fechaNac = LocalDate.parse(request.getParameter("nacimiento"));
 			asistente.setFechaNacimiento(fechaNac);
-			asistente.setInstitucion(request.getParameter("institucion"));
+			if (request.getParameter("institucion").equals("") || request.getParameter("institucion").equals("Seleccione una institucion")) {
+				asistente.setInstitucion(null);
+			} else {
+				asistente.setInstitucion(request.getParameter("institucion"));
+			}
 			usuario = asistente;
 		} else {
 			DTOrganizador organizador = new DTOrganizador();
@@ -98,8 +102,7 @@ public class SignUp extends HttpServlet {
 	}
 	
 	private void saveFormData(HttpServletRequest request) {
-	    request.setAttribute("asistente", request.getParameter("rolAsistente"));
-	    request.setAttribute("organizador", request.getParameter("rolOrganizador"));
+	    request.setAttribute("rol", request.getParameter("rol"));
 	    request.setAttribute("nickname", request.getParameter("nickname"));
 	    request.setAttribute("email", request.getParameter("email"));
 	    request.setAttribute("nombre", request.getParameter("nombre"));

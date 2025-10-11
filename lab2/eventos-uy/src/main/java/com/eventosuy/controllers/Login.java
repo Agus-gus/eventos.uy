@@ -2,11 +2,11 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import com.eventosuy.exceptions.UsuarioNoExiste;
-import com.eventosuy.model.EstadoSesion;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.datatypes.DTUsuario;
+import excepciones.UsuarioNoExiste;
+import logica.enums.EstadoSesion;
+import logica.controladores.Factory;
+import logica.controladores.IControladorUsuarios;
+import logica.datatypes.DTUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

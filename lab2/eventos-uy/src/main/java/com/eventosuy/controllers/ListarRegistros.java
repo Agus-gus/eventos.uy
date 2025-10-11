@@ -4,14 +4,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.eventosuy.exceptions.EdicionNoExiste;
-import com.eventosuy.exceptions.UsuarioNoExiste;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTEdicion;
-import com.eventosuy.model.datatypes.DTUsuario;
+import excepciones.EdicionNoExiste;
+import excepciones.UsuarioNoExiste;
+import logica.controladores.Factory;
+import logica.controladores.IControladorEventos;
+import logica.controladores.IControladorUsuarios;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTEdicion;
+import logica.datatypes.DTUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -49,7 +49,7 @@ public class ListarRegistros extends HttpServlet {
 	    		registros = edicion_dt.getRegistros();
 	    		List<DTAsistente> registros_asi = new ArrayList<DTAsistente>();
 	    		for(String registro: registros) {
-	    			DTAsistente asistente_edi = (DTAsistente)ICU.getUsuario(registro);
+	    			DTAsistente asistente_edi = (DTAsistente) ICU.getUsuario(registro);
 	    			registros_asi.add(asistente_edi);
 	    		}
 	    		req.setAttribute("nombre_edicion", edicion);

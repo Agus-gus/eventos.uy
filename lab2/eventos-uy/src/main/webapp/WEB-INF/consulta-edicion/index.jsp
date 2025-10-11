@@ -1,8 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@page import="com.eventosuy.model.datatypes.DTEvento"%>
-<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
-<%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
-<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
+<%@page import="logica.datatypes.DTEvento"%>
+<%@page import="logica.datatypes.DTEdicion"%>
+<%@page import="logica.datatypes.DTOrganizador"%>
+<%@page import="logica.datatypes.DTUsuario"%>
 <!doctype html>
 <html>
 
@@ -101,7 +101,7 @@
 						<li class="list-group-item p-0">
 							<a
 								class="list-group-item list-group-item-action list-group-flush"
-								href="/eventos-uy/consulta-usuario?nickname=<%= java.net.URLEncoder.encode(edicion.getOrganizador(), "UTF-8") %>"
+								href="/eventos-uy/perfil?nickname=<%= java.net.URLEncoder.encode(edicion.getOrganizador(), "UTF-8") %>"
 							>
 								<img
 									src="resources/img/<%= organizador.getImage() %>"

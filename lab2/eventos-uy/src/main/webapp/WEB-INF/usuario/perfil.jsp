@@ -3,11 +3,11 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.Map"%>
 <%@page import="java.time.LocalDate"%>
-<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
-<%@page import="com.eventosuy.model.datatypes.DTAsistente"%>
-<%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
-<%@page import="com.eventosuy.model.datatypes.DTRegistro"%>
-<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
+<%@page import="logica.datatypes.DTUsuario"%>
+<%@page import="logica.datatypes.DTAsistente"%>
+<%@page import="logica.datatypes.DTOrganizador"%>
+<%@page import="logica.datatypes.DTRegistro"%>
+<%@page import="logica.datatypes.DTEdicion"%>
 
 <head>
 <% DTUsuario usuario = (DTUsuario) request.getAttribute("usuario"); %>
@@ -146,16 +146,16 @@
 							<div class="col-12">
 								<% List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones"); %>
 								<% for (DTEdicion edicion : ediciones) { %>
-									<% if (usuario.getNickname().equals(usr.getNickname())) { %>
+									<% if (usr != null && usuario.getNickname().equals(usr.getNickname())) { %>
 										<div class="d-flex align-items-center mb-3">
 											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
-											<a href="LINK A CONSULTA DE EDICION" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
+											<a href="/eventos-uy/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>"  class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
 											<span class="text-muted">(<%= edicion.getEstado() %>)</span>
 										</div>
 									<% } else if (edicion.getEstado().equals("Aceptada")) { %>
 										<div class="d-flex align-items-center mb-3">
 											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
-											<a href="LINK A CONSULTA DE EDICION" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
+											<a href="/eventos-uy/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
 										</div>
 									<% } %>
 								<% } if (ediciones.isEmpty()) { %>
@@ -169,10 +169,10 @@
 					<!-- Editar Perfil -->
 					<% if (usr != null && usr.getNickname().equals(usuario.getNickname())) { %>
 					<div class="tab-pane fade" id="edit" role="tabpanel" aria-labelledby="edit-tab">
-					<form>
+					<form id="editProfileForm" method="POST" action="perfil">
 						<div class="mb-3">
 							<label for="imagen" class="form-label">Imagen</label>
-							<input class="form-control mb-2" type="file" id="imagen" accept="image/*" />
+							<input class="form-control mb-2" type="file" id="imagen" accept="image/*"/>
 							<div>
 								<button type="button" class="btn btn-danger">Borrar Imagen</button>
 							</div>
@@ -180,25 +180,45 @@
 
 						<div class="mb-3">
 							<label for="nickname" class="form-label">Nickname</label>
-							<p> <strong> <%= usuario.getNickname() %> </strong> </p>
+							<input type="text" class="form-control" id="nickname" name="nickname" value= "<%= usuario.getNickname() %>" readonly required>
 						</div>
 
 						<div class="mb-3">
 							<label for="nombre" class="form-label">Nombre</label>
-							<input type="text" class="form-control" id="nombre" value= "poner coso" required>
+							<input type="text" class="form-control" id="nombre" name="nombre" value= "<%= usuario.getNombre() %>" required>
 						</div>
+						
+						<%if (usuario instanceof DTAsistente) {
+						%>
 						<div class="mb-3">
 							<label for="apellido" class="form-label">Apellido</label>
-							<input type="text" class="form-control" id="apellido" value= "poner coso" required>
+							<input type="text" class="form-control" id="apellido" name="apellido" value="<%=((DTAsistente) usuario).getApellido() %>" required />
 						</div>
 						<div class="mb-3">
 							<label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-							<input type="date" class="form-control" id="fechaNacimiento" value= "poner coso" required>
+							<input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" value="<%= ((DTAsistente) usuario).getFechaNacimiento() %>" required>
 						</div>
-
+						
+						<%} else {%>
+						
+						<div class="mb-3">
+							<label for="descripcion" class="form-label">Descripcion</label>
+							<input type="text" class="form-control" id="descripcion" name="descripcion" value= "<%= ((DTOrganizador) usuario).getDescripcion() %>" required>
+						</div>
+						<div class="mb-3">
+							<label for="link" class="form-label">Link</label>
+							<input type="text" class="form-control" id="link" name="link" value="<%= ((DTOrganizador) usuario).getLink() %>">
+						</div>
+					
+						<%} %>
 						<div class="mb-3">
 							<label for="password" class="form-label">Nueva Contrasena</label>
-							<input type="password" class="form-control" id="password" placeholder="••••••••">
+							<input type="password" class="form-control" id="password" name="password" placeholder="">
+						</div>
+						
+						<div class="mb-3">
+							<label for="confirmarPassword" class="form-label">Confirmar Contrasena</label>
+							<input type="password" class="form-control" id="confirmarPassword" placeholder="">
 						</div>
 
 						<button type="submit" class="btn btn-primary">Guardar Cambios</button>
@@ -213,6 +233,25 @@
 	</div>
 
 	<jsp:include page="/WEB-INF/template/footer.jsp"></jsp:include>
+	
+	Copy
+
+	<script>
+	  document.addEventListener('DOMContentLoaded', function() {
+		document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+		  const password = document.getElementById('password').value;
+		  const confirmPassword = document.getElementById('confirmarPassword').value;
+
+		  if (password !== confirmPassword) {
+			e.preventDefault();
+			alert('Las contrase�as no coinciden. Por favor, verifica.');
+		  }
+		});
+	  });
+	</script>
+
+	
+	
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
 	</script>

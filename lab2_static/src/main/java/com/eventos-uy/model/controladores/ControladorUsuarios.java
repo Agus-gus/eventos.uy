@@ -45,6 +45,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
                 throw new UsuarioNicknameRepetido(usuario.getNickname());
             }
         } catch (UsuarioNoExiste e) {
+            // Usuario no existe, el nickname está disponible - continuar
         }
         try {
             DTUsuario emailRepetido = getUsuarioConEmail(usuario.getEmail());
@@ -52,6 +53,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
                 throw new UsuarioEmailRepetido(usuario.getEmail());
             }
         } catch (UsuarioNoExiste e) {
+            // Usuario no existe, el email está disponible - continuar
         }
         // Ni el nickname ni el email están en uso, podemos dar de alta al usuario
         if (usuario instanceof DTAsistente) {

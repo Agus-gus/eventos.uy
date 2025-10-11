@@ -2,10 +2,11 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.util.CargarDatosWrapper;
+import test.cargarDatos;
+
+import logica.controladores.Factory;
+import logica.controladores.IControladorEventos;
+import logica.controladores.IControladorUsuarios;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -33,7 +34,8 @@ public class Init extends HttpServlet {
 		IControladorEventos ICE = Factory.getIControladorEventos();
 		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
 
-		CargarDatosWrapper cDatos = new CargarDatosWrapper(ICE, ICU);
+		cargarDatos cDatos = new cargarDatos(ICU, ICE);
+		cDatos.cargarCats();
 		cDatos.ejec();
 
 		resp.sendRedirect("/eventos-uy/home");

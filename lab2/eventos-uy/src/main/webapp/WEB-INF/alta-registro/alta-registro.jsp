@@ -1,8 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
-<%@ page import="com.eventosuy.model.datatypes.DTEvento" %>
-<%@ page import="com.eventosuy.model.datatypes.DTEdicion" %>
+<%@ page import="logica.datatypes.DTEvento" %>
+<%@ page import="logica.datatypes.DTEdicion" %>
 <!doctype html>
 <html>
     <head>
@@ -20,19 +20,6 @@
 			}
 		%>
 
-		<% if (error != null) { %>
-		<div class="container-fluid">
-			<div class="row">
-				<div class="col-md-10 offset-md-2">
-					<div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-						<strong>Error:</strong> <%= error %>
-						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-					</div>
-				</div>
-			</div>
-		</div>
-		<% } %>
-
 		<%
 			String evento_param = request.getParameter("evento");
 			String edicion_param = request.getParameter("edicion");
@@ -49,6 +36,17 @@
                     <div class="card mb-3 mt-3">
                         <div class="card-body">
                             <h5 class="card-title mb-3">Registro a Edición</h5>
+							<% if (error != null) { %>
+							<div class="container-fluid">
+								<div class="row">
+									<div class="col-md-10 offset-md-2">
+										<div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+											<strong>Error:</strong> <%= error %>
+										</div>
+									</div>
+								</div>
+							</div>
+							<% } %>
                             <form
                             	id="form"
                             	method="POST"
@@ -65,7 +63,6 @@
                                         class="form-select"
                                         id="evento"
                                         name="evento"
-                                        <%= evento_param != null ? "disabled" : "" %>
                                         required
                                     >
                                         <option selected disabled value="">
@@ -97,7 +94,6 @@
                                         class="form-select"
                                         id="edicion"
                                         name="edicion"
-                                        <%= edicion_param != null ? "disabled" : "" %>
                                         required
                                     >
                                         <option selected disabled value="">
@@ -303,51 +299,39 @@
                             edicionSelect.innerHTML = '<option selected disabled value="">Error al cargar ediciones</option>';
                         });
                 }
-
-                // AJAX function to load tipos de registro
-                function cargarTiposRegistro(nombreEdicion) {
-                    if (!nombreEdicion) {
-                        tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
-                        tipoRegistroSelect.disabled = true;
-                        precioInput.value = "$ -";
-                        return;
+                
+             	// Function to toggle codigo field
+                function toggleCodigoField() {
+                    if (patrocinioRadio.checked) {
+                        codigoContainer.style.display = "block";
+                        codigoInput.setAttribute("required", "required");
+                        // Set price to 0 when patrocinio is selected
+                        precioInput.value = "$ 0";
+                    } else {
+                        codigoContainer.style.display = "none";
+                        codigoInput.removeAttribute("required");
+                        codigoInput.value = "";
+                        // Reload price when switching back to general
+                        const edicionValue = edicionSelect.value || edicionParam;
+                        const tipoRegistroValue = tipoRegistroSelect.value;
+                        if (edicionValue && tipoRegistroValue) {
+                            cargarPrecio(edicionValue, tipoRegistroValue);
+                        } else {
+                            precioInput.value = "$ -";
+                        }
                     }
-
-                    tipoRegistroSelect.innerHTML = '<option selected disabled value="">Cargando...</option>';
-                    tipoRegistroSelect.disabled = true;
-                    precioInput.value = "$ -";
-
-                    const url = "/eventos-uy/alta-registro?get_tipos_registro=" + encodeURIComponent(nombreEdicion);
-                    
-                    fetch(url)
-                        .then(function(response) {
-                            return response.json();
-                        })
-                        .then(function(data) {
-                            tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
-                            
-                            if (data.tiposRegistro && data.tiposRegistro.length > 0) {
-                                data.tiposRegistro.forEach(function(tipo) {
-                                    const option = document.createElement("option");
-                                    option.value = tipo;
-                                    option.textContent = tipo;
-                                    tipoRegistroSelect.appendChild(option);
-                                });
-                                tipoRegistroSelect.disabled = false;
-                            } else {
-                                tipoRegistroSelect.innerHTML = '<option selected disabled value="">No hay tipos de registro disponibles</option>';
-                            }
-                        })
-                        .catch(function(error) {
-                            console.error("Error cargando tipos de registro:", error);
-                            tipoRegistroSelect.innerHTML = '<option selected disabled value="">Error al cargar tipos de registro</option>';
-                        });
                 }
 
                 // AJAX function to load precio
                 function cargarPrecio(nombreEdicion, nombreTipoRegistro) {
                     if (!nombreEdicion || !nombreTipoRegistro) {
                         precioInput.value = "$ -";
+                        return;
+                    }
+                    
+                    // If patrocinio is selected, always show $0
+                    if (patrocinioRadio.checked) {
+                        precioInput.value = "$ 0";
                         return;
                     }
 
@@ -387,31 +371,22 @@
                     });
                 }
 
-                // Event listener for tipo registro change (always active)
+             	// Event listener for tipo registro change (always active)
                 tipoRegistroSelect.addEventListener("change", function() {
                     const edicionValue = edicionSelect.value || edicionParam;
-                    cargarPrecio(edicionValue, this.value);
+                    // Only load price if not patrocinio (patrocinio is always $0)
+                    if (!patrocinioRadio.checked) {
+                        cargarPrecio(edicionValue, this.value);
+                    } else {
+                        precioInput.value = "$ 0";
+                    }
                 });
-
                 // Event listeners for radio buttons
                 generalRadio.addEventListener("change", toggleCodigoField);
                 patrocinioRadio.addEventListener("change", toggleCodigoField);
 
                 // Initialize
                 toggleCodigoField();
-                
-                // Handle initial state based on parameters
-                if (!eventoParam) {
-                    // No parameters - normal flow
-                    edicionSelect.disabled = true;
-                    tipoRegistroSelect.disabled = true;
-                } else if (eventoParam && !edicionParam) {
-                    // Only evento parameter - disable tipo registro
-                    tipoRegistroSelect.disabled = true;
-                } else if (eventoParam && edicionParam) {
-                    // Both parameters set - tipos registro should already be loaded from server
-                    // Don't disable tipoRegistroSelect since it should be selectable
-                }
 
                 // Form submission handler
                 form.addEventListener("submit", function(e) {

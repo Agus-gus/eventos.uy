@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.datatypes.DTEvento;
+import logica.controladores.Factory;
+import logica.controladores.IControladorEventos;
+import logica.datatypes.DTEvento;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
