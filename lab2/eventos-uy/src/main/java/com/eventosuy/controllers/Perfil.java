@@ -7,17 +7,17 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.eventosuy.exceptions.EdicionNoExiste;
-import com.eventosuy.exceptions.RegistroNoExiste;
-import com.eventosuy.exceptions.UsuarioNoExiste;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTEdicion;
-import com.eventosuy.model.datatypes.DTOrganizador;
-import com.eventosuy.model.datatypes.DTRegistro;
-import com.eventosuy.model.datatypes.DTUsuario;
+import logica.exceptions.EdicionNoExiste;
+import logica.exceptions.RegistroNoExiste;
+import logica.exceptions.UsuarioNoExiste;
+import logica.controladores.Factory;
+import logica.controladores.IControladorEventos;
+import logica.controladores.IControladorUsuarios;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTEdicion;
+import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTRegistro;
+import logica.datatypes.DTUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

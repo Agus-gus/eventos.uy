@@ -3,16 +3,16 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.time.LocalDate;
 
-import com.eventosuy.exceptions.EdicionYaExiste;
-import com.eventosuy.exceptions.EventoNoExiste;
-import com.eventosuy.exceptions.OrganizadorNoExiste;
-import com.eventosuy.model.EstadoSesion;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.datatypes.DTEdicion;
-import com.eventosuy.model.datatypes.DTOrganizador;
-import com.eventosuy.model.datatypes.DTUsuario;
-import com.eventosuy.model.enums.EstadoEdicion;
+import logica.exceptions.EdicionYaExiste;
+import logica.exceptions.EventoNoExiste;
+import logica.exceptions.OrganizadorNoExiste;
+import logica.enums.EstadoSesion;
+import logica.controladores.Factory;
+import logica.controladores.IControladorEventos;
+import logica.datatypes.DTEdicion;
+import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTUsuario;
+import logica.enums.EstadoEdicion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;

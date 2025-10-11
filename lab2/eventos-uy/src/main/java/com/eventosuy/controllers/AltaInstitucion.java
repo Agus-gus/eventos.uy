@@ -2,11 +2,11 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import com.eventosuy.exceptions.InstitucionYaExiste;
-import com.eventosuy.model.EstadoSesion;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.datatypes.DTInstitucion;
+import logica.exceptions.InstitucionYaExiste;
+import logica.enums.EstadoSesion;
+import logica.controladores.Factory;
+import logica.controladores.IControladorUsuarios;
+import logica.datatypes.DTInstitucion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

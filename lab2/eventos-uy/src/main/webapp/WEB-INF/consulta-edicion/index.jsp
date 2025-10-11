@@ -1,8 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@page import="com.eventosuy.model.datatypes.DTEvento"%>
-<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
-<%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
-<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
+<%@page import="logica.datatypes.DTEvento"%>
+<%@page import="logica.datatypes.DTEdicion"%>
+<%@page import="logica.datatypes.DTOrganizador"%>
+<%@page import="logica.datatypes.DTUsuario"%>
 <!doctype html>
 <html>
 

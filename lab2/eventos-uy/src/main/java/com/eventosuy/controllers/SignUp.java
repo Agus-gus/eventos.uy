@@ -4,15 +4,15 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.eventosuy.exceptions.InstitucionNoExiste;
-import com.eventosuy.exceptions.UsuarioEmailRepetido;
-import com.eventosuy.exceptions.UsuarioNicknameRepetido;
-import com.eventosuy.model.EstadoSesion;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorUsuarios;
-import com.eventosuy.model.datatypes.DTAsistente;
-import com.eventosuy.model.datatypes.DTOrganizador;
-import com.eventosuy.model.datatypes.DTUsuario;
+import logica.exceptions.InstitucionNoExiste;
+import logica.exceptions.UsuarioEmailRepetido;
+import logica.exceptions.UsuarioNicknameRepetido;
+import logica.enums.EstadoSesion;
+import logica.controladores.Factory;
+import logica.controladores.IControladorUsuarios;
+import logica.datatypes.DTAsistente;
+import logica.datatypes.DTOrganizador;
+import logica.datatypes.DTUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

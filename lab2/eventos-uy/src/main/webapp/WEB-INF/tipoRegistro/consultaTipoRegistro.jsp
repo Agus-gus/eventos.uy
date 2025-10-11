@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="com.eventosuy.model.datatypes.DTTipoRegistro"%>
+<%@page import="logica.datatypes.DTTipoRegistro"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html lang="es">

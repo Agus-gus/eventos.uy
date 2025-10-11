@@ -3,11 +3,11 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.Map"%>
 <%@page import="java.time.LocalDate"%>
-<%@page import="com.eventosuy.model.datatypes.DTUsuario"%>
-<%@page import="com.eventosuy.model.datatypes.DTAsistente"%>
-<%@page import="com.eventosuy.model.datatypes.DTOrganizador"%>
-<%@page import="com.eventosuy.model.datatypes.DTRegistro"%>
-<%@page import="com.eventosuy.model.datatypes.DTEdicion"%>
+<%@page import="logica.datatypes.DTUsuario"%>
+<%@page import="logica.datatypes.DTAsistente"%>
+<%@page import="logica.datatypes.DTOrganizador"%>
+<%@page import="logica.datatypes.DTRegistro"%>
+<%@page import="logica.datatypes.DTEdicion"%>
 
 <head>
 <% DTUsuario usuario = (DTUsuario) request.getAttribute("usuario"); %>

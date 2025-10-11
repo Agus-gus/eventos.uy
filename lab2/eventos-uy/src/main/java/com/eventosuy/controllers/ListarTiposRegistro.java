@@ -4,11 +4,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.eventosuy.exceptions.EdicionNoExiste;
-import com.eventosuy.exceptions.TipoRegistroNoExiste;
-import com.eventosuy.model.controladores.Factory;
-import com.eventosuy.model.controladores.IControladorEventos;
-import com.eventosuy.model.datatypes.DTTipoRegistro;
+import logica.exceptions.EdicionNoExiste;
+import logica.exceptions.TipoRegistroNoExiste;
+import logica.controladores.Factory;
+import logica.controladores.IControladorEventos;
+import logica.datatypes.DTTipoRegistro;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
