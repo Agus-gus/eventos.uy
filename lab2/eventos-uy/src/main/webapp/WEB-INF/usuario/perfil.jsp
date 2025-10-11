@@ -123,10 +123,16 @@
 									DTRegistro reg = entry.getKey();
 									DTEdicion edi = entry.getValue(); %>
 									<div class="d-flex align-items-center mb-3">
-										<img src="resources/img/<%= edi.getImage() %>" class="img-fluid" alt="" style="width: 150px; height: auto" />
-										<a href="consultaTipoRegistro?edicion=<%=edi.getNombre()%>&tipoRegistro=<%=reg.getTipoRegistro()%>" class="btn btn-link ms-3"> <%= edi.getNombre() %> </a>
-										<p><%= reg.getTipoRegistro() %>, costo <%= reg.getCosto() %></p>
+										<img src="resources/img/<%=edi.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
+										<div class="ms-3">
+											<a href="consultaTipoRegistro?edicion=<%=edi.getNombre()%>&tipoRegistro=<%=reg.getTipoRegistro()%>" class="btn btn-link p-0">
+												<%= edi.getNombre() %>
+											</a>
+											<p class="mb-0"><%= reg.getTipoRegistro() %>, costo <%= reg.getCosto() %></p>
+										</div>
 									</div>
+								<% } if (reservas.isEmpty()) { %>
+									<p>No tienes reservas.</p>
 								<% } %>
 							</div>
 						</div>
@@ -138,11 +144,14 @@
 					<div class="tab-pane fade" id="ediciones" role="tabpanel" aria-labelledby="ediciones-tab">
 						<div class="row">
 							<div class="col-12">
-								<% for (DTEdicion edicion : (List<DTEdicion>) request.getAttribute("ediciones")) { %>
+								<% List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones"); %>
+								<% for (DTEdicion edicion : ediciones) { %>
 									<div class="d-flex align-items-center mb-3">
-										<img src="templates/images/<%= edicion.getImage() %>" class="img-fluid" alt="" style="width: 150px; height: auto" /> 
+										<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
 										<a href="LINK A CONSULTA DE EDICION" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
 									</div>
+								<% } if (ediciones.isEmpty()) { %>
+									<p>No dispone de ediciones.</p>
 								<% } %>
 							</div>
 						</div>
