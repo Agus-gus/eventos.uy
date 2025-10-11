@@ -20,19 +20,6 @@
 			}
 		%>
 
-		<% if (error != null) { %>
-		<div class="container-fluid">
-			<div class="row">
-				<div class="col-md-10 offset-md-2">
-					<div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-						<strong>Error:</strong> <%= error %>
-						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-					</div>
-				</div>
-			</div>
-		</div>
-		<% } %>
-
 		<%
 			String evento_param = request.getParameter("evento");
 			String edicion_param = request.getParameter("edicion");
@@ -49,6 +36,17 @@
                     <div class="card mb-3 mt-3">
                         <div class="card-body">
                             <h5 class="card-title mb-3">Registro a Edición</h5>
+							<% if (error != null) { %>
+							<div class="container-fluid">
+								<div class="row">
+									<div class="col-md-10 offset-md-2">
+										<div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+											<strong>Error:</strong> <%= error %>
+										</div>
+									</div>
+								</div>
+							</div>
+							<% } %>
                             <form
                             	id="form"
                             	method="POST"
