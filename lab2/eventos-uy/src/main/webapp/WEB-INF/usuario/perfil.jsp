@@ -180,7 +180,7 @@
 						</div>
 
 						<div class="mb-3">
-							<label for="password" class="form-label">Nueva Contraseña</label>
+							<label for="password" class="form-label">Nueva Contrasena</label>
 							<input type="password" class="form-control" id="password" placeholder="••••••••">
 						</div>
 
@@ -196,7 +196,9 @@
 	</div>
 
 	<jsp:include page="/WEB-INF/template/footer.jsp"></jsp:include>
-	<script src="js/bootstrap.bundle.min.js"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+	</script>
 </body>
 
 </html>
