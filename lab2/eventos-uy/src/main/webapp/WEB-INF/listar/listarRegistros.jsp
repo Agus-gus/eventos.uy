@@ -32,7 +32,7 @@
 				%>
 				<%
 				if(user instanceof DTAsistente){
-					List<DTEdicion> ediciones_edi = (List<DTEdicion>) request.getAttribute("regsitros_edi");
+					List<DTEdicion> ediciones_edi = (List<DTEdicion>) request.getAttribute("registros_edi");
 					if (ediciones_edi != null) {
 						for (DTEdicion edicion : ediciones_edi) {
 				%>
