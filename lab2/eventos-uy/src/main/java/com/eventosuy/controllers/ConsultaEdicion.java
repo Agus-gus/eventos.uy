@@ -49,15 +49,15 @@ public class ConsultaEdicion extends HttpServlet {
 				}
 			}
 
-			session.setAttribute("edicion", dt_edicion);
-			if (session.getAttribute("evento") == null) {
+			req.setAttribute("edicion", dt_edicion);
+			if (req.getAttribute("evento") == null) {
 				DTEvento dt_evento = ICE.getEvento(dt_edicion.getEvento());
-				session.setAttribute("evento", dt_evento);
+				req.setAttribute("evento", dt_evento);
 			}
 			
 			IControladorUsuarios ICU = Factory.getIControladorUsuarios();
 			DTOrganizador organizador = ICU.getOrganizador(dt_edicion.getOrganizador());
-			session.setAttribute("organizador_edicion", organizador);
+			req.setAttribute("organizador_edicion", organizador);
 
 			req.getRequestDispatcher("/WEB-INF/consulta-edicion/index.jsp").forward(req, resp);
 		} catch (EdicionNoExiste e) {

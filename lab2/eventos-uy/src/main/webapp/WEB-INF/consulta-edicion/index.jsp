@@ -14,9 +14,9 @@
 
 <body>
 	<%
-		DTEdicion edicion = (DTEdicion) session.getAttribute("edicion");
-		DTEvento evento = (DTEvento) session.getAttribute("evento");
-		DTOrganizador organizador = (DTOrganizador) session.getAttribute("organizador_edicion");
+		DTEdicion edicion = (DTEdicion) request.getAttribute("edicion");
+		DTEvento evento = (DTEvento) request.getAttribute("evento");
+		DTOrganizador organizador = (DTOrganizador) request.getAttribute("organizador_edicion");
 		DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
 
 	    boolean esOrganizador = false;
@@ -125,7 +125,7 @@
 						for (String tipoRegistro : edicion.getTiposRegistro()) {
 					%>
 						<li class="list-group-item list-group-item-action list-group-flush">
-							
+							<a	
 								class="text-decoration-none text-dark"
 								href="/eventos-uy/consultaTipoRegistro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8")%>&tipoRegistro=<%= java.net.URLEncoder.encode(tipoRegistro, "UTF-8") %>"
 							>
@@ -155,7 +155,7 @@
 							for (String patrocinio : edicion.getPatrocinios()) {
 					%>
 						<li class="list-group-item list-group-item-action list-group-flush">
-							
+							<a	
 								class="text-decoration-none text-dark"
 								href="/eventos-uy/consulta-patrocinio?nombre=<%= java.net.URLEncoder.encode(patrocinio, "UTF-8") %>"
 							>

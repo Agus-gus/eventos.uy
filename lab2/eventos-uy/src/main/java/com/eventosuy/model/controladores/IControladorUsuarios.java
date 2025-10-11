@@ -3,6 +3,7 @@ package com.eventosuy.model.controladores;
 import java.util.List;
 
 import com.eventosuy.exceptions.AsistenteNoExiste;
+import com.eventosuy.exceptions.CodigoIncorrecto;
 import com.eventosuy.exceptions.EdicionNoExiste;
 import com.eventosuy.exceptions.InstitucionNoExiste;
 import com.eventosuy.exceptions.InstitucionYaExiste;
@@ -37,6 +38,6 @@ public abstract interface IControladorUsuarios {
     public List<DTUsuario> listarDTUsuarios();
     public List<String> listarRegistrosDe(String nickname);
 
-    public void registrarUsuarioAEvento(DTRegistro registro) throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo, PatrocinioNoExiste;
+    public void registrarUsuarioAEvento(DTRegistro registro) throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo, PatrocinioNoExiste, CodigoIncorrecto;
     public void modificarUsuario(DTUsuario usuario);
 }

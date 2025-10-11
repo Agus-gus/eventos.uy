@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.eventosuy.exceptions.AsistenteNoExiste;
+import com.eventosuy.exceptions.CodigoIncorrecto;
 import com.eventosuy.exceptions.EdicionNoExiste;
 import com.eventosuy.exceptions.InstitucionNoExiste;
 import com.eventosuy.exceptions.InstitucionYaExiste;
@@ -224,7 +225,7 @@ public class ControladorUsuarios implements IControladorUsuarios {
     }
 
     public void registrarUsuarioAEvento(DTRegistro registro)
-            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo, PatrocinioNoExiste {
+            throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo, PatrocinioNoExiste, CodigoIncorrecto {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
         
@@ -251,6 +252,9 @@ public class ControladorUsuarios implements IControladorUsuarios {
 			patrocinio_obj = tipoRegistro_obj.getPatrocinio(registro.getNombreInstitucion());
 			if (patrocinio_obj == null) {
 				throw new PatrocinioNoExiste(registro.getNombreInstitucion(), tipoRegistro_obj.getNombre());
+			}
+			if (!patrocinio_obj.getCodigo().equals(registro.getCodigo())) {
+				throw new CodigoIncorrecto(registro.getTipoRegistro(), registro.getCodigo());
 			}
         }
 

@@ -83,7 +83,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="./registroEdicionDeEvento.html"
+							<a href="/eventos-uy/alta-registro"
 								>Registro a Edición de Evento</a
 							>
 						</li>

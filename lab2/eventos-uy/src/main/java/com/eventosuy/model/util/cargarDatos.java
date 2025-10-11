@@ -416,6 +416,7 @@ public class cargarDatos {
 					String ref_ins = csv_patrocinios[buscarRef(ref_pat, csv_patrocinios)][institucion_p];
 					String nombre_ins = csv_instituciones[buscarRef(ref_ins, csv_instituciones)][nombre_in];
 					dt_registro.setNombreInstitucion(nombre_ins);
+					dt_registro.setCodigo(csv_patrocinios[buscarRef(ref_pat, csv_patrocinios)][codigoPatrocinio_p]);
                 }
 
                 ICU.registrarUsuarioAEvento(dt_registro);
