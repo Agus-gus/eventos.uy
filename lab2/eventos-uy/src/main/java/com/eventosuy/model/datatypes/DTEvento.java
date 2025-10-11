@@ -1,0 +1,80 @@
+package com.eventosuy.model.datatypes;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DTEvento {
+
+    private String nombre;
+    private String descripcion;
+    private String sigla;
+    private String fechaAlta;
+    private String image;
+    private List<String> categorias;
+
+    private List<String> ediciones;
+
+    // Creadores
+    public DTEvento() {
+        // Constructor vacío
+    }
+
+    // Getters
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public String getSigla() {
+        return sigla;
+    }
+
+    public LocalDate getFechaAlta() {
+        return LocalDate.parse(fechaAlta);
+    }
+
+    public List<String> getEdiciones() {
+        return this.ediciones;
+    }
+
+    public List<String> getCategorias() {
+        return this.categorias;
+    }
+
+    public String getImage() {
+        return this.image;
+    }
+
+    // Setters
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public void setSigla(String sigla) {
+        this.sigla = sigla;
+    }
+
+    public void setFechaAlta(LocalDate fechaAlta) {
+        this.fechaAlta = fechaAlta.toString();
+    }
+
+    public void setEdiciones(List<String> ediciones) {
+        this.ediciones = (ArrayList<String>) ediciones; 
+    }
+
+    public void setCategorias(List<String> categorias) {
+        this.categorias = (ArrayList<String>) categorias; 
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+}

@@ -49,7 +49,7 @@ public class ListarRegistros extends HttpServlet {
 	    		registros = edicion_dt.getRegistros();
 	    		List<DTAsistente> registros_asi = new ArrayList<DTAsistente>();
 	    		for(String registro: registros) {
-	    			DTAsistente asistente_edi = (DTAsistente)ICU.getUsuario(registro);
+	    			DTAsistente asistente_edi = (DTAsistente) ICU.getUsuario(registro);
 	    			registros_asi.add(asistente_edi);
 	    		}
 		        req.setAttribute("registros_asi", registros_asi);
