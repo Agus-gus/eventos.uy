@@ -78,7 +78,7 @@
 							<strong>Nickname: </strong><%=usuario.getNickname()%>
 						</p>
 						<p>
-							<strong>Correo Electrónico: </strong><%=usuario.getEmail()%>
+							<strong>Correo Electronico: </strong><%=usuario.getEmail()%>
 						</p>
 						<!-- Campos de Asistente -->
 						<% if (usuario instanceof DTAsistente) { %>
@@ -94,7 +94,7 @@
 							</div>
 							<div class="d-flex align-items-center">
 								<p>
-									<strong>Institución: </strong>
+									<strong>Institucion: </strong>
 									<%= ((DTAsistente) usuario).getInstitucion() != null ? ((DTAsistente) usuario).getInstitucion() : "No tiene" %>
 								</p>
 							</div>
@@ -102,7 +102,7 @@
 						<% } else if (usuario instanceof DTOrganizador) { %>
 							<div class="d-flex align-items-center">
 								<p>
-									<strong>Descripción: </strong><%=((DTOrganizador) usuario).getDescripcion()%>
+									<strong>Descripcion: </strong><%=((DTOrganizador) usuario).getDescripcion()%>
 								</p>
 							</div>
 							<div class="d-flex align-items-center">
@@ -146,10 +146,18 @@
 							<div class="col-12">
 								<% List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones"); %>
 								<% for (DTEdicion edicion : ediciones) { %>
-									<div class="d-flex align-items-center mb-3">
-										<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
-										<a href="LINK A CONSULTA DE EDICION" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
-									</div>
+									<% if (usuario.getNickname().equals(usr.getNickname())) { %>
+										<div class="d-flex align-items-center mb-3">
+											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
+											<a href="LINK A CONSULTA DE EDICION" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
+											<span class="text-muted">(<%= edicion.getEstado() %>)</span>
+										</div>
+									<% } else if (edicion.getEstado().equals("Aceptada")) { %>
+										<div class="d-flex align-items-center mb-3">
+											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
+											<a href="LINK A CONSULTA DE EDICION" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
+										</div>
+									<% } %>
 								<% } if (ediciones.isEmpty()) { %>
 									<p>No dispone de ediciones.</p>
 								<% } %>
