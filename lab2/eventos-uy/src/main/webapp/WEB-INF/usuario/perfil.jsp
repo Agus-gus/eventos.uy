@@ -51,7 +51,7 @@
 						<li class="nav-item" role="presentation">
 							<button class="nav-link" id="reservas-tab" data-bs-toggle="tab" data-bs-target="#reservas"
 								type="button" role="tab" aria-controls="reservas" aria-selected="false">
-								Reservas</button>
+								Registros</button>
 						</li>
 					<% } else if (usuario instanceof DTOrganizador) { %>
 						<li class="nav-item" role="presentation">
@@ -132,7 +132,7 @@
 										</div>
 									</div>
 								<% } if (reservas.isEmpty()) { %>
-									<p>No tienes reservas.</p>
+									<p>No tienes registros.</p>
 								<% } %>
 							</div>
 						</div>
@@ -176,11 +176,6 @@
 							<div>
 								<button type="button" class="btn btn-danger">Borrar Imagen</button>
 							</div>
-						</div>
-
-						<div class="mb-3">
-							<label for="nickname" class="form-label">Nickname</label>
-							<input type="text" class="form-control" id="nickname" name="nickname" value= "<%= usuario.getNickname() %>" readonly required>
 						</div>
 
 						<div class="mb-3">
