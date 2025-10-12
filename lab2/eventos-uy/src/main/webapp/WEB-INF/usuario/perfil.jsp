@@ -180,7 +180,7 @@
 
 						<div class="mb-3">
 							<label for="nickname" class="form-label">Nickname</label>
-							<input type="text" class="form-control" id="nickname" name="nickname" value= "<%= usuario.getNickname() %>" readonly required>
+							<input type="text" class="form-control" id="nickname" name="nickname" value= "<%= usuario.getNickname() %>" readonly required disabled>
 						</div>
 
 						<div class="mb-3">
