@@ -4,11 +4,11 @@ import logica.datatypes.DTUsuario;
 
 public abstract class Usuario {
 
-    protected String nickname;
-    protected String nombre;
-    protected String email;
-    protected String password;
-    protected String image;
+    private String nickname;
+    private String nombre;
+    private String email;
+    private String password;
+    private String image;
 
     protected Usuario(DTUsuario usuario) {
         this.nickname = usuario.getNickname();
@@ -36,6 +36,18 @@ public abstract class Usuario {
 
     public String getImage() {
         return image;
+    }
+
+    protected void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    protected void setPassword(String password) {
+        this.password = password;
+    }
+
+    protected void setImage(String image) {
+        this.image = image;
     }
 
     public abstract DTUsuario getDT();

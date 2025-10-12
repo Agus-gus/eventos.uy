@@ -66,24 +66,24 @@ public class Evento {
     }
 
     public DTEvento getDT() {
-        DTEvento dt = new DTEvento();
-        dt.setNombre(nombre);
-        dt.setDescripcion(descripcion);
-        dt.setSigla(sigla);
-        dt.setFechaAlta(fechaAlta);
-        dt.setImage(image);
-        ArrayList<String> listEdiciones = new ArrayList<String>();
+        DTEvento dte = new DTEvento();
+        dte.setNombre(nombre);
+        dte.setDescripcion(descripcion);
+        dte.setSigla(sigla);
+        dte.setFechaAlta(fechaAlta);
+        dte.setImage(image);
+        List<String> listEdiciones = new ArrayList<String>();
         for (Edicion edicion : ediciones.values()) {
         	listEdiciones.add(edicion.getNombre());
         }
-        dt.setEdiciones(listEdiciones);
-        ArrayList<String> listCategorias = new ArrayList<String>();
+        dte.setEdiciones(listEdiciones);
+        List<String> listCategorias = new ArrayList<String>();
         for (Categoria categoria : categorias) {
         	listCategorias.add(categoria.getNombre());
         }
-        dt.setCategorias(listCategorias);
+        dte.setCategorias(listCategorias);
 
-        return dt;
+        return dte;
     }
     
     public void addEdicion(Edicion edicion) {

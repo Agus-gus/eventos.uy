@@ -97,9 +97,9 @@ public class Asistente extends Usuario {
     public void modificar(DTAsistente dtAsistente) {
         this.apellido = dtAsistente.getApellido();
         this.fechaNacimiento = dtAsistente.getFechaNacimiento();
-        this.nombre = dtAsistente.getNombre();
-        this.password = dtAsistente.getPassword();
-        this.image = dtAsistente.getImage();
+        this.setNombre(dtAsistente.getNombre());
+        this.setPassword(dtAsistente.getPassword());
+        this.setImage(dtAsistente.getImage());
     }
 
 }

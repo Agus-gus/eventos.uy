@@ -2,7 +2,7 @@ package logica.datatypes;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-
+import java.util.List;
 
 import logica.enums.NivelPatrocinio;
 
@@ -15,7 +15,7 @@ public class DTPatrocinio{
     private String tipoRegistro;
     private String edicion;
     private String institucion;
-    private ArrayList<DTRegistro> registros;
+    private List<DTRegistro> registros;
 
     // Creadores
     public DTPatrocinio() {
@@ -55,7 +55,7 @@ public class DTPatrocinio{
         return institucion;
     }
 
-    public ArrayList<DTRegistro> getRegistros() {
+    public List<DTRegistro> getRegistros() {
         return registros;
     }
 
@@ -92,8 +92,8 @@ public class DTPatrocinio{
         this.institucion = institucion;
     }
 
-    public void setRegistros(ArrayList<DTRegistro> registros) {
-        this.registros = registros;
+    public void setRegistros(List<DTRegistro> listRegistros) {
+        this.registros = (ArrayList<DTRegistro>) listRegistros;
     }
 
 }

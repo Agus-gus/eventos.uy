@@ -79,7 +79,7 @@ public class ControladorEventos implements IControladorEventos {
 
         Edicion edicion_obj = mEventos.getEdicion(edicion.getNombre());
         if (edicion_obj != null)
-            throw (new EdicionYaExiste(edicion.getNombre(), edicion.getEvento()));
+            throw new EdicionYaExiste(edicion.getNombre(), edicion.getEvento());
 
         Evento evento = mEventos.getEvento(edicion.getEvento());
         if (evento == null) {

@@ -3,6 +3,7 @@ package logica;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 
 import logica.datatypes.DTTipoRegistro;
@@ -97,13 +98,13 @@ public class TipoRegistro {
         ret.setCupo(cupo);
         ret.setDescripcion(descripcion);
         ret.setEdicion(edicion.getNombre());
-        ArrayList<String> listRegistros = new ArrayList<>();
+        List<String> listRegistros = new ArrayList<>();
         for (Registro registro : this.registros.values()) {
             listRegistros.add(registro.getAsistente().getNickname());
         }
         ret.setRegistros(listRegistros);
 
-        ArrayList<String> listPatrocinios = new ArrayList<>();
+        List<String> listPatrocinios = new ArrayList<>();
         for (Patrocinio patrocinio : this.patrocinios.values()) {
             listPatrocinios.add(patrocinio.getInstitucion().getNombre());
         }

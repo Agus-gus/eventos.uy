@@ -11,9 +11,9 @@ public class DTEvento {
     private String sigla;
     private String fechaAlta;
     private String image;
-    private ArrayList<String> categorias;
+    private List<String> categorias;
 
-    private ArrayList<String> ediciones;
+    private List<String> ediciones;
 
     // Creadores
     public DTEvento() {
@@ -67,11 +67,11 @@ public class DTEvento {
     }
 
     public void setEdiciones(List<String> ediciones) {
-        this.ediciones = (ArrayList<String>)ediciones;
+        this.ediciones = (ArrayList<String>) ediciones;
     }
 
     public void setCategorias(List<String> categorias) {
-        this.categorias = (ArrayList<String>)categorias;
+        this.categorias = (ArrayList<String>) categorias;
     }
 
     public void setImage(String image) {
