@@ -1,13 +1,17 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import excepciones.EdicionNoExiste;
 import excepciones.EventoNoExiste;
+import excepciones.TipoRegistroYaExiste;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEdicion;
 import logica.datatypes.DTEvento;
+import logica.datatypes.DTTipoRegistro;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -15,6 +19,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 
 @WebServlet("/altaTipoRegistro")
 public class AltaTipoRegistro extends HttpServlet {
@@ -31,8 +36,119 @@ public class AltaTipoRegistro extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		/*logica dar de alta el tipo de registro */
-	}
+		request.setCharacterEncoding("UTF-8");
+        
+        // Verificar sesión
+        HttpSession session = request.getSession(false);
+        if (session == null || session.getAttribute("usuario") == null) {
+            response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
+
+        try {
+            // Obtener parámetros del formulario
+            String nombre = request.getParameter("nombre");
+            String descripcion = request.getParameter("descripcion");
+            String costo = request.getParameter("costo");
+            String cupos = request.getParameter("cupos");
+            String edicion = request.getParameter("edicion");
+            String evento = request.getParameter("evento");
+            
+            // Validaciones del lado del servidor
+            List<String> errores = new ArrayList<>();
+            
+            if (nombre == null || nombre.trim().isEmpty()) {
+                errores.add("El nombre del evento es obligatorio");
+            }
+            
+            if (descripcion == null || descripcion.trim().isEmpty()) {
+                errores.add("La descripción es obligatoria");
+            }
+            
+            if (costo== null || costo.trim().isEmpty()) {
+                errores.add("El costo es obligatorio");
+            }
+            
+            if (cupos == null || cupos.trim().isEmpty()) {
+                errores.add("Los Cupos son obligatorios");
+            }
+            
+            if (!errores.isEmpty()) {
+                request.setAttribute("errores", errores);
+                request.setAttribute("nombre", nombre);
+                request.setAttribute("descripcion", descripcion);
+                request.setAttribute("costo", costo);
+                request.setAttribute("cupos", cupos);
+                
+                request.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(request, response);
+                return;
+            }
+            
+            
+            
+            // Crear DTTipoRegistro
+            
+            DTTipoRegistro dtTipoRegistro = new DTTipoRegistro();
+            dtTipoRegistro.setNombre(nombre);
+            dtTipoRegistro.setDescripcion(descripcion);
+            float costo_float = Float.valueOf(costo);
+            dtTipoRegistro.setCosto(costo_float);
+            int cupos_int = Integer.valueOf(cupos);
+            dtTipoRegistro.setCupo(cupos_int);
+            dtTipoRegistro.setEdicion(edicion);
+            
+            // Intentar dar de alta el tipo de registro
+            IControladorEventos ice = Factory.getIControladorEventos();
+            ice.altaTipoRegistro(dtTipoRegistro);
+            
+            // Éxito: redirigir con mensaje
+            request.getSession().setAttribute("mensajeExito", 
+                "El tipo de registro '" + nombre + "para la edicion" + edicion +"' ha sido creado exitosamente");
+            response.sendRedirect(request.getContextPath() + "/home");
+            
+        } catch (TipoRegistroYaExiste e) {
+            // El tipo de registro ya existe
+            String nombre = request.getParameter("nombre");
+            String descripcion = request.getParameter("descripcion");
+            String cupos = request.getParameter("cupos");
+            String costo = request.getParameter("costo");
+            
+            request.setAttribute("errorNombre", "Ya existe un evento con este nombre");
+            request.setAttribute("nombre", nombre);
+            request.setAttribute("descripcion", descripcion);
+            request.setAttribute("costo", costo);
+            request.setAttribute("cupos", cupos);
+            
+            
+            request.getRequestDispatcher("/WEB-INF/eventos/altaEvento.jsp").forward(request, response);
+            
+        } catch (EdicionNoExiste e) {
+        	// El tipo de registro ya existe
+            String nombre = request.getParameter("nombre");
+            String descripcion = request.getParameter("descripcion");
+            String cupos = request.getParameter("cupos");
+            String costo = request.getParameter("costo");
+            
+            request.setAttribute("errorEdicion", "No existe la edicion seleccionada");
+            request.setAttribute("nombre", nombre);
+            request.setAttribute("descripcion", descripcion);
+            request.setAttribute("costo", costo);
+            request.setAttribute("cupos", cupos);
+            
+            
+            request.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(request, response);
+            
+        } catch (Exception e) {
+            // Error inesperado
+            e.printStackTrace();
+            request.setAttribute("errorGeneral", "Ocurrió un error al crear el tipo de registro: " + e.getMessage());
+            String evento = (String) request.getAttribute("evento");
+            String edicion = (String) request.getAttribute("edicion");
+            request.setAttribute("evento", evento);
+            request.setAttribute("edicion", edicion);
+            request.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(request, response);
+        }
+    }
 	
 	/*
 	 * NOTE: No recuerdo si esto lo haciamos asi o que onda
@@ -47,8 +163,8 @@ public class AltaTipoRegistro extends HttpServlet {
 			DTEdicion dt_edicion = ICE.getEdicion(edicion);
 			DTEvento dt_evento = ICE.getEvento(dt_edicion.getEvento());
 
-			req.setAttribute("edicion", dt_edicion);
-			req.setAttribute("evento", dt_evento);
+			req.setAttribute("edicion", edicion);
+			req.setAttribute("evento", dt_evento.getNombre());
 
 			req.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(req, resp);
 		} catch (EventoNoExiste e) {

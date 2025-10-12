@@ -17,11 +17,12 @@
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			
 			<%
-				DTEvento evento = (DTEvento) request.getAttribute("evento");
-				DTEdicion edicion = (DTEdicion) request.getAttribute("edicion");
+				String evento = (String) request.getAttribute("evento");
+				String edicion = (String) request.getAttribute("edicion");
 				List<String> errores = (List<String>) request.getAttribute("errores");
 				String errorNombre = (String) request.getAttribute("errorNombre");
 				String errorGeneral = (String) request.getAttribute("errorGeneral");
+				String errorEdicion = (String) request.getAttribute("errorEdicion");
 				
 				String nombre = (String) request.getAttribute("nombre");
 				String descripcion = (String) request.getAttribute("descripcion");
@@ -60,6 +61,20 @@
 					<div class="card-body">
 						<h5 class="card-title mb-3">Nuevo Tipo de Registro</h5>
 						<form id="altaTipoRegistroForm" action="<%=request.getContextPath()%>/altaTipoRegistro" method="POST" enctype="multipart/form-data">
+							<!-- Evento -->
+							<div class="mb-3">
+								<label for="evento" class="form-label">
+									Evento 
+								</label>
+								<input type="text" class="form-control form-control-lg" id="evento" name="evento" value="<%=evento %>" readonly />
+							</div>
+							<!-- Edicion -->
+							<div class="mb-3">
+								<label for="edicion" class="form-label">
+									Edición
+								</label>
+								<input type="text" class="form-control form-control-lg" id="edicion" name="edicion" value="<%=edicion %>" readonly />
+							</div>
 							<!-- Nombre -->
 							<div class="mb-3">
 								<label for="nombre" class="form-label">
@@ -220,31 +235,21 @@
 				}
 
 				// Validar costo
-				if (!siglaInput.value.trim()) {
-					siglaError.style.display = 'block';
+				if (!costoInput.value.trim()) {
+					costoError.style.display = 'block';
 					esValido = false;
 				} else {
-					siglaError.style.display = 'none';
+					costoError.style.display = 'none';
 				}
 
 				// Validar cupos
-				if (!validarCategorias()) {
+				if (!cuposInput.value.trim()) {
+					cuposError.style.display = 'block';
 					esValido = false;
+				} else {
+					cuposError.style.display = 'none';
 				}
 
-				// Validar imagen
-				if (!validarImagen()) {
-					esValido = false;
-				}
-
-				if (!esValido) {
-					e.preventDefault();
-					// Scroll al primer error
-					const primerError = document.querySelector('.text-danger[style*="display: block"]');
-					if (primerError) {
-						primerError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-					}
-				}
 			});
 
 			// Mostrar modal si hay mensaje de éxito en sesión
