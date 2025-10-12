@@ -105,7 +105,7 @@ public class Perfil extends HttpServlet {
             organizador.setLink((String) request.getParameter("link"));
             usuarioModificado = organizador;
         }
-        usuarioModificado.setNickname((String) request.getParameter("nickname"));
+        usuarioModificado.setNickname((String) usr.getNickname());
         usuarioModificado.setNombre(nombre);
         if (password != null && password.equals("")) {
         	usuarioModificado.setPassword(usr.getPassword());
