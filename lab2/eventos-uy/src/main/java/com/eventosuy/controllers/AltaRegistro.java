@@ -9,9 +9,11 @@ import excepciones.CodigoIncorrecto;
 import excepciones.EdicionNoExiste;
 import excepciones.EventoNoExiste;
 import excepciones.PatrocinioNoExiste;
+import excepciones.RegistroNoExiste;
 import excepciones.RegistroYaExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.TipoRegistroSinCupo;
+import excepciones.UsuarioNoExiste;
 import logica.enums.EstadoSesion;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
@@ -232,8 +234,13 @@ public class AltaRegistro extends HttpServlet {
 		}
 		
 		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+		IControladorEventos ICE = Factory.getIControladorEventos();
 		
 		try {
+			DTTipoRegistro tipo_registro = ICE.getTipoRegistro(edicion, tipoRegistro);
+			float costo = formaRegistro.equals("patrocinio") ? 0 : tipo_registro.getCosto();
+			registro.setCosto(costo);
+			
 			ICU.registrarUsuarioAEvento(registro);
 			response.sendRedirect("/eventos-uy/home");
 		} catch (EdicionNoExiste e) {

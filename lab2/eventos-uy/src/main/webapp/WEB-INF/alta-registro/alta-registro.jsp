@@ -147,6 +147,7 @@
                                         type="text"
                                         class="form-control"
                                         id="precio"
+                                        name="precio"
                                         value="$ -"
                                         disabled
                                     />
@@ -228,177 +229,181 @@
 
 		<jsp:include page="/WEB-INF/template/footer.jsp"/>
         <script src="js/bootstrap.bundle.min.js"></script>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const eventoSelect = document.getElementById("evento");
-                const edicionSelect = document.getElementById("edicion");
-                const tipoRegistroSelect = document.getElementById("tipoRegistro");
-                const precioInput = document.getElementById("precio");
-                const generalRadio = document.getElementById("general");
-                const patrocinioRadio = document.getElementById("patrocinio");
-                const codigoContainer = document.getElementById("codigoContainer");
-                const codigoInput = document.getElementById("codigo");
-                const form = document.getElementById("form");
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				const eventoSelect = document.getElementById("evento");
+				const edicionSelect = document.getElementById("edicion");
+				const tipoRegistroSelect = document.getElementById("tipoRegistro");
+				const precioInput = document.getElementById("precio");
+				const generalRadio = document.getElementById("general");
+				const patrocinioRadio = document.getElementById("patrocinio");
+				const codigoContainer = document.getElementById("codigoContainer");
+				const codigoInput = document.getElementById("codigo");
+				const form = document.getElementById("form");
 
-                // Check if parameters are set
-                const eventoParam = "<%= evento_param != null ? evento_param : "" %>";
-                const edicionParam = "<%= edicion_param != null ? edicion_param : "" %>";
+				// Check if parameters are set
+				const eventoParam = "<%= evento_param != null ? evento_param : "" %>";
+				const edicionParam = "<%= edicion_param != null ? edicion_param : "" %>";
 
-                // Function to toggle codigo field
-                function toggleCodigoField() {
-                    if (patrocinioRadio.checked) {
-                        codigoContainer.style.display = "block";
-                        codigoInput.setAttribute("required", "required");
-                    } else {
-                        codigoContainer.style.display = "none";
-                        codigoInput.removeAttribute("required");
-                        codigoInput.value = "";
-                    }
-                }
+				// Function to toggle codigo field
+				function toggleCodigoField() {
+					if (patrocinioRadio.checked) {
+						codigoContainer.style.display = "block";
+						codigoInput.setAttribute("required", "required");
+						precioInput.value = "$ 0";
+					} else {
+						codigoContainer.style.display = "none";
+						codigoInput.removeAttribute("required");
+						codigoInput.value = "";
+						const edicionValue = edicionSelect.value || edicionParam;
+						const tipoRegistroValue = tipoRegistroSelect.value;
+						if (edicionValue && tipoRegistroValue) {
+							cargarPrecio(edicionValue, tipoRegistroValue);
+						} else {
+							precioInput.value = "$ -";
+						}
+					}
+				}
 
-                // AJAX function to load ediciones
-                function cargarEdiciones(nombreEvento) {
-                    if (!nombreEvento) {
-                        edicionSelect.innerHTML = '<option selected disabled value="">Seleccione una edición</option>';
-                        edicionSelect.disabled = true;
-                        tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
-                        tipoRegistroSelect.disabled = true;
-                        precioInput.value = "$ -";
-                        return;
-                    }
+				// AJAX function to load ediciones
+				function cargarEdiciones(nombreEvento) {
+					if (!nombreEvento) {
+						edicionSelect.innerHTML = '<option selected disabled value="">Seleccione una edición</option>';
+						tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
+						precioInput.value = "$ -";
+						return;
+					}
 
-                    edicionSelect.innerHTML = '<option selected disabled value="">Cargando...</option>';
-                    edicionSelect.disabled = true;
-                    tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
-                    tipoRegistroSelect.disabled = true;
-                    precioInput.value = "$ -";
+					edicionSelect.innerHTML = '<option selected disabled value="">Cargando...</option>';
+					tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
+					precioInput.value = "$ -";
 
-                    const url = "/eventos-uy/alta-registro?get_ediciones=" + encodeURIComponent(nombreEvento);
-                    
-                    fetch(url)
-                        .then(function(response) {
-                            return response.json();
-                        })
-                        .then(function(data) {
-                            edicionSelect.innerHTML = '<option selected disabled value="">Seleccione una edición</option>';
-                            
-                            if (data.ediciones && data.ediciones.length > 0) {
-                                data.ediciones.forEach(function(edicion) {
-                                    const option = document.createElement("option");
-                                    option.value = edicion;
-                                    option.textContent = edicion;
-                                    edicionSelect.appendChild(option);
-                                });
-                                edicionSelect.disabled = false;
-                            } else {
-                                edicionSelect.innerHTML = '<option selected disabled value="">No hay ediciones disponibles</option>';
-                            }
-                        })
-                        .catch(function(error) {
-                            console.error("Error cargando ediciones:", error);
-                            edicionSelect.innerHTML = '<option selected disabled value="">Error al cargar ediciones</option>';
-                        });
-                }
-                
-             	// Function to toggle codigo field
-                function toggleCodigoField() {
-                    if (patrocinioRadio.checked) {
-                        codigoContainer.style.display = "block";
-                        codigoInput.setAttribute("required", "required");
-                        // Set price to 0 when patrocinio is selected
-                        precioInput.value = "$ 0";
-                    } else {
-                        codigoContainer.style.display = "none";
-                        codigoInput.removeAttribute("required");
-                        codigoInput.value = "";
-                        // Reload price when switching back to general
-                        const edicionValue = edicionSelect.value || edicionParam;
-                        const tipoRegistroValue = tipoRegistroSelect.value;
-                        if (edicionValue && tipoRegistroValue) {
-                            cargarPrecio(edicionValue, tipoRegistroValue);
-                        } else {
-                            precioInput.value = "$ -";
-                        }
-                    }
-                }
+					const url = "/eventos-uy/alta-registro?get_ediciones=" + encodeURIComponent(nombreEvento);
+					
+					fetch(url)
+						.then(function(response) {
+							return response.json();
+						})
+						.then(function(data) {
+							edicionSelect.innerHTML = '<option selected disabled value="">Seleccione una edición</option>';
+							
+							if (data.ediciones && data.ediciones.length > 0) {
+								data.ediciones.forEach(function(edicion) {
+									const option = document.createElement("option");
+									option.value = edicion;
+									option.textContent = edicion;
+									edicionSelect.appendChild(option);
+								});
+							} else {
+								edicionSelect.innerHTML = '<option selected disabled value="">No hay ediciones disponibles</option>';
+							}
+						})
+						.catch(function(error) {
+							console.error("Error cargando ediciones:", error);
+							edicionSelect.innerHTML = '<option selected disabled value="">Error al cargar ediciones</option>';
+						});
+				}
 
-                // AJAX function to load precio
-                function cargarPrecio(nombreEdicion, nombreTipoRegistro) {
-                    if (!nombreEdicion || !nombreTipoRegistro) {
-                        precioInput.value = "$ -";
-                        return;
-                    }
-                    
-                    // If patrocinio is selected, always show $0
-                    if (patrocinioRadio.checked) {
-                        precioInput.value = "$ 0";
-                        return;
-                    }
+				// AJAX function to load tipos de registro
+				function cargarTiposRegistro(nombreEdicion) {
+					if (!nombreEdicion) {
+						tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
+						precioInput.value = "$ -";
+						return;
+					}
 
-                    precioInput.value = "Cargando...";
+					tipoRegistroSelect.innerHTML = '<option selected disabled value="">Cargando...</option>';
+					precioInput.value = "$ -";
 
-                    const url = "/eventos-uy/alta-registro?get_precio_edicion=" + encodeURIComponent(nombreEdicion) + 
-                                "&get_precio_tipo=" + encodeURIComponent(nombreTipoRegistro);
-                    
-                    fetch(url)
-                        .then(function(response) {
-                            return response.json();
-                        })
-                        .then(function(data) {
-                            if (data.precio !== null && data.precio !== undefined) {
-                                precioInput.value = "$ " + data.precio;
-                            } else {
-                                precioInput.value = "$ -";
-                            }
-                        })
-                        .catch(function(error) {
-                            console.error("Error cargando precio:", error);
-                            precioInput.value = "$ -";
-                        });
-                }
+					const url = "/eventos-uy/alta-registro?get_tipos_registro=" + encodeURIComponent(nombreEdicion);
+					
+					fetch(url)
+						.then(function(response) {
+							return response.json();
+						})
+						.then(function(data) {
+							tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
+							
+							if (data.tiposRegistro && data.tiposRegistro.length > 0) {
+								data.tiposRegistro.forEach(function(tipo) {
+									const option = document.createElement("option");
+									option.value = tipo;
+									option.textContent = tipo;
+									tipoRegistroSelect.appendChild(option);
+								});
+							} else {
+								tipoRegistroSelect.innerHTML = '<option selected disabled value="">No hay tipos de registro disponibles</option>';
+							}
+						})
+						.catch(function(error) {
+							console.error("Error cargando tipos de registro:", error);
+							tipoRegistroSelect.innerHTML = '<option selected disabled value="">Error al cargar tipos de registro</option>';
+						});
+				}
 
-                // Event listener for evento change (only if not pre-populated)
-                if (!eventoParam) {
-                    eventoSelect.addEventListener("change", function() {
-                        cargarEdiciones(this.value);
-                    });
-                }
+				// AJAX function to load precio
+				function cargarPrecio(nombreEdicion, nombreTipoRegistro) {
+					if (!nombreEdicion || !nombreTipoRegistro) {
+						precioInput.value = "$ -";
+						return;
+					}
+					
+					if (patrocinioRadio.checked) {
+						precioInput.value = "$ 0";
+						return;
+					}
 
-                // Event listener for edicion change (only if not pre-populated)
-                if (!edicionParam) {
-                    edicionSelect.addEventListener("change", function() {
-                        cargarTiposRegistro(this.value);
-                    });
-                }
+					precioInput.value = "Cargando...";
 
-             	// Event listener for tipo registro change (always active)
-                tipoRegistroSelect.addEventListener("change", function() {
-                    const edicionValue = edicionSelect.value || edicionParam;
-                    // Only load price if not patrocinio (patrocinio is always $0)
-                    if (!patrocinioRadio.checked) {
-                        cargarPrecio(edicionValue, this.value);
-                    } else {
-                        precioInput.value = "$ 0";
-                    }
-                });
-                // Event listeners for radio buttons
-                generalRadio.addEventListener("change", toggleCodigoField);
-                patrocinioRadio.addEventListener("change", toggleCodigoField);
+					const url = "/eventos-uy/alta-registro?get_precio_edicion=" + encodeURIComponent(nombreEdicion) + 
+								"&get_precio_tipo=" + encodeURIComponent(nombreTipoRegistro);
+					
+					fetch(url)
+						.then(function(response) {
+							return response.json();
+						})
+						.then(function(data) {
+							if (data.precio !== null && data.precio !== undefined) {
+								precioInput.value = "$ " + data.precio;
+							} else {
+								precioInput.value = "$ -";
+							}
+						})
+						.catch(function(error) {
+							console.error("Error cargando precio:", error);
+							precioInput.value = "$ -";
+						});
+				}
 
-                // Initialize
-                toggleCodigoField();
+				// Event listeners
+				eventoSelect.addEventListener("change", function() {
+					cargarEdiciones(this.value);
+				});
 
-                // Form submission handler
-                form.addEventListener("submit", function(e) {
-                    // Enable disabled selects temporarily so their values are submitted
-                    if (edicionSelect.disabled && edicionSelect.value) {
-                        edicionSelect.disabled = false;
-                    }
-                    if (tipoRegistroSelect.disabled && tipoRegistroSelect.value) {
-                        tipoRegistroSelect.disabled = false;
-                    }
-                });
-            });
-        </script>
+				edicionSelect.addEventListener("change", function() {
+					cargarTiposRegistro(this.value);
+				});
+
+				tipoRegistroSelect.addEventListener("change", function() {
+					const edicionValue = edicionSelect.value || edicionParam;
+					if (!patrocinioRadio.checked) {
+						cargarPrecio(edicionValue, this.value);
+					} else {
+						precioInput.value = "$ 0";
+					}
+				});
+
+				generalRadio.addEventListener("change", toggleCodigoField);
+				patrocinioRadio.addEventListener("change", toggleCodigoField);
+
+				// Initialize
+				toggleCodigoField();
+
+				// Form submission handler
+				form.addEventListener("submit", function(e) {
+					// No need to enable disabled selects anymore since they're never disabled
+				});
+			});
+		</script>
     </body>
 </html>
