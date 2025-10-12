@@ -17,6 +17,7 @@ import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/login")
 public class Login extends HttpServlet {
+	private static final long serialVersionUID = 1L;
 
 	public Login() {
 		super();
@@ -34,27 +35,36 @@ public class Login extends HttpServlet {
 		
 		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
 		
+		DTUsuario usuario;
 		try {
-			DTUsuario usuario = ICU.getUsuario(login);
-			
-			if (usuario.getPassword() != null && usuario.getPassword().equals(psswd)) {
-				session.setAttribute("estado_sesion", EstadoSesion.LOGIN_CORRECTO);
-
-				String error = (String) session.getAttribute("error");
-				if (error != null && ( error.equals("ContrasenaIncorrecta") || error.equals("UsuarioNoExiste"))) {
-					session.setAttribute("error", null);
-				}
-
-				session.setAttribute("usuario", usuario);
-				resp.sendRedirect("/eventos-uy/home");
-				return;
-			} else {
-				req.setAttribute("error", "ContrasenaIncorrecta");
-				session.setAttribute("estado_sesion", EstadoSesion.LOGIN_INCORRECTO);
-				req.getRequestDispatcher("/WEB-INF/login/index.jsp").forward(req, resp);
-			}
+			 usuario = ICU.getUsuario(login);		
 		} catch (UsuarioNoExiste e) {
+			try {
+				usuario = ICU.getUsuarioEmail(login);
+			} catch(UsuarioNoExiste ex) {
+				usuario = null;
+			}
+		}
+
+		if (usuario == null) {
 			req.setAttribute("error", "UsuarioNoExiste");
+			session.setAttribute("estado_sesion", EstadoSesion.LOGIN_INCORRECTO);
+			req.getRequestDispatcher("/WEB-INF/login/index.jsp").forward(req, resp);
+		}
+
+		if (usuario.getPassword() != null && usuario.getPassword().equals(psswd)) {
+			session.setAttribute("estado_sesion", EstadoSesion.LOGIN_CORRECTO);
+
+			String error = (String) session.getAttribute("error");
+			if (error != null && ( error.equals("ContrasenaIncorrecta") || error.equals("UsuarioNoExiste"))) {
+				session.setAttribute("error", null);
+			}
+
+			session.setAttribute("usuario", usuario);
+			resp.sendRedirect("/eventos-uy/home");
+			return;
+		} else {
+			req.setAttribute("error", "ContrasenaIncorrecta");
 			session.setAttribute("estado_sesion", EstadoSesion.LOGIN_INCORRECTO);
 			req.getRequestDispatcher("/WEB-INF/login/index.jsp").forward(req, resp);
 		}
