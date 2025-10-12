@@ -29,11 +29,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/perfil")
-public class Perfil extends HttpServlet {
+@WebServlet("/consultaPatrocinio")
+public class ConsultaPatrocinio extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
-    public Perfil() 
+    public ConsultaPatrocinio() 
 	{
 		super();
     }
