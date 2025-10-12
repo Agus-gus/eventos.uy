@@ -52,7 +52,7 @@ public class ListarEdiciones extends HttpServlet {
 	        for(String edicion : ediciones_str) {
 	        	DTEdicion edicion_dt = ICE.getEdicion(edicion);
 	        	if(edicion_dt.getEstado().equals(EstadoEdicion.ACEPTADA.toString()) 
-	        			|| usuario.getNickname().equals(edicion_dt.getOrganizador()))
+	        			|| (usuario != null && usuario.getNickname().equals(edicion_dt.getOrganizador())))
 					ediciones.add(edicion_dt);
 	        }
 
