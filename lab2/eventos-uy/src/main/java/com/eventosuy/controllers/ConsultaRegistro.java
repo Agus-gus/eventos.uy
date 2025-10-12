@@ -35,19 +35,21 @@ public class ConsultaRegistro extends HttpServlet {
 	    IControladorUsuarios ICU = Factory.getIControladorUsuarios();
 	    
 	    try {
+	    	String edicion = req.getParameter("edicion");
+	    	DTEdicion edicion_dt = ICE.getEdicion(edicion);
+	    	DTRegistro registro = null;
 	    	if(usuario instanceof DTAsistente) {
-	    		String edicion = req.getParameter("edicion");
-	    		DTRegistro registro = ICU.getRegistro(usuario.getNickname(), edicion);
+	    		registro = ICU.getRegistro(usuario.getNickname(), edicion);
 	    		req.setAttribute("registro", registro);
+	    		
 	    	} else {
-	    		String edicion = req.getParameter("edicion");
 	    		String asistente = req.getParameter("asistente");
-				DTEdicion edicion_dt = ICE.getEdicion(edicion);
-	    		DTRegistro registro = ICU.getRegistro(asistente, edicion);
-		        req.setAttribute("registro", registro);
-		        req.setAttribute("edicion", edicion_dt);
+	    		registro = ICU.getRegistro(asistente, edicion);
 	    	}
-	    req.getRequestDispatcher("/WEB-INF/tipoRegistro/consultaRegistro.jsp").forward(req, resp);
+	    	req.setAttribute("registro", registro);
+	        req.setAttribute("edicion_dt", edicion_dt);
+	        
+	        req.getRequestDispatcher("/WEB-INF/tipoRegistro/consultaRegistro.jsp").forward(req, resp);
 	
 	    } catch(UsuarioNoExiste e) {
 	    	session.setAttribute("error", "UsuarioNoExiste");

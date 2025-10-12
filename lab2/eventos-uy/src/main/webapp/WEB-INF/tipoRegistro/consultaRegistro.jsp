@@ -15,7 +15,7 @@
                 <jsp:include page="/WEB-INF/template/sidebar.jsp" />
                 <%
                 DTRegistro registro = (DTRegistro) request.getAttribute("registro");
-                DTEdicion edicion = (DTEdicion) request.getAttribute("edicion");
+                DTEdicion edicion = (DTEdicion) request.getAttribute("edicion_dt");
                 %>
                 <div class="col-md-8">
                     <!-- Información del registro -->
