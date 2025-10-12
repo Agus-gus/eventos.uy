@@ -36,17 +36,22 @@
                                 <select class="form-select" id="institucion" name="institucion" required onchange="this.form.submit()">
                                     <option value="" selected disabled>--- Seleccionar Institucion ---</option>
                                     <% List<String> instituciones = (List<String>) request.getAttribute("instituciones"); %>
-                                    <% for (String institucion : instituciones) { %>
-                                        <option value="<%= institucion %>"
-                                            <%= request.getParameter("institucion") != null && request.getParameter("institucion").equals(institucion) ? "selected" : "" %>>
-                                            <%= institucion %>
-                                        </option>
+                                    <% if (instituciones != null) { %>
+                                        <% for (String institucion : instituciones) { %>
+                                            <option value="<%= institucion %>"
+                                                <%= request.getParameter("institucion") != null && request.getParameter("institucion").equals(institucion) ? "selected" : "" %>>
+                                                <%= institucion %>
+                                            </option>
+                                        <% } %>
+                                    <% } else { %>
+                                        <option value="" disabled>No hay instituciones disponibles</option>
                                     <% } %>
                                 </select>
                             </div>
                         </form>
 
 						<!-- Información de Patrocinio -->
+                        <% if (instituciones != null) { %>
 						<div id="patrocinioCard" class="card mb-3 mt-3 d-none">
 							<div class="card-body d-flex align-items-start">
 								<div class="flex-grow-1">
@@ -68,6 +73,7 @@
 								</div>
 							</div>
 						</div>
+                        <% } %>
 
 						<div class="d-flex justify-content-end mt-5">
 							<a class="btn btn-outline-secondary"> ← Volver a Eventos </a>
