@@ -71,6 +71,20 @@ public class AltaTipoRegistro extends HttpServlet {
             if (cupos == null || cupos.trim().isEmpty()) {
                 errores.add("Los Cupos son obligatorios");
             }
+            try {
+            
+            	if (Float.valueOf(costo) < 0) {
+            		errores.add("El costo no puede ser menor a 0");
+            	}
+            
+            	if (Integer.valueOf(cupos) <= 0) {
+            		errores.add("Los cupos no pueden ser menores a 1");
+            	}
+            } catch(Exception e) {
+            	errores.add("Los campos costo y cupos deben ser numeros");
+            }
+            
+            
             
             if (!errores.isEmpty()) {
                 request.setAttribute("evento", evento);
@@ -113,15 +127,21 @@ public class AltaTipoRegistro extends HttpServlet {
             String descripcion = request.getParameter("descripcion");
             String cupos = request.getParameter("cupos");
             String costo = request.getParameter("costo");
+            String evento = request.getParameter("evento");
+            String edicion =  request.getParameter("edicion");
             
-            request.setAttribute("errorNombre", "Ya existe un evento con este nombre");
+            
+            request.setAttribute("errorNombre", "Ya existe un tipo de registro con este nombre");
             request.setAttribute("nombre", nombre);
             request.setAttribute("descripcion", descripcion);
             request.setAttribute("costo", costo);
             request.setAttribute("cupos", cupos);
+            request.setAttribute("evento", evento);
+            request.setAttribute("edicion", edicion);
             
             
-            request.getRequestDispatcher("/WEB-INF/eventos/altaEvento.jsp").forward(request, response);
+            
+            request.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(request, response);
             
         } catch (EdicionNoExiste e) {
         	// El tipo de registro ya existe
