@@ -84,6 +84,26 @@ public class ControladorUsuarios implements IControladorUsuarios {
         return usuario.getDT();
     }
 
+    public DTUsuario getUsuarioEmail(String email) throws UsuarioNoExiste {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+        Asistente[] asistentes = manejadorUsuarios.getAsistentes();
+        Organizador[] organizadores = manejadorUsuarios.getOrganizadores();
+        
+        for (Asistente asistente : asistentes) {
+        	if (asistente.getEmail().equals(email)) {
+        		return asistente.getDT();
+        	}
+        }
+
+        for (Organizador organizador : organizadores) {
+        	if (organizador.getEmail().equals(email)) {
+        		return organizador.getDT();
+        	}
+        }
+        
+        throw new UsuarioNoExiste(email);
+    }
+
     public DTUsuario getUsuarioConEmail(String email) throws UsuarioNoExiste {
         ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
         Usuario usuario = manejadorUsuarios.getAsistenteConEmail(email);

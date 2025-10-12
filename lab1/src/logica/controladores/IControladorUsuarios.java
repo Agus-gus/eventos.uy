@@ -29,6 +29,7 @@ public abstract interface IControladorUsuarios {
     public DTInstitucion getInstitucion(String nombre) throws InstitucionNoExiste;
     public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste;
     public DTUsuario getUsuario(String nickname) throws UsuarioNoExiste;
+    public DTUsuario getUsuarioEmail(String email) throws UsuarioNoExiste;
     public DTRegistro getRegistro(String asistente, String registro) throws UsuarioNoExiste, RegistroNoExiste;
 
     public List<String> listarAsistentes();
