@@ -2,6 +2,7 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 
 import excepciones.EdicionYaExiste;
 import excepciones.EventoNoExiste;
@@ -35,13 +36,12 @@ public class AltaEdicion extends HttpServlet {
 	private void checkForm(HttpServletRequest request, HttpServletResponse response)
 			throws IOException, ServletException {
         String nombre = request.getParameter("nombre");
-        String evento = request.getParameter("evento");
         boolean exists = false;
 
-        IControladorEventos ctrlEventos = Factory.getIControladorEventos();
+        IControladorEventos ICE = Factory.getIControladorEventos();
         try {
-            DTEdicion dtEdicion = ctrlEventos.getEdicion(nombre);
-            if (dtEdicion != null && dtEdicion.getEvento().equals(evento)) {
+        	List<String> ediciones = ICE.listarEdiciones();
+            if (ediciones != null && ediciones.contains(nombre)) {
                 exists = true;
             }
         } catch (Exception e) {

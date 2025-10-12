@@ -179,7 +179,7 @@
 				const nombreErrorMsg = document.createElement("div");
 				nombreErrorMsg.className = "invalid-feedback";
 				nombreErrorMsg.id = "nombreAjaxError";
-				nombreErrorMsg.textContent = "Ya existe una edición con este nombre para el evento seleccionado.";
+				nombreErrorMsg.textContent = "Ya existe una edición con este nombre en el sistema.";
 				nombreInput.parentNode.appendChild(nombreErrorMsg);
 
 				// AJAX validation for nombre field
@@ -198,8 +198,7 @@
 					// Debounce the AJAX call (wait 500ms after user stops typing)
 					checkTimeout = setTimeout(function () {
 						const nombre = encodeURIComponent(nombreInput.value);
-						const evento = encodeURIComponent(eventoInput.value);
-						const url = "/eventos-uy/alta-edicion?check_nombre=true&nombre=" + nombre + "&evento=" + evento;
+						const url = "/eventos-uy/alta-edicion?check_nombre=true&nombre=" + nombre;
 						
 						fetch(url)
 							.then(function(response) {
