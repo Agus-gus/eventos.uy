@@ -21,6 +21,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+@SuppressWarnings("serial")
 @WebServlet("/sign-up")
 public class SignUp extends HttpServlet {
 
