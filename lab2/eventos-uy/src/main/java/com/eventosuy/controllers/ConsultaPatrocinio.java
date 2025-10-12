@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import excepciones.EventoNoExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.PatrocinioNoExiste;
 
@@ -48,8 +49,12 @@ public class ConsultaPatrocinio extends HttpServlet {
         List<String> instituciones = edicion.getPatrocinios();
         request.setAttribute("instituciones", instituciones);
 
-        DTEvento evento = ICE.getEvento(edicion.getEvento());
-        request.setAttribute("evento", evento);
+        try {
+            DTEvento evento = ICE.getEvento(edicion.getEvento());
+            request.setAttribute("evento", evento);
+        } catch (EventoNoExiste e) {
+            request.setAttribute("error", "No se encontró el evento.");
+        }
 
         String institucionSeleccionada = request.getParameter("institucion");
 

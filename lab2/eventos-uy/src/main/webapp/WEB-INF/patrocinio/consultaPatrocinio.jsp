@@ -1,3 +1,10 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ page import="logica.enums.EstadoSesion"%>
+<%@ page import="logica.datatypes.DTUsuario"%>
+<%@ page import="logica.datatypes.DTPatrocinio"%>
+<%@ page import="logica.datatypes.DTEvento"%>
+<%@ page import="java.util.List"%>
 <!doctype html>
 <html>
 
@@ -8,6 +15,7 @@
 
 <jsp:include page="/WEB-INF/template/header.jsp"></jsp:include>
 
+<body>
 <div class="container-fluid">
 	<div class="row">
 		<div id="sidebar-placeholder" class="col-md-2">
@@ -26,7 +34,8 @@
                             <div class="mb-3">
                                 <label for="institucion" class="form-label">Instituciones patrocinadoras</label>
                                 <select class="form-select" id="institucion" name="institucion" required onchange="this.form.submit()">
-                                    <option value="" selected disabled>--- Seleccionar Institución ---</option>
+                                    <option value="" selected disabled>--- Seleccionar Institucion ---</option>
+                                    <% List<String> instituciones = (List<String>) request.getAttribute("instituciones"); %>
                                     <% for (String institucion : instituciones) { %>
                                         <option value="<%= institucion %>"
                                             <%= request.getParameter("institucion") != null && request.getParameter("institucion").equals(institucion) ? "selected" : "" %>>
@@ -47,8 +56,8 @@
                                         if (patrocinio != null) { %>
                                             <strong>Institución:</strong> <%= patrocinio.getInstitucion() %> <br />
                                             <strong>Monto:</strong> <%= patrocinio.getMonto() %> <br />
-                                            <strong>Cantidad:</strong> <%= patrocinio.getCantidad() %> <br />
-                                            <strong>Nivel de Patrocinio:</strong> <%= patrocinio.getNivelPatrocinio() %> <br />
+                                            <strong>Cantidad:</strong> <%= patrocinio.getCantidadRegistros() %> <br />
+                                            <strong>Nivel de Patrocinio:</strong> <%= patrocinio.getNivelPatrocinio().toString() %> <br />
                                             <strong>Tipo de Registro:</strong> <%= patrocinio.getTipoRegistro() %> <br />
                                             <strong>Código:</strong> <%= patrocinio.getCodigo() %> <br />
                                             <strong>Fecha de Alta:</strong> <%= patrocinio.getFechaAlta() %>
@@ -74,7 +83,7 @@
                             <% DTEvento evento = (DTEvento) request.getAttribute("evento"); %>
 							<div class="card-body text-center">
 								<strong class="d-block mb-2"><%= evento.getNombre() %></strong> <img
-									src="resources/img/<%= evento.getImagen() %>" class="img-fluid rounded mb-2"
+									src="resources/img/<%= evento.getImage() %>" class="img-fluid rounded mb-2"
 									alt="<%= evento.getNombre() %>" style="max-width: 80%;" 
                                     onerror="this.src='resources/img/placeholder.jpg';" /> <small class="text-muted d-block">
                                     <%= evento.getCategorias() != null ? evento.getCategorias().toString().replaceAll("[\\[\\]()]", "") : "" %> </small>
