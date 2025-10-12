@@ -80,8 +80,8 @@ public class Organizador extends Usuario {
     public void modificar(DTOrganizador dtOrganizador) {
         this.descripcion = dtOrganizador.getDescripcion();
         this.link = dtOrganizador.getLink();
-        this.nombre = dtOrganizador.getNombre();
-        this.password = dtOrganizador.getPassword();
-        this.image = dtOrganizador.getImage();
+        this.setNombre(dtOrganizador.getNombre());
+        this.setPassword(dtOrganizador.getPassword());
+        this.setImage(dtOrganizador.getImage());
     }
 }

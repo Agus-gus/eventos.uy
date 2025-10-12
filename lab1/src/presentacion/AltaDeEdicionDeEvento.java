@@ -293,7 +293,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
 
         btnCancelar = new JButton("Cancelar");
         btnCancelar.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
+            public void actionPerformed(ActionEvent eve) {
                 clearForm();
                 setVisible(false);
             }
@@ -306,7 +306,7 @@ public class AltaDeEdicionDeEvento extends JInternalFrame {
         getContentPane().add(btnCancelar, gbc_btnCancelar);
 
         this.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
-            public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
+            public void internalFrameClosing(javax.swing.event.InternalFrameEvent eve) {
                 clearForm();
             }
         });

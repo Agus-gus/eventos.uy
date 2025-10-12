@@ -7,7 +7,7 @@ public class DTOrganizador extends DTUsuario {
 
     private String descripcion;
     private String link;
-    private ArrayList<String> ediciones;
+    private List<String> ediciones;
 
     // Creadores
 

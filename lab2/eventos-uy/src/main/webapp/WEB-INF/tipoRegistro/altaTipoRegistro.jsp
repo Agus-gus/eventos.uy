@@ -60,7 +60,7 @@
 				<div class="card mb-3 mt-3">
 					<div class="card-body">
 						<h5 class="card-title mb-3">Nuevo Tipo de Registro</h5>
-						<form id="altaTipoRegistroForm" action="<%=request.getContextPath()%>/altaTipoRegistro" method="POST" enctype="multipart/form-data">
+						<form id="altaTipoRegistroForm" action="<%=request.getContextPath()%>/altaTipoRegistro" method="POST">
 							<!-- Evento -->
 							<div class="mb-3">
 								<label for="evento" class="form-label">

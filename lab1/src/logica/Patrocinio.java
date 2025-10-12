@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 public class Patrocinio {
 
@@ -24,11 +25,11 @@ public class Patrocinio {
     private Map<String, Registro> registros; // KEY: nickname del asistente
 
     public Patrocinio(DTPatrocinio dtPatrocinio) {
-        ManejadorUsuarios mU = ManejadorUsuarios.getInstancia();
-        ManejadorEventos mE = ManejadorEventos.getInstancia();
+        ManejadorUsuarios mUs = ManejadorUsuarios.getInstancia();
+        ManejadorEventos mEv = ManejadorEventos.getInstancia();
 
-        this.edicion = mE.getEdicion(dtPatrocinio.getEdicion());
-        this.institucion = mU.getInstitucion(dtPatrocinio.getInstitucion());
+        this.edicion = mEv.getEdicion(dtPatrocinio.getEdicion());
+        this.institucion = mUs.getInstitucion(dtPatrocinio.getInstitucion());
         this.tipoRegistro = this.edicion
                 .getTipoRegistroObj(dtPatrocinio.getTipoRegistro());
 
@@ -61,7 +62,7 @@ public class Patrocinio {
         return this.nivelPatrocinio;
     }
 
-    public int getCant_reg() {
+    public int getCantreg() {
         return this.cantidadRegistros;
     }
 
@@ -87,7 +88,7 @@ public class Patrocinio {
         ret.setTipoRegistro(tipoRegistro.getNombre());
         ret.setEdicion(edicion.getNombre());
         ret.setInstitucion(institucion.getNombre());
-        ArrayList<DTRegistro> listRegistros = new ArrayList<>();
+        List<DTRegistro> listRegistros = new ArrayList<>();
         for (Registro registro : this.registros.values())
             listRegistros.add(registro.getDT());
 

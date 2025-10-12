@@ -45,11 +45,11 @@ public class Institucion {
     }
 
     public DTInstitucion getDT() {
-        DTInstitucion dt = new DTInstitucion();
-        dt.setNombre(nombre);
-        dt.setDescripcion(descripcion);
-        dt.setLink(link);
-        return dt;
+        DTInstitucion dti = new DTInstitucion();
+        dti.setNombre(nombre);
+        dti.setDescripcion(descripcion);
+        dti.setLink(link);
+        return dti;
     }
 
     public void addPatrocinio(Patrocinio patrocinio) {

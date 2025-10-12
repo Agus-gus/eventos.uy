@@ -10,7 +10,7 @@ public class DTEdicion {
     private String fechaInicio;
     private String fechaFin;
     private String fechaAlta;
-    private String Ciudad;
+    private String ciudad;
     private String pais;
     private String organizador;
     private String evento;
@@ -52,7 +52,7 @@ public class DTEdicion {
     }
 
     public String getCiudad() {
-        return Ciudad;
+        return ciudad;
     }
 
     public String getPais() {
@@ -109,7 +109,7 @@ public class DTEdicion {
     }
 
     public void setCiudad(String ciudad) {
-        Ciudad = ciudad;
+        this.ciudad = ciudad;
     }
 
     public void setPais(String pais) {

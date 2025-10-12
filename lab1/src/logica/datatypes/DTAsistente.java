@@ -8,7 +8,7 @@ public class DTAsistente extends DTUsuario {
 
     private String apellido;
     private String fechaNacimiento;
-    private ArrayList<String> registros;
+    private List<String> registros;
     private String institucion;
 
     // Creadores
