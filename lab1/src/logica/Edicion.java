@@ -160,7 +160,7 @@ public class Edicion {
         String institucion = patrocinio.getInstitucion().getNombre();
         String tipoRegistro = patrocinio.getTipoDeRegistro().getNombre();
 
-        this.patrocinios.put(institucion + tipoRegistro, patrocinio);
+        this.patrocinios.put(institucion + "-" + tipoRegistro, patrocinio);
     }
 
 	public void setEstado(EstadoEdicion estado_edicion) {
