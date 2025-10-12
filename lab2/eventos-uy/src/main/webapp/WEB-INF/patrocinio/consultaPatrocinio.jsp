@@ -1,9 +1,9 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="logica.enums.EstadoSesion"%>
 <%@ page import="logica.datatypes.DTUsuario"%>
 <%@ page import="logica.datatypes.DTPatrocinio"%>
 <%@ page import="logica.datatypes.DTEvento"%>
+<%@ page import="logica.datatypes.DTEdicion"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html>
@@ -13,14 +13,12 @@
 	<jsp:include page="/WEB-INF/template/head.jsp"></jsp:include>
 </head>
 
-<jsp:include page="/WEB-INF/template/header.jsp"></jsp:include>
 
 <body>
+<jsp:include page="/WEB-INF/template/header.jsp"></jsp:include>
 <div class="container-fluid">
 	<div class="row">
-		<div id="sidebar-placeholder" class="col-md-2">
-			<jsp:include page="/WEB-INF/template/sidebar.jsp"></jsp:include>
-		</div>
+		<jsp:include page="/WEB-INF/template/sidebar.jsp"></jsp:include>
 
 		<div class="container-fluid">
 			<div class="row">
@@ -31,6 +29,8 @@
 
 						<!-- Instituciones patrocinadoras -->
 						<form action="consultaPatrocinio" method="GET">
+                            <% DTEdicion edicion = (DTEdicion) request.getAttribute("edicion"); %>
+                            <input type="hidden" name="edicion" value="<%= edicion.getNombre() %>">
                             <div class="mb-3">
                                 <label for="institucion" class="form-label">Instituciones patrocinadoras</label>
                                 <select class="form-select" id="institucion" name="institucion" required onchange="this.form.submit()">
@@ -40,7 +40,7 @@
                                         <% for (String institucion : instituciones) { %>
                                             <option value="<%= institucion %>"
                                                 <%= request.getParameter("institucion") != null && request.getParameter("institucion").equals(institucion) ? "selected" : "" %>>
-                                                <%= institucion %>
+                                                <%= institucion.split("-")[0] %>
                                             </option>
                                         <% } %>
                                     <% } else { %>
@@ -51,14 +51,14 @@
                         </form>
 
 						<!-- Información de Patrocinio -->
-                        <% if (instituciones != null) { %>
-						<div id="patrocinioCard" class="card mb-3 mt-3 d-none">
+                        <% DTPatrocinio patrocinio = (DTPatrocinio) request.getAttribute("patrocinio"); %>
+                        <% if (patrocinio != null) { %>
+						<div id="patrocinioCard" class="card mb-3 mt-3">
 							<div class="card-body d-flex align-items-start">
 								<div class="flex-grow-1">
 									<h5 class="card-title mb-3">Información de Patrocinio</h5>
 									<p class="card-text">
-                                        <% DTPatrocinio patrocinio = (DTPatrocinio) request.getAttribute("patrocinio");
-                                        if (patrocinio != null) { %>
+                                        <% if (patrocinio != null) { %>
                                             <strong>Institución:</strong> <%= patrocinio.getInstitucion() %> <br />
                                             <strong>Monto:</strong> <%= patrocinio.getMonto() %> <br />
                                             <strong>Cantidad:</strong> <%= patrocinio.getCantidadRegistros() %> <br />
@@ -67,17 +67,14 @@
                                             <strong>Código:</strong> <%= patrocinio.getCodigo() %> <br />
                                             <strong>Fecha de Alta:</strong> <%= patrocinio.getFechaAlta() %>
                                         <% } else { %>
-                                            No hay información de patrocinio disponible.
+                                            <div class="alert alert-warning">No se encontró información de patrocinio para la institución seleccionada.</div>
                                         <% } %>
                                     </p>
 								</div>
 							</div>
 						</div>
                         <% } %>
-
-						<div class="d-flex justify-content-end mt-5">
-							<a class="btn btn-outline-secondary"> ← Volver a Eventos </a>
-						</div>
+						<a href="listarEventos?action=ConsultaPatrocinio" class="btn btn-outline-secondary"> ← Volver a Eventos </a>
 					</div>
 
 					<!-- Evento Card -->

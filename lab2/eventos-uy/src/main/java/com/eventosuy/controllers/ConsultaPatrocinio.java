@@ -9,7 +9,6 @@ import excepciones.PatrocinioNoExiste;
 
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
 
 import logica.datatypes.DTEvento;
 import logica.datatypes.DTEdicion;
@@ -33,11 +32,11 @@ public class ConsultaPatrocinio extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
 	    throws ServletException, IOException {
         try {    
-            IControladorUsuarios ICU = Factory.getIControladorUsuarios();
             IControladorEventos ICE = Factory.getIControladorEventos();
 
-            String nombreEdicion = (String) request.getAttribute("edicion");
+            String nombreEdicion = request.getParameter("edicion");
             DTEdicion edicion = ICE.getEdicion(nombreEdicion);
+            request.setAttribute("edicion", edicion);
 
             List<String> instituciones = edicion.getPatrocinios();
             request.setAttribute("instituciones", instituciones);
