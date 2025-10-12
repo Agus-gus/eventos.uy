@@ -109,7 +109,16 @@
 										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
 								</form>
 								<%
-								} 
+								} else if(action.equals("ConsultaPatrocinio")){
+								%>
+								<form action="consultaPatrocinio" method="GET">
+									<input type="hidden" name="edicion"
+										value="<%=edicion.getNombre()%>">
+									<button type="submit" class="btn btn-link"
+										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
+								</form>
+								<%
+								}
 								%>
 							</div>
 						</div>
