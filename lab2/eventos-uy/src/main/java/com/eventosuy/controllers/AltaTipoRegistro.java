@@ -19,7 +19,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import jakarta.servlet.http.Part;
 
 @WebServlet("/altaTipoRegistro")
 public class AltaTipoRegistro extends HttpServlet {
@@ -74,6 +73,8 @@ public class AltaTipoRegistro extends HttpServlet {
             }
             
             if (!errores.isEmpty()) {
+                request.setAttribute("evento", evento);
+                request.setAttribute("edicion", edicion);
                 request.setAttribute("errores", errores);
                 request.setAttribute("nombre", nombre);
                 request.setAttribute("descripcion", descripcion);
