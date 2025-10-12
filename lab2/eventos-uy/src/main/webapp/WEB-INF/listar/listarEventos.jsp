@@ -9,7 +9,7 @@
 
 <body>
 	<jsp:include page="/WEB-INF/template/header.jsp" />
-	<div class="container-fluid">
+	<div class="container-fluid mt-3 mb-3">
 		<div class="row">
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			<%
@@ -44,7 +44,7 @@
 						<div class="col-md-8">
 							<div class="card-body">
 							<%
-							if(action.equals("ConsultaTipoRegistro") || action.equals("ConsultaEdicion") || action.equals("AltaPatrocinio")){
+							if(action.equals("ConsultaTipoRegistro") || action.equals("ConsultaEdicion") || action.equals("AltaPatrocinio") || action.equals("ConsultaPatrocinio")){
 							%>
 								<form action="listarEdiciones" method="GET">
 									<input type="hidden" name="evento"
