@@ -130,7 +130,7 @@ public class ControladorEventos implements IControladorEventos {
         if (costoRegistros > montoMaximo)
             throw new CostoRegistrosGratuitos(patrocinio.getMonto());
 
-        if (edicion.getPatrocinios().containsKey(patrocinio.getInstitucion()+"-"+tipoRegistro.getNombre()))
+        if (edicion.getPatrocinios().containsKey(patrocinio.getInstitucion()))
         	throw new YaExistePatrocinio(edicion.getNombre());
 
         Patrocinio patrocinio_obj = new Patrocinio(patrocinio);
