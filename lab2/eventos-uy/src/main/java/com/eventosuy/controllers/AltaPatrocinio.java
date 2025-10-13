@@ -9,6 +9,7 @@ import excepciones.EdicionNoExiste;
 import excepciones.EventoNoExiste;
 import excepciones.InstitucionNoExiste;
 import excepciones.TipoRegistroNoExiste;
+import excepciones.YaExistePatrocinio;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.controladores.IControladorUsuarios;
@@ -68,8 +69,7 @@ public class AltaPatrocinio extends HttpServlet {
         float monto = Float.parseFloat(request.getParameter("monto"));
         String nivelStr = request.getParameter("nivelPatrocinio");
         String codigo = request.getParameter("codigo");
-        String fechaStr = request.getParameter("fechaAlta");
-        LocalDate fechaAlta = LocalDate.parse(fechaStr);
+        LocalDate fechaAlta = LocalDate.now();
 
         NivelPatrocinio nivel = NivelPatrocinio.valueOf(nivelStr);
 
@@ -110,7 +110,10 @@ public class AltaPatrocinio extends HttpServlet {
 
           request.setAttribute("patrocinio", parcial);
           reenviarConDatos(request, response, parcial);
-      }
+        } catch (YaExistePatrocinio e) {
+          request.setAttribute("error", "Ya existe un patrocinio de la institución para la edición " + edicion);
+          reenviarConDatos(request, response, patrocinio);
+        }
     }
 
     private void reenviarConDatos(HttpServletRequest request, HttpServletResponse response, DTPatrocinio patrocinio)

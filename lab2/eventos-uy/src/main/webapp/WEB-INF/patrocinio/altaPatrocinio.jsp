@@ -117,12 +117,6 @@
 
                     </div>
 
-                    <div class="mb-3">
-                        <label for="fechaAlta" class="form-label">Fecha de Alta</label>
-                        <input type="date" class="form-control" id="fechaAlta" name="fechaAlta"
-                        value="<%= patrocinio != null ? patrocinio.getFechaAlta() : "" %>" required>
-                    </div>
-
                     <!-- Buttons -->
                     <div class="d-flex justify-content-end gap-2">
                         <button type="submit" class="btn btn-primary">Aceptar</button>
