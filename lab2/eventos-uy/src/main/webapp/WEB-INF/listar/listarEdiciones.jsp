@@ -34,7 +34,8 @@
 				<%
 				if (ediciones != null) {
 					for (DTEdicion edicion : ediciones) {
-				%>
+				
+				if (!action.equals("AltaPatrocinio")){ %>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
 						<div class="col-md-3">
@@ -100,16 +101,7 @@
 									</button>
 								</form>
 								<%
-								} else if(action.equals("AltaPatrocinio")){
-								%>
-								<form action="altaPatrocinio" method="GET">
-									<input type="hidden" name="edicion"
-										value="<%=edicion.getNombre()%>">
-									<button type="submit" class="btn btn-link"
-										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
-								</form>
-								<%
-								} else if(action.equals("ConsultaPatrocinio")){
+								} else if(action.equals("ConsultaPatrocinio")) {
 								%>
 								<form action="consultaPatrocinio" method="GET">
 									<input type="hidden" name="edicion"
@@ -118,14 +110,34 @@
 										style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
 								</form>
 								<%
-								}
+								} 
 								%>
+				<%	} else if(action.equals("AltaPatrocinio")&&edicion.getEstado().equals("Aceptada")){ %>
+				<div class="flight-info card mb-3">
+					<div class="row g-0">
+						<div class="col-md-3">
+							<img src=<%="resources/img/" + edicion.getImage()%>
+								class="img-fluid rounded-start" alt=""
+								onerror="this.src='resources/img/placeholderEdicion.jpeg';"
+								style="width: 300px; height: 150px" />
+						</div>
+						<div class="col-md-8">
+							<div class="card-body">
+
+					<form action="altaPatrocinio" method="GET">
+						<input type="hidden" name="edicion"
+							value="<%=edicion.getNombre()%>">
+						<button type="submit" class="btn btn-link"
+							style="text-align: left; padding-left: 0px;"><%=edicion.getNombre()%></button>
+					</form>
+				<%	} %>
+				
 							</div>
 						</div>
 					</div>
 				</div>
 				<%
-					}
+				}
 				}
 				%>
 			</div>
