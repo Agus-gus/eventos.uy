@@ -202,7 +202,7 @@
                     </div>
                     <div class="register-link">
                         <div class="d-flex flex-column align-items-end">
-                            <a href="/eventos-uy/signup">Regístrate aquí</a>
+                            <a href="/eventos-uy/sign-up">Regístrate aquí</a>
                         </div>
                     </div>
                 </form>
