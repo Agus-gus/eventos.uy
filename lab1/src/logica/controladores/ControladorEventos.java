@@ -15,6 +15,7 @@ import excepciones.PatrocinioNoExiste;
 import excepciones.TipoRegistroNoExiste;
 import excepciones.TipoRegistroYaExiste;
 import excepciones.CostoRegistrosGratuitos;
+import excepciones.YaExistePatrocinio;
 
 import logica.Categoria;
 import logica.Edicion;
@@ -108,7 +109,7 @@ public class ControladorEventos implements IControladorEventos {
     }
 
     public void altaPatrocinio(DTPatrocinio patrocinio)
-            throws EdicionNoExiste, InstitucionNoExiste, TipoRegistroNoExiste, CostoRegistrosGratuitos {
+            throws EdicionNoExiste, InstitucionNoExiste, TipoRegistroNoExiste, CostoRegistrosGratuitos, YaExistePatrocinio {
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
         ManejadorUsuarios mUsuarios = ManejadorUsuarios.getInstancia();
 
@@ -128,6 +129,9 @@ public class ControladorEventos implements IControladorEventos {
         Float montoMaximo = patrocinio.getMonto() * 0.2f;
         if (costoRegistros > montoMaximo)
             throw new CostoRegistrosGratuitos(patrocinio.getMonto());
+
+        if (edicion.getPatrocinios().containsKey(patrocinio.getInstitucion()+"-"+tipoRegistro.getNombre()))
+        	throw new YaExistePatrocinio(edicion.getNombre());
 
         Patrocinio patrocinio_obj = new Patrocinio(patrocinio);
         edicion.addPatricinio(patrocinio_obj);
