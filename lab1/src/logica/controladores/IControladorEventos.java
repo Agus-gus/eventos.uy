@@ -2,8 +2,6 @@ package logica.controladores;
 
 import java.util.List;
 
-import com.eventosuy.exceptions.YaExistePatrocinio;
-
 import excepciones.CategoriaYaExiste;
 import excepciones.EdicionNoExiste;
 import excepciones.EdicionYaExiste;
