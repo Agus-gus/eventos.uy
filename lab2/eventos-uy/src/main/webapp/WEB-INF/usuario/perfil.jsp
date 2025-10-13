@@ -125,7 +125,7 @@
 									<div class="d-flex align-items-center mb-3">
 										<img src="resources/img/<%=edi.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
 										<div class="ms-3">
-											<a href="consultaTipoRegistro?edicion=<%=edi.getNombre()%>&tipoRegistro=<%=reg.getTipoRegistro()%>" class="btn btn-link p-0">
+											<a href="consultaRegistro?edicion=<%=edi.getNombre()%>" class="btn btn-link p-0">
 												<%= edi.getNombre() %>
 											</a>
 											<p class="mb-0"><%= reg.getTipoRegistro() %>, costo <%= reg.getCosto() %></p>
