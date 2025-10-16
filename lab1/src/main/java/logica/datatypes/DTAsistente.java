@@ -4,11 +4,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTAsistente extends DTUsuario {
 
     private String apellido;
     private String fechaNacimiento;
-    private List<String> registros;
+    private ArrayList<String> registros;
     private String institucion;
 
     // Creadores

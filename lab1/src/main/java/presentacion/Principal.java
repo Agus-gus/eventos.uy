@@ -9,6 +9,7 @@ import javax.swing.JMenuItem;
 
 import logica.controladores.Factory;
 import logica.controladores.IControladorUsuarios;
+import publicar.WebServices;
 import logica.controladores.IControladorEventos;
 
 import javax.swing.JMenu;
@@ -42,6 +43,8 @@ public class Principal {
      * Launch the application.
      */
     public static void main(String[] args) {
+        WebServices webService = new WebServices();
+        webService.publicar();
         EventQueue.invokeLater(new Runnable() {
             public void run() {
                 try {

@@ -1,15 +1,20 @@
 package logica.datatypes;
 
 import java.util.List;
+import java.util.ArrayList;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTTipoRegistro {
     private String nombre;
     private String descripcion;
     private float costo;
     private int cupo;
     private String edicion;
-    private List<String> patrocinadores;
-    private List<String> registros;
+    private ArrayList<String> patrocinadores;
+    private ArrayList<String> registros;
 
     // Creadores
     public DTTipoRegistro() {
@@ -67,10 +72,10 @@ public class DTTipoRegistro {
     }
 
     public void setPatrocinadores(List<String> patrocinadores) {
-        this.patrocinadores = patrocinadores;
+        this.patrocinadores = (ArrayList<String>) patrocinadores;
     }
 
     public void setRegistros(List<String> registros) {
-        this.registros = registros;
+        this.registros = (ArrayList<String>) registros;
     }
 }

@@ -6,6 +6,10 @@ import java.util.List;
 
 import logica.enums.NivelPatrocinio;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTPatrocinio{
     private String codigo;
     private String fechaAlta;
@@ -15,7 +19,7 @@ public class DTPatrocinio{
     private String tipoRegistro;
     private String edicion;
     private String institucion;
-    private List<DTRegistro> registros;
+    private ArrayList<DTRegistro> registros;
 
     // Creadores
     public DTPatrocinio() {

@@ -2,7 +2,12 @@ package logica.datatypes;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ArrayList;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTEdicion {
 
     private String nombre;
@@ -17,9 +22,9 @@ public class DTEdicion {
     private String image;
     private String estado;
 
-    private List<String> tiposRegistro;
-    private List<String> registros; // nicks de los asistentes registrados
-    private List<String> patrocinios;
+    private ArrayList<String> tiposRegistro;
+    private ArrayList<String> registros; // nicks de los asistentes registrados
+    private ArrayList<String> patrocinios;
 
     // Creadores
     public DTEdicion() {
@@ -121,15 +126,15 @@ public class DTEdicion {
     }
 
     public void setTiposRegistro(List<String> tiposRegistro) {
-        this.tiposRegistro = tiposRegistro;
+        this.tiposRegistro = (ArrayList<String>) tiposRegistro;
     }
 
     public void setRegistros(List<String> registros) {
-        this.registros = registros;
+        this.registros = (ArrayList<String>) registros;
     }
 
     public void setPatrocinios(List<String> patrocinios) {
-        this.patrocinios = patrocinios;
+        this.patrocinios = (ArrayList<String>) patrocinios;
     }
 
     public void setImage(String image) {

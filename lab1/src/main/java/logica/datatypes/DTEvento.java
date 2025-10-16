@@ -4,6 +4,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTEvento {
 
     private String nombre;
@@ -11,9 +15,9 @@ public class DTEvento {
     private String sigla;
     private String fechaAlta;
     private String image;
-    private List<String> categorias;
+    private ArrayList<String> categorias;
 
-    private List<String> ediciones;
+    private ArrayList<String> ediciones;
 
     // Creadores
     public DTEvento() {

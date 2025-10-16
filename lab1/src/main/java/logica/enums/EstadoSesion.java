@@ -1,5 +1,9 @@
 package logica.enums;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public enum EstadoSesion {
     NO_LOGIN, // nunca intentó iniciar sesión
     LOGIN_CORRECTO, // tiene la sesión iniciada
