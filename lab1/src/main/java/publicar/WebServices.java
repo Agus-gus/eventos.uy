@@ -152,7 +152,7 @@ public class WebServices {
 	}
 
 	@WebMethod
-	public void altaTipoRegistro(DTTipoRegistro tipoRegistro) throws TipoRegistroYaExiste, EdicionNoExiste, TipoRegistroYaExiste, EdicionNoExiste {
+	public void altaTipoRegistro(DTTipoRegistro tipoRegistro) throws TipoRegistroYaExiste, EdicionNoExiste {
 		IControladorEventos ICE = Factory.getIControladorEventos();
 		ICE.altaTipoRegistro(tipoRegistro);
 	}
