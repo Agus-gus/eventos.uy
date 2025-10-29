@@ -3,9 +3,8 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.List;
 
-import logica.controladores.Factory;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTUsuario;
+import publicar.WebServices;
+import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -25,8 +24,9 @@ public class Usuarios extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
 	    throws ServletException, IOException 
 	{
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-		List<DTUsuario> usuarios = ICU.listarDTUsuarios();
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
+		List<DtUsuario> usuarios = port.listarDTUsuarios();
 
 		request.setAttribute("usuarios", usuarios);
 		request.getRequestDispatcher("/WEB-INF/usuario/consultaUsuarioLista.jsp").forward(request, response);
