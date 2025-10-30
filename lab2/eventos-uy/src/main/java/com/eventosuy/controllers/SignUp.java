@@ -110,6 +110,9 @@ public class SignUp extends HttpServlet {
 	    request.setAttribute("apellido", request.getParameter("apellido"));
 	    request.setAttribute("nacimiento", request.getParameter("nacimiento"));
 	    request.setAttribute("institucion", request.getParameter("institucion"));
+		IControladorEventos ICE = Factory.getIControladorEventos();
+	    List<String> instituciones = ICE.listarInstituciones();
+	    request.setAttribute("instituciones", instituciones);
 	    request.setAttribute("descripcion", request.getParameter("descripcion"));
 	    request.setAttribute("link", request.getParameter("link"));
 	}
