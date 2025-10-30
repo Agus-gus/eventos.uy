@@ -7,6 +7,7 @@ import java.util.List;
 import logica.controladores.Factory;
 import logica.controladores.IControladorEventos;
 import logica.datatypes.DTEvento;
+import logica.datatypes.DTEdicion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -30,12 +31,37 @@ public class ListarEventos extends HttpServlet {
 		IControladorEventos ICE = Factory.getIControladorEventos();
 		List<DTEvento> eventos = new ArrayList<DTEvento>();
 		List<String> eventos_str = ICE.listarEventos();
-		for(String evento : eventos_str) {
-			try {
-				eventos.add(ICE.getEvento(evento));
-			} catch(Exception e) {
-				session.setAttribute("error", "EventoNoExiste");
-				resp.sendRedirect("/eventos-uy/home");
+
+		//especifico para alta patrocinio
+		if (action.equals("AltaPatrocinio")){
+			for (String evento : eventos_str) {
+				try {
+					DTEvento dtEvento = ICE.getEvento(evento);
+					List<String> ediciones = dtEvento.getEdiciones();
+					if (!ediciones.isEmpty()){
+						for (String edicion : ediciones){
+						DTEdicion dtEdicion = ICE.getEdicion(edicion);
+						String nickOrg = ((DTUsuario) session.getAttribute("usuario")).getNickname();
+						if (dtEdicion.getOrganizador().equals(nickOrg)){
+							eventos.add(dtEvento);
+						}
+						}
+					}
+				} catch(Exception e) {
+					session.setAttribute("error", "EventoNoExiste");
+					resp.sendRedirect("/eventos-uy/home");
+				}
+			}
+		}else{
+		//------------------------------
+		
+			for(String evento : eventos_str) {
+				try {
+					eventos.add(ICE.getEvento(evento));
+				} catch(Exception e) {
+					session.setAttribute("error", "EventoNoExiste");
+					resp.sendRedirect("/eventos-uy/home");
+				}
 			}
 		}
 		
