@@ -3,6 +3,7 @@
 <%@page import="logica.datatypes.DTEdicion"%>
 <%@page import="logica.datatypes.DTOrganizador"%>
 <%@page import="logica.datatypes.DTUsuario"%>
+<%@page import="logica.enums.EstadoEdicion"%>
 <!doctype html>
 <html>
 
@@ -157,7 +158,7 @@
 						<li class="list-group-item list-group-item-action list-group-flush">
 							<a	
 								class="text-decoration-none text-dark"
-								href="/eventos-uy/consulta-patrocinio?nombre=<%= java.net.URLEncoder.encode(patrocinio, "UTF-8") %>"
+								href="/eventos-uy/consultaPatrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
 							>
 								<%= patrocinio %>
 							</a>
@@ -170,11 +171,11 @@
 							N/C
 						</li>
 					<% } %>
-					<% if (esOrganizador) { %>
+					<% if (esOrganizador && edicion.getEstado().equals(EstadoEdicion.ACEPTADA.toString())) { %>
 						<li class="list-group-item list-group-item-action list-group-flush">
 							<a	
 								class="text-decoration-none text-primary"
-								href="/eventos-uy/alta-patrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
+								href="/eventos-uy/altaPatrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
 							>
 								<i class="bi bi-plus-circle"></i> Agregar patrocinio...
 							</a>
