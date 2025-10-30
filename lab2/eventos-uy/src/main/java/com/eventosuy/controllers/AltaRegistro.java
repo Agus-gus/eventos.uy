@@ -120,10 +120,13 @@ public class AltaRegistro extends HttpServlet {
             StringBuilder json = new StringBuilder();
             json.append("{\"ediciones\": [");
             for (int i = 0; i < ediciones.size(); i++) {
-                json.append("\"").append(ediciones.get(i).replace("\"", "\\\"")).append("\"");
-                if (i < ediciones.size() - 1) {
-                    json.append(",");
-                }
+				DTEdicion dtEdicion = ICE.getEdicion(ediciones.get(i));
+				if (LocalDate.parse(dtEdicion.getFechaFin()).isAfter(LocalDate.now())) {
+					json.append("\"").append(ediciones.get(i).replace("\"", "\\\"")).append("\"");
+					if (i < ediciones.size() - 1) {
+						json.append(",");
+					}
+				}
             }
             json.append("]}");
             
