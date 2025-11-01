@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import publicar.EventoNoExiste;
-import publicar.EdicionNoExiste;
+import publicar.EventoNoExiste_Exception;
+import publicar.EdicionNoExiste_Exception;
 import publicar.DtEvento;
 import publicar.DtEdicion;
 
@@ -49,7 +49,7 @@ public class ConsultaEvento extends HttpServlet {
                             if (edicion.getEstado() != null && edicion.getEstado().equalsIgnoreCase("Aceptada")) {
                                 edicionesConfirmadas.add(edicion);
                             }
-                        } catch (EdicionNoExiste e) {
+                        } catch (EdicionNoExiste_Exception e) {
                             // Si una edición no existe, simplemente la ignoramos
                             System.err.println("Edición no encontrada: " + nombreEdicion);
                         }
@@ -61,7 +61,7 @@ public class ConsultaEvento extends HttpServlet {
                 request.setAttribute("modoDetalle", true);
                 request.getRequestDispatcher("/WEB-INF/eventos/consultaEvento.jsp").forward(request, response);
                 
-            } catch (EventoNoExiste e) {
+            } catch (EventoNoExiste_Exception e) {
                 // El evento no existe
                 request.setAttribute("error", "El evento '" + nombreEvento + "' no existe");
                 request.setAttribute("modoDetalle", false);

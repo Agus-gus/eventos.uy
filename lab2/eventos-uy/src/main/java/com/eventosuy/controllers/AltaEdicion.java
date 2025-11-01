@@ -16,9 +16,9 @@ import publicar.DtEdicion;
 import publicar.DtOrganizador;
 import publicar.DtUsuario;
 import publicar.EstadoEdicion;
-import publicar.EdicionYaExiste;
-import publicar.EventoNoExiste;
-import publicar.OrganizadorNoExiste;
+import publicar.EdicionYaExiste_Exception;
+import publicar.EventoNoExiste_Exception;
+import publicar.OrganizadorNoExiste_Exception;
 
 @WebServlet("/alta-edicion")
 @MultipartConfig // para la imagen, hecho por el compa
@@ -141,7 +141,7 @@ public class AltaEdicion extends HttpServlet {
 
 		try {
 			port.altaEdicion(edicion);
-		} catch (EventoNoExiste | EdicionYaExiste | OrganizadorNoExiste e) {
+		} catch (EventoNoExiste_Exception | EdicionYaExiste_Exception | OrganizadorNoExiste_Exception e) {
 			request.setAttribute("error", e.getMessage());
 		} 
 

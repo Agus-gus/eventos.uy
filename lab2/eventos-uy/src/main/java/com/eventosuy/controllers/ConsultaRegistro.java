@@ -2,9 +2,9 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import publicar.EdicionNoExiste;
-import publicar.RegistroNoExiste;
-import publicar.UsuarioNoExiste;
+import publicar.EdicionNoExiste_Exception;
+import publicar.RegistroNoExiste_Exception;
+import publicar.UsuarioNoExiste_Exception;
 import publicar.DtAsistente;
 import publicar.DtEdicion;
 import publicar.DtRegistro;
@@ -48,13 +48,13 @@ public class ConsultaRegistro extends HttpServlet {
 	        
 	        req.getRequestDispatcher("/WEB-INF/tipoRegistro/consultaRegistro.jsp").forward(req, resp);
 	
-	    } catch(UsuarioNoExiste e) {
+	    } catch(UsuarioNoExiste_Exception e) {
 	    	session.setAttribute("error", "UsuarioNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-	    } catch(RegistroNoExiste e) {
+	    } catch(RegistroNoExiste_Exception e) {
 	    	session.setAttribute("error", "RegistroNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-	    } catch(EdicionNoExiste e) {
+	    } catch(EdicionNoExiste_Exception e) {
 	    	session.setAttribute("error", "EdicionNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
 	    }

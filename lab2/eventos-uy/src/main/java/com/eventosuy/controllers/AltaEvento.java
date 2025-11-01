@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import publicar.EventoYaExiste;
+import publicar.EventoYaExiste_Exception;
 import publicar.DtEvento;
 
 import jakarta.servlet.ServletException;
@@ -134,7 +134,7 @@ public class AltaEvento extends HttpServlet {
                 "El evento '" + nombre + "' ha sido creado exitosamente el " + fechaAlta.toString());
             response.sendRedirect(request.getContextPath() + "/home");
             
-        } catch (EventoYaExiste e) {
+        } catch (EventoYaExiste_Exception e) {
             // El evento ya existe
             String nombre = request.getParameter("nombre");
             String descripcion = request.getParameter("descripcion");

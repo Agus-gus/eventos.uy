@@ -4,12 +4,12 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import publicar.CostoRegistrosGratuitos;
-import publicar.EdicionNoExiste;
-import publicar.EventoNoExiste;
-import publicar.InstitucionNoExiste;
-import publicar.TipoRegistroNoExiste;
-import publicar.YaExistePatrocinio;
+import publicar.CostoRegistrosGratuitos_Exception;
+import publicar.EdicionNoExiste_Exception;
+import publicar.EventoNoExiste_Exception;
+import publicar.InstitucionNoExiste_Exception;
+import publicar.TipoRegistroNoExiste_Exception;
+import publicar.YaExistePatrocinio_Exception;
 import publicar.DtEdicion;
 import publicar.DtEvento;
 import publicar.DtPatrocinio;
@@ -85,16 +85,16 @@ public class AltaPatrocinio extends HttpServlet {
           port.altaPatrocinio(patrocinio);
           request.setAttribute("exito", "El patrocinio fue creado exitosamente.");
           reenviarConDatos(request, response, patrocinio);
-        } catch (EdicionNoExiste e) {
+        } catch (EdicionNoExiste_Exception e) {
           request.setAttribute("error", "La edición especificada no existe.");
           reenviarConDatos(request, response, patrocinio);
-        } catch (InstitucionNoExiste e) {
+        } catch (InstitucionNoExiste_Exception e) {
           request.setAttribute("error", "La institución seleccionada no existe.");
           reenviarConDatos(request, response, patrocinio);
-        } catch (TipoRegistroNoExiste e) {
+        } catch (TipoRegistroNoExiste_Exception e) {
           request.setAttribute("error", "El tipo de registro seleccionado no existe.");
           reenviarConDatos(request, response, patrocinio);
-        } catch (CostoRegistrosGratuitos e) {
+        } catch (CostoRegistrosGratuitos_Exception e) {
           request.setAttribute("error", e.getMessage());
 
           // Reenviar con los datos ingresados
@@ -108,7 +108,7 @@ public class AltaPatrocinio extends HttpServlet {
 
           request.setAttribute("patrocinio", parcial);
           reenviarConDatos(request, response, parcial);
-        } catch (YaExistePatrocinio e) {
+        } catch (YaExistePatrocinio_Exception e) {
           request.setAttribute("error", "Ya existe un patrocinio de la institución para la edición " + edicion);
           reenviarConDatos(request, response, patrocinio);
         }
@@ -128,10 +128,10 @@ public class AltaPatrocinio extends HttpServlet {
         request.setAttribute("instituciones", instituciones);
 
         request.getRequestDispatcher("/WEB-INF/patrocinio/altaPatrocinio.jsp").forward(request, response);
-      } catch (EdicionNoExiste e) {
+      } catch (EdicionNoExiste_Exception e) {
           request.setAttribute("error", "La edición no existe: " + e.getMessage());
           request.getRequestDispatcher("/WEB-INF/patrocinio/altaPatrocinio.jsp").forward(request, response);
-      } catch (EventoNoExiste e) {
+      } catch (EventoNoExiste_Exception e) {
           request.setAttribute("error", "El evento no existe: " + e.getMessage());
           request.getRequestDispatcher("/WEB-INF/patrocinio/altaPatrocinio.jsp").forward(request, response);
       }

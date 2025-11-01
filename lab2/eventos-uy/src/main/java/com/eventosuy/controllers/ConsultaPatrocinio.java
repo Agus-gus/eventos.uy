@@ -3,9 +3,9 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.List;
 
-import publicar.EventoNoExiste;
-import publicar.EdicionNoExiste;
-import publicar.PatrocinioNoExiste;
+import publicar.EventoNoExiste_Exception;
+import publicar.EdicionNoExiste_Exception;
+import publicar.PatrocinioNoExiste_Exception;
 
 import publicar.DtEvento;
 import publicar.DtEdicion;
@@ -50,13 +50,13 @@ public class ConsultaPatrocinio extends HttpServlet {
             }
 
             request.getRequestDispatcher("/WEB-INF/patrocinio/consultaPatrocinio.jsp").forward(request, response);
-        } catch (EdicionNoExiste e) {
+        } catch (EdicionNoExiste_Exception e) {
             request.setAttribute("error", "No se encontró la edición.");
             request.getRequestDispatcher("/WEB-INF/patrocinio/consultaPatrocinio.jsp").forward(request, response);
-        } catch (EventoNoExiste e) {
+        } catch (EventoNoExiste_Exception e) {
             request.setAttribute("error", "No se encontró el evento.");
             request.getRequestDispatcher("/WEB-INF/patrocinio/consultaPatrocinio.jsp").forward(request, response);
-        } catch (PatrocinioNoExiste e) {
+        } catch (PatrocinioNoExiste_Exception e) {
             request.setAttribute("error", "No se encontró el patrocinio.");
             request.getRequestDispatcher("/WEB-INF/patrocinio/consultaPatrocinio.jsp").forward(request, response);
         }

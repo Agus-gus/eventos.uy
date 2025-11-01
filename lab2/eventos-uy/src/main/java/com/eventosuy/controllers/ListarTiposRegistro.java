@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import publicar.EdicionNoExiste;
-import publicar.TipoRegistroNoExiste;
+import publicar.EdicionNoExiste_Exception;
+import publicar.TipoRegistroNoExiste_Exception;
 import publicar.DtTipoRegistro;
 
 import jakarta.servlet.ServletException;
@@ -39,10 +39,10 @@ public class ListarTiposRegistro extends HttpServlet {
 		
 			req.setAttribute("tiposRegistro", tiposRegistro);
 			req.setAttribute("action", action);
-		} catch(EdicionNoExiste e) {
+		} catch(EdicionNoExiste_Exception e) {
 			session.setAttribute("error", "EdicionNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-		} catch(TipoRegistroNoExiste e) {
+		} catch(TipoRegistroNoExiste_Exception e) {
 			session.setAttribute("error", "TipoRegistroNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
 		}

@@ -2,7 +2,7 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import publicar.InstitucionYaExiste;
+import publicar.InstitucionYaExiste_Exception;
 import publicar.DtInstitucion;
 
 import jakarta.servlet.ServletException;
@@ -50,7 +50,7 @@ public class AltaInstitucion extends HttpServlet {
 		try {
 			port.altaInstitucion(institucion);
 			response.sendRedirect("/eventos-uy/home");
-		} catch (InstitucionYaExiste e) {
+		} catch (InstitucionYaExiste_Exception e) {
 			saveFormData(request);
 			session.setAttribute("error", "La institucion ya existe.");
 			request.getRequestDispatcher("/WEB-INF/institucion/altaInstitucion.jsp").forward(request, response);

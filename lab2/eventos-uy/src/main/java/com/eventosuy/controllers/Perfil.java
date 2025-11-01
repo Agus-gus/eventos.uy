@@ -1,15 +1,14 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import publicar.EdicionNoExiste;
-import publicar.RegistroNoExiste;
-import publicar.UsuarioNoExiste;
+import publicar.EdicionNoExiste_Exception;
+import publicar.RegistroNoExiste_Exception;
+import publicar.UsuarioNoExiste_Exception;
 import publicar.DtAsistente;
 import publicar.DtEdicion;
 import publicar.DtOrganizador;
@@ -52,7 +51,7 @@ public class Perfil extends HttpServlet {
                     DtRegistro dtRegistro = port.getRegistro(usuario.getNickname(), registro);
                     DtEdicion dtEdicion = port.getEdicion(dtRegistro.getEdicion());
                     reservas.put(dtRegistro, dtEdicion);
-                } catch (UsuarioNoExiste | RegistroNoExiste | EdicionNoExiste e) {
+                } catch (UsuarioNoExiste_Exception  | RegistroNoExiste_Exception  | EdicionNoExiste_Exception e) {
                     e.printStackTrace();
                 }
             }
@@ -67,14 +66,14 @@ public class Perfil extends HttpServlet {
                 try {
                     DtEdicion dtEdicion = port.getEdicion(edicion);
                     dtEdiciones.add(dtEdicion);
-                } catch (EdicionNoExiste e) {
+                } catch (EdicionNoExiste_Exception e) {
                     e.printStackTrace();
                 }
             }
             request.setAttribute("ediciones", dtEdiciones);
         }
 
-        } catch (UsuarioNoExiste e) {
+        } catch (UsuarioNoExiste_Exception e) {
         	e.printStackTrace();
         }
         request.getRequestDispatcher("/WEB-INF/usuario/perfil.jsp").forward(request, response);
@@ -116,13 +115,13 @@ public class Perfil extends HttpServlet {
         }
     	publicar.WebServicesService service = new publicar.WebServicesService();
 		publicar.WebServices port = service.getWebServicesPort();
-        port.modificarUsuario(usuarioModificado);
         
         try {
+        port.modificarUsuario(usuarioModificado);
         DtUsuario usuarioActualizado = port.getUsuario(usuarioModificado.getNickname());
         session.setAttribute("usuario", usuarioActualizado);
         response.sendRedirect("/eventos-uy/perfil?nickname=" + usuarioActualizado.getNickname());
-		} catch (UsuarioNoExiste err) {
+		} catch (UsuarioNoExiste_Exception err) {
 			err.printStackTrace();
 		}
     }

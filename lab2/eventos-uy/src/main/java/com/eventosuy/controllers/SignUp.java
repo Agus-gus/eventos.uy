@@ -1,12 +1,11 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.List;
 
-import publicar.InstitucionNoExiste;
-import publicar.UsuarioEmailRepetido;
-import publicar.UsuarioNicknameRepetido;
+import publicar.InstitucionNoExiste_Exception;
+import publicar.UsuarioEmailRepetido_Exception;
+import publicar.UsuarioNicknameRepetido_Exception;
 import publicar.DtAsistente;
 import publicar.DtOrganizador;
 import publicar.DtUsuario;
@@ -85,15 +84,15 @@ public class SignUp extends HttpServlet {
 			session.setAttribute("estado_sesion", EstadoSesion.LOGIN_CORRECTO);
 			session.setAttribute("usuario", usuario);
 			response.sendRedirect("/eventos-uy/home");
-		} catch (UsuarioNicknameRepetido e) {
+		} catch (UsuarioNicknameRepetido_Exception e) {
 			saveFormData(request);
 			request.setAttribute("error", "El nickname ya esta en uso");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
-		} catch (UsuarioEmailRepetido e) {
+		} catch (UsuarioEmailRepetido_Exception e) {
 			saveFormData(request);
 			request.setAttribute("error", "El email ya esta en uso");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);
-		} catch (InstitucionNoExiste e) {
+		} catch (InstitucionNoExiste_Exception e) {
 			saveFormData(request);
 			request.setAttribute("error", "La institucion no existe.");
 			request.getRequestDispatcher("/WEB-INF/login/signup.jsp").forward(request, response);

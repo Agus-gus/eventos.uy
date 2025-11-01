@@ -2,7 +2,7 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import publicar.UsuarioNoExiste;
+import publicar.UsuarioNoExiste_Exception;
 import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
@@ -36,10 +36,10 @@ public class Login extends HttpServlet {
 		DtUsuario usuario;
 		try {
 			 usuario = port.getUsuario(login);		
-		} catch (UsuarioNoExiste e) {
+		} catch (UsuarioNoExiste_Exception e) {
 			try {
 				usuario = port.getUsuarioEmail(login);
-			} catch(UsuarioNoExiste ex) {
+			} catch(UsuarioNoExiste_Exception  ex) {
 				usuario = null;
 			}
 		}

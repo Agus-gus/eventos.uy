@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import publicar.EdicionNoExiste;
-import publicar.EventoNoExiste;
+import publicar.EdicionNoExiste_Exception;
+import publicar.EventoNoExiste_Exception;
 import publicar.TipoRegistroYaExiste;
 import publicar.DtEdicion;
 import publicar.DtEvento;
@@ -120,7 +120,7 @@ public class AltaTipoRegistro extends HttpServlet {
                 "El tipo de registro '" + nombre + "para la edicion" + edicion +"' ha sido creado exitosamente");
             response.sendRedirect(request.getContextPath() + "/home");
             
-        } catch (TipoRegistroYaExiste e) {
+        } catch (TipoRegistroYaExiste_Exception e) {
             // El tipo de registro ya existe
             String nombre = request.getParameter("nombre");
             String descripcion = request.getParameter("descripcion");
@@ -142,7 +142,7 @@ public class AltaTipoRegistro extends HttpServlet {
             
             request.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(request, response);
             
-        } catch (EdicionNoExiste e) {
+        } catch (EdicionNoExiste_Exception e) {
         	// El tipo de registro ya existe
             String nombre = request.getParameter("nombre");
             String descripcion = request.getParameter("descripcion");
@@ -158,7 +158,7 @@ public class AltaTipoRegistro extends HttpServlet {
             
             request.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(request, response);
             
-        } catch (Exception e) {
+        } catch (Exception_Exception e) {
             // Error inesperado
             e.printStackTrace();
             request.setAttribute("errorGeneral", "Ocurrió un error al crear el tipo de registro: " + e.getMessage());
@@ -188,10 +188,10 @@ public class AltaTipoRegistro extends HttpServlet {
 			req.setAttribute("evento", dt_evento.getNombre());
 
 			req.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(req, resp);
-		} catch (EventoNoExiste e) {
+		} catch (EventoNoExiste_Exception e) {
 			session.setAttribute("error", "EventoNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-		} catch (EdicionNoExiste e) {
+		} catch (EdicionNoExiste_Exception e) {
 			session.setAttribute("error", "EdicionNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
 		}

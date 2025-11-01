@@ -4,14 +4,14 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import publicar.AsistenteNoExiste;
-import publicar.CodigoIncorrecto;
-import publicar.EdicionNoExiste;
-import publicar.EventoNoExiste;
-import publicar.PatrocinioNoExiste;
-import publicar.RegistroYaExiste;
-import publicar.TipoRegistroNoExiste;
-import publicar.TipoRegistroSinCupo;
+import publicar.AsistenteNoExiste_Exception;
+import publicar.CodigoIncorrecto_Exception;
+import publicar.EdicionNoExiste_Exception;
+import publicar.EventoNoExiste_Exception;
+import publicar.PatrocinioNoExiste_Exception;
+import publicar.RegistroYaExiste_Exception;
+import publicar.TipoRegistroNoExiste_Exception;
+import publicar.TipoRegistroSinCupo_Exception;
 import publicar.DtAsistente;
 import publicar.DtEdicion;
 import publicar.DtEvento;
@@ -83,7 +83,7 @@ public class AltaRegistro extends HttpServlet {
 	            DtEvento evento = port.getEvento(evento_param);
 	            List<String> ediciones = evento.getEdiciones();
 	            request.setAttribute("lista_ediciones", ediciones);
-	        } catch (EventoNoExiste e) {
+	        } catch (EventoNoExiste_Exception e) {
 	            request.setAttribute("error", "El evento especificado no existe");
 	            response.sendRedirect("/eventos-uy/home");
 	            return;
@@ -95,7 +95,7 @@ public class AltaRegistro extends HttpServlet {
 	            DtEdicion edicion = port.getEdicion(edicion_param);
 	            List<String> tiposRegistro = edicion.getTiposRegistro();
 	            request.setAttribute("lista_tipos_registro", tiposRegistro);
-	        } catch (EdicionNoExiste e) {
+	        } catch (EdicionNoExiste_Exception e) {
 	            request.setAttribute("error", "La edición especificada no existe");
 	            response.sendRedirect("/eventos-uy/home");
 	            return;
@@ -129,7 +129,7 @@ public class AltaRegistro extends HttpServlet {
             json.append("]}");
             
             response.getWriter().write(json.toString());
-        } catch (EventoNoExiste e) {
+        } catch (EventoNoExiste_Exception e) {
             response.getWriter().write("{\"ediciones\": [], \"error\": \"Evento no encontrado\"}");
         }
     }
@@ -155,7 +155,7 @@ public class AltaRegistro extends HttpServlet {
             json.append("]}");
             
             response.getWriter().write(json.toString());
-        } catch (EdicionNoExiste e) {
+        } catch (EdicionNoExiste_Exception e) {
             response.getWriter().write("{\"tiposRegistro\": [], \"error\": \"Edición no encontrada\"}");
         }
     }
@@ -173,9 +173,9 @@ public class AltaRegistro extends HttpServlet {
             // Build JSON response
             String json = "{\"precio\": " + precio + "}";
             response.getWriter().write(json);
-        } catch (EdicionNoExiste e) {
+        } catch (EdicionNoExiste_Exception e) {
             response.getWriter().write("{\"precio\": null, \"error\": \"Edición no encontrada\"}");
-        } catch (TipoRegistroNoExiste e) {
+        } catch (TipoRegistroNoExiste_Exception e) {
             response.getWriter().write("{\"precio\": null, \"error\": \"Tipo de registro no encontrado\"}");
         }
     }
@@ -243,25 +243,25 @@ public class AltaRegistro extends HttpServlet {
 			
 			port.registrarUsuarioAEvento(registro);
 			response.sendRedirect("/eventos-uy/home");
-		} catch (EdicionNoExiste e) {
+		} catch (EdicionNoExiste_Exception e) {
 			request.setAttribute("error", "La edición seleccionada no existe");
 			doGet(request, response);
-		} catch (TipoRegistroNoExiste e) {
+		} catch (TipoRegistroNoExiste_Exception e) {
 			request.setAttribute("error", "El tipo de registro seleccionado no existe");
 			doGet(request, response);
-		} catch (AsistenteNoExiste e) {
+		} catch (AsistenteNoExiste_Exception e) {
 			request.setAttribute("error", "Usuario no válido");
 			doGet(request, response);
-		} catch (RegistroYaExiste e) {
+		} catch (RegistroYaExiste_Exception e) {
 			request.setAttribute("error", "Ya está registrado en esta edición");
 			doGet(request, response);
-		} catch (TipoRegistroSinCupo e) {
+		} catch (TipoRegistroSinCupo_Exception e) {
 			request.setAttribute("error", "El tipo de registro seleccionado no tiene cupos disponibles");
 			doGet(request, response);
-		} catch (PatrocinioNoExiste e) {
+		} catch (PatrocinioNoExiste_Exception e) {
 			request.setAttribute("error", "El usuario no esta asociado a una institucino que patrocine el tipo de registro.");
 			doGet(request, response);
-		} catch (CodigoIncorrecto e) {
+		} catch (CodigoIncorrecto_Exception e) {
 			request.setAttribute("error", "El código de patrocinio ingresado no es válido");
 			doGet(request, response);
 		}

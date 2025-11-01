@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import publicar.EdicionNoExiste;
-import publicar.UsuarioNoExiste;
+import publicar.EdicionNoExiste_Exception;
+import publicar.UsuarioNoExiste_Exception;
 import publicar.DtAsistente;
 import publicar.DtEdicion;
 import publicar.DtUsuario;
@@ -55,10 +55,10 @@ public class ListarRegistros extends HttpServlet {
 	    	}
 	    	req.getRequestDispatcher("/WEB-INF/listar/listarRegistros.jsp").forward(req, resp);
 	
-	    } catch(UsuarioNoExiste e) {
+	    } catch(UsuarioNoExiste_Exception e) {
 	    	session.setAttribute("error", "UsuarioNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-	    } catch(EdicionNoExiste e) {
+	    } catch(EdicionNoExiste_Exception e) {
 	    	session.setAttribute("error", "EdicionNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
 	    }

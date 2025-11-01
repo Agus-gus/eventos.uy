@@ -5,9 +5,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import publicar.EdicionNoExiste;
-import publicar.EventoNoExiste;
-import publicar.OrganizadorNoExiste;
+import publicar.EdicionNoExiste_Exception;
+import publicar.EventoNoExiste_Exception;
+import publicar.OrganizadorNoExiste_Exception;
 import publicar.DtEdicion;
 import publicar.DtEvento;
 import publicar.DtUsuario;
@@ -76,13 +76,13 @@ public class ListarEdiciones extends HttpServlet {
 				}
 	        req.setAttribute("ediciones", ediciones);
 	        req.setAttribute("action", action);
-	    } catch(EventoNoExiste e) {
+	    } catch(EventoNoExiste_Exception e) {
 	    	session.setAttribute("error", "EventoNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-	    } catch(EdicionNoExiste e) {
+	    } catch(EdicionNoExiste_Exception e) {
 	    	session.setAttribute("error", "EdicionNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-	    } catch(OrganizadorNoExiste e) {
+	    } catch(OrganizadorNoExiste_Exception e) {
 	    	session.setAttribute("error", "OrganizadorNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
 	    }

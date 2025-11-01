@@ -2,9 +2,9 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import publicar.EdicionNoExiste;
-import publicar.EventoNoExiste;
-import publicar.OrganizadorNoExiste;
+import publicar.EdicionNoExiste_Exception;
+import publicar.EventoNoExiste_Exception;
+import publicar.OrganizadorNoExiste_Exception;
 import publicar.DtEdicion;
 import publicar.DtEvento;
 import publicar.DtOrganizador;
@@ -56,13 +56,13 @@ public class ConsultaEdicion extends HttpServlet {
 			req.setAttribute("organizador_edicion", organizador);
 
 			req.getRequestDispatcher("/WEB-INF/consulta-edicion/index.jsp").forward(req, resp);
-		} catch (EdicionNoExiste e) {
+		} catch (EdicionNoExiste_Exception e) {
 			session.setAttribute("error", "EdicionNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-		} catch (EventoNoExiste e) {
+		} catch (EventoNoExiste_Exception e) {
 			session.setAttribute("error", "EventoNoExiste (desde /consulta-edicion)");
 			resp.sendRedirect("/eventos-uy/home");
-		} catch (OrganizadorNoExiste e) {
+		} catch (OrganizadorNoExiste_Exception e) {
 			session.setAttribute("error", "OrganizadorNoExsiste (desde /consulta-edicion)");
 			resp.sendRedirect("/eventos-uy/home");
 		}

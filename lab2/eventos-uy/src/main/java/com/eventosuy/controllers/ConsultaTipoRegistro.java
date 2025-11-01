@@ -2,8 +2,8 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import publicar.EdicionNoExiste;
-import publicar.TipoRegistroNoExiste;
+import publicar.EdicionNoExiste_Exception;
+import publicar.TipoRegistroNoExiste_Exception;
 import publicar.DtTipoRegistro;
 
 import jakarta.servlet.ServletException;
@@ -35,10 +35,10 @@ public class ConsultaTipoRegistro extends HttpServlet {
 			req.setAttribute("tipoRegistro", dt_tipoRegistro);
 
 			req.getRequestDispatcher("/WEB-INF/tipoRegistro/consultaTipoRegistro.jsp").forward(req, resp);
-		} catch (TipoRegistroNoExiste e) {
+		} catch (TipoRegistroNoExiste_Exception e) {
 			session.setAttribute("error", "TipoRegistroNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
-		} catch (EdicionNoExiste e) {
+		} catch (EdicionNoExiste_Exception e) {
 			session.setAttribute("error", "EdicionNoExiste");
 			resp.sendRedirect("/eventos-uy/home");
 		}
