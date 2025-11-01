@@ -3,16 +3,13 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.List;
 
-import excepciones.EventoNoExiste;
-import excepciones.EdicionNoExiste;
-import excepciones.PatrocinioNoExiste;
+import publicar.EventoNoExiste;
+import publicar.EdicionNoExiste;
+import publicar.PatrocinioNoExiste;
 
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-
-import logica.datatypes.DTEvento;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTPatrocinio;
+import publicar.DtEvento;
+import publicar.DtEdicion;
+import publicar.DtPatrocinio;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -32,22 +29,23 @@ public class ConsultaPatrocinio extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
 	    throws ServletException, IOException {
         try {    
-            IControladorEventos ICE = Factory.getIControladorEventos();
+        	publicar.WebServicesService service = new publicar.WebServicesService();
+    		publicar.WebServices port = service.getWebServicesPort();
 
             String nombreEdicion = request.getParameter("edicion");
-            DTEdicion edicion = ICE.getEdicion(nombreEdicion);
+            DtEdicion edicion = port.getEdicion(nombreEdicion);
             request.setAttribute("edicion", edicion);
 
             List<String> instituciones = edicion.getPatrocinios();
             request.setAttribute("instituciones", instituciones);
 
-            DTEvento evento = ICE.getEvento(edicion.getEvento());
+            DtEvento evento = port.getEvento(edicion.getEvento());
             request.setAttribute("evento", evento);
 
             String institucionSeleccionada = request.getParameter("institucion");
 
             if (institucionSeleccionada != null && !institucionSeleccionada.isEmpty()) {
-                DTPatrocinio patrocinio = ICE.getPatrocinio(edicion.getNombre(), institucionSeleccionada);
+                DtPatrocinio patrocinio = port.getPatrocinio(edicion.getNombre(), institucionSeleccionada);
                 request.setAttribute("patrocinio", patrocinio);
             }
 

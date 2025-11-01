@@ -2,17 +2,14 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import excepciones.EdicionNoExiste;
-import excepciones.EventoNoExiste;
-import excepciones.OrganizadorNoExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTEvento;
-import logica.datatypes.DTOrganizador;
-import logica.datatypes.DTUsuario;
-import logica.enums.EstadoEdicion;
+import publicar.EdicionNoExiste;
+import publicar.EventoNoExiste;
+import publicar.OrganizadorNoExiste;
+import publicar.DtEdicion;
+import publicar.DtEvento;
+import publicar.DtOrganizador;
+import publicar.DtUsuario;
+import publicar.EstadoEdicion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -35,12 +32,13 @@ public class ConsultaEdicion extends HttpServlet {
 		HttpSession session = req.getSession();
 		String edicion = req.getParameter("nombre_edicion");
 		
-		IControladorEventos ICE = Factory.getIControladorEventos();
+		publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 		try {
-			DTEdicion dt_edicion = ICE.getEdicion(edicion);
-			if (!EstadoEdicion.parseString(dt_edicion.getEstado())
+			DtEdicion dt_edicion = port.getEdicion(edicion);
+			if (!EstadoEdicion.valueOf(dt_edicion.getEstado())
 							  .equals(EstadoEdicion.ACEPTADA)) {
-				DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
+				DtUsuario usr = (DtUsuario) session.getAttribute("usuario");
 				if (usr == null || !usr.getNickname().equals(dt_edicion.getOrganizador())) {
 					session.setAttribute("error", "EdicionNoAceptada");
 					resp.sendRedirect("/eventos-uy/home");
@@ -50,12 +48,11 @@ public class ConsultaEdicion extends HttpServlet {
 
 			req.setAttribute("edicion", dt_edicion);
 			if (req.getAttribute("evento") == null) {
-				DTEvento dt_evento = ICE.getEvento(dt_edicion.getEvento());
+				DtEvento dt_evento = port.getEvento(dt_edicion.getEvento());
 				req.setAttribute("evento", dt_evento);
 			}
 			
-			IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-			DTOrganizador organizador = ICU.getOrganizador(dt_edicion.getOrganizador());
+			DtOrganizador organizador = port.getOrganizador(dt_edicion.getOrganizador());
 			req.setAttribute("organizador_edicion", organizador);
 
 			req.getRequestDispatcher("/WEB-INF/consulta-edicion/index.jsp").forward(req, resp);

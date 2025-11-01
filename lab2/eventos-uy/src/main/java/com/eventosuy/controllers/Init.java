@@ -2,12 +2,6 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import test.cargarDatos;
-
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -29,15 +23,6 @@ public class Init extends HttpServlet {
 		HttpSession session = req.getSession();
 		if ((boolean) session.getAttribute("init_datos"))
 			throw new ServletException("Sesion ya fue previamente inicializada");
-
-		session.setAttribute("init_datos", true);
-		
-		IControladorEventos ICE = Factory.getIControladorEventos();
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-
-		cargarDatos cDatos = new cargarDatos(ICU, ICE);
-		cDatos.cargarCats();
-		cDatos.ejec();
 
 		resp.sendRedirect("/eventos-uy/home");
 	}

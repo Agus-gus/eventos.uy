@@ -2,11 +2,9 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import excepciones.EdicionNoExiste;
-import excepciones.TipoRegistroNoExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.datatypes.DTTipoRegistro;
+import publicar.EdicionNoExiste;
+import publicar.TipoRegistroNoExiste;
+import publicar.DtTipoRegistro;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -29,9 +27,10 @@ public class ConsultaTipoRegistro extends HttpServlet {
 		String edicion = req.getParameter("edicion");
 		String tipoRegistro = req.getParameter("tipoRegistro");
 		
-		IControladorEventos ICE = Factory.getIControladorEventos();
+		publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 		try {
-			DTTipoRegistro dt_tipoRegistro = ICE.getTipoRegistro(edicion, tipoRegistro);
+			DtTipoRegistro dt_tipoRegistro = port.getTipoRegistro(edicion, tipoRegistro);
 
 			req.setAttribute("tipoRegistro", dt_tipoRegistro);
 

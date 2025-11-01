@@ -4,10 +4,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEvento;
-import logica.datatypes.DTEdicion;
+import publicar.DtEvento;
+import publicar.DtEdicion;
+import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -28,20 +27,21 @@ public class ListarEventos extends HttpServlet {
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
     	String action = req.getParameter("action");
-		IControladorEventos ICE = Factory.getIControladorEventos();
-		List<DTEvento> eventos = new ArrayList<DTEvento>();
-		List<String> eventos_str = ICE.listarEventos();
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
+		List<DtEvento> eventos = new ArrayList<DtEvento>();
+		List<String> eventos_str = port.listarEventos().getItem();
 
 		//especifico para alta patrocinio
 		if (action.equals("AltaPatrocinio")){
 			for (String evento : eventos_str) {
 				try {
-					DTEvento dtEvento = ICE.getEvento(evento);
+					DtEvento dtEvento = port.getEvento(evento);
 					List<String> ediciones = dtEvento.getEdiciones();
 					if (!ediciones.isEmpty()){
 						for (String edicion : ediciones){
-						DTEdicion dtEdicion = ICE.getEdicion(edicion);
-						String nickOrg = ((DTUsuario) session.getAttribute("usuario")).getNickname();
+						DtEdicion dtEdicion = port.getEdicion(edicion);
+						String nickOrg = ((DtUsuario) session.getAttribute("usuario")).getNickname();
 						if (dtEdicion.getOrganizador().equals(nickOrg)){
 							eventos.add(dtEvento);
 						}
@@ -57,7 +57,7 @@ public class ListarEventos extends HttpServlet {
 		
 			for(String evento : eventos_str) {
 				try {
-					eventos.add(ICE.getEvento(evento));
+					eventos.add(port.getEvento(evento));
 				} catch(Exception e) {
 					session.setAttribute("error", "EventoNoExiste");
 					resp.sendRedirect("/eventos-uy/home");

@@ -4,24 +4,20 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import excepciones.AsistenteNoExiste;
-import excepciones.CodigoIncorrecto;
-import excepciones.EdicionNoExiste;
-import excepciones.EventoNoExiste;
-import excepciones.PatrocinioNoExiste;
-import excepciones.RegistroYaExiste;
-import excepciones.TipoRegistroNoExiste;
-import excepciones.TipoRegistroSinCupo;
-import logica.enums.EstadoSesion;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTAsistente;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTEvento;
-import logica.datatypes.DTRegistro;
-import logica.datatypes.DTTipoRegistro;
-import logica.datatypes.DTUsuario;
+import publicar.AsistenteNoExiste;
+import publicar.CodigoIncorrecto;
+import publicar.EdicionNoExiste;
+import publicar.EventoNoExiste;
+import publicar.PatrocinioNoExiste;
+import publicar.RegistroYaExiste;
+import publicar.TipoRegistroNoExiste;
+import publicar.TipoRegistroSinCupo;
+import publicar.DtAsistente;
+import publicar.DtEdicion;
+import publicar.DtEvento;
+import publicar.DtRegistro;
+import publicar.DtTipoRegistro;
+import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -68,14 +64,15 @@ public class AltaRegistro extends HttpServlet {
 			return;
 		}
 		
-		DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
-		if (!(usuario instanceof DTAsistente)) {
+		DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
+		if (!(usuario instanceof DtAsistente)) {
 			response.sendRedirect("/eventos-uy/home");
 			return;
 		}
 		
-		IControladorEventos ICE = Factory.getIControladorEventos();
-		List<String> eventos = ICE.listarEventos();
+		publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
+		List<String> eventos = port.listarEventos().getItem();
 		request.setAttribute("lista_eventos", eventos);
 
 	    String evento_param = request.getParameter("evento");
@@ -83,7 +80,7 @@ public class AltaRegistro extends HttpServlet {
 
 	    if (evento_param != null) {
 	        try {
-	            DTEvento evento = ICE.getEvento(evento_param);
+	            DtEvento evento = port.getEvento(evento_param);
 	            List<String> ediciones = evento.getEdiciones();
 	            request.setAttribute("lista_ediciones", ediciones);
 	        } catch (EventoNoExiste e) {
@@ -95,7 +92,7 @@ public class AltaRegistro extends HttpServlet {
 	    
 	    if (edicion_param != null) {
 	        try {
-	            DTEdicion edicion = ICE.getEdicion(edicion_param);
+	            DtEdicion edicion = port.getEdicion(edicion_param);
 	            List<String> tiposRegistro = edicion.getTiposRegistro();
 	            request.setAttribute("lista_tipos_registro", tiposRegistro);
 	        } catch (EdicionNoExiste e) {
@@ -113,14 +110,15 @@ public class AltaRegistro extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         
         try {
-            IControladorEventos ICE = Factory.getIControladorEventos();
-            DTEvento evento = ICE.getEvento(nombreEvento);
+        	publicar.WebServicesService service = new publicar.WebServicesService();
+    		publicar.WebServices port = service.getWebServicesPort();
+            DtEvento evento = port.getEvento(nombreEvento);
             List<String> ediciones = evento.getEdiciones();
             
             StringBuilder json = new StringBuilder();
             json.append("{\"ediciones\": [");
             for (int i = 0; i < ediciones.size(); i++) {
-				DTEdicion dtEdicion = ICE.getEdicion(ediciones.get(i));
+				DtEdicion dtEdicion = port.getEdicion(ediciones.get(i));
 				if (LocalDate.parse(dtEdicion.getFechaFin()).isAfter(LocalDate.now())) {
 					json.append("\"").append(ediciones.get(i).replace("\"", "\\\"")).append("\"");
 					if (i < ediciones.size() - 1) {
@@ -141,8 +139,9 @@ public class AltaRegistro extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         
         try {
-            IControladorEventos ICE = Factory.getIControladorEventos();
-            DTEdicion edicion = ICE.getEdicion(nombreEdicion);
+            publicar.WebServicesService service = new publicar.WebServicesService();
+    		publicar.WebServices port = service.getWebServicesPort();
+            DtEdicion edicion = port.getEdicion(nombreEdicion);
             List<String> tiposRegistro = edicion.getTiposRegistro();
             
             StringBuilder json = new StringBuilder();
@@ -166,8 +165,9 @@ public class AltaRegistro extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         
         try {
-            IControladorEventos ICE = Factory.getIControladorEventos();
-            DTTipoRegistro tipoRegistro = ICE.getTipoRegistro(nombreEdicion, nombreTipoRegistro);
+            publicar.WebServicesService service = new publicar.WebServicesService();
+    		publicar.WebServices port = service.getWebServicesPort();
+            DtTipoRegistro tipoRegistro = port.getTipoRegistro(nombreEdicion, nombreTipoRegistro);
             float precio = tipoRegistro.getCosto();
             
             // Build JSON response
@@ -195,8 +195,8 @@ public class AltaRegistro extends HttpServlet {
 			return;
 		}
 		
-		DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
-		if (!(usuario instanceof DTAsistente)) {
+		DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
+		if (!(usuario instanceof DtAsistente)) {
 			response.sendRedirect("/eventos-uy/home");
 			return;
 		}
@@ -213,14 +213,14 @@ public class AltaRegistro extends HttpServlet {
 			return;
 		}
 		
-		DTAsistente asistente = (DTAsistente) usuario;
+		DtAsistente asistente = (DtAsistente) usuario;
 		String nicknameAsistente = asistente.getNickname();
 		
-		DTRegistro registro = new DTRegistro();
+		DtRegistro registro = new DtRegistro();
 		registro.setAsistente(nicknameAsistente);
 		registro.setEdicion(edicion);
 		registro.setTipoRegistro(tipoRegistro);
-		registro.setFechaAlta(LocalDate.now());
+		registro.setFechaAlta(LocalDate.now().toString());
 		
 		if (formaRegistro.equals("patrocinio")) {
 			if (codigoPatrocinio == null || codigoPatrocinio.trim().isEmpty()) {
@@ -234,15 +234,14 @@ public class AltaRegistro extends HttpServlet {
 			registro.setCodigo(codigoPatrocinio);
 		}
 		
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-		IControladorEventos ICE = Factory.getIControladorEventos();
-		
+		publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();	
 		try {
-			DTTipoRegistro tipo_registro = ICE.getTipoRegistro(edicion, tipoRegistro);
+			DtTipoRegistro tipo_registro = port.getTipoRegistro(edicion, tipoRegistro);
 			float costo = formaRegistro.equals("patrocinio") ? 0 : tipo_registro.getCosto();
 			registro.setCosto(costo);
 			
-			ICU.registrarUsuarioAEvento(registro);
+			port.registrarUsuarioAEvento(registro);
 			response.sendRedirect("/eventos-uy/home");
 		} catch (EdicionNoExiste e) {
 			request.setAttribute("error", "La edición seleccionada no existe");

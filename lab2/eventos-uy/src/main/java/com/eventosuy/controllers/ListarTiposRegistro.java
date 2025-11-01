@@ -4,11 +4,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import excepciones.EdicionNoExiste;
-import excepciones.TipoRegistroNoExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.datatypes.DTTipoRegistro;
+import publicar.EdicionNoExiste;
+import publicar.TipoRegistroNoExiste;
+import publicar.DtTipoRegistro;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -28,14 +26,15 @@ public class ListarTiposRegistro extends HttpServlet {
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
     	String action = req.getParameter("action");
-		IControladorEventos ICE = Factory.getIControladorEventos();
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 		String edicion = req.getParameter("edicion");
 		List<String> tiposRegistro_str = new ArrayList<>();
 		try {
-			tiposRegistro_str = ICE.getEdicion(edicion).getTiposRegistro();
-			List<DTTipoRegistro> tiposRegistro = new ArrayList<DTTipoRegistro>();
+			tiposRegistro_str = port.getEdicion(edicion).getTiposRegistro();
+			List<DtTipoRegistro> tiposRegistro = new ArrayList<DtTipoRegistro>();
 			for(String tipoRegistro : tiposRegistro_str) {
-				tiposRegistro.add(ICE.getTipoRegistro(edicion, tipoRegistro));	
+				tiposRegistro.add(port.getTipoRegistro(edicion, tipoRegistro));	
 			}
 		
 			req.setAttribute("tiposRegistro", tiposRegistro);

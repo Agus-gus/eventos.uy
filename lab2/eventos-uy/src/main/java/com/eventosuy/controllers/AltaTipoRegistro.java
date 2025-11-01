@@ -4,14 +4,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import excepciones.EdicionNoExiste;
-import excepciones.EventoNoExiste;
-import excepciones.TipoRegistroYaExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTEvento;
-import logica.datatypes.DTTipoRegistro;
+import publicar.EdicionNoExiste;
+import publicar.EventoNoExiste;
+import publicar.TipoRegistroYaExiste;
+import publicar.DtEdicion;
+import publicar.DtEvento;
+import publicar.DtTipoRegistro;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -101,9 +99,9 @@ public class AltaTipoRegistro extends HttpServlet {
             
             
             
-            // Crear DTTipoRegistro
+            // Crear DtTipoRegistro
             
-            DTTipoRegistro dtTipoRegistro = new DTTipoRegistro();
+            DtTipoRegistro dtTipoRegistro = new DtTipoRegistro();
             dtTipoRegistro.setNombre(nombre);
             dtTipoRegistro.setDescripcion(descripcion);
             float costo_float = Float.valueOf(costo);
@@ -113,8 +111,9 @@ public class AltaTipoRegistro extends HttpServlet {
             dtTipoRegistro.setEdicion(edicion);
             
             // Intentar dar de alta el tipo de registro
-            IControladorEventos ice = Factory.getIControladorEventos();
-            ice.altaTipoRegistro(dtTipoRegistro);
+            publicar.WebServicesService service = new publicar.WebServicesService();
+    		publicar.WebServices port = service.getWebServicesPort();
+            port.altaTipoRegistro(dtTipoRegistro);
             
             // Éxito: redirigir con mensaje
             request.getSession().setAttribute("mensajeExito", 
@@ -179,10 +178,11 @@ public class AltaTipoRegistro extends HttpServlet {
 		
 		HttpSession session = req.getSession();
 		String edicion = req.getParameter("edicion");
-		IControladorEventos ICE = Factory.getIControladorEventos();
+		publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 		try {
-			DTEdicion dt_edicion = ICE.getEdicion(edicion);
-			DTEvento dt_evento = ICE.getEvento(dt_edicion.getEvento());
+			DtEdicion dt_edicion = port.getEdicion(edicion);
+			DtEvento dt_evento = port.getEvento(dt_edicion.getEvento());
 
 			req.setAttribute("edicion", edicion);
 			req.setAttribute("evento", dt_evento.getNombre());

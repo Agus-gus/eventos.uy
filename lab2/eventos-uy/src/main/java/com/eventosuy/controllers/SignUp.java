@@ -4,15 +4,12 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import excepciones.InstitucionNoExiste;
-import excepciones.UsuarioEmailRepetido;
-import excepciones.UsuarioNicknameRepetido;
-import logica.enums.EstadoSesion;
-import logica.controladores.Factory;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTAsistente;
-import logica.datatypes.DTOrganizador;
-import logica.datatypes.DTUsuario;
+import publicar.InstitucionNoExiste;
+import publicar.UsuarioEmailRepetido;
+import publicar.UsuarioNicknameRepetido;
+import publicar.DtAsistente;
+import publicar.DtOrganizador;
+import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -41,8 +38,9 @@ public class SignUp extends HttpServlet {
 			response.sendRedirect("/eventos-uy/home");
 			return;
 		}
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-		List<String> instituciones = ICU.listarInstituciones();
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
+		List<String> instituciones = port.listarInstituciones().getItem();
 		request.setAttribute("instituciones", instituciones);
 		
 		request
@@ -54,16 +52,16 @@ public class SignUp extends HttpServlet {
 			throws ServletException, IOException 
 	{
 		HttpSession session = request.getSession();
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 
-		DTUsuario usuario;
+		DtUsuario usuario;
 
 		String rol = request.getParameter("rol");
 		if (rol != null && rol.equals("asistente")) {
-			DTAsistente asistente = new DTAsistente();
+			DtAsistente asistente = new DtAsistente();
 			asistente.setApellido(request.getParameter("apellido"));
-			LocalDate fechaNac = LocalDate.parse(request.getParameter("nacimiento"));
-			asistente.setFechaNacimiento(fechaNac);
+			asistente.setFechaNacimiento(request.getParameter("nacimiento"));
 			if (request.getParameter("institucion").equals("") || request.getParameter("institucion").equals("Seleccione una institucion")) {
 				asistente.setInstitucion(null);
 			} else {
@@ -71,7 +69,7 @@ public class SignUp extends HttpServlet {
 			}
 			usuario = asistente;
 		} else {
-			DTOrganizador organizador = new DTOrganizador();
+			DtOrganizador organizador = new DtOrganizador();
 			organizador.setDescripcion(request.getParameter("descripcion"));
 			organizador.setLink(request.getParameter("link"));
 			usuario = organizador;
@@ -83,7 +81,7 @@ public class SignUp extends HttpServlet {
 		usuario.setImage(request.getParameter("image"));	
 
 		try {
-			ICU.altaUsuario(usuario);
+			port.altaUsuario(usuario);
 			session.setAttribute("estado_sesion", EstadoSesion.LOGIN_CORRECTO);
 			session.setAttribute("usuario", usuario);
 			response.sendRedirect("/eventos-uy/home");
@@ -110,8 +108,9 @@ public class SignUp extends HttpServlet {
 	    request.setAttribute("apellido", request.getParameter("apellido"));
 	    request.setAttribute("nacimiento", request.getParameter("nacimiento"));
 	    request.setAttribute("institucion", request.getParameter("institucion"));
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-	    List<String> instituciones = ICU.listarInstituciones();
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
+	    List<String> instituciones = port.listarInstituciones().getItem();
 	    request.setAttribute("instituciones", instituciones);
 	    request.setAttribute("descripcion", request.getParameter("descripcion"));
 	    request.setAttribute("link", request.getParameter("link"));

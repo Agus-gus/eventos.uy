@@ -1,7 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="logica.datatypes.DTUsuario"%>
-<%@page import="logica.datatypes.DTAsistente"%>
-<%@page import="logica.datatypes.DTOrganizador"%>
+<%@page import="publicar.DtUsuario"%>
+<%@page import="publicar.DtAsistente"%>
+<%@page import="publicar.DtOrganizador"%>
 
 <!-- Sidebar Template-->
 <%

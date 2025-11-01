@@ -5,10 +5,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import excepciones.EventoYaExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEvento;
+import publicar.EventoYaExiste;
+import publicar.DtEvento;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -41,8 +39,9 @@ public class AltaEvento extends HttpServlet {
         }
         
         // Obtener categorías disponibles
-        IControladorEventos ice = Factory.getIControladorEventos();
-        List<String> categorias = ice.listarCategorias();
+        publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
+        List<String> categorias = port.listarCategorias().getItem();
         request.setAttribute("categorias", categorias);
         
         // Mostrar el formulario
@@ -92,8 +91,9 @@ public class AltaEvento extends HttpServlet {
                 request.setAttribute("descripcion", descripcion);
                 request.setAttribute("sigla", sigla);
                 
-                IControladorEventos ice = Factory.getIControladorEventos();
-                List<String> categorias = ice.listarCategorias();
+                publicar.WebServicesService service = new publicar.WebServicesService();
+        		publicar.WebServices port = service.getWebServicesPort();
+                List<String> categorias = port.listarCategorias().getItem();
                 request.setAttribute("categorias", categorias);
                 
                 request.getRequestDispatcher("/WEB-INF/eventos/altaEvento.jsp").forward(request, response);
@@ -114,19 +114,20 @@ public class AltaEvento extends HttpServlet {
                 imagen = "placeholder.jpg";
             }
             
-            // Crear DTEvento con fecha actual
+            // Crear DtEvento con fecha actual
             LocalDate fechaAlta = LocalDate.now();
-            DTEvento dtEvento = new DTEvento();
+            DtEvento dtEvento = new DtEvento();
             dtEvento.setNombre(nombre);
             dtEvento.setDescripcion(descripcion);
             dtEvento.setSigla(sigla);
-            dtEvento.setFechaAlta(fechaAlta);
+            dtEvento.setFechaAlta(fechaAlta.toString());
             dtEvento.setCategorias(categorias);
             dtEvento.setImage(imagen);
             
             // Intentar dar de alta el evento
-            IControladorEventos ice = Factory.getIControladorEventos();
-            ice.altaEvento(dtEvento);
+            publicar.WebServicesService service = new publicar.WebServicesService();
+    		publicar.WebServices port = service.getWebServicesPort();
+            port.altaEvento(dtEvento);
             
             // Éxito: redirigir con mensaje
             request.getSession().setAttribute("mensajeExito", 
@@ -144,8 +145,9 @@ public class AltaEvento extends HttpServlet {
             request.setAttribute("descripcion", descripcion);
             request.setAttribute("sigla", sigla);
             
-            IControladorEventos ice = Factory.getIControladorEventos();
-            List<String> categorias = ice.listarCategorias();
+            publicar.WebServicesService service = new publicar.WebServicesService();
+    		publicar.WebServices port = service.getWebServicesPort();
+            List<String> categorias = port.listarCategorias().getItem();
             request.setAttribute("categorias", categorias);
             
             request.getRequestDispatcher("/WEB-INF/eventos/altaEvento.jsp").forward(request, response);
@@ -155,8 +157,9 @@ public class AltaEvento extends HttpServlet {
             e.printStackTrace();
             request.setAttribute("errorGeneral", "Ocurrió un error al crear el evento: " + e.getMessage());
             
-            IControladorEventos ice = Factory.getIControladorEventos();
-            List<String> categorias = ice.listarCategorias();
+            publicar.WebServicesService service = new publicar.WebServicesService();
+    		publicar.WebServices port = service.getWebServicesPort();
+            List<String> categorias = port.listarCategorias().getItem();
             request.setAttribute("categorias", categorias);
             
             request.getRequestDispatcher("/WEB-INF/eventos/altaEvento.jsp").forward(request, response);

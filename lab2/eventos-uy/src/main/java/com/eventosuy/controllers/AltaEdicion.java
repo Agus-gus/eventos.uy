@@ -4,17 +4,6 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import excepciones.EdicionYaExiste;
-import excepciones.EventoNoExiste;
-import excepciones.OrganizadorNoExiste;
-import logica.enums.EstadoSesion;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTOrganizador;
-import logica.datatypes.DTUsuario;
-import logica.enums.EstadoEdicion;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
@@ -22,6 +11,14 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import publicar.WebServices;
+import publicar.DtEdicion;
+import publicar.DtOrganizador;
+import publicar.DtUsuario;
+import publicar.EstadoEdicion;
+import publicar.EdicionYaExiste;
+import publicar.EventoNoExiste;
+import publicar.OrganizadorNoExiste;
 
 @WebServlet("/alta-edicion")
 @MultipartConfig // para la imagen, hecho por el compa
@@ -38,9 +35,10 @@ public class AltaEdicion extends HttpServlet {
         String nombre = request.getParameter("nombre");
         boolean exists = false;
 
-        IControladorEventos ICE = Factory.getIControladorEventos();
+        publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
         try {
-        	List<String> ediciones = ICE.listarEdiciones();
+        	List<String> ediciones = port.listarEdiciones().getItem();
             if (ediciones != null && ediciones.contains(nombre)) {
                 exists = true;
             }
@@ -72,8 +70,8 @@ public class AltaEdicion extends HttpServlet {
 			return;
 		}
 		
-		DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
-		if (usuario == null || !(usuario instanceof DTOrganizador)) {
+		DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
+		if (usuario == null || !(usuario instanceof DtOrganizador)) {
 			session.setAttribute("error", "UsuarioNoOrganizador (desde /alta-edicion)");
 			request
 				.getRequestDispatcher("/WEB-INF/home/index.jsp")
@@ -107,7 +105,7 @@ public class AltaEdicion extends HttpServlet {
 		String fechaFinStr = request.getParameter("fechaFin");
 		String evento = request.getParameter("evento");
 
-		DTOrganizador dt_usuario = (DTOrganizador) session.getAttribute("usuario");
+		DtOrganizador dt_usuario = (DtOrganizador) session.getAttribute("usuario");
 		String organizador = dt_usuario.getNickname();
 
 
@@ -124,24 +122,25 @@ public class AltaEdicion extends HttpServlet {
 //			imagenPart.write(uploadPath);
 //		}
 
-		DTEdicion edicion = new DTEdicion();
+		DtEdicion edicion = new DtEdicion();
 		edicion.setNombre(nombre);
 		edicion.setSigla(sigla);
 		edicion.setCiudad(ciudad);
 		edicion.setPais(pais);
 		edicion.setEvento(evento);
 		edicion.setOrganizador(organizador);
-		edicion.setFechaInicio(fechaInicio);
-		edicion.setFechaFin(fechaFin);
-		edicion.setFechaAlta(fechaAlta);
+		edicion.setFechaInicio(fechaInicio.toString());
+		edicion.setFechaFin(fechaFin.toString());
+		edicion.setFechaAlta(fechaAlta.toString());
 		// edicion.setImage(imagePath);
 		edicion.setImage("placeholder.jpg");
-		edicion.setEstado(EstadoEdicion.INGRESADA.toString());
+		edicion.setEstado(EstadoEdicion.INGRESADA);
 
-		IControladorEventos ctrlEventos = Factory.getIControladorEventos();
+		publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 
 		try {
-			ctrlEventos.altaEdicion(edicion);
+			port.altaEdicion(edicion);
 		} catch (EventoNoExiste | EdicionYaExiste | OrganizadorNoExiste e) {
 			request.setAttribute("error", e.getMessage());
 		} 

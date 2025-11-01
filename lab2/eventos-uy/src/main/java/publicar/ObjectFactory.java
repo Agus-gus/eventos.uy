@@ -238,6 +238,22 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link DtAsistente }
+     * 
+     */
+    public DtAsistente createDtAsistente() {
+        return new DtAsistente();
+    }
+
+    /**
+     * Create an instance of {@link DtOrganizador }
+     * 
+     */
+    public DtOrganizador createDtOrganizador() {
+        return new DtOrganizador();
+    }
+
+    /**
      * Create an instance of {@link DtEvento }
      * 
      */

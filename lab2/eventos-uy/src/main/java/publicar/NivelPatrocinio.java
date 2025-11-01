@@ -7,11 +7,11 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Java class for nivelPatrocinio.
+ * <p>Java class for NivelPatrocinio.
  * 
  * <p>The following schema fragment specifies the expected content contained within this class.
  * <pre>
- * &lt;simpleType name="nivelPatrocinio"&gt;
+ * &lt;simpleType name="NivelPatrocinio"&gt;
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string"&gt;
  *     &lt;enumeration value="Platino"/&gt;
  *     &lt;enumeration value="Oro"/&gt;
@@ -22,7 +22,7 @@ import jakarta.xml.bind.annotation.XmlType;
  * </pre>
  * 
  */
-@XmlType(name = "nivelPatrocinio")
+@XmlType(name = "NivelPatrocinio")
 @XmlEnum
 public enum NivelPatrocinio {
 

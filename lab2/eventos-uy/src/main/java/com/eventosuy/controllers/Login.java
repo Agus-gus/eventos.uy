@@ -2,11 +2,8 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import excepciones.UsuarioNoExiste;
-import logica.enums.EstadoSesion;
-import logica.controladores.Factory;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTUsuario;
+import publicar.UsuarioNoExiste;
+import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -33,14 +30,15 @@ public class Login extends HttpServlet {
 		String login = req.getParameter("login");
 		String psswd = req.getParameter("passwd");
 		
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 		
-		DTUsuario usuario;
+		DtUsuario usuario;
 		try {
-			 usuario = ICU.getUsuario(login);		
+			 usuario = port.getUsuario(login);		
 		} catch (UsuarioNoExiste e) {
 			try {
-				usuario = ICU.getUsuarioEmail(login);
+				usuario = port.getUsuarioEmail(login);
 			} catch(UsuarioNoExiste ex) {
 				usuario = null;
 			}

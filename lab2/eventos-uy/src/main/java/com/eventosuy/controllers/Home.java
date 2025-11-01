@@ -4,10 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import logica.enums.EstadoSesion;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEvento;
+import publicar.DtEvento;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -69,13 +66,14 @@ public class Home extends HttpServlet {
 		}
 		
 		String category = req.getParameter("category");
-		List<DTEvento> eventos_cats = new ArrayList<>();
-		IControladorEventos ICE = Factory.getIControladorEventos();
+		List<DtEvento> eventos_cats = new ArrayList<>();
+		publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 
-		List<String> eventos_str = ICE.listarEventos(); 
+		List<String> eventos_str = port.listarEventos().getItem(); 
 		for(String evento : eventos_str) {
 			try {
-				DTEvento evento_dt = ICE.getEvento(evento);
+				DtEvento evento_dt = port.getEvento(evento);
 				List<String> cats = evento_dt.getCategorias();
 				if (category == null || cats.contains(category)) {
 					eventos_cats.add(evento_dt);

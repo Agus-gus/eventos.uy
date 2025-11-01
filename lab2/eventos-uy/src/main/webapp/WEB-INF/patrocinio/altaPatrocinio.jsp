@@ -1,10 +1,10 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="logica.datatypes.DTUsuario"%>
-<%@page import="logica.datatypes.DTAsistente"%>
-<%@page import="logica.datatypes.DTOrganizador"%>
-<%@page import="logica.datatypes.DTEvento"%>
-<%@page import="logica.datatypes.DTEdicion"%>
-<%@page import="logica.datatypes.DTPatrocinio"%>
+<%@page import="publicar.DtUsuario"%>
+<%@page import="publicar.DtAsistente"%>
+<%@page import="publicar.DtOrganizador"%>
+<%@page import="publicar.DtEvento"%>
+<%@page import="publicar.DtEdicion"%>
+<%@page import="publicar.DtPatrocinio"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html>

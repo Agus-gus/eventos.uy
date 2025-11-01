@@ -6,6 +6,7 @@ import java.util.ArrayList;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import logica.enums.EstadoEdicion;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTEdicion {
@@ -20,7 +21,7 @@ public class DTEdicion {
     private String organizador;
     private String evento;
     private String image;
-    private String estado;
+    private EstadoEdicion estado;
 
     private ArrayList<String> tiposRegistro;
     private ArrayList<String> registros; // nicks de los asistentes registrados
@@ -85,7 +86,7 @@ public class DTEdicion {
     }
     
     public String getEstado() {
-    	return this.estado;
+    	return this.estado.toString();
     }
 
     // Setters
@@ -142,6 +143,6 @@ public class DTEdicion {
     }
     
     public void setEstado(String estado) {
-    	this.estado = estado;
+    	this.estado = EstadoEdicion.parseString(estado);
     }
 }

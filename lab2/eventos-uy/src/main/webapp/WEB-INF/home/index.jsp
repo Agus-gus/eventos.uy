@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="logica.datatypes.DTEvento"%>
+<%@page import="publicar.DtEvento"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html lang="es">

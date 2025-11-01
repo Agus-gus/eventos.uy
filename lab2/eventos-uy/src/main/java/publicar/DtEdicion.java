@@ -6,6 +6,7 @@ import java.util.List;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 
 
@@ -29,7 +30,7 @@ import jakarta.xml.bind.annotation.XmlType;
  *         &lt;element name="organizador" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="evento" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="image" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
- *         &lt;element name="estado" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="estado" type="{http://publicar/}EstadoEdicion" minOccurs="0"/&gt;
  *         &lt;element name="tiposRegistro" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
  *         &lt;element name="registros" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
  *         &lt;element name="patrocinios" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
@@ -70,7 +71,8 @@ public class DtEdicion {
     protected String organizador;
     protected String evento;
     protected String image;
-    protected String estado;
+    @XmlSchemaType(name = "string")
+    protected EstadoEdicion estado;
     @XmlElement(nillable = true)
     protected List<String> tiposRegistro;
     @XmlElement(nillable = true)
@@ -323,10 +325,10 @@ public class DtEdicion {
      * 
      * @return
      *     possible object is
-     *     {@link String }
+     *     {@link EstadoEdicion }
      *     
      */
-    public String getEstado() {
+    public EstadoEdicion getEstado() {
         return estado;
     }
 
@@ -335,10 +337,10 @@ public class DtEdicion {
      * 
      * @param value
      *     allowed object is
-     *     {@link String }
+     *     {@link EstadoEdicion }
      *     
      */
-    public void setEstado(String value) {
+    public void setEstado(EstadoEdicion value) {
         this.estado = value;
     }
 

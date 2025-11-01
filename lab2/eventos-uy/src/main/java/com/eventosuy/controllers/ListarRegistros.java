@@ -4,14 +4,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import excepciones.EdicionNoExiste;
-import excepciones.UsuarioNoExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTAsistente;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTUsuario;
+import publicar.EdicionNoExiste;
+import publicar.UsuarioNoExiste;
+import publicar.DtAsistente;
+import publicar.DtEdicion;
+import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -30,26 +27,26 @@ public class ListarRegistros extends HttpServlet {
 
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
-    	DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
-    	IControladorEventos ICE = Factory.getIControladorEventos();
-	    IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+    	DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 	    List<String> registros = new ArrayList<>();
 	    try {
-	    	if(usuario instanceof DTAsistente) {
-	    		DTAsistente asistente_dt = (DTAsistente) ICU.getUsuario(usuario.getNickname());
+	    	if(usuario instanceof DtAsistente) {
+	    		DtAsistente asistente_dt = (DtAsistente) port.getUsuario(usuario.getNickname());
 	    		registros = asistente_dt.getRegistros();
-	    		List<DTEdicion> registros_edi = new ArrayList<DTEdicion>();
+	    		List<DtEdicion> registros_edi = new ArrayList<DtEdicion>();
 	    		for (String registro : registros) {
-	    			registros_edi.add(ICE.getEdicion(registro));
+	    			registros_edi.add(port.getEdicion(registro));
 	    		}
 	    		req.setAttribute("registros_edi", registros_edi);
 	    	} else {
 	    		String edicion = req.getParameter("nombre_edicion");
-	    		DTEdicion edicion_dt = ICE.getEdicion(edicion);
+	    		DtEdicion edicion_dt = port.getEdicion(edicion);
 	    		registros = edicion_dt.getRegistros();
-	    		List<DTAsistente> registros_asi = new ArrayList<DTAsistente>();
+	    		List<DtAsistente> registros_asi = new ArrayList<DtAsistente>();
 	    		for(String registro: registros) {
-	    			DTAsistente asistente_edi = (DTAsistente) ICU.getUsuario(registro);
+	    			DtAsistente asistente_edi = (DtAsistente) port.getUsuario(registro);
 	    			registros_asi.add(asistente_edi);
 	    		}
 	    		req.setAttribute("nombre_edicion", edicion);

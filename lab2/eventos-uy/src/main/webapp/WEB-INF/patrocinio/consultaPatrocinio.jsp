@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="logica.enums.EstadoSesion"%>
-<%@ page import="logica.datatypes.DTUsuario"%>
-<%@ page import="logica.datatypes.DTPatrocinio"%>
-<%@ page import="logica.datatypes.DTEvento"%>
-<%@ page import="logica.datatypes.DTEdicion"%>
+<%@ page import="publicar.DtUsuario"%>
+<%@ page import="publicar.DtPatrocinio"%>
+<%@ page import="publicar.DtEvento"%>
+<%@ page import="publicar.DtEdicion"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html>

@@ -3,7 +3,6 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.List;
 
-import publicar.WebServices;
 import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
@@ -26,7 +25,7 @@ public class Usuarios extends HttpServlet {
 	{
     	publicar.WebServicesService service = new publicar.WebServicesService();
 		publicar.WebServices port = service.getWebServicesPort();
-		List<DtUsuario> usuarios = port.listarDTUsuarios();
+		List<DtUsuario> usuarios = port.listarDTUsuarios().getItem();
 
 		request.setAttribute("usuarios", usuarios);
 		request.getRequestDispatcher("/WEB-INF/usuario/consultaUsuarioLista.jsp").forward(request, response);

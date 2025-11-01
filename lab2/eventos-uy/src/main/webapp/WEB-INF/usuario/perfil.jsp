@@ -3,11 +3,11 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.Map"%>
 <%@page import="java.time.LocalDate"%>
-<%@page import="logica.datatypes.DTUsuario"%>
-<%@page import="logica.datatypes.DTAsistente"%>
-<%@page import="logica.datatypes.DTOrganizador"%>
-<%@page import="logica.datatypes.DTRegistro"%>
-<%@page import="logica.datatypes.DTEdicion"%>
+<%@page import="publicar.DtUsuario"%>
+<%@page import="publicar.DtAsistente"%>
+<%@page import="publicar.DtOrganizador"%>
+<%@page import="publicar.DtRegistro"%>
+<%@page import="publicar.DtEdicion"%>
 
 <head>
 <% DTUsuario usuario = (DTUsuario) request.getAttribute("usuario"); %>
@@ -239,7 +239,7 @@
 
 		  if (password !== confirmPassword) {
 			e.preventDefault();
-			alert('Las contraseñas no coinciden. Por favor, verifica.');
+			alert('Las contraseï¿½as no coinciden. Por favor, verifica.');
 		  }
 		});
 	  });

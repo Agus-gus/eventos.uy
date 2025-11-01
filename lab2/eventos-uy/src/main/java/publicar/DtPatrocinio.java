@@ -24,7 +24,7 @@ import jakarta.xml.bind.annotation.XmlType;
  *         &lt;element name="fechaAlta" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="monto" type="{http://www.w3.org/2001/XMLSchema}float"/&gt;
  *         &lt;element name="cantidadRegistros" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
- *         &lt;element name="nivelPatrocinio" type="{http://publicar/}nivelPatrocinio" minOccurs="0"/&gt;
+ *         &lt;element name="nivelPatrocinio" type="{http://publicar/}NivelPatrocinio" minOccurs="0"/&gt;
  *         &lt;element name="tipoRegistro" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="edicion" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="institucion" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;

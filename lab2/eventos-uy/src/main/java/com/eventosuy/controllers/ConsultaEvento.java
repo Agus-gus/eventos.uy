@@ -4,12 +4,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import excepciones.EventoNoExiste;
-import excepciones.EdicionNoExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.datatypes.DTEvento;
-import logica.datatypes.DTEdicion;
+import publicar.EventoNoExiste;
+import publicar.EdicionNoExiste;
+import publicar.DtEvento;
+import publicar.DtEdicion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -28,7 +26,8 @@ public class ConsultaEvento extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         
-        IControladorEventos ice = Factory.getIControladorEventos();
+        publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
         
         // Verificar si se está consultando un evento específico
         String nombreEvento = request.getParameter("evento");
@@ -36,16 +35,16 @@ public class ConsultaEvento extends HttpServlet {
         if (nombreEvento != null && !nombreEvento.trim().isEmpty()) {
             // Consulta de un evento específico
             try {
-                DTEvento evento = ice.getEvento(nombreEvento);
+                DtEvento evento = port.getEvento(nombreEvento);
                 
                 // Obtener las ediciones confirmadas
                 List<String> nombresEdiciones = evento.getEdiciones();
-                List<DTEdicion> edicionesConfirmadas = new ArrayList<>();
+                List<DtEdicion> edicionesConfirmadas = new ArrayList<>();
                 
                 if (nombresEdiciones != null) {
                     for (String nombreEdicion : nombresEdiciones) {
                         try {
-                            DTEdicion edicion = ice.getEdicion(nombreEdicion);
+                            DtEdicion edicion = port.getEdicion(nombreEdicion);
                             // Solo agregar si el estado es "Aceptada"
                             if (edicion.getEstado() != null && edicion.getEstado().equalsIgnoreCase("Aceptada")) {
                                 edicionesConfirmadas.add(edicion);
@@ -68,7 +67,7 @@ public class ConsultaEvento extends HttpServlet {
                 request.setAttribute("modoDetalle", false);
                 
                 // Mostrar lista de eventos con mensaje de error
-                List<DTEvento> eventos = ice.listarDTEventos();
+                List<DtEvento> eventos = port.listarDTEventos().getItem();
                 request.setAttribute("eventos", eventos);
                 request.getRequestDispatcher("/WEB-INF/eventos/consultaEvento.jsp").forward(request, response);
                 
@@ -77,7 +76,7 @@ public class ConsultaEvento extends HttpServlet {
                 request.setAttribute("error", "Error al consultar el evento: " + e.getMessage());
                 request.setAttribute("modoDetalle", false);
                 
-                List<DTEvento> eventos = ice.listarDTEventos();
+                List<DtEvento> eventos = port.listarDTEventos().getItem();
                 request.setAttribute("eventos", eventos);
                 request.getRequestDispatcher("/WEB-INF/eventos/consultaEvento.jsp").forward(request, response);
             }
@@ -85,7 +84,7 @@ public class ConsultaEvento extends HttpServlet {
         } else {
             // Listar todos los eventos
             try {
-                List<DTEvento> eventos = ice.listarDTEventos();
+                List<DtEvento> eventos = port.listarDTEventos().getItem();
                 request.setAttribute("eventos", eventos);
                 request.setAttribute("modoDetalle", false);
                 request.getRequestDispatcher("/WEB-INF/eventos/consultaEvento.jsp").forward(request, response);

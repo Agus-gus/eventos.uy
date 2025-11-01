@@ -1,6 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="logica.datatypes.DTRegistro"%>
-<%@page import="logica.datatypes.DTEdicion"%>
+<%@page import="publicar.DtRegistro"%>
+<%@page import="publicar.DtEdicion"%>
 
 <!doctype html>
 <html>

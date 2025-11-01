@@ -1,8 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
-<%@ page import="logica.datatypes.DTEvento" %>
-<%@ page import="logica.datatypes.DTEdicion" %>
+<%@ page import="publicar.DtEvento" %>
+<%@ page import="publicar.DtEdicion" %>
 <!doctype html>
 <html>
     <head>

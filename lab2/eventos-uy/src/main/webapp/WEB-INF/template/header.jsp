@@ -1,6 +1,6 @@
 <!-- Header Template-->
 <%@ page import="logica.enums.EstadoSesion" %>
-<%@page import="logica.datatypes.DTUsuario"%>
+<%@page import="publicar.DtUsuario"%>
 <nav class="navbar navbar-light" id="header">
     <div class="container-fluid">
         <a class="navbar-brand btn-link" href="/eventos-uy/home"> Eventos.uy </a>

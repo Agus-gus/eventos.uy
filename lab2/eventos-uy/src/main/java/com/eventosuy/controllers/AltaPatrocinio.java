@@ -4,19 +4,16 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import excepciones.CostoRegistrosGratuitos;
-import excepciones.EdicionNoExiste;
-import excepciones.EventoNoExiste;
-import excepciones.InstitucionNoExiste;
-import excepciones.TipoRegistroNoExiste;
-import excepciones.YaExistePatrocinio;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTEvento;
-import logica.datatypes.DTPatrocinio;
-import logica.enums.NivelPatrocinio;
+import publicar.CostoRegistrosGratuitos;
+import publicar.EdicionNoExiste;
+import publicar.EventoNoExiste;
+import publicar.InstitucionNoExiste;
+import publicar.TipoRegistroNoExiste;
+import publicar.YaExistePatrocinio;
+import publicar.DtEdicion;
+import publicar.DtEvento;
+import publicar.DtPatrocinio;
+import publicar.NivelPatrocinio;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -36,19 +33,19 @@ public class AltaPatrocinio extends HttpServlet {
 	    throws ServletException, IOException{
       String nombreEdicion = request.getParameter("edicion");
 
-      IControladorEventos ICE = Factory.getIControladorEventos();
-      IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-      DTEdicion edicion = null;
-      DTEvento evento = null;
+      publicar.WebServicesService service = new publicar.WebServicesService();
+	  publicar.WebServices port = service.getWebServicesPort();
+      DtEdicion edicion = null;
+      DtEvento evento = null;
       try {
-          edicion = ICE.getEdicion(nombreEdicion);
+          edicion = port.getEdicion(nombreEdicion);
           if (edicion != null) {
-              evento = ICE.getEvento(edicion.getEvento());
+              evento = port.getEvento(edicion.getEvento());
           }
       } catch (Exception e) {
           e.printStackTrace();
       }
-      List<String> instituciones = ICU.listarInstituciones();
+      List<String> instituciones = port.listarInstituciones().getItem();
 
       request.setAttribute("edicion", edicion);
       request.setAttribute("evento", evento);
@@ -60,7 +57,8 @@ public class AltaPatrocinio extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
       throws ServletException, IOException{
 
-        IControladorEventos ICE = Factory.getIControladorEventos();
+        publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 
         String edicion = request.getParameter("edicion");
         String institucion = request.getParameter("institucion");
@@ -73,9 +71,9 @@ public class AltaPatrocinio extends HttpServlet {
 
         NivelPatrocinio nivel = NivelPatrocinio.valueOf(nivelStr);
 
-        DTPatrocinio patrocinio = new DTPatrocinio();
+        DtPatrocinio patrocinio = new DtPatrocinio();
         patrocinio.setCodigo(codigo);
-        patrocinio.setFechaAlta(fechaAlta);
+        patrocinio.setFechaAlta(fechaAlta.toString());
         patrocinio.setMonto(monto);
         patrocinio.setCantidadRegistros(cantidad);
         patrocinio.setNivelPatrocinio(nivel);
@@ -84,7 +82,7 @@ public class AltaPatrocinio extends HttpServlet {
         patrocinio.setInstitucion(institucion);
 
         try {
-          ICE.altaPatrocinio(patrocinio);
+          port.altaPatrocinio(patrocinio);
           request.setAttribute("exito", "El patrocinio fue creado exitosamente.");
           reenviarConDatos(request, response, patrocinio);
         } catch (EdicionNoExiste e) {
@@ -100,9 +98,9 @@ public class AltaPatrocinio extends HttpServlet {
           request.setAttribute("error", e.getMessage());
 
           // Reenviar con los datos ingresados
-          DTPatrocinio parcial = new DTPatrocinio();
+          DtPatrocinio parcial = new DtPatrocinio();
           parcial.setCodigo(codigo);
-          parcial.setFechaAlta(fechaAlta);
+          parcial.setFechaAlta(fechaAlta.toString());
           parcial.setNivelPatrocinio(nivel);
           parcial.setTipoRegistro(tipoRegistro);
           parcial.setEdicion(edicion);
@@ -116,14 +114,14 @@ public class AltaPatrocinio extends HttpServlet {
         }
     }
 
-    private void reenviarConDatos(HttpServletRequest request, HttpServletResponse response, DTPatrocinio patrocinio)
+    private void reenviarConDatos(HttpServletRequest request, HttpServletResponse response, DtPatrocinio patrocinio)
             throws ServletException, IOException {
       try {
-        IControladorEventos ICE = Factory.getIControladorEventos();
-        IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-        DTEdicion edicion = ICE.getEdicion(patrocinio.getEdicion());
-        DTEvento evento = ICE.getEvento(edicion.getEvento());
-        List<String> instituciones = ICU.listarInstituciones();
+        publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
+        DtEdicion edicion = port.getEdicion(patrocinio.getEdicion());
+        DtEvento evento = port.getEvento(edicion.getEvento());
+        List<String> instituciones = port.listarInstituciones().getItem();
 
         request.setAttribute("edicion", edicion);
         request.setAttribute("evento", evento);

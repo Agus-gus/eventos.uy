@@ -2,11 +2,8 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import excepciones.InstitucionYaExiste;
-import logica.enums.EstadoSesion;
-import logica.controladores.Factory;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTInstitucion;
+import publicar.InstitucionYaExiste;
+import publicar.DtInstitucion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -39,9 +36,10 @@ public class AltaInstitucion extends HttpServlet {
 			throws ServletException, IOException 
 	{
 		HttpSession session = request.getSession();
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+		publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 
-		DTInstitucion institucion = new DTInstitucion();
+		DtInstitucion institucion = new DtInstitucion();
 
 		institucion.setNombre(request.getParameter("nombre"));
 		institucion.setDescripcion(request.getParameter("descripcion"));
@@ -50,7 +48,7 @@ public class AltaInstitucion extends HttpServlet {
 		//TODO: save the image properly
 
 		try {
-			ICU.altaInstitucion(institucion);
+			port.altaInstitucion(institucion);
 			response.sendRedirect("/eventos-uy/home");
 		} catch (InstitucionYaExiste e) {
 			saveFormData(request);

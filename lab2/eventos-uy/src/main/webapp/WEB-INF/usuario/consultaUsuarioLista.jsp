@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="logica.enums.EstadoSesion"%>
-<%@ page import="logica.datatypes.DTUsuario"%>
+<%@ page import="publicar.DtUsuario"%>
 <%@ page import="java.util.List"%>
 <!doctype html>
 <html>

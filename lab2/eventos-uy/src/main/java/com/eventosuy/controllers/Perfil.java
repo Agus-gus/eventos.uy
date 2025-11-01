@@ -7,17 +7,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import excepciones.EdicionNoExiste;
-import excepciones.RegistroNoExiste;
-import excepciones.UsuarioNoExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTAsistente;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTOrganizador;
-import logica.datatypes.DTRegistro;
-import logica.datatypes.DTUsuario;
+import publicar.EdicionNoExiste;
+import publicar.RegistroNoExiste;
+import publicar.UsuarioNoExiste;
+import publicar.DtAsistente;
+import publicar.DtEdicion;
+import publicar.DtOrganizador;
+import publicar.DtRegistro;
+import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -38,22 +35,22 @@ public class Perfil extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
 	    throws ServletException, IOException 
 	{
-		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-        IControladorEventos ICE = Factory.getIControladorEventos();
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 
         String nickname = request.getParameter("nickname");
         try {
-        	DTUsuario usuario = ICU.getUsuario(nickname);
+        	DtUsuario usuario = port.getUsuario(nickname);
 			request.setAttribute("usuario", usuario);
 
         // Registros
-        if (usuario instanceof DTAsistente) {
-            Map<DTRegistro, DTEdicion> reservas = new LinkedHashMap<>();
-            List<String> registros = ((DTAsistente) usuario).getRegistros();
+        if (usuario instanceof DtAsistente) {
+            Map<DtRegistro, DtEdicion> reservas = new LinkedHashMap<>();
+            List<String> registros = ((DtAsistente) usuario).getRegistros();
             for (String registro : registros) {
                 try {
-                    DTRegistro dtRegistro = ICU.getRegistro(usuario.getNickname(), registro);
-                    DTEdicion dtEdicion = ICE.getEdicion(dtRegistro.getEdicion());
+                    DtRegistro dtRegistro = port.getRegistro(usuario.getNickname(), registro);
+                    DtEdicion dtEdicion = port.getEdicion(dtRegistro.getEdicion());
                     reservas.put(dtRegistro, dtEdicion);
                 } catch (UsuarioNoExiste | RegistroNoExiste | EdicionNoExiste e) {
                     e.printStackTrace();
@@ -63,12 +60,12 @@ public class Perfil extends HttpServlet {
         }
 
         // Ediciones
-        if (usuario instanceof DTOrganizador) {
-            List<String> ediciones = ((DTOrganizador) usuario).getEdiciones();
-            List<DTEdicion> dtEdiciones = new ArrayList<>();
+        if (usuario instanceof DtOrganizador) {
+            List<String> ediciones = ((DtOrganizador) usuario).getEdiciones();
+            List<DtEdicion> dtEdiciones = new ArrayList<>();
             for (String edicion : ediciones) {
                 try {
-                    DTEdicion dtEdicion = ICE.getEdicion(edicion);
+                    DtEdicion dtEdicion = port.getEdicion(edicion);
                     dtEdiciones.add(dtEdicion);
                 } catch (EdicionNoExiste e) {
                     e.printStackTrace();
@@ -89,18 +86,17 @@ public class Perfil extends HttpServlet {
 		String image = (String) request.getParameter("image");
 
 		HttpSession session = request.getSession();
-		DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
-        DTUsuario usuarioModificado;
-        if (usr instanceof DTAsistente) {
+		DtUsuario usr = (DtUsuario) session.getAttribute("usuario");
+        DtUsuario usuarioModificado;
+        if (usr instanceof DtAsistente) {
 			String apellido = (String) request.getParameter("apellido");
-			String fechaStr = (String) request.getParameter("fechaNacimiento");
-			LocalDate fechaNacimiento = LocalDate.parse(fechaStr);
-        	DTAsistente asistente = new DTAsistente();
+			String fechaNacimiento = (String) request.getParameter("fechaNacimiento");
+        	DtAsistente asistente = new DtAsistente();
             asistente.setApellido(apellido);
             asistente.setFechaNacimiento(fechaNacimiento);
           usuarioModificado = asistente;
         } else {
-        	DTOrganizador organizador = new DTOrganizador();
+        	DtOrganizador organizador = new DtOrganizador();
             organizador.setDescripcion((String) request.getParameter("descripcion"));
             organizador.setLink((String) request.getParameter("link"));
             usuarioModificado = organizador;
@@ -118,11 +114,12 @@ public class Perfil extends HttpServlet {
         } else {
         	usuarioModificado.setImage(image);
         }
-        IControladorUsuarios ICU = Factory.getIControladorUsuarios();
-        ICU.modificarUsuario(usuarioModificado);
+    	publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
+        port.modificarUsuario(usuarioModificado);
         
         try {
-        DTUsuario usuarioActualizado = ICU.getUsuario(usuarioModificado.getNickname());
+        DtUsuario usuarioActualizado = port.getUsuario(usuarioModificado.getNickname());
         session.setAttribute("usuario", usuarioActualizado);
         response.sendRedirect("/eventos-uy/perfil?nickname=" + usuarioActualizado.getNickname());
 		} catch (UsuarioNoExiste err) {

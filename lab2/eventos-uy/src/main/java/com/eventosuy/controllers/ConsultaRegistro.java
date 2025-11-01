@@ -2,16 +2,13 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 
-import excepciones.EdicionNoExiste;
-import excepciones.RegistroNoExiste;
-import excepciones.UsuarioNoExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorEventos;
-import logica.controladores.IControladorUsuarios;
-import logica.datatypes.DTAsistente;
-import logica.datatypes.DTEdicion;
-import logica.datatypes.DTRegistro;
-import logica.datatypes.DTUsuario;
+import publicar.EdicionNoExiste;
+import publicar.RegistroNoExiste;
+import publicar.UsuarioNoExiste;
+import publicar.DtAsistente;
+import publicar.DtEdicion;
+import publicar.DtRegistro;
+import publicar.DtUsuario;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -30,21 +27,21 @@ public class ConsultaRegistro extends HttpServlet {
 
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
-    	DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
-    	IControladorEventos ICE = Factory.getIControladorEventos();
-	    IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+    	DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
+	    publicar.WebServicesService service = new publicar.WebServicesService();
+		publicar.WebServices port = service.getWebServicesPort();
 	    
 	    try {
 	    	String edicion = req.getParameter("edicion");
-	    	DTEdicion edicion_dt = ICE.getEdicion(edicion);
-	    	DTRegistro registro = null;
-	    	if(usuario instanceof DTAsistente) {
-	    		registro = ICU.getRegistro(usuario.getNickname(), edicion);
+	    	DtEdicion edicion_dt = port.getEdicion(edicion);
+	    	DtRegistro registro = null;
+	    	if(usuario instanceof DtAsistente) {
+	    		registro = port.getRegistro(usuario.getNickname(), edicion);
 	    		req.setAttribute("registro", registro);
 	    		
 	    	} else {
 	    		String asistente = req.getParameter("asistente");
-	    		registro = ICU.getRegistro(asistente, edicion);
+	    		registro = port.getRegistro(asistente, edicion);
 	    	}
 	    	req.setAttribute("registro", registro);
 	        req.setAttribute("edicion_dt", edicion_dt);

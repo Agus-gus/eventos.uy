@@ -3,6 +3,7 @@ package publicar;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlSeeAlso;
 import jakarta.xml.bind.annotation.XmlType;
 
 
@@ -36,6 +37,10 @@ import jakarta.xml.bind.annotation.XmlType;
     "nombre",
     "password",
     "image"
+})
+@XmlSeeAlso({
+    DtAsistente.class,
+    DtOrganizador.class
 })
 public abstract class DtUsuario {
 

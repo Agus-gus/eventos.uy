@@ -2,8 +2,12 @@ package logica.enums;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlEnum;
+import jakarta.xml.bind.annotation.XmlType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
+@XmlEnum
+@XmlType(name = "EstadoEdicion")
 public enum EstadoEdicion {
 	INGRESADA,
 	RECHAZADA,
