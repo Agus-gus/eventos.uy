@@ -6,7 +6,7 @@ import java.util.List;
 
 import publicar.EdicionNoExiste_Exception;
 import publicar.EventoNoExiste_Exception;
-import publicar.TipoRegistroYaExiste;
+import publicar.TipoRegistroYaExiste_Exception;
 import publicar.DtEdicion;
 import publicar.DtEvento;
 import publicar.DtTipoRegistro;
@@ -158,7 +158,7 @@ public class AltaTipoRegistro extends HttpServlet {
             
             request.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(request, response);
             
-        } catch (Exception_Exception e) {
+        } catch (Exception e) {
             // Error inesperado
             e.printStackTrace();
             request.setAttribute("errorGeneral", "Ocurrió un error al crear el tipo de registro: " + e.getMessage());

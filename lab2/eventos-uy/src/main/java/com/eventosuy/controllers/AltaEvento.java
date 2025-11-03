@@ -121,7 +121,9 @@ public class AltaEvento extends HttpServlet {
             dtEvento.setDescripcion(descripcion);
             dtEvento.setSigla(sigla);
             dtEvento.setFechaAlta(fechaAlta.toString());
-            dtEvento.setCategorias(categorias);
+            for (String categoria : categorias) {
+                dtEvento.getCategorias().add(categoria);
+            }
             dtEvento.setImage(imagen);
             
             // Intentar dar de alta el evento

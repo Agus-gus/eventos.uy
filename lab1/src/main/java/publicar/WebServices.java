@@ -65,6 +65,12 @@ public class WebServices {
 		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
 		return ICU.getUsuario(nickname);
 	}
+	
+	@WebMethod
+	public DTOrganizador getOrganizador(String nickname) throws OrganizadorNoExiste {
+		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+		return ICU.getOrganizador(nickname);
+	}
 
 	@WebMethod
 	public DTUsuario getUsuarioEmail(String email) throws UsuarioNoExiste {

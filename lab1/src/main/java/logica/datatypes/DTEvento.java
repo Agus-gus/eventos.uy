@@ -77,6 +77,10 @@ public class DTEvento {
     public void setCategorias(List<String> categorias) {
         this.categorias = (ArrayList<String>) categorias;
     }
+    
+    public void addCategoria(String categoria) {
+        this.categorias.add(categoria);
+    }
 
     public void setImage(String image) {
         this.image = image;
