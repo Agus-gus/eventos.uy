@@ -1,0 +1,94 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>lab3</groupId>
+  <artifactId>lab3</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>war</packaging>
+<dependencies>
+    <!-- JAX-WS API -->
+    <dependency>
+        <groupId>jakarta.xml.ws</groupId>
+        <artifactId>jakarta.xml.ws-api</artifactId>
+        <version>4.0.2</version>
+    </dependency>
+
+    <!-- JAX-WS runtime -->
+    <dependency>
+        <groupId>com.sun.xml.ws</groupId>
+        <artifactId>jaxws-rt</artifactId>
+        <version>3.0.2</version>
+    </dependency>
+
+    <!-- JAX-B API -->
+    <dependency>
+        <groupId>jakarta.xml.bind</groupId>
+        <artifactId>jakarta.xml.bind-api</artifactId>
+        <version>3.0.1</version>
+    </dependency>
+
+    <!-- JAX-B runtime -->
+    <dependency>
+        <groupId>org.glassfish.jaxb</groupId>
+        <artifactId>jaxb-runtime</artifactId>
+        <version>3.0.2</version>
+    </dependency>
+
+    <!-- JWS annotations -->
+    <dependency>
+        <groupId>jakarta.jws</groupId>
+        <artifactId>jakarta.jws-api</artifactId>
+        <version>3.0.0</version>
+    </dependency>
+    
+    <dependency>
+    <groupId>jakarta.servlet</groupId>
+    <artifactId>jakarta.servlet-api</artifactId>
+    <version>6.0.0</version>
+    <scope>provided</scope>
+	</dependency>
+</dependencies>
+
+  <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>**/*.java</exclude>
+        </excludes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>21</release>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.2.3</version>
+      </plugin>
+       <plugin>
+		<groupId>com.sun.xml.ws</groupId>
+		<artifactId>jaxws-maven-plugin</artifactId>
+		<version>3.0.2</version> <!-- uses jakarta.* -->
+		<executions>
+			<execution>
+				<goals>
+					<goal>wsimport</goal>
+				</goals>
+				<configuration>
+					<wsdlUrls>
+						<wsdlUrl>http://localhost:9128/webservices?wsdl</wsdlUrl>
+					</wsdlUrls>
+					<packageName>publicar</packageName>
+					<sourceDestDir>src/main/java</sourceDestDir>
+					<keep>true</keep>
+				</configuration>
+			</execution>
+		</executions>
+	</plugin>
+    </plugins>
+  </build>
+</project>
