@@ -1,5 +1,5 @@
 <!-- Header Template-->
-<%@ page import="logica.enums.EstadoSesion" %>
+<%@ page import="com.eventosuy.controllers.EstadoSesion" %>
 <%@page import="publicar.DtUsuario"%>
 <nav class="navbar navbar-light" id="header">
     <div class="container-fluid">
@@ -16,7 +16,7 @@
             </button>
         </form>
 		<%
-			DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
+			DtUsuario usr = (DtUsuario) session.getAttribute("usuario");
 			if (usr != null) {
 		%>
         <div class="d-flex">

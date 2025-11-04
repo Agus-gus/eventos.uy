@@ -7,11 +7,11 @@
 <%
 Boolean esAsistente = false;
 Boolean esOrganizador = false;
-DTUsuario usr = (DTUsuario) session.getAttribute("usuario");
+DtUsuario usr = (DtUsuario) session.getAttribute("usuario");
 if (usr != null) {
-    if (usr instanceof DTAsistente) {
+    if (usr instanceof DtAsistente) {
         esAsistente = true;
-    } else if (usr instanceof DTOrganizador) {
+    } else if (usr instanceof DtOrganizador) {
         esOrganizador = true;
     }
 }%>

@@ -10,8 +10,8 @@
 <%@page import="publicar.DtEdicion"%>
 
 <head>
-<% DTUsuario usuario = (DTUsuario) request.getAttribute("usuario"); %>
-<% DTUsuario usr = (DTUsuario) session.getAttribute("usuario"); %>
+<% DtUsuario usuario = (DtUsuario) request.getAttribute("usuario"); %>
+<% DtUsuario usr = (DtUsuario) session.getAttribute("usuario"); %>
 <title>Eventos.uy - <%=usuario.getNombre()%></title>
 <jsp:include page="/WEB-INF/template/head.jsp"></jsp:include>
 </head>
@@ -47,13 +47,13 @@
 							role="tab" aria-controls="profile" aria-selected="true">
 							Perfil</button>
 					</li>
-					<% if (usuario instanceof DTAsistente && usr != null && usr.getNickname().equals(usuario.getNickname())) { %>
+					<% if (usuario instanceof DtAsistente && usr != null && usr.getNickname().equals(usuario.getNickname())) { %>
 						<li class="nav-item" role="presentation">
 							<button class="nav-link" id="reservas-tab" data-bs-toggle="tab" data-bs-target="#reservas"
 								type="button" role="tab" aria-controls="reservas" aria-selected="false">
 								Registros</button>
 						</li>
-					<% } else if (usuario instanceof DTOrganizador) { %>
+					<% } else if (usuario instanceof DtOrganizador) { %>
 						<li class="nav-item" role="presentation">
 							<button class="nav-link" id="ediciones-tab" data-bs-toggle="tab" data-bs-target="#ediciones"
 								type="button" role="tab" aria-controls="ediciones" aria-selected="false">
@@ -81,47 +81,47 @@
 							<strong>Correo Electrónico: </strong><%=usuario.getEmail()%>
 						</p>
 						<!-- Campos de Asistente -->
-						<% if (usuario instanceof DTAsistente) { %>
+						<% if (usuario instanceof DtAsistente) { %>
 							<div class="d-flex align-items-center">
 								<p>
-									<strong>Apellido: </strong><%=((DTAsistente) usuario).getApellido()%>
+									<strong>Apellido: </strong><%=((DtAsistente) usuario).getApellido()%>
 								</p>
 							</div>
 							<div class="d-flex align-items-center">
 								<p>
-									<strong>Fecha de Nacimiento: </strong><%=((DTAsistente) usuario).getFechaNacimiento()%>
+									<strong>Fecha de Nacimiento: </strong><%=((DtAsistente) usuario).getFechaNacimiento()%>
 								</p>
 							</div>
 							<div class="d-flex align-items-center">
 								<p>
 									<strong>Institución: </strong>
-									<%= ((DTAsistente) usuario).getInstitucion() != null ? ((DTAsistente) usuario).getInstitucion() : "No tiene" %>
+									<%= ((DtAsistente) usuario).getInstitucion() != null ? ((DtAsistente) usuario).getInstitucion() : "No tiene" %>
 								</p>
 							</div>
 						<!-- Campos de Organizador -->
-						<% } else if (usuario instanceof DTOrganizador) { %>
+						<% } else if (usuario instanceof DtOrganizador) { %>
 							<div class="d-flex align-items-center">
 								<p>
-									<strong>Descripción: </strong><%=((DTOrganizador) usuario).getDescripcion()%>
+									<strong>Descripción: </strong><%=((DtOrganizador) usuario).getDescripcion()%>
 								</p>
 							</div>
 							<div class="d-flex align-items-center">
 								<p>
-									<strong>Sitio Web: </strong><%=((DTOrganizador) usuario).getLink()%>
+									<strong>Sitio Web: </strong><%=((DtOrganizador) usuario).getLink()%>
 								</p>
 							</div>
 						<% } %>
 					</div>
 
 					<!-- Reservas/Registros -->
-					<% if (usuario instanceof DTAsistente && usr != null && usr.getNickname().equals(usuario.getNickname())) { %>
+					<% if (usuario instanceof DtAsistente && usr != null && usr.getNickname().equals(usuario.getNickname())) { %>
 					<div class="tab-pane fade" id="reservas" role="tabpanel" aria-labelledby="reservas-tab">
 						<div class="row">
 							<div class="col-12">
-								<% Map<DTRegistro, DTEdicion> reservas = (Map<DTRegistro, DTEdicion>) request.getAttribute("reservas");
-								for (Map.Entry<DTRegistro, DTEdicion> entry : reservas.entrySet()) {
-									DTRegistro reg = entry.getKey();
-									DTEdicion edi = entry.getValue(); %>
+								<% Map<DtRegistro, DtEdicion> reservas = (Map<DtRegistro, DtEdicion>) request.getAttribute("reservas");
+								for (Map.Entry<DtRegistro, DtEdicion> entry : reservas.entrySet()) {
+									DtRegistro reg = entry.getKey();
+									DtEdicion edi = entry.getValue(); %>
 									<div class="d-flex align-items-center mb-3">
 										<img src="resources/img/<%=edi.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
 										<div class="ms-3">
@@ -140,12 +140,12 @@
 					<% } %>
 
 					<!-- Ediciones -->
-					<% if (usuario instanceof DTOrganizador) { %>
+					<% if (usuario instanceof DtOrganizador) { %>
 					<div class="tab-pane fade" id="ediciones" role="tabpanel" aria-labelledby="ediciones-tab">
 						<div class="row">
 							<div class="col-12">
-								<% List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones"); %>
-								<% for (DTEdicion edicion : ediciones) { %>
+								<% List<DtEdicion> ediciones = (List<DtEdicion>) request.getAttribute("ediciones"); %>
+								<% for (DtEdicion edicion : ediciones) { %>
 									<% if (usr != null && usuario.getNickname().equals(usr.getNickname())) { %>
 										<div class="d-flex align-items-center mb-3">
 											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
@@ -183,26 +183,26 @@
 							<input type="text" class="form-control" id="nombre" name="nombre" value= "<%= usuario.getNombre() %>" required>
 						</div>
 						
-						<%if (usuario instanceof DTAsistente) {
+						<%if (usuario instanceof DtAsistente) {
 						%>
 						<div class="mb-3">
 							<label for="apellido" class="form-label">Apellido</label>
-							<input type="text" class="form-control" id="apellido" name="apellido" value="<%=((DTAsistente) usuario).getApellido() %>" required />
+							<input type="text" class="form-control" id="apellido" name="apellido" value="<%=((DtAsistente) usuario).getApellido() %>" required />
 						</div>
 						<div class="mb-3">
 							<label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-							<input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" value="<%= ((DTAsistente) usuario).getFechaNacimiento() %>" required>
+							<input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" value="<%= ((DtAsistente) usuario).getFechaNacimiento() %>" required>
 						</div>
 						
 						<%} else {%>
 						
 						<div class="mb-3">
 							<label for="descripcion" class="form-label">Descripción</label>
-							<input type="text" class="form-control" id="descripcion" name="descripcion" value= "<%= ((DTOrganizador) usuario).getDescripcion() %>" required>
+							<input type="text" class="form-control" id="descripcion" name="descripcion" value= "<%= ((DtOrganizador) usuario).getDescripcion() %>" required>
 						</div>
 						<div class="mb-3">
 							<label for="link" class="form-label">Link</label>
-							<input type="text" class="form-control" id="link" name="link" value="<%= ((DTOrganizador) usuario).getLink() %>">
+							<input type="text" class="form-control" id="link" name="link" value="<%= ((DtOrganizador) usuario).getLink() %>">
 						</div>
 					
 						<%} %>

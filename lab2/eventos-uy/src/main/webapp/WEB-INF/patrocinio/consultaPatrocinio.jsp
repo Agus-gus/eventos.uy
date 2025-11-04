@@ -29,7 +29,7 @@
 
 						<!-- Instituciones patrocinadoras -->
 						<form action="consultaPatrocinio" method="GET">
-                            <% DTEdicion edicion = (DTEdicion) request.getAttribute("edicion"); %>
+                            <% DtEdicion edicion = (DtEdicion) request.getAttribute("edicion"); %>
                             <input type="hidden" name="edicion" value="<%= edicion.getNombre() %>">
                             <div class="mb-3">
                                 <label for="institucion" class="form-label">Instituciones patrocinadoras</label>
@@ -51,7 +51,7 @@
                         </form>
 
 						<!-- Información de Patrocinio -->
-                        <% DTPatrocinio patrocinio = (DTPatrocinio) request.getAttribute("patrocinio"); %>
+                        <% DtPatrocinio patrocinio = (DtPatrocinio) request.getAttribute("patrocinio"); %>
                         <% if (patrocinio != null) { %>
 						<div id="patrocinioCard" class="card mb-3 mt-3">
 							<div class="card-body d-flex align-items-start">
@@ -83,7 +83,7 @@
 							<div class="card-header text-center">
 								<h5 class="card-title mb-0">Evento</h5>
 							</div>
-                            <% DTEvento evento = (DTEvento) request.getAttribute("evento"); %>
+                            <% DtEvento evento = (DtEvento) request.getAttribute("evento"); %>
 							<div class="card-body text-center">
 								<strong class="d-block mb-2"><%= evento.getNombre() %></strong> <img
 									src="resources/img/<%= evento.getImage() %>" class="img-fluid rounded mb-2"

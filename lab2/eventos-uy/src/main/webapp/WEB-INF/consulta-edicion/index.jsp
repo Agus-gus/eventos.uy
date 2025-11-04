@@ -15,10 +15,10 @@
 
 <body>
 	<%
-		DTEdicion edicion = (DTEdicion) request.getAttribute("edicion");
-		DTEvento evento = (DTEvento) request.getAttribute("evento");
-		DTOrganizador organizador = (DTOrganizador) request.getAttribute("organizador_edicion");
-		DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
+		DtEdicion edicion = (DtEdicion) request.getAttribute("edicion");
+		DtEvento evento = (DtEvento) request.getAttribute("evento");
+		DtOrganizador organizador = (DtOrganizador) request.getAttribute("organizador_edicion");
+		DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
 
 	    boolean esOrganizador = false;
 	    if (usuario != null && organizador != null) {

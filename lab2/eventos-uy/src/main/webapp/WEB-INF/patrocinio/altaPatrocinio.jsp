@@ -24,7 +24,7 @@
             <div class="col-md-8 mt-4">
                 <h3>Alta de Patrocinio</h3>
                 <!-- Para preservar datos en caso de que haya un error del 20% -->
-                 <% DTPatrocinio patrocinio = (DTPatrocinio) request.getAttribute("patrocinio"); %>
+                 <% DtPatrocinio patrocinio = (DtPatrocinio) request.getAttribute("patrocinio"); %>
 
                 <!-- Mensajes de éxito o error -->
                 <% if (request.getAttribute("exito") != null) { %>
@@ -41,8 +41,8 @@
                     </div>
                 <% } %>
 
-                <% DTEvento evento = (DTEvento) request.getAttribute("evento"); %>
-                <% DTEdicion edicion = (DTEdicion) request.getAttribute("edicion"); %>
+                <% DtEvento evento = (DtEvento) request.getAttribute("evento"); %>
+                <% DtEdicion edicion = (DtEdicion) request.getAttribute("edicion"); %>
                 <% List<String> instituciones = (List<String>) request.getAttribute("instituciones"); %>
                 <form action="altaPatrocinio" method="POST">
                     <input type="hidden" name="edicion" value="<%= edicion.getNombre() %>">

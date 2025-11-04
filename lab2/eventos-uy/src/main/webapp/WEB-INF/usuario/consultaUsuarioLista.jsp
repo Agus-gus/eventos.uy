@@ -24,8 +24,8 @@
                         <h5 class="card-title mb-3">Usuarios</h5>
                     </div>
 					<ul class="list-group list-group-flush">
-                    <% List<DTUsuario> usuarios = (List<DTUsuario>) request.getAttribute("usuarios");
-                        for (DTUsuario usuario : usuarios) { %>
+                    <% List<DtUsuario> usuarios = (List<DtUsuario>) request.getAttribute("usuarios");
+                        for (DtUsuario usuario : usuarios) { %>
                             <li class="list-group-item">
                                 <div class="row align-items-center">
                                     <div class="col-md-3 text-center">

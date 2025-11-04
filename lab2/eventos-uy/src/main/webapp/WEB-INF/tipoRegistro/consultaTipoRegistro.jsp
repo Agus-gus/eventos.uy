@@ -13,7 +13,7 @@
 		<div class="row">
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			<%
-				DTTipoRegistro tipoRegistro = (DTTipoRegistro) request.getAttribute("tipoRegistro");
+				DtTipoRegistro tipoRegistro = (DtTipoRegistro) request.getAttribute("tipoRegistro");
 			%>
 
 			<div class="col-md-8 listings-container">

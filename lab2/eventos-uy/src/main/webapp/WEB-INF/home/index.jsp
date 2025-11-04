@@ -13,7 +13,7 @@
 		<div class="row">
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			<%
-				List<DTEvento> eventos = (List<DTEvento>) request.getAttribute("eventos");
+				List<DtEvento> eventos = (List<DtEvento>) request.getAttribute("eventos");
 			%>
 
 			<div class="col-md-8 listings-container mt-3">
@@ -30,7 +30,7 @@
 				%>
 				<%
 				if (eventos != null) {
-					for (DTEvento evento : eventos) {
+					for (DtEvento evento : eventos) {
 						//if (evento.getEdiciones().size() != 0) {
 				%>
 				<div class="flight-info card mb-3">

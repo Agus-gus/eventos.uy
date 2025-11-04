@@ -18,8 +18,8 @@
 			
 			<%
 				Boolean modoDetalle = (Boolean) request.getAttribute("modoDetalle");
-				DTEvento evento = (DTEvento) request.getAttribute("evento");
-				List<DTEvento> eventos = (List<DTEvento>) request.getAttribute("eventos");
+				DtEvento evento = (DtEvento) request.getAttribute("evento");
+				List<DtEvento> eventos = (List<DtEvento>) request.getAttribute("eventos");
 				String error = (String) request.getAttribute("error");
 				
 				if (modoDetalle == null) modoDetalle = false;
@@ -88,11 +88,11 @@
 							<h5 class="card-title">Ediciones</h5>
 						</div>
 						<%
-							List<DTEdicion> edicionesConfirmadas = (List<DTEdicion>) request.getAttribute("edicionesConfirmadas");
+							List<DtEdicion> edicionesConfirmadas = (List<DtEdicion>) request.getAttribute("edicionesConfirmadas");
 							if (edicionesConfirmadas != null && !edicionesConfirmadas.isEmpty()) {
 						%>
 							<ul class="list-group list-group-flush">
-								<% for (DTEdicion edicion : edicionesConfirmadas) { %>
+								<% for (DtEdicion edicion : edicionesConfirmadas) { %>
 									<li class="list-group-item list-group-item-action edicion-item"
 										style="cursor: pointer;" 
 										data-edicion="<%= edicion.getNombre() %>">
@@ -124,7 +124,7 @@
 
 					<%
 						if (eventos != null && !eventos.isEmpty()) {
-							for (DTEvento evt : eventos) {
+							for (DtEvento evt : eventos) {
 					%>
 						<div class="card mb-3 evento-card" style="cursor: pointer;" 
 							onclick="window.location.href='<%=request.getContextPath()%>/consultaEvento?evento=<%=evt.getNombre()%>'">

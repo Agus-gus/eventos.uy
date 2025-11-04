@@ -15,7 +15,7 @@
 		<div class="row">
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			<%
-				DTUsuario user = (DTUsuario) session.getAttribute("usuario");
+				DtUsuario user = (DtUsuario) session.getAttribute("usuario");
 			%>
 
 			<div class="col-md-8 listings-container">
@@ -31,10 +31,10 @@
 				}
 				%>
 				<%
-				if(user instanceof DTAsistente){
-					List<DTEdicion> ediciones_edi = (List<DTEdicion>) request.getAttribute("registros_edi");
+				if(user instanceof DtAsistente){
+					List<DtEdicion> ediciones_edi = (List<DtEdicion>) request.getAttribute("registros_edi");
 					if (ediciones_edi != null) {
-						for (DTEdicion edicion : ediciones_edi) {
+						for (DtEdicion edicion : ediciones_edi) {
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
@@ -60,10 +60,10 @@
 						}
 					}
 				} else{
-					List<DTAsistente> ediciones_asi = (List<DTAsistente>) request.getAttribute("registros_asi");
+					List<DtAsistente> ediciones_asi = (List<DtAsistente>) request.getAttribute("registros_asi");
 					String edicion = request.getParameter("nombre_edicion"); 
 					if(ediciones_asi != null){
-						for(DTAsistente asistente : ediciones_asi){
+						for(DtAsistente asistente : ediciones_asi){
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">

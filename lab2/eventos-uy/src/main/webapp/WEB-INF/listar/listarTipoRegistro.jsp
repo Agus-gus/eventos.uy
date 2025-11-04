@@ -13,7 +13,7 @@
 		<div class="row">
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			<%
-				List<DTTipoRegistro> tiposRegistro = (List<DTTipoRegistro>) request.getAttribute("tiposRegistro");
+				List<DtTipoRegistro> tiposRegistro = (List<DtTipoRegistro>) request.getAttribute("tiposRegistro");
 				String action = (String) request.getAttribute("action");
 			%>
 
@@ -31,7 +31,7 @@
 				%>
 				<%
 				if (tiposRegistro != null) {
-					for (DTTipoRegistro tipoRegistro : tiposRegistro) {
+					for (DtTipoRegistro tipoRegistro : tiposRegistro) {
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">

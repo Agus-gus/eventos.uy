@@ -14,9 +14,9 @@
 		<div class="row">
 			<jsp:include page="/WEB-INF/template/sidebar.jsp" />
 			<%
-				List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones");
+				List<DtEdicion> ediciones = (List<DtEdicion>) request.getAttribute("ediciones");
 				String action = (String) request.getAttribute("action");
-				DTUsuario usuario = (DTUsuario) session.getAttribute("usuario");
+				DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
 			%>
 
 			<div class="col-md-8 listings-container">
@@ -33,7 +33,7 @@
 				%>
 				<%
 				if (ediciones != null) {
-					for (DTEdicion edicion : ediciones) {
+					for (DtEdicion edicion : ediciones) {
 				
 				if (!action.equals("AltaPatrocinio")){ %>
 				<div class="flight-info card mb-3">
