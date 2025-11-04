@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ page import="logica.enums.EstadoSesion"%>
+<%@ page import="com.eventosuy.controllers.EstadoSesion"%>
 <%@ page import="publicar.DtUsuario"%>
 <%@ page import="java.util.List"%>
 <!doctype html>

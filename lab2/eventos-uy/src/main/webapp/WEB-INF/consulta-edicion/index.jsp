@@ -3,7 +3,7 @@
 <%@page import="publicar.DtEdicion"%>
 <%@page import="publicar.DtOrganizador"%>
 <%@page import="publicar.DtUsuario"%>
-<%@page import="logica.enums.EstadoEdicion"%>
+<%@page import="com.eventosuy.controllers.EstadoEdicion"%>
 <!doctype html>
 <html>
 
