@@ -36,8 +36,8 @@ public class ConsultaEdicion extends HttpServlet {
 		publicar.WebServices port = service.getWebServicesPort();
 		try {
 			DtEdicion dt_edicion = port.getEdicion(edicion);
-			if (!EstadoEdicion.valueOf(dt_edicion.getEstado())
-							  .equals(EstadoEdicion.ACEPTADA)) {
+			if (!dt_edicion.getEstado().name()
+							  .equals(EstadoEdicion.ACEPTADA.name())) {
 				DtUsuario usr = (DtUsuario) session.getAttribute("usuario");
 				if (usr == null || !usr.getNickname().equals(dt_edicion.getOrganizador())) {
 					session.setAttribute("error", "EdicionNoAceptada");

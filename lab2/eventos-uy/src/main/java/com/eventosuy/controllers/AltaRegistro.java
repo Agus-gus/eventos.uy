@@ -118,13 +118,17 @@ public class AltaRegistro extends HttpServlet {
             StringBuilder json = new StringBuilder();
             json.append("{\"ediciones\": [");
             for (int i = 0; i < ediciones.size(); i++) {
-				DtEdicion dtEdicion = port.getEdicion(ediciones.get(i));
-				if (LocalDate.parse(dtEdicion.getFechaFin()).isAfter(LocalDate.now())) {
-					json.append("\"").append(ediciones.get(i).replace("\"", "\\\"")).append("\"");
-					if (i < ediciones.size() - 1) {
-						json.append(",");
+            	try {
+					DtEdicion dtEdicion = port.getEdicion(ediciones.get(i));
+					if (LocalDate.parse(dtEdicion.getFechaFin()).isAfter(LocalDate.now())) {
+						json.append("\"").append(ediciones.get(i).replace("\"", "\\\"")).append("\"");
+						if (i < ediciones.size() - 1) {
+							json.append(",");
+						}
 					}
-				}
+            	} catch (EdicionNoExiste_Exception err) {
+					response.getWriter().write("{\"ediciones\": [], \"error\": \"Edicion no encontrada\"}");
+            	}
             }
             json.append("]}");
             

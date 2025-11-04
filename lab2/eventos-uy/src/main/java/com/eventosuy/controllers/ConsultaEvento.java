@@ -46,7 +46,7 @@ public class ConsultaEvento extends HttpServlet {
                         try {
                             DtEdicion edicion = port.getEdicion(nombreEdicion);
                             // Solo agregar si el estado es "Aceptada"
-                            if (edicion.getEstado() != null && edicion.getEstado().equalsIgnoreCase("Aceptada")) {
+                            if (edicion.getEstado() != null && edicion.getEstado().name().equalsIgnoreCase("Aceptada")) {
                                 edicionesConfirmadas.add(edicion);
                             }
                         } catch (EdicionNoExiste_Exception e) {
