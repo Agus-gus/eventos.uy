@@ -1,4 +1,5 @@
 <!-- Header Template-->
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="com.eventosuy.controllers.EstadoSesion" %>
 <%@page import="publicar.DtUsuario"%>
 <nav class="navbar navbar-light" id="header">
