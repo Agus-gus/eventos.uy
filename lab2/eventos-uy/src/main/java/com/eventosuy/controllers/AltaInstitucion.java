@@ -49,7 +49,7 @@ public class AltaInstitucion extends HttpServlet {
 
 		try {
 			port.altaInstitucion(institucion);
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		} catch (InstitucionYaExiste_Exception e) {
 			saveFormData(request);
 			session.setAttribute("error", "La institucion ya existe.");

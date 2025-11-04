@@ -144,6 +144,6 @@ public class AltaEdicion extends HttpServlet {
 			request.setAttribute("error", e.getMessage());
 		} 
 
-		response.sendRedirect("/eventos-uy/home");
+		response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	}
 }

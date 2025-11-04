@@ -3,7 +3,7 @@
 <%@page import="publicar.DtUsuario"%>
 <nav class="navbar navbar-light" id="header">
     <div class="container-fluid">
-        <a class="navbar-brand btn-link" href="/eventos-uy/home"> Eventos.uy </a>
+        <a class="navbar-brand btn-link" href="/eventos-uy-0.0.1-SNAPSHOT/home"> Eventos.uy </a>
         <form class="d-flex w-50" role="search">
             <input
                 class="form-control me-2"
@@ -26,14 +26,14 @@
         </a> 
         <!-- TODO: logout -->
         <a
-                href="/eventos-uy/home" class="btn btn-link" id="cerrar_sesion">
+                href="/eventos-uy-0.0.1-SNAPSHOT/home" class="btn btn-link" id="cerrar_sesion">
                 Cerrar Sesión 
         </a>
         </div>
         <% } else { %>
         <div class="d-flex">
-			<a href="/eventos-uy/login" class="btn btn-link"> Iniciar Sesión </a>
-            <a href="/eventos-uy/sign-up" class="btn btn-link"> Registrarme </a>
+			<a href="/eventos-uy-0.0.1-SNAPSHOT/login" class="btn btn-link"> Iniciar Sesión </a>
+            <a href="/eventos-uy-0.0.1-SNAPSHOT/sign-up" class="btn btn-link"> Registrarme </a>
         </div>
         <% } %>
     </div>

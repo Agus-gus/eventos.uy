@@ -41,7 +41,7 @@ public class ConsultaEdicion extends HttpServlet {
 				DtUsuario usr = (DtUsuario) session.getAttribute("usuario");
 				if (usr == null || !usr.getNickname().equals(dt_edicion.getOrganizador())) {
 					session.setAttribute("error", "EdicionNoAceptada");
-					resp.sendRedirect("/eventos-uy/home");
+					resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 					return;
 				}
 			}
@@ -58,13 +58,13 @@ public class ConsultaEdicion extends HttpServlet {
 			req.getRequestDispatcher("/WEB-INF/consulta-edicion/index.jsp").forward(req, resp);
 		} catch (EdicionNoExiste_Exception e) {
 			session.setAttribute("error", "EdicionNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		} catch (EventoNoExiste_Exception e) {
 			session.setAttribute("error", "EventoNoExiste (desde /consulta-edicion)");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		} catch (OrganizadorNoExiste_Exception e) {
 			session.setAttribute("error", "OrganizadorNoExsiste (desde /consulta-edicion)");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		}
 	}
 

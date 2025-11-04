@@ -22,7 +22,7 @@
                             <form 
                             	id="form"
                             	method="POST"
-                            	action="/eventos-uy/alta-edicion"
+                            	action="/eventos-uy-0.0.1-SNAPSHOT/alta-edicion"
                             	enctype="multipart/form-data"
                             >
                             	<input type="hidden" name="evento" id="evento" />
@@ -198,7 +198,7 @@
 					// Debounce the AJAX call (wait 500ms after user stops typing)
 					checkTimeout = setTimeout(function () {
 						const nombre = encodeURIComponent(nombreInput.value);
-						const url = "/eventos-uy/alta-edicion?check_nombre=true&nombre=" + nombre;
+						const url = "/eventos-uy-0.0.1-SNAPSHOT/alta-edicion?check_nombre=true&nombre=" + nombre;
 						
 						fetch(url)
 							.then(function(response) {

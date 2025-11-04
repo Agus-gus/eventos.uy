@@ -38,9 +38,6 @@ public class Home extends HttpServlet {
 		if (session.getAttribute("estado_sesion") == null) {
 			session.setAttribute("estado_sesion", EstadoSesion.NO_LOGIN);
 		}
-		if (session.getAttribute("init_datos") == null) {
-			session.setAttribute("init_datos", false);
-		}
 	}
 
 	/**
@@ -53,18 +50,9 @@ public class Home extends HttpServlet {
 		return (EstadoSesion) request.getSession().getAttribute("estado_sesion");
 	}
 
-	public static boolean getCond(HttpServletRequest request) {
-		return (boolean) request.getSession().getAttribute("init_datos");
-	}
-
 	private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		initSession(req, resp);
 
-		if (!getCond(req)) {
-			resp.sendRedirect("/eventos-uy/init");
-			return;
-		}
-		
 		String category = req.getParameter("category");
 		List<DtEvento> eventos_cats = new ArrayList<>();
 		publicar.WebServicesService service = new publicar.WebServicesService();

@@ -41,10 +41,10 @@ public class ListarTiposRegistro extends HttpServlet {
 			req.setAttribute("action", action);
 		} catch(EdicionNoExiste_Exception e) {
 			session.setAttribute("error", "EdicionNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		} catch(TipoRegistroNoExiste_Exception e) {
 			session.setAttribute("error", "TipoRegistroNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		}
 
 	    req.getRequestDispatcher("/WEB-INF/listar/listarTipoRegistro.jsp").forward(req, resp);

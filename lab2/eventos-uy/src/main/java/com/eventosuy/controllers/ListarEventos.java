@@ -49,7 +49,7 @@ public class ListarEventos extends HttpServlet {
 					}
 				} catch(Exception e) {
 					session.setAttribute("error", "EventoNoExiste");
-					resp.sendRedirect("/eventos-uy/home");
+					resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 				}
 			}
 		}else{
@@ -60,7 +60,7 @@ public class ListarEventos extends HttpServlet {
 					eventos.add(port.getEvento(evento));
 				} catch(Exception e) {
 					session.setAttribute("error", "EventoNoExiste");
-					resp.sendRedirect("/eventos-uy/home");
+					resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 				}
 			}
 		}

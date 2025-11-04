@@ -79,7 +79,7 @@
 						<li class="list-group-item p-0">
 							<a
 								class="list-group-item list-group-item-action list-group-flush"
-								href="/eventos-uy/consultaEvento?evento=<%=java.net.URLEncoder.encode(edicion.getEvento(), "UTF-8") %>"
+								href="/eventos-uy-0.0.1-SNAPSHOT/consultaEvento?evento=<%=java.net.URLEncoder.encode(edicion.getEvento(), "UTF-8") %>"
 								>
 								<img
 									src="resources/img/<%= evento.getImage() %>"
@@ -102,7 +102,7 @@
 						<li class="list-group-item p-0">
 							<a
 								class="list-group-item list-group-item-action list-group-flush"
-								href="/eventos-uy/perfil?nickname=<%= java.net.URLEncoder.encode(edicion.getOrganizador(), "UTF-8") %>"
+								href="/eventos-uy-0.0.1-SNAPSHOT/perfil?nickname=<%= java.net.URLEncoder.encode(edicion.getOrganizador(), "UTF-8") %>"
 							>
 								<img
 									src="resources/img/<%= organizador.getImage() %>"
@@ -128,7 +128,7 @@
 						<li class="list-group-item list-group-item-action list-group-flush">
 							<a	
 								class="text-decoration-none text-dark"
-								href="/eventos-uy/consultaTipoRegistro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8")%>&tipoRegistro=<%= java.net.URLEncoder.encode(tipoRegistro, "UTF-8") %>"
+								href="/eventos-uy-0.0.1-SNAPSHOT/consultaTipoRegistro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8")%>&tipoRegistro=<%= java.net.URLEncoder.encode(tipoRegistro, "UTF-8") %>"
 							>
 								<%= tipoRegistro %>
 							</a>
@@ -138,7 +138,7 @@
 						<li class="list-group-item list-group-item-action list-group-flush">
 							<a	
 								class="text-decoration-none text-primary"
-								href="/eventos-uy/alta-tipo-registro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
+								href="/eventos-uy-0.0.1-SNAPSHOT/alta-tipo-registro?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
 							>
 								<i class="bi bi-plus-circle"></i> Agregar tipo de registro...
 							</a>
@@ -158,7 +158,7 @@
 						<li class="list-group-item list-group-item-action list-group-flush">
 							<a	
 								class="text-decoration-none text-dark"
-								href="/eventos-uy/consultaPatrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
+								href="/eventos-uy-0.0.1-SNAPSHOT/consultaPatrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
 							>
 								<%= patrocinio %>
 							</a>
@@ -175,7 +175,7 @@
 						<li class="list-group-item list-group-item-action list-group-flush">
 							<a	
 								class="text-decoration-none text-primary"
-								href="/eventos-uy/altaPatrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
+								href="/eventos-uy-0.0.1-SNAPSHOT/altaPatrocinio?edicion=<%= java.net.URLEncoder.encode(edicion.getNombre(), "UTF-8") %>"
 							>
 								<i class="bi bi-plus-circle"></i> Agregar patrocinio...
 							</a>

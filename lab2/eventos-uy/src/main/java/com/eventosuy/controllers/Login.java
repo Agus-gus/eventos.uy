@@ -59,7 +59,7 @@ public class Login extends HttpServlet {
 			}
 
 			session.setAttribute("usuario", usuario);
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		} else {
 			req.setAttribute("error", "ContrasenaIncorrecta");
@@ -78,7 +78,7 @@ public class Login extends HttpServlet {
 		EstadoSesion estado = (EstadoSesion) session.getAttribute("estado_sesion");
 
 		if (estado != null && estado.equals(EstadoSesion.LOGIN_CORRECTO)) {
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		}
 		
@@ -117,6 +117,6 @@ public class Login extends HttpServlet {
 		session.setAttribute("init_datos", init_datos);
 		session.setAttribute("estado_sesion", EstadoSesion.NO_LOGIN);
 
-		response.sendRedirect("/eventos-uy/home");
+		response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	}
 }

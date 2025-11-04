@@ -37,10 +37,10 @@ public class ConsultaTipoRegistro extends HttpServlet {
 			req.getRequestDispatcher("/WEB-INF/tipoRegistro/consultaTipoRegistro.jsp").forward(req, resp);
 		} catch (TipoRegistroNoExiste_Exception e) {
 			session.setAttribute("error", "TipoRegistroNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		} catch (EdicionNoExiste_Exception e) {
 			session.setAttribute("error", "EdicionNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		}
 	}
 

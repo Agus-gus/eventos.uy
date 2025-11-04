@@ -24,7 +24,7 @@ public class Init extends HttpServlet {
 		if ((boolean) session.getAttribute("init_datos"))
 			throw new ServletException("Sesion ya fue previamente inicializada");
 
-		resp.sendRedirect("/eventos-uy/home");
+		resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	}
 
 	/**

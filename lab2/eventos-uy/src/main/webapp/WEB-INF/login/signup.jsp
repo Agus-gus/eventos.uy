@@ -252,7 +252,7 @@ body {
 				</div>
 				<div class="login-link">
 					<div class="d-flex flex-column align-items-end">
-						<a href="/eventos-uy/login">Ya estas registrado?</a>
+						<a href="/eventos-uy-0.0.1-SNAPSHOT/login">Ya estas registrado?</a>
 					</div>
 				</div>
 			</form>

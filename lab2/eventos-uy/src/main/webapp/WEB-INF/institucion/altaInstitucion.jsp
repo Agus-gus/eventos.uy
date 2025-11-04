@@ -29,7 +29,7 @@
 				<div class="card mb-3 mt-3">
 					<div class="card-body">
 						<h5 class="card-title mb-3">Nueva Institución</h5>
-						<form id="altaInstitucionForm" action="/eventos-uy/altaInstitucion" method="POST">
+						<form id="altaInstitucionForm" action="/eventos-uy-0.0.1-SNAPSHOT/altaInstitucion" method="POST">
 							<div class="mb-3">
 								<label for="nombre" class="form-label">Nombre <span
 									class="text-danger">*</span>
@@ -65,7 +65,7 @@
 							</div>
 
 							<div class="d-flex justify-content-end gap-2">
-								<a href="/eventos-uy/home" type="reset"
+								<a href="/eventos-uy-0.0.1-SNAPSHOT/home" type="reset"
 									class="btn btn-outline-secondary"> Cancelar </a>
 								<button type="submit" class="btn btn-primary" id="guardarBtn">
 									Guardar Institución</button>

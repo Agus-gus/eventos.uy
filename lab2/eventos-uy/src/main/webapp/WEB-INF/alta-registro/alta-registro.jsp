@@ -50,7 +50,7 @@
                             <form
                             	id="form"
                             	method="POST"
-                            	action="/eventos-uy/alta-registro"
+                            	action="/eventos-uy-0.0.1-SNAPSHOT/alta-registro"
                             >
                                 <div class="mb-3">
                                     <label for="evento" class="form-label"
@@ -278,7 +278,7 @@
 					tipoRegistroSelect.innerHTML = '<option selected disabled value="">Seleccione un tipo</option>';
 					precioInput.value = "$ -";
 
-					const url = "/eventos-uy/alta-registro?get_ediciones=" + encodeURIComponent(nombreEvento);
+					const url = "/eventos-uy-0.0.1-SNAPSHOT/alta-registro?get_ediciones=" + encodeURIComponent(nombreEvento);
 					
 					fetch(url)
 						.then(function(response) {
@@ -315,7 +315,7 @@
 					tipoRegistroSelect.innerHTML = '<option selected disabled value="">Cargando...</option>';
 					precioInput.value = "$ -";
 
-					const url = "/eventos-uy/alta-registro?get_tipos_registro=" + encodeURIComponent(nombreEdicion);
+					const url = "/eventos-uy-0.0.1-SNAPSHOT/alta-registro?get_tipos_registro=" + encodeURIComponent(nombreEdicion);
 					
 					fetch(url)
 						.then(function(response) {
@@ -355,7 +355,7 @@
 
 					precioInput.value = "Cargando...";
 
-					const url = "/eventos-uy/alta-registro?get_precio_edicion=" + encodeURIComponent(nombreEdicion) + 
+					const url = "/eventos-uy-0.0.1-SNAPSHOT/alta-registro?get_precio_edicion=" + encodeURIComponent(nombreEdicion) + 
 								"&get_precio_tipo=" + encodeURIComponent(nombreTipoRegistro);
 					
 					fetch(url)

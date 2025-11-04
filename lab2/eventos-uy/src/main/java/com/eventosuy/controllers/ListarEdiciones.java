@@ -78,13 +78,13 @@ public class ListarEdiciones extends HttpServlet {
 	        req.setAttribute("action", action);
 	    } catch(EventoNoExiste_Exception e) {
 	    	session.setAttribute("error", "EventoNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	    } catch(EdicionNoExiste_Exception e) {
 	    	session.setAttribute("error", "EdicionNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	    } catch(OrganizadorNoExiste_Exception e) {
 	    	session.setAttribute("error", "OrganizadorNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	    }
 
 	    req.getRequestDispatcher("/WEB-INF/listar/listarEdiciones.jsp").forward(req, resp);

@@ -190,10 +190,10 @@ public class AltaTipoRegistro extends HttpServlet {
 			req.getRequestDispatcher("/WEB-INF/tipoRegistro/altaTipoRegistro.jsp").forward(req, resp);
 		} catch (EventoNoExiste_Exception e) {
 			session.setAttribute("error", "EventoNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		} catch (EdicionNoExiste_Exception e) {
 			session.setAttribute("error", "EdicionNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		}
 	}
 }

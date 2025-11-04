@@ -149,13 +149,13 @@
 									<% if (usr != null && usuario.getNickname().equals(usr.getNickname())) { %>
 										<div class="d-flex align-items-center mb-3">
 											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
-											<a href="/eventos-uy/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>"  class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
+											<a href="/eventos-uy-0.0.1-SNAPSHOT/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>"  class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
 											<span class="text-muted">(<%= edicion.getEstado() %>)</span>
 										</div>
 									<% } else if (edicion.getEstado().equals("Aceptada")) { %>
 										<div class="d-flex align-items-center mb-3">
 											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
-											<a href="/eventos-uy/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
+											<a href="/eventos-uy-0.0.1-SNAPSHOT/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
 										</div>
 									<% } %>
 								<% } if (ediciones.isEmpty()) { %>

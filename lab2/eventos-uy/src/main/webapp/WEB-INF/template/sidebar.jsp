@@ -24,7 +24,7 @@ if (usr != null) {
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="/eventos-uy/usuarios"
+						<a href="/eventos-uy-0.0.1-SNAPSHOT/usuarios"
 							>Consulta de Usuario</a
 						>
 					</li>
@@ -41,7 +41,7 @@ if (usr != null) {
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="/eventos-uy/listarEventos?action=ConsultaEdicion"
+						<a href="/eventos-uy-0.0.1-SNAPSHOT/listarEventos?action=ConsultaEdicion"
 							>Consulta de Edición de Evento</a
 						>
 					</li>
@@ -61,7 +61,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="/eventos-uy/listarEventos?action=AltaEdicion"
+							<a href="/eventos-uy-0.0.1-SNAPSHOT/listarEventos?action=AltaEdicion"
 								>Alta de Edición de Evento</a
 							>
 						</li>
@@ -83,7 +83,7 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="/eventos-uy/alta-registro"
+							<a href="/eventos-uy-0.0.1-SNAPSHOT/alta-registro"
 								>Registro a Edición de Evento</a
 							>
 						</li>
@@ -108,7 +108,7 @@ if (usr != null) {
 					<li
 						class="list-group-item list-group-item-action list-group-flush"
 					>
-						<a href="/eventos-uy/listarEventos?action=ConsultaPatrocinio"
+						<a href="/eventos-uy-0.0.1-SNAPSHOT/listarEventos?action=ConsultaPatrocinio"
 							>Consulta de Patrocinio</a
 						>
 					</li>
@@ -116,12 +116,12 @@ if (usr != null) {
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="/eventos-uy/altaInstitucion">Alta de Institución</a>
+							<a href="/eventos-uy-0.0.1-SNAPSHOT/altaInstitucion">Alta de Institución</a>
 						</li>
 						<li
 							class="list-group-item list-group-item-action list-group-flush"
 						>
-							<a href="/eventos-uy/listarEventos?action=AltaPatrocinio">Alta de Patrocinio</a>
+							<a href="/eventos-uy-0.0.1-SNAPSHOT/listarEventos?action=AltaPatrocinio">Alta de Patrocinio</a>
 						</li>
 					<% } %>
 				</ul>

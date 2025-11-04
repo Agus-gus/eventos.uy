@@ -34,7 +34,7 @@ public class SignUp extends HttpServlet {
 	{
 		EstadoSesion estado = getEstadoSesion(request);	
 		if (estado != null && estado.equals(EstadoSesion.LOGIN_CORRECTO)) {
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		}
     	publicar.WebServicesService service = new publicar.WebServicesService();
@@ -83,7 +83,7 @@ public class SignUp extends HttpServlet {
 			port.altaUsuario(usuario);
 			session.setAttribute("estado_sesion", EstadoSesion.LOGIN_CORRECTO);
 			session.setAttribute("usuario", usuario);
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		} catch (UsuarioNicknameRepetido_Exception e) {
 			saveFormData(request);
 			request.setAttribute("error", "El nickname ya esta en uso");

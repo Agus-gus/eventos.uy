@@ -57,10 +57,10 @@ public class ListarRegistros extends HttpServlet {
 	
 	    } catch(UsuarioNoExiste_Exception e) {
 	    	session.setAttribute("error", "UsuarioNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	    } catch(EdicionNoExiste_Exception e) {
 	    	session.setAttribute("error", "EdicionNoExiste");
-			resp.sendRedirect("/eventos-uy/home");
+			resp.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	    }
 
 	}

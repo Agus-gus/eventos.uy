@@ -120,7 +120,7 @@ public class Perfil extends HttpServlet {
         port.modificarUsuario(usuarioModificado);
         DtUsuario usuarioActualizado = port.getUsuario(usuarioModificado.getNickname());
         session.setAttribute("usuario", usuarioActualizado);
-        response.sendRedirect("/eventos-uy/perfil?nickname=" + usuarioActualizado.getNickname());
+        response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/perfil?nickname=" + usuarioActualizado.getNickname());
 		} catch (UsuarioNoExiste_Exception err) {
 			err.printStackTrace();
 		}

@@ -60,13 +60,13 @@ public class AltaRegistro extends HttpServlet {
 
 		EstadoSesion estado_sesion = (EstadoSesion) session.getAttribute("estado_sesion");
 		if (!estado_sesion.equals(EstadoSesion.LOGIN_CORRECTO)) {
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		}
 		
 		DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
 		if (!(usuario instanceof DtAsistente)) {
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		}
 		
@@ -85,7 +85,7 @@ public class AltaRegistro extends HttpServlet {
 	            request.setAttribute("lista_ediciones", ediciones);
 	        } catch (EventoNoExiste_Exception e) {
 	            request.setAttribute("error", "El evento especificado no existe");
-	            response.sendRedirect("/eventos-uy/home");
+	            response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	            return;
 	        }
 	    }
@@ -97,7 +97,7 @@ public class AltaRegistro extends HttpServlet {
 	            request.setAttribute("lista_tipos_registro", tiposRegistro);
 	        } catch (EdicionNoExiste_Exception e) {
 	            request.setAttribute("error", "La edición especificada no existe");
-	            response.sendRedirect("/eventos-uy/home");
+	            response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 	            return;
 	        }
 	    }                                    
@@ -189,19 +189,19 @@ public class AltaRegistro extends HttpServlet {
 		HttpSession session = request.getSession(false);
 		
 		if (session == null) {
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		}
 		
 		EstadoSesion estado_sesion = (EstadoSesion) session.getAttribute("estado_sesion");
 		if (estado_sesion == null || !estado_sesion.equals(EstadoSesion.LOGIN_CORRECTO)) {
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		}
 		
 		DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
 		if (!(usuario instanceof DtAsistente)) {
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		}
 		
@@ -246,7 +246,7 @@ public class AltaRegistro extends HttpServlet {
 			registro.setCosto(costo);
 			
 			port.registrarUsuarioAEvento(registro);
-			response.sendRedirect("/eventos-uy/home");
+			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 		} catch (EdicionNoExiste_Exception e) {
 			request.setAttribute("error", "La edición seleccionada no existe");
 			doGet(request, response);
