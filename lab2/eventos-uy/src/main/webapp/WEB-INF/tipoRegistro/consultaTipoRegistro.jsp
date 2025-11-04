@@ -36,7 +36,7 @@
 						<div class="col-md-8">
 							<div class="card-body">
 								<h5 class="card-title"> <%=tipoRegistro.getNombre()%> </h5>
-								<p class="card-text"><strong>Descripcion:</strong><br> <%=tipoRegistro.getDescripcion() %></p>
+								<p class="card-text"><strong>Descripción:</strong><br> <%=tipoRegistro.getDescripcion() %></p>
 								<p class="card-text"><Strong>Costo:$</Strong> <%=tipoRegistro.getCosto() %><br>
 								<Strong>Cupos:</Strong> <%=tipoRegistro.getCupos()%> <br> </p>
 							</div>

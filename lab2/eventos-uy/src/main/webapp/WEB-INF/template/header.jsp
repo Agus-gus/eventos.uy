@@ -27,12 +27,12 @@
         <!-- TODO: logout -->
         <a
                 href="/eventos-uy/home" class="btn btn-link" id="cerrar_sesion">
-                Cerrar Sesion 
+                Cerrar Sesión 
         </a>
         </div>
         <% } else { %>
         <div class="d-flex">
-			<a href="/eventos-uy/login" class="btn btn-link"> Iniciar Sesion </a>
+			<a href="/eventos-uy/login" class="btn btn-link"> Iniciar Sesión </a>
             <a href="/eventos-uy/sign-up" class="btn btn-link"> Registrarme </a>
         </div>
         <% } %>

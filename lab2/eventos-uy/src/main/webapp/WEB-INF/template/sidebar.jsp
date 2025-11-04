@@ -42,7 +42,7 @@ if (usr != null) {
 						class="list-group-item list-group-item-action list-group-flush"
 					>
 						<a href="/eventos-uy/listarEventos?action=ConsultaEdicion"
-							>Consulta de Edicion de Evento</a
+							>Consulta de Edición de Evento</a
 						>
 					</li>
 					<li

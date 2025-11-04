@@ -165,19 +165,19 @@ body {
 				</div>
 
 				<div class="mb-3">
-					<label for="password" class="form-label"> Contrasena </label> <input
+					<label for="password" class="form-label"> Contraseña </label> <input
 						type="password" class="form-control" id="password" name="password"
 						placeholder="**********" required />
-					<div class="error-message" id="password-error">La contrasena
+					<div class="error-message" id="password-error">La contraseña
 						es requerida</div>
 				</div>
 				<div class="mb-3">
 					<label for="confirmPassword" class="form-label"> Confirme
-						la contrasena </label> <input type="password" class="form-control"
+						la contraseña </label> <input type="password" class="form-control"
 						id="confirmPassword" name="confirmPassword"
 						placeholder="**********" required />
 					<div class="error-message" id="password-error">Se debe
-						confirmar la contrasena</div>
+						confirmar la contraseña</div>
 				</div>
 
 				<div class="mb-3">
@@ -216,9 +216,9 @@ body {
 					</div>
 
 					<div class="mb-3">
-						<label for="institucion" class="form-label">Institucion</label> <select
+						<label for="institucion" class="form-label">Institución</label> <select
 							class="form-control" id="institucion" name="institucion">
-							<option value="">Seleccione una institucion</option>
+							<option value="">Seleccione una institución</option>
 							<%
 							List<String> instituciones = (List<String>) request.getAttribute("instituciones");
 							if (instituciones != null) {
@@ -233,12 +233,12 @@ body {
 				<!-- Campos específicos para Organizador -->
 				<div id="organizador-form" class="role-form" style="display: none;">
 					<div class="mb-3">
-						<label for="descripcion" class="form-label">Descripcion</label> <input
+						<label for="descripcion" class="form-label">Descripción</label> <input
 							type="text" class="form-control" id="descripcion"
-							name="descripcion" value="${descripcion != null ? descripcion : ''}" placeholder="Descripcion" required />
+							name="descripcion" value="${descripcion != null ? descripcion : ''}" placeholder="Descripción" required />
 					</div>
 					<div class="error-message" id="sign-up-error">Por favor
-						ingrese una descripcion</div>
+						ingrese una descripción</div>
 
 					<div class="mb-3">
 						<label for="link" class="form-label">Link</label> <input
@@ -306,7 +306,7 @@ body {
 
 		  if (password !== confirmPassword) {
 			e.preventDefault();
-			alert('Las contrase�as no coinciden. Por favor, verifica.');
+			alert('Las contrase�as no coinciden. Por favor, verifica.');
 		  }
 		});
 	  });

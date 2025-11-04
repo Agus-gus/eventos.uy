@@ -78,7 +78,7 @@
 							<strong>Nickname: </strong><%=usuario.getNickname()%>
 						</p>
 						<p>
-							<strong>Correo Electronico: </strong><%=usuario.getEmail()%>
+							<strong>Correo Electrónico: </strong><%=usuario.getEmail()%>
 						</p>
 						<!-- Campos de Asistente -->
 						<% if (usuario instanceof DTAsistente) { %>
@@ -94,7 +94,7 @@
 							</div>
 							<div class="d-flex align-items-center">
 								<p>
-									<strong>Institucion: </strong>
+									<strong>Institución: </strong>
 									<%= ((DTAsistente) usuario).getInstitucion() != null ? ((DTAsistente) usuario).getInstitucion() : "No tiene" %>
 								</p>
 							</div>
@@ -102,7 +102,7 @@
 						<% } else if (usuario instanceof DTOrganizador) { %>
 							<div class="d-flex align-items-center">
 								<p>
-									<strong>Descripcion: </strong><%=((DTOrganizador) usuario).getDescripcion()%>
+									<strong>Descripción: </strong><%=((DTOrganizador) usuario).getDescripcion()%>
 								</p>
 							</div>
 							<div class="d-flex align-items-center">
@@ -197,7 +197,7 @@
 						<%} else {%>
 						
 						<div class="mb-3">
-							<label for="descripcion" class="form-label">Descripcion</label>
+							<label for="descripcion" class="form-label">Descripción</label>
 							<input type="text" class="form-control" id="descripcion" name="descripcion" value= "<%= ((DTOrganizador) usuario).getDescripcion() %>" required>
 						</div>
 						<div class="mb-3">
@@ -207,12 +207,12 @@
 					
 						<%} %>
 						<div class="mb-3">
-							<label for="password" class="form-label">Nueva Contrasena</label>
+							<label for="password" class="form-label">Nueva Contraseña</label>
 							<input type="password" class="form-control" id="password" name="password" placeholder="">
 						</div>
 						
 						<div class="mb-3">
-							<label for="confirmarPassword" class="form-label">Confirmar Contrasena</label>
+							<label for="confirmarPassword" class="form-label">Confirmar Contraseña</label>
 							<input type="password" class="form-control" id="confirmarPassword" placeholder="">
 						</div>
 

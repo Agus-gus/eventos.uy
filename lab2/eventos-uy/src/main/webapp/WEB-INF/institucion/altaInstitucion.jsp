@@ -28,7 +28,7 @@
 			
 				<div class="card mb-3 mt-3">
 					<div class="card-body">
-						<h5 class="card-title mb-3">Nueva Institucion</h5>
+						<h5 class="card-title mb-3">Nueva Institución</h5>
 						<form id="altaInstitucionForm" action="/eventos-uy/altaInstitucion" method="POST">
 							<div class="mb-3">
 								<label for="nombre" class="form-label">Nombre <span
@@ -37,16 +37,16 @@
 									value="${nombre != null ? nombre : ''}" placeholder="Nombre de la institucion en la plataforma"
 									required />
 								<div id="nombreError" class="text-danger mt-1"
-									style="display: none;">Ya existe una institucion con este
+									style="display: none;">Ya existe una institución con este
 									nombre</div>
 							</div>
 
 							<div class="mb-3">
-								<label for="descripcion" class="form-label">Descripcion
+								<label for="descripcion" class="form-label">Descripción
 									<span class="text-danger">*</span>
 								</label>
 								<textarea class="form-control" id="descripcion" name="descripcion" rows="4"
-									 placeholder="Descripcion de la institucion" required>${descripcion != null ? descripcion : ''}</textarea>
+									 placeholder="Descripción de la institución" required>${descripcion != null ? descripcion : ''}</textarea>
 							</div>
 
 							<div class="mb-3">
@@ -68,7 +68,7 @@
 								<a href="/eventos-uy/home" type="reset"
 									class="btn btn-outline-secondary"> Cancelar </a>
 								<button type="submit" class="btn btn-primary" id="guardarBtn">
-									Guardar Institucion</button>
+									Guardar Institución</button>
 							</div>
 						</form>
 					</div>

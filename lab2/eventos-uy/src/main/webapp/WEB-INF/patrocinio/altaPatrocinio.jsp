@@ -50,7 +50,7 @@
                     <div class="mb-3">
                         <label for="institucion" class="form-label">Institución</label>
                         <select class="form-select" id="institucion" name="institucion" required>
-                            <option value="" selected disabled>--- Seleccionar Institucion ---</option>
+                            <option value="" selected disabled>--- Seleccionar Institución ---</option>
                             <% for (String inst : instituciones) { %>
                                 <option value="<%= inst %>" <%= patrocinio != null && inst.equals(patrocinio.getInstitucion()) ? "selected" : "" %>>
                                 <%= inst %>
