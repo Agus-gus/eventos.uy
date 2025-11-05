@@ -15,9 +15,9 @@ public class Evento {
     private String descripcion;
     private LocalDate fechaAlta;
     private String image;
-
     private List<Categoria> categorias;
     private Map<String, Edicion> ediciones;
+    private Boolean finalizado;
 
     public Evento(DTEvento dtEvento) {
         ManejadorEventos MEV = ManejadorEventos.getInstancia();
@@ -39,6 +39,7 @@ public class Evento {
             }
         }
         this.ediciones = new HashMap<>();
+        this.finalizado = false;
     }
 
     public List<Categoria> getCat() {
@@ -65,6 +66,10 @@ public class Evento {
         return this.image;
     }
 
+    public Boolean estaFinalizado() {
+        return finalizado;
+    }
+
     public DTEvento getDT() {
         DTEvento dte = new DTEvento();
         dte.setNombre(nombre);
@@ -82,6 +87,7 @@ public class Evento {
         	listCategorias.add(categoria.getNombre());
         }
         dte.setCategorias(listCategorias);
+        dte.setFinalizado(finalizado);
 
         return dte;
     }

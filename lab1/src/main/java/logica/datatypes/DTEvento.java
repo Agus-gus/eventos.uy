@@ -16,8 +16,8 @@ public class DTEvento {
     private String fechaAlta;
     private String image;
     private ArrayList<String> categorias;
-
     private ArrayList<String> ediciones;
+    private Boolean finalizado;
 
     // Creadores
     public DTEvento() {
@@ -53,6 +53,10 @@ public class DTEvento {
         return this.image;
     }
 
+    public Boolean estaFinalizado() {
+        return finalizado;
+    }
+
     // Setters
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -84,5 +88,9 @@ public class DTEvento {
 
     public void setImage(String image) {
         this.image = image;
+    }
+
+    public void finalizar(Boolean finalizado) {
+        this.finalizado = finalizado;
     }
 }
