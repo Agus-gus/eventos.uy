@@ -153,7 +153,7 @@
 											<a href="/eventos-uy-0.0.1-SNAPSHOT/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>"  class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
 											<span class="text-muted">(<%= edicion.getEstado() %>)</span>
 										</div>
-									<% } else if (edicion.getEstado().equals("Aceptada")) { %>
+									<% } else if (edicion.getEstado().name().equalsIgnoreCase("Aceptada")) { %>
 										<div class="d-flex align-items-center mb-3">
 											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
 											<a href="/eventos-uy-0.0.1-SNAPSHOT/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>" class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
