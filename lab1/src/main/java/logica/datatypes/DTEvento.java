@@ -53,8 +53,8 @@ public class DTEvento {
         return this.image;
     }
 
-    public Boolean estaFinalizado() {
-        return finalizado;
+    public Boolean getFinalizado() {
+        return this.finalizado;
     }
 
     // Setters
@@ -90,7 +90,7 @@ public class DTEvento {
         this.image = image;
     }
 
-    public void finalizar(Boolean finalizado) {
+    public void setFinalizado(boolean finalizado) {
         this.finalizado = finalizado;
     }
 }
