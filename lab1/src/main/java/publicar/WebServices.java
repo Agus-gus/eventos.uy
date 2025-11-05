@@ -7,6 +7,9 @@ import logica.datatypes.*;
 import excepciones.*;
 
 import java.util.ArrayList;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
 
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebService;
@@ -30,7 +33,24 @@ public class WebServices {
     @WebMethod(exclude = true)
     public void publicar() {
 			//Properties prop = new Properties()
-			endpoint = Endpoint.publish("http://localhost:9128/webservices", this);
+    	Properties props = new Properties();
+        try (InputStream input = WebServices.class.getClassLoader().getResourceAsStream("config.properties")) {
+        	System.out.println("Loading config.properties from: " + WebServices.class.getClassLoader().getResource("config.properties"));
+            props.load(input);
+        } catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+        String host = props.getProperty("service.host");
+        String port = props.getProperty("service.port");
+        String path = props.getProperty("service.path");
+
+        String url = "http://" + host + ":" + port + path;
+        System.out.println("Publicando servicio en: " + url);
+
+        endpoint = Endpoint.publish(url, this);
+        System.out.println("Endpoint published? " + endpoint.isPublished());
     }
 
     @WebMethod(exclude = true)
