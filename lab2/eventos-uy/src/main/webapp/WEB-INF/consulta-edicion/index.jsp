@@ -3,7 +3,7 @@
 <%@page import="publicar.DtEdicion"%>
 <%@page import="publicar.DtOrganizador"%>
 <%@page import="publicar.DtUsuario"%>
-<%@page import="com.eventosuy.controllers.EstadoEdicion"%>
+<%@page import="publicar.EstadoEdicion"%>
 <!doctype html>
 <html>
 
@@ -171,7 +171,7 @@
 							N/C
 						</li>
 					<% } %>
-					<% if (esOrganizador && edicion.getEstado().equals(EstadoEdicion.ACEPTADA.toString())) { %>
+					<% if (esOrganizador && edicion.getEstado().name().equalsIgnoreCase("Aceptada")) { %>
 						<li class="list-group-item list-group-item-action list-group-flush">
 							<a	
 								class="text-decoration-none text-primary"

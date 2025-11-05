@@ -34,7 +34,7 @@ public class ListarEdiciones extends HttpServlet {
     	publicar.WebServicesService service = new publicar.WebServicesService();
 		publicar.WebServices port = service.getWebServicesPort();
 	    DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
-	    String evento = req.getParameter("evento"); /* usar setParameter porque es String? */
+	    String evento = req.getParameter("evento");
 	    List<String> ediciones_str = new ArrayList<>();
 	    try {
 			if(evento != null && !evento.isEmpty()){
@@ -70,7 +70,7 @@ public class ListarEdiciones extends HttpServlet {
 				List<DtEdicion> ediciones = new ArrayList<DtEdicion>();
 				for(String edicion : ediciones_str) {
 					DtEdicion edicion_dt = port.getEdicion(edicion);
-					if(edicion_dt.getEstado().equals(EstadoEdicion.ACEPTADA.toString()) 
+					if(edicion_dt.getEstado().name().equalsIgnoreCase("Aceptada") 
 							|| ((usuario != null && usuario.getNickname().equals(edicion_dt.getOrganizador()))&&(!action.equals("ConsultarRegistro"))))
 						ediciones.add(edicion_dt);
 				}
