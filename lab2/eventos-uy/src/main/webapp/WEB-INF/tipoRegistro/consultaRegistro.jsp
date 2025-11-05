@@ -31,7 +31,7 @@
                                 </h5>
                                 <p class="card-text">
                                     <strong>Fecha de Registro:</strong>
-                                    <%=registro.getFechaReg() %><br />
+                                    <%=registro.getFechaAlta() %><br />
                                     <strong>Costo:</strong> <%=registro.getCosto() %><br />
                                     <%
                                     if (registro.getNombreInstitucion() == null){

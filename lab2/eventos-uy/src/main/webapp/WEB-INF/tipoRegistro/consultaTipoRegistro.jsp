@@ -38,7 +38,7 @@
 								<h5 class="card-title"> <%=tipoRegistro.getNombre()%> </h5>
 								<p class="card-text"><strong>Descripción:</strong><br> <%=tipoRegistro.getDescripcion() %></p>
 								<p class="card-text"><Strong>Costo:$</Strong> <%=tipoRegistro.getCosto() %><br>
-								<Strong>Cupos:</Strong> <%=tipoRegistro.getCupos()%> <br> </p>
+								<Strong>Cupos:</Strong> <%=tipoRegistro.getCupo()%> <br> </p>
 							</div>
 						</div>
 					</div>
