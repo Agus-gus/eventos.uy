@@ -1,11 +1,13 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.List;
 
 import publicar.InstitucionNoExiste_Exception;
 import publicar.UsuarioEmailRepetido_Exception;
 import publicar.UsuarioNicknameRepetido_Exception;
+import publicar.UsuarioNoExiste_Exception;
 import publicar.DtAsistente;
 import publicar.DtOrganizador;
 import publicar.DtUsuario;
@@ -32,6 +34,19 @@ public class SignUp extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException 
 	{
+		String checkNickname = request.getParameter("checkNickname");
+		String checkEmail = request.getParameter("checkEmail");
+		
+		if (checkNickname != null) {
+			validateNickname(checkNickname, response);
+			return;
+		}
+		
+		if (checkEmail != null) {
+			validateEmail(checkEmail, response);
+			return;
+		}
+
 		EstadoSesion estado = getEstadoSesion(request);	
 		if (estado != null && estado.equals(EstadoSesion.LOGIN_CORRECTO)) {
 			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
@@ -45,6 +60,44 @@ public class SignUp extends HttpServlet {
 		request
 			.getRequestDispatcher("/WEB-INF/login/signup.jsp")
 			.forward(request, response);
+	}
+
+	private void validateNickname(String nickname, HttpServletResponse response) throws IOException {
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+		PrintWriter out = response.getWriter();
+		
+		try {
+			publicar.WebServicesService service = new publicar.WebServicesService();
+			publicar.WebServices port = service.getWebServicesPort();
+			
+			port.getUsuario(nickname);
+			out.print("{\"available\": false}");
+		} catch (UsuarioNoExiste_Exception e) {
+			out.print("{\"available\": true}");
+		} catch (Exception e) {
+			out.print("{\"available\": true, \"error\": \"" + e.getMessage() + "\"}");
+		}
+		out.flush();
+	}
+	
+	private void validateEmail(String email, HttpServletResponse response) throws IOException {
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+		PrintWriter out = response.getWriter();
+		
+		try {
+			publicar.WebServicesService service = new publicar.WebServicesService();
+			publicar.WebServices port = service.getWebServicesPort();
+			
+			port.getUsuarioEmail(email);
+			out.print("{\"available\": false}");
+		} catch (UsuarioNoExiste_Exception e) {
+			out.print("{\"available\": true}");
+		} catch (Exception e) {
+			out.print("{\"available\": true, \"error\": \"" + e.getMessage() + "\"}");
+		}
+		out.flush();
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
