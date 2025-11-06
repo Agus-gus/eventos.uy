@@ -261,6 +261,102 @@ body {
 	</div>
 
 	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+		  const form = document.getElementById('editProfileForm');
+		  const nicknameInput = document.getElementById('nickname');
+		  const emailInput = document.getElementById('email');
+
+		  let nicknameAvailable = false;
+		  let emailAvailable = false;
+		  let checkingNickname = false;
+		  let checkingEmail = false;
+		  let nicknameTimeout, emailTimeout;
+
+		  // === Helper to toggle valid/invalid states ===
+		  function setValidationState(input, isValid) {
+			input.classList.remove("is-valid", "is-invalid");
+			if (isValid === true) input.classList.add("is-valid");
+			if (isValid === false) input.classList.add("is-invalid");
+		  }
+
+		  // === Nickname live check ===
+		  nicknameInput.addEventListener("input", function () {
+			clearTimeout(nicknameTimeout);
+			nicknameAvailable = false;
+			setValidationState(nicknameInput, null);
+
+			if (!nicknameInput.value || nicknameInput.value.trim() === '') return;
+
+			nicknameTimeout = setTimeout(() => {
+			  const nickname = encodeURIComponent(nicknameInput.value);
+			  const url = "/eventos-uy-0.0.1-SNAPSHOT/sign-up?checkNickname=" + nickname;
+			  checkingNickname = true;
+
+			  fetch(url)
+				.then(res => res.json())
+				.then(data => {
+				  checkingNickname = false;
+				  nicknameAvailable = !!data.available;
+				  setValidationState(nicknameInput, data.available);
+				})
+				.catch(err => {
+				  console.error("Error checking nickname:", err);
+				  checkingNickname = false;
+				  nicknameAvailable = false;
+				  setValidationState(nicknameInput, false);
+				});
+			}, 500);
+		  });
+
+		  // === Email live check ===
+		  emailInput.addEventListener("input", function () {
+			clearTimeout(emailTimeout);
+			emailAvailable = false;
+			setValidationState(emailInput, null);
+
+			if (!emailInput.value || emailInput.value.trim() === '') return;
+
+			emailTimeout = setTimeout(() => {
+			  const email = encodeURIComponent(emailInput.value);
+			  const url = "/eventos-uy-0.0.1-SNAPSHOT/sign-up?checkEmail=" + email;
+			  checkingEmail = true;
+
+			  fetch(url)
+				.then(res => res.json())
+				.then(data => {
+				  checkingEmail = false;
+				  emailAvailable = !!data.available;
+				  setValidationState(emailInput, data.available);
+				})
+				.catch(err => {
+				  console.error("Error checking email:", err);
+				  checkingEmail = false;
+				  emailAvailable = false;
+				  setValidationState(emailInput, false);
+				});
+			}, 500);
+		  });
+
+		  // === Form submission check ===
+		  form.addEventListener('submit', function(e) {
+			const password = document.getElementById('password').value;
+			const confirmPassword = document.getElementById('confirmPassword').value;
+
+			// prevent submit if validation checks are pending or invalid
+			if (checkingNickname || checkingEmail || !nicknameAvailable || !emailAvailable) {
+			  e.preventDefault();
+			  return;
+			}
+
+			if (password !== confirmPassword) {
+			  e.preventDefault();
+			  alert('Las contraseñas no coinciden. Por favor, verifica.');
+			}
+		  });
+		});
+	</script>
+
+	<script>
 		document.addEventListener("DOMContentLoaded", () => {
 			  const rolAsistente = document.getElementById("rolAsistente");
 			  const rolOrganizador = document.getElementById("rolOrganizador");
@@ -297,20 +393,6 @@ body {
 
 			  toggleForms();
 		});
-	    </script>
-
-	<script>
-	  document.addEventListener('DOMContentLoaded', function() {
-		document.getElementById('editProfileForm').addEventListener('submit', function(e) {
-		  const password = document.getElementById('password').value;
-		  const confirmPassword = document.getElementById('confirmPassword').value;
-
-		  if (password !== confirmPassword) {
-			e.preventDefault();
-			alert('Las contrase�as no coinciden. Por favor, verifica.');
-		  }
-		});
-	  });
 	</script>
 
 	<script
