@@ -1,8 +1,10 @@
 publicar\PatrocinioNoExiste.class
 publicar\RegistroNoExiste_Exception.class
+com\eventosuy\mobile\InitMovil.class
 publicar\UsuarioNoExiste_Exception.class
 publicar\EdicionNoExiste_Exception.class
 publicar\DtUsuarioArray.class
+com\eventosuy\mobile\ListarEdicionesMovil.class
 publicar\EventoNoExiste.class
 publicar\CostoRegistrosGratuitos.class
 publicar\EstadoNoExiste_Exception.class
@@ -10,8 +12,10 @@ publicar\NivelPatrocinio.class
 publicar\DtInstitucion.class
 publicar\EventoYaExiste_Exception.class
 publicar\package-info.class
+com\eventosuy\mobile\HomeMovil.class
 publicar\TipoRegistroYaExiste_Exception.class
 publicar\DtPatrocinio.class
+com\eventosuy\mobile\LogoutMovil.class
 publicar\EventoYaExiste.class
 module-info.class
 publicar\UsuarioNicknameRepetido_Exception.class
@@ -55,7 +59,9 @@ publicar\DtEvento.class
 publicar\TipoRegistroSinCupo_Exception.class
 publicar\DtOrganizador.class
 publicar\RegistroNoExiste.class
+com\eventosuy\mobile\LoginMovil.class
 publicar\YaExistePatrocinio_Exception.class
 publicar\WebServicesService.class
 publicar\TipoRegistroNoExiste.class
+com\eventosuy\mobile\EstadoSesion.class
 publicar\DtEventoArray.class

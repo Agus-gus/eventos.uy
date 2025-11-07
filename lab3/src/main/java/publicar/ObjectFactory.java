@@ -270,19 +270,19 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link DtTipoRegistro }
-     * 
-     */
-    public DtTipoRegistro createDtTipoRegistro() {
-        return new DtTipoRegistro();
-    }
-
-    /**
      * Create an instance of {@link DtPatrocinio }
      * 
      */
     public DtPatrocinio createDtPatrocinio() {
         return new DtPatrocinio();
+    }
+
+    /**
+     * Create an instance of {@link DtTipoRegistro }
+     * 
+     */
+    public DtTipoRegistro createDtTipoRegistro() {
+        return new DtTipoRegistro();
     }
 
     /**

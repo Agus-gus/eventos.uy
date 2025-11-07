@@ -29,8 +29,8 @@ public interface WebServices {
      * 
      * @param arg0
      * @throws UsuarioEmailRepetido_Exception
-     * @throws InstitucionNoExiste_Exception
      * @throws UsuarioNicknameRepetido_Exception
+     * @throws InstitucionNoExiste_Exception
      */
     @WebMethod
     @Action(input = "http://publicar/WebServices/altaUsuarioRequest", output = "http://publicar/WebServices/altaUsuarioResponse", fault = {
@@ -46,52 +46,22 @@ public interface WebServices {
 
     /**
      * 
+     * @param arg1
      * @param arg0
-     * @throws InstitucionYaExiste_Exception
+     * @throws EstadoNoExiste_Exception
+     * @throws EdicionNoExiste_Exception
      */
     @WebMethod
-    @Action(input = "http://publicar/WebServices/altaInstitucionRequest", output = "http://publicar/WebServices/altaInstitucionResponse", fault = {
-        @FaultAction(className = InstitucionYaExiste_Exception.class, value = "http://publicar/WebServices/altaInstitucion/Fault/InstitucionYaExiste")
+    @Action(input = "http://publicar/WebServices/setEstadoRequest", output = "http://publicar/WebServices/setEstadoResponse", fault = {
+        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/setEstado/Fault/EdicionNoExiste"),
+        @FaultAction(className = EstadoNoExiste_Exception.class, value = "http://publicar/WebServices/setEstado/Fault/EstadoNoExiste")
     })
-    public void altaInstitucion(
+    public void setEstado(
         @WebParam(name = "arg0", partName = "arg0")
-        DtInstitucion arg0)
-        throws InstitucionYaExiste_Exception
-    ;
-
-    /**
-     * 
-     * @return
-     *     returns publicar.StringArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarOrganizadoresRequest", output = "http://publicar/WebServices/listarOrganizadoresResponse")
-    public StringArray listarOrganizadores();
-
-    /**
-     * 
-     * @return
-     *     returns publicar.StringArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarInstitucionesRequest", output = "http://publicar/WebServices/listarInstitucionesResponse")
-    public StringArray listarInstituciones();
-
-    /**
-     * 
-     * @param arg0
-     * @throws EventoYaExiste_Exception
-     */
-    @WebMethod
-    @Action(input = "http://publicar/WebServices/altaEventoRequest", output = "http://publicar/WebServices/altaEventoResponse", fault = {
-        @FaultAction(className = EventoYaExiste_Exception.class, value = "http://publicar/WebServices/altaEvento/Fault/EventoYaExiste")
-    })
-    public void altaEvento(
-        @WebParam(name = "arg0", partName = "arg0")
-        DtEvento arg0)
-        throws EventoYaExiste_Exception
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1)
+        throws EdicionNoExiste_Exception, EstadoNoExiste_Exception
     ;
 
     /**
@@ -110,6 +80,21 @@ public interface WebServices {
         @WebParam(name = "arg0", partName = "arg0")
         String arg0)
         throws EventoNoExiste_Exception
+    ;
+
+    /**
+     * 
+     * @param arg0
+     * @throws EventoYaExiste_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publicar/WebServices/altaEventoRequest", output = "http://publicar/WebServices/altaEventoResponse", fault = {
+        @FaultAction(className = EventoYaExiste_Exception.class, value = "http://publicar/WebServices/altaEvento/Fault/EventoYaExiste")
+    })
+    public void altaEvento(
+        @WebParam(name = "arg0", partName = "arg0")
+        DtEvento arg0)
+        throws EventoYaExiste_Exception
     ;
 
     /**
@@ -150,30 +135,212 @@ public interface WebServices {
 
     /**
      * 
-     * @param arg1
      * @param arg0
-     * @throws EstadoNoExiste_Exception
-     * @throws EdicionNoExiste_Exception
+     * @return
+     *     returns publicar.DtInstitucion
+     * @throws InstitucionNoExiste_Exception
      */
     @WebMethod
-    @Action(input = "http://publicar/WebServices/setEstadoRequest", output = "http://publicar/WebServices/setEstadoResponse", fault = {
-        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/setEstado/Fault/EdicionNoExiste"),
-        @FaultAction(className = EstadoNoExiste_Exception.class, value = "http://publicar/WebServices/setEstado/Fault/EstadoNoExiste")
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/getInstitucionRequest", output = "http://publicar/WebServices/getInstitucionResponse", fault = {
+        @FaultAction(className = InstitucionNoExiste_Exception.class, value = "http://publicar/WebServices/getInstitucion/Fault/InstitucionNoExiste")
     })
-    public void setEstado(
+    public DtInstitucion getInstitucion(
         @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1)
-        throws EdicionNoExiste_Exception, EstadoNoExiste_Exception
+        String arg0)
+        throws InstitucionNoExiste_Exception
     ;
 
     /**
      * 
      * @param arg0
+     * @throws YaExistePatrocinio_Exception
+     * @throws TipoRegistroNoExiste_Exception
+     * @throws CostoRegistrosGratuitos_Exception
+     * @throws EdicionNoExiste_Exception
+     * @throws InstitucionNoExiste_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publicar/WebServices/altaPatrocinioRequest", output = "http://publicar/WebServices/altaPatrocinioResponse", fault = {
+        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/EdicionNoExiste"),
+        @FaultAction(className = InstitucionNoExiste_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/InstitucionNoExiste"),
+        @FaultAction(className = TipoRegistroNoExiste_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/TipoRegistroNoExiste"),
+        @FaultAction(className = CostoRegistrosGratuitos_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/CostoRegistrosGratuitos"),
+        @FaultAction(className = YaExistePatrocinio_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/YaExistePatrocinio")
+    })
+    public void altaPatrocinio(
+        @WebParam(name = "arg0", partName = "arg0")
+        DtPatrocinio arg0)
+        throws CostoRegistrosGratuitos_Exception, EdicionNoExiste_Exception, InstitucionNoExiste_Exception, TipoRegistroNoExiste_Exception, YaExistePatrocinio_Exception
+    ;
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publicar.DtUsuario
+     * @throws UsuarioNoExiste_Exception
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/getUsuarioEmailRequest", output = "http://publicar/WebServices/getUsuarioEmailResponse", fault = {
+        @FaultAction(className = UsuarioNoExiste_Exception.class, value = "http://publicar/WebServices/getUsuarioEmail/Fault/UsuarioNoExiste")
+    })
+    public DtUsuario getUsuarioEmail(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0)
+        throws UsuarioNoExiste_Exception
+    ;
+
+    /**
+     * 
+     * @param arg1
+     * @param arg0
+     * @return
+     *     returns publicar.DtPatrocinio
+     * @throws PatrocinioNoExiste_Exception
+     * @throws EdicionNoExiste_Exception
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/getPatrocinioRequest", output = "http://publicar/WebServices/getPatrocinioResponse", fault = {
+        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/getPatrocinio/Fault/EdicionNoExiste"),
+        @FaultAction(className = PatrocinioNoExiste_Exception.class, value = "http://publicar/WebServices/getPatrocinio/Fault/PatrocinioNoExiste")
+    })
+    public DtPatrocinio getPatrocinio(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1)
+        throws EdicionNoExiste_Exception, PatrocinioNoExiste_Exception
+    ;
+
+    /**
+     * 
+     * @return
+     *     returns publicar.DtEventoArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/listarDTEventosRequest", output = "http://publicar/WebServices/listarDTEventosResponse")
+    public DtEventoArray listarDTEventos();
+
+    /**
+     * 
+     * @return
+     *     returns publicar.DtUsuarioArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/listarDTUsuariosRequest", output = "http://publicar/WebServices/listarDTUsuariosResponse")
+    public DtUsuarioArray listarDTUsuarios();
+
+    /**
+     * 
+     * @return
+     *     returns publicar.StringArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/listarEdicionesRequest", output = "http://publicar/WebServices/listarEdicionesResponse")
+    public StringArray listarEdiciones();
+
+    /**
+     * 
+     * @return
+     *     returns publicar.StringArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/listarOrganizadoresRequest", output = "http://publicar/WebServices/listarOrganizadoresResponse")
+    public StringArray listarOrganizadores();
+
+    /**
+     * 
+     * @param arg0
+     * @throws CodigoIncorrecto_Exception
+     * @throws TipoRegistroNoExiste_Exception
+     * @throws AsistenteNoExiste_Exception
+     * @throws PatrocinioNoExiste_Exception
+     * @throws EdicionNoExiste_Exception
+     * @throws RegistroYaExiste_Exception
+     * @throws TipoRegistroSinCupo_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publicar/WebServices/registrarUsuarioAEventoRequest", output = "http://publicar/WebServices/registrarUsuarioAEventoResponse", fault = {
+        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/EdicionNoExiste"),
+        @FaultAction(className = TipoRegistroNoExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/TipoRegistroNoExiste"),
+        @FaultAction(className = AsistenteNoExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/AsistenteNoExiste"),
+        @FaultAction(className = RegistroYaExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/RegistroYaExiste"),
+        @FaultAction(className = TipoRegistroSinCupo_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/TipoRegistroSinCupo"),
+        @FaultAction(className = PatrocinioNoExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/PatrocinioNoExiste"),
+        @FaultAction(className = CodigoIncorrecto_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/CodigoIncorrecto")
+    })
+    public void registrarUsuarioAEvento(
+        @WebParam(name = "arg0", partName = "arg0")
+        DtRegistro arg0)
+        throws AsistenteNoExiste_Exception, CodigoIncorrecto_Exception, EdicionNoExiste_Exception, PatrocinioNoExiste_Exception, RegistroYaExiste_Exception, TipoRegistroNoExiste_Exception, TipoRegistroSinCupo_Exception
+    ;
+
+    /**
+     * 
+     * @return
+     *     returns publicar.StringArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/listarInstitucionesRequest", output = "http://publicar/WebServices/listarInstitucionesResponse")
+    public StringArray listarInstituciones();
+
+    /**
+     * 
+     * @param arg0
+     * @throws InstitucionYaExiste_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publicar/WebServices/altaInstitucionRequest", output = "http://publicar/WebServices/altaInstitucionResponse", fault = {
+        @FaultAction(className = InstitucionYaExiste_Exception.class, value = "http://publicar/WebServices/altaInstitucion/Fault/InstitucionYaExiste")
+    })
+    public void altaInstitucion(
+        @WebParam(name = "arg0", partName = "arg0")
+        DtInstitucion arg0)
+        throws InstitucionYaExiste_Exception
+    ;
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publicar.DtOrganizador
      * @throws OrganizadorNoExiste_Exception
-     * @throws EventoNoExiste_Exception
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/getOrganizadorRequest", output = "http://publicar/WebServices/getOrganizadorResponse", fault = {
+        @FaultAction(className = OrganizadorNoExiste_Exception.class, value = "http://publicar/WebServices/getOrganizador/Fault/OrganizadorNoExiste")
+    })
+    public DtOrganizador getOrganizador(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0)
+        throws OrganizadorNoExiste_Exception
+    ;
+
+    /**
+     * 
+     * @return
+     *     returns publicar.StringArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publicar/WebServices/listarEventosRequest", output = "http://publicar/WebServices/listarEventosResponse")
+    public StringArray listarEventos();
+
+    /**
+     * 
+     * @param arg0
      * @throws EdicionYaExiste_Exception
+     * @throws EventoNoExiste_Exception
+     * @throws OrganizadorNoExiste_Exception
      */
     @WebMethod
     @Action(input = "http://publicar/WebServices/altaEdicionRequest", output = "http://publicar/WebServices/altaEdicionResponse", fault = {
@@ -194,8 +361,8 @@ public interface WebServices {
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarEventosRequest", output = "http://publicar/WebServices/listarEventosResponse")
-    public StringArray listarEventos();
+    @Action(input = "http://publicar/WebServices/listarUsuariosRequest", output = "http://publicar/WebServices/listarUsuariosResponse")
+    public StringArray listarUsuarios();
 
     /**
      * 
@@ -209,22 +376,12 @@ public interface WebServices {
 
     /**
      * 
-     * @return
-     *     returns publicar.StringArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarUsuariosRequest", output = "http://publicar/WebServices/listarUsuariosResponse")
-    public StringArray listarUsuarios();
-
-    /**
-     * 
      * @param arg1
      * @param arg0
      * @return
      *     returns publicar.DtTipoRegistro
-     * @throws EdicionNoExiste_Exception
      * @throws TipoRegistroNoExiste_Exception
+     * @throws EdicionNoExiste_Exception
      */
     @WebMethod
     @WebResult(partName = "return")
@@ -259,26 +416,18 @@ public interface WebServices {
 
     /**
      * 
-     * @return
-     *     returns publicar.StringArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarAsistentesRequest", output = "http://publicar/WebServices/listarAsistentesResponse")
-    public StringArray listarAsistentes();
-
-    /**
-     * 
      * @param arg0
-     * @return
-     *     returns publicar.StringArray
+     * @throws UsuarioNoExiste_Exception
      */
     @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarRegistrosDeRequest", output = "http://publicar/WebServices/listarRegistrosDeResponse")
-    public StringArray listarRegistrosDe(
+    @Action(input = "http://publicar/WebServices/modificarUsuarioRequest", output = "http://publicar/WebServices/modificarUsuarioResponse", fault = {
+        @FaultAction(className = UsuarioNoExiste_Exception.class, value = "http://publicar/WebServices/modificarUsuario/Fault/UsuarioNoExiste")
+    })
+    public void modificarUsuario(
         @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
+        DtUsuario arg0)
+        throws UsuarioNoExiste_Exception
+    ;
 
     /**
      * 
@@ -305,156 +454,25 @@ public interface WebServices {
 
     /**
      * 
-     * @param arg0
-     * @throws UsuarioNoExiste_Exception
-     */
-    @WebMethod
-    @Action(input = "http://publicar/WebServices/modificarUsuarioRequest", output = "http://publicar/WebServices/modificarUsuarioResponse", fault = {
-        @FaultAction(className = UsuarioNoExiste_Exception.class, value = "http://publicar/WebServices/modificarUsuario/Fault/UsuarioNoExiste")
-    })
-    public void modificarUsuario(
-        @WebParam(name = "arg0", partName = "arg0")
-        DtUsuario arg0)
-        throws UsuarioNoExiste_Exception
-    ;
-
-    /**
-     * 
-     * @param arg1
-     * @param arg0
-     * @return
-     *     returns publicar.DtPatrocinio
-     * @throws PatrocinioNoExiste_Exception
-     * @throws EdicionNoExiste_Exception
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/getPatrocinioRequest", output = "http://publicar/WebServices/getPatrocinioResponse", fault = {
-        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/getPatrocinio/Fault/EdicionNoExiste"),
-        @FaultAction(className = PatrocinioNoExiste_Exception.class, value = "http://publicar/WebServices/getPatrocinio/Fault/PatrocinioNoExiste")
-    })
-    public DtPatrocinio getPatrocinio(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1)
-        throws EdicionNoExiste_Exception, PatrocinioNoExiste_Exception
-    ;
-
-    /**
-     * 
-     * @param arg0
-     * @throws CostoRegistrosGratuitos_Exception
-     * @throws EdicionNoExiste_Exception
-     * @throws TipoRegistroNoExiste_Exception
-     * @throws InstitucionNoExiste_Exception
-     * @throws YaExistePatrocinio_Exception
-     */
-    @WebMethod
-    @Action(input = "http://publicar/WebServices/altaPatrocinioRequest", output = "http://publicar/WebServices/altaPatrocinioResponse", fault = {
-        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/EdicionNoExiste"),
-        @FaultAction(className = InstitucionNoExiste_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/InstitucionNoExiste"),
-        @FaultAction(className = TipoRegistroNoExiste_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/TipoRegistroNoExiste"),
-        @FaultAction(className = CostoRegistrosGratuitos_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/CostoRegistrosGratuitos"),
-        @FaultAction(className = YaExistePatrocinio_Exception.class, value = "http://publicar/WebServices/altaPatrocinio/Fault/YaExistePatrocinio")
-    })
-    public void altaPatrocinio(
-        @WebParam(name = "arg0", partName = "arg0")
-        DtPatrocinio arg0)
-        throws CostoRegistrosGratuitos_Exception, EdicionNoExiste_Exception, InstitucionNoExiste_Exception, TipoRegistroNoExiste_Exception, YaExistePatrocinio_Exception
-    ;
-
-    /**
-     * 
-     * @param arg0
-     * @throws CodigoIncorrecto_Exception
-     * @throws RegistroYaExiste_Exception
-     * @throws AsistenteNoExiste_Exception
-     * @throws TipoRegistroSinCupo_Exception
-     * @throws PatrocinioNoExiste_Exception
-     * @throws TipoRegistroNoExiste_Exception
-     * @throws EdicionNoExiste_Exception
-     */
-    @WebMethod
-    @Action(input = "http://publicar/WebServices/registrarUsuarioAEventoRequest", output = "http://publicar/WebServices/registrarUsuarioAEventoResponse", fault = {
-        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/EdicionNoExiste"),
-        @FaultAction(className = TipoRegistroNoExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/TipoRegistroNoExiste"),
-        @FaultAction(className = AsistenteNoExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/AsistenteNoExiste"),
-        @FaultAction(className = RegistroYaExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/RegistroYaExiste"),
-        @FaultAction(className = TipoRegistroSinCupo_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/TipoRegistroSinCupo"),
-        @FaultAction(className = PatrocinioNoExiste_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/PatrocinioNoExiste"),
-        @FaultAction(className = CodigoIncorrecto_Exception.class, value = "http://publicar/WebServices/registrarUsuarioAEvento/Fault/CodigoIncorrecto")
-    })
-    public void registrarUsuarioAEvento(
-        @WebParam(name = "arg0", partName = "arg0")
-        DtRegistro arg0)
-        throws AsistenteNoExiste_Exception, CodigoIncorrecto_Exception, EdicionNoExiste_Exception, PatrocinioNoExiste_Exception, RegistroYaExiste_Exception, TipoRegistroNoExiste_Exception, TipoRegistroSinCupo_Exception
-    ;
-
-    /**
-     * 
-     * @return
-     *     returns publicar.DtEventoArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarDTEventosRequest", output = "http://publicar/WebServices/listarDTEventosResponse")
-    public DtEventoArray listarDTEventos();
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publicar.DtUsuario
-     * @throws UsuarioNoExiste_Exception
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/getUsuarioEmailRequest", output = "http://publicar/WebServices/getUsuarioEmailResponse", fault = {
-        @FaultAction(className = UsuarioNoExiste_Exception.class, value = "http://publicar/WebServices/getUsuarioEmail/Fault/UsuarioNoExiste")
-    })
-    public DtUsuario getUsuarioEmail(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0)
-        throws UsuarioNoExiste_Exception
-    ;
-
-    /**
-     * 
      * @return
      *     returns publicar.StringArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarEdicionesRequest", output = "http://publicar/WebServices/listarEdicionesResponse")
-    public StringArray listarEdiciones();
-
-    /**
-     * 
-     * @return
-     *     returns publicar.DtUsuarioArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarDTUsuariosRequest", output = "http://publicar/WebServices/listarDTUsuariosResponse")
-    public DtUsuarioArray listarDTUsuarios();
+    @Action(input = "http://publicar/WebServices/listarAsistentesRequest", output = "http://publicar/WebServices/listarAsistentesResponse")
+    public StringArray listarAsistentes();
 
     /**
      * 
      * @param arg0
      * @return
-     *     returns publicar.DtInstitucion
-     * @throws InstitucionNoExiste_Exception
+     *     returns publicar.StringArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/getInstitucionRequest", output = "http://publicar/WebServices/getInstitucionResponse", fault = {
-        @FaultAction(className = InstitucionNoExiste_Exception.class, value = "http://publicar/WebServices/getInstitucion/Fault/InstitucionNoExiste")
-    })
-    public DtInstitucion getInstitucion(
+    @Action(input = "http://publicar/WebServices/listarRegistrosDeRequest", output = "http://publicar/WebServices/listarRegistrosDeResponse")
+    public StringArray listarRegistrosDe(
         @WebParam(name = "arg0", partName = "arg0")
-        String arg0)
-        throws InstitucionNoExiste_Exception
-    ;
+        String arg0);
 
 }
