@@ -8,8 +8,9 @@ import excepciones.*;
 
 import java.util.ArrayList;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.Properties;
+import java.io.File;
+import java.io.FileInputStream;
 
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebService;
@@ -32,21 +33,25 @@ public class WebServices {
 
     @WebMethod(exclude = true)
     public void publicar() {
-			//Properties prop = new Properties()
+    	String url = "http://localhost:0128/webservices"; // default url
+    	
+    	 // Path to ~/.m2/config.properties
+        String userHome = System.getProperty("user.home");
+        File configFile = new File(userHome, ".m2/config.properties");
+        
     	Properties props = new Properties();
-        try (InputStream input = WebServices.class.getClassLoader().getResourceAsStream("config.properties")) {
-        	System.out.println("Loading config.properties from: " + WebServices.class.getClassLoader().getResource("config.properties"));
+        try (FileInputStream input = new FileInputStream(configFile)) {
             props.load(input);
+			String host = props.getProperty("service.host");
+			String port = props.getProperty("service.port");
+			String path = props.getProperty("service.path");
+
+			url = "http://" + host + ":" + port + path;
         } catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
-        String host = props.getProperty("service.host");
-        String port = props.getProperty("service.port");
-        String path = props.getProperty("service.path");
-
-        String url = "http://" + host + ":" + port + path;
         System.out.println("Publicando servicio en: " + url);
 
         endpoint = Endpoint.publish(url, this);

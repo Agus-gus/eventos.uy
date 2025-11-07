@@ -26,6 +26,7 @@ import jakarta.xml.bind.annotation.XmlType;
  *         &lt;element name="image" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="categorias" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
  *         &lt;element name="ediciones" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="finalizado" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/&gt;
  *       &lt;/sequence&gt;
  *     &lt;/restriction&gt;
  *   &lt;/complexContent&gt;
@@ -42,7 +43,8 @@ import jakarta.xml.bind.annotation.XmlType;
     "fechaAlta",
     "image",
     "categorias",
-    "ediciones"
+    "ediciones",
+    "finalizado"
 })
 public class DtEvento {
 
@@ -55,6 +57,7 @@ public class DtEvento {
     protected List<String> categorias;
     @XmlElement(nillable = true)
     protected List<String> ediciones;
+    protected Boolean finalizado;
 
     /**
      * Gets the value of the nombre property.
@@ -232,6 +235,30 @@ public class DtEvento {
             ediciones = new ArrayList<String>();
         }
         return this.ediciones;
+    }
+
+    /**
+     * Gets the value of the finalizado property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public Boolean isFinalizado() {
+        return finalizado;
+    }
+
+    /**
+     * Sets the value of the finalizado property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setFinalizado(Boolean value) {
+        this.finalizado = value;
     }
 
 }
