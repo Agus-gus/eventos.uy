@@ -41,4 +41,5 @@ public abstract interface IControladorUsuarios {
 
     public void registrarUsuarioAEvento(DTRegistro registro) throws EdicionNoExiste, TipoRegistroNoExiste, AsistenteNoExiste, RegistroYaExiste, TipoRegistroSinCupo, PatrocinioNoExiste, CodigoIncorrecto;
     public void modificarUsuario(DTUsuario usuario);
+    public void confirmarAsistencia(String nickname, String edicion) throws EdicionNoExiste, UsuarioNoExiste;
 }

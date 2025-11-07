@@ -254,4 +254,10 @@ public class WebServices {
 		IControladorEventos ICE = Factory.getIControladorEventos();
 		ICE.setEstado(nombre_edicion, estado);
 	}
+
+	@WebMethod
+	public void confirmarAsistencia(String nicknameAsistente, String nombre_edicion) throws EdicionNoExiste, UsuarioNoExiste {
+		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+		ICU.confirmarAsistencia(nicknameAsistente, nombre_edicion);
+	}
 }

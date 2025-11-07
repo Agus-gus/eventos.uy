@@ -18,12 +18,15 @@ public class Registro {
 
     private TipoRegistro tipoRegistro;
     private Patrocinio patrocinio;
+    
+    private boolean asistencia;
 
     public Registro(DTRegistro registro) {
         this.nombreInstitucion = registro.getNombreInstitucion();
         this.codigo = registro.getCodigo();
         this.fechaAlta = registro.getFechaReg();
         this.costo = registro.getCosto();
+        this.asistencia = registro.getAsistencia();
 
         ManejadorUsuarios mUs = ManejadorUsuarios.getInstancia();
         ManejadorEventos mEv = ManejadorEventos.getInstancia();
@@ -70,6 +73,14 @@ public class Registro {
         return this.patrocinio;
     }
 
+    public boolean getAsistencia() {
+        return this.asistencia;
+    }
+    
+    public void setAsistencia(boolean asistencia) {
+    	this.asistencia = asistencia;
+    }
+
     public DTRegistro getDT() {
         DTRegistro ret = new DTRegistro();
         ret.setFechaAlta(fechaAlta);
@@ -79,6 +90,7 @@ public class Registro {
         ret.setTipoRegistro(tipoRegistro.getDT().getNombre());
         ret.setCodigo(codigo);
         ret.setNombreInstitucion(nombreInstitucion);
+        ret.setAsistencia(asistencia);
 
         return ret;
     }
