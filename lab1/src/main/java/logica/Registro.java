@@ -26,7 +26,7 @@ public class Registro {
         this.codigo = registro.getCodigo();
         this.fechaAlta = registro.getFechaReg();
         this.costo = registro.getCosto();
-        this.asistencia = registro.getAsistencia();
+        this.asistencia = false;
 
         ManejadorUsuarios mUs = ManejadorUsuarios.getInstancia();
         ManejadorEventos mEv = ManejadorEventos.getInstancia();
