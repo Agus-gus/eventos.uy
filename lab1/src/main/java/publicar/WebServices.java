@@ -33,7 +33,7 @@ public class WebServices {
 
     @WebMethod(exclude = true)
     public void publicar() {
-    	String url = "http://localhost:0128/webservices"; // default url
+    	String url = "http://localhost:9128/webservices"; // default url
     	
     	 // Path to ~/.m2/config.properties
         String userHome = System.getProperty("user.home");
