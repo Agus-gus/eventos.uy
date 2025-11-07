@@ -322,4 +322,17 @@ public class ControladorUsuarios implements IControladorUsuarios {
             }
         }
     }
+
+    public void confirmarAsistencia(String nickname, String edicion) throws EdicionNoExiste, UsuarioNoExiste {
+        ManejadorUsuarios manejadorUsuarios = ManejadorUsuarios.getInstancia();
+    	Asistente usuario = (Asistente) manejadorUsuarios.getAsistente(nickname);
+        if (usuario == null) {
+            throw new UsuarioNoExiste(nickname);
+        }
+        Registro registro = usuario.getRegistro(edicion);
+        if (registro == null) {
+            throw new EdicionNoExiste(nickname);
+        }
+        registro.setAsistencia(true);
+    }
 }
