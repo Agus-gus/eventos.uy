@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.net.URL;
 
 import publicar.EventoYaExiste_Exception;
 import publicar.DtEvento;
@@ -15,6 +16,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 import jakarta.servlet.http.Part;
 
 @WebServlet("/altaEvento")
@@ -38,9 +40,16 @@ public class AltaEvento extends HttpServlet {
             return;
         }
         
-        // Obtener categorías disponibles
-        publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+		URL wsdlUrl = new URL(wsUrl);
+		publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
+		
+		
+        // Obtener categorías disponibles
         List<String> categorias = port.listarCategorias().getItem();
         request.setAttribute("categorias", categorias);
         
@@ -91,8 +100,15 @@ public class AltaEvento extends HttpServlet {
                 request.setAttribute("descripcion", descripcion);
                 request.setAttribute("sigla", sigla);
                 
-                publicar.WebServicesService service = new publicar.WebServicesService();
-        		publicar.WebServices port = service.getWebServicesPort();
+				String wsUrl = getServletContext().getInitParameter("webServices.url");
+				URL wsdlUrl = new URL(wsUrl);
+				publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+				publicar.WebServices port = service.getWebServicesPort();
+				((BindingProvider) port)
+					.getRequestContext()
+					.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
+				
+				
                 List<String> categorias = port.listarCategorias().getItem();
                 request.setAttribute("categorias", categorias);
                 
@@ -126,9 +142,14 @@ public class AltaEvento extends HttpServlet {
             }
             dtEvento.setImage(imagen);
             
-            // Intentar dar de alta el evento
-            publicar.WebServicesService service = new publicar.WebServicesService();
-    		publicar.WebServices port = service.getWebServicesPort();
+			String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+			publicar.WebServices port = service.getWebServicesPort();
+			((BindingProvider) port)
+				.getRequestContext()
+				.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
+			
             port.altaEvento(dtEvento);
             
             // Éxito: redirigir con mensaje
@@ -147,10 +168,16 @@ public class AltaEvento extends HttpServlet {
             request.setAttribute("descripcion", descripcion);
             request.setAttribute("sigla", sigla);
             
-            publicar.WebServicesService service = new publicar.WebServicesService();
-    		publicar.WebServices port = service.getWebServicesPort();
-            List<String> categorias = port.listarCategorias().getItem();
-            request.setAttribute("categorias", categorias);
+			String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+			publicar.WebServices port = service.getWebServicesPort();
+			((BindingProvider) port)
+				.getRequestContext()
+				.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
+
+			List<String> categorias = port.listarCategorias().getItem();
+			request.setAttribute("categorias", categorias);
             
             request.getRequestDispatcher("/WEB-INF/eventos/altaEvento.jsp").forward(request, response);
             
@@ -158,9 +185,15 @@ public class AltaEvento extends HttpServlet {
             // Error inesperado
             e.printStackTrace();
             request.setAttribute("errorGeneral", "Ocurrió un error al crear el evento: " + e.getMessage());
-            
-            publicar.WebServicesService service = new publicar.WebServicesService();
-    		publicar.WebServices port = service.getWebServicesPort();
+
+			String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+			publicar.WebServices port = service.getWebServicesPort();
+			((BindingProvider) port)
+				.getRequestContext()
+				.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
+
             List<String> categorias = port.listarCategorias().getItem();
             request.setAttribute("categorias", categorias);
             

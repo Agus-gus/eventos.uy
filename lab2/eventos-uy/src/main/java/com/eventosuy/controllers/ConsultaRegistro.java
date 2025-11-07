@@ -1,6 +1,7 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
+import java.net.URL;
 
 import publicar.EdicionNoExiste_Exception;
 import publicar.RegistroNoExiste_Exception;
@@ -16,6 +17,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @WebServlet("/consultaRegistro")
 public class ConsultaRegistro extends HttpServlet {
@@ -28,8 +30,14 @@ public class ConsultaRegistro extends HttpServlet {
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
     	DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
-	    publicar.WebServicesService service = new publicar.WebServicesService();
+
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 	    
 	    try {
 	    	String edicion = req.getParameter("edicion");

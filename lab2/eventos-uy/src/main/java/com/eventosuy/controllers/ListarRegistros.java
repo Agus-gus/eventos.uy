@@ -3,6 +3,7 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.net.URL;
 
 import publicar.EdicionNoExiste_Exception;
 import publicar.UsuarioNoExiste_Exception;
@@ -16,6 +17,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @WebServlet("/listarRegistro")
 public class ListarRegistros extends HttpServlet {
@@ -28,8 +30,13 @@ public class ListarRegistros extends HttpServlet {
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
     	DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
-    	publicar.WebServicesService service = new publicar.WebServicesService();
+    	String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 	    List<String> registros = new ArrayList<>();
 	    try {
 	    	if(usuario instanceof DtAsistente) {

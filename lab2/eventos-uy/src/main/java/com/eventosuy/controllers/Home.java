@@ -3,6 +3,7 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.net.URL;
 
 import publicar.DtEvento;
 
@@ -12,6 +13,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 /**
  * Servlet implementation class Home
@@ -55,8 +57,16 @@ public class Home extends HttpServlet {
 
 		String category = req.getParameter("category");
 		List<DtEvento> eventos_cats = new ArrayList<>();
-		publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+		
+		System.out.println("? Dynamic webService URL: " + wsUrl);
+		
+		URL wsdlUrl = new URL(wsUrl);
+		publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 
 		List<String> eventos_str = port.listarEventos().getItem(); 
 		for(String evento : eventos_str) {

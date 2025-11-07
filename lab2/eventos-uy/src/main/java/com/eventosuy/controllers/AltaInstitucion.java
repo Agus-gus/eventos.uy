@@ -1,6 +1,7 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
+import java.net.URL;
 
 import publicar.InstitucionYaExiste_Exception;
 import publicar.DtInstitucion;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @SuppressWarnings("serial")
 @WebServlet("/altaInstitucion")
@@ -36,8 +38,13 @@ public class AltaInstitucion extends HttpServlet {
 			throws ServletException, IOException 
 	{
 		HttpSession session = request.getSession();
-		publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 
 		DtInstitucion institucion = new DtInstitucion();
 

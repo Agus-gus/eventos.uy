@@ -1,6 +1,7 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
+import java.net.URL;
 
 import publicar.UsuarioNoExiste_Exception;
 import publicar.DtUsuario;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @WebServlet("/login")
 public class Login extends HttpServlet {
@@ -30,8 +32,13 @@ public class Login extends HttpServlet {
 		String login = req.getParameter("login");
 		String psswd = req.getParameter("passwd");
 		
-    	publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 		
 		DtUsuario usuario;
 		try {

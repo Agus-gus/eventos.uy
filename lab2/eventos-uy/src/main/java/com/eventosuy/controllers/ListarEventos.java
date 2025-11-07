@@ -3,6 +3,7 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.net.URL;
 
 import publicar.DtEvento;
 import publicar.DtEdicion;
@@ -14,6 +15,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 
 @WebServlet("/listarEventos")
@@ -27,8 +29,13 @@ public class ListarEventos extends HttpServlet {
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
     	String action = req.getParameter("action");
-    	publicar.WebServicesService service = new publicar.WebServicesService();
-		publicar.WebServices port = service.getWebServicesPort();
+    			String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+        		publicar.WebServices port = service.getWebServicesPort();
+        		((BindingProvider) port)
+        			.getRequestContext()
+        			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 		List<DtEvento> eventos = new ArrayList<DtEvento>();
 		List<String> eventos_str = port.listarEventos().getItem();
 

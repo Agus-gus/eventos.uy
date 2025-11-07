@@ -3,6 +3,7 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.net.URL;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 import publicar.DtEdicion;
 import publicar.DtOrganizador;
 import publicar.DtUsuario;
@@ -34,8 +36,13 @@ public class AltaEdicion extends HttpServlet {
         String nombre = request.getParameter("nombre");
         boolean exists = false;
 
-        publicar.WebServicesService service = new publicar.WebServicesService();
+        String wsUrl = getServletContext().getInitParameter("webServices.url");
+		URL wsdlUrl = new URL(wsUrl);
+		publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
         try {
         	List<String> ediciones = port.listarEdiciones().getItem();
             if (ediciones != null && ediciones.contains(nombre)) {
@@ -135,8 +142,13 @@ public class AltaEdicion extends HttpServlet {
 		edicion.setImage("placeholder.jpg");
 		edicion.setEstado(EstadoEdicion.INGRESADA);
 
-		publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+		URL wsdlUrl = new URL(wsUrl);
+		publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 
 		try {
 			port.altaEdicion(edicion);

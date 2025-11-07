@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.net.URL;
 
 import publicar.EdicionNoExiste_Exception;
 import publicar.EventoNoExiste_Exception;
@@ -11,7 +12,6 @@ import publicar.OrganizadorNoExiste_Exception;
 import publicar.DtEdicion;
 import publicar.DtEvento;
 import publicar.DtUsuario;
-import publicar.EstadoEdicion;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,6 +19,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @WebServlet("/listarEdiciones")
 public class ListarEdiciones extends HttpServlet {
@@ -31,8 +32,13 @@ public class ListarEdiciones extends HttpServlet {
     private void processRequest(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     	HttpSession session = req.getSession();
     	String action = req.getParameter("action");
-    	publicar.WebServicesService service = new publicar.WebServicesService();
-		publicar.WebServices port = service.getWebServicesPort();
+    			String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+        		publicar.WebServices port = service.getWebServicesPort();
+        		((BindingProvider) port)
+        			.getRequestContext()
+        			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 	    DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
 	    String evento = req.getParameter("evento");
 	    List<String> ediciones_str = new ArrayList<>();

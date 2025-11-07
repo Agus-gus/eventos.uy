@@ -3,6 +3,7 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.net.URL;
 
 import publicar.AsistenteNoExiste_Exception;
 import publicar.CodigoIncorrecto_Exception;
@@ -25,6 +26,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @WebServlet("/alta-registro")
 public class AltaRegistro extends HttpServlet {
@@ -70,8 +72,13 @@ public class AltaRegistro extends HttpServlet {
 			return;
 		}
 		
-		publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 		List<String> eventos = port.listarEventos().getItem();
 		request.setAttribute("lista_eventos", eventos);
 
@@ -110,8 +117,13 @@ public class AltaRegistro extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         
         try {
-        	publicar.WebServicesService service = new publicar.WebServicesService();
+        	String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
     		publicar.WebServices port = service.getWebServicesPort();
+    		((BindingProvider) port)
+    			.getRequestContext()
+    			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
             DtEvento evento = port.getEvento(nombreEvento);
             List<String> ediciones = evento.getEdiciones();
             
@@ -143,8 +155,13 @@ public class AltaRegistro extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         
         try {
-            publicar.WebServicesService service = new publicar.WebServicesService();
+        	String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
     		publicar.WebServices port = service.getWebServicesPort();
+    		((BindingProvider) port)
+    			.getRequestContext()
+    			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);;
             DtEdicion edicion = port.getEdicion(nombreEdicion);
             List<String> tiposRegistro = edicion.getTiposRegistro();
             
@@ -169,8 +186,13 @@ public class AltaRegistro extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         
         try {
-            publicar.WebServicesService service = new publicar.WebServicesService();
+        	String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
     		publicar.WebServices port = service.getWebServicesPort();
+    		((BindingProvider) port)
+    			.getRequestContext()
+    			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
             DtTipoRegistro tipoRegistro = port.getTipoRegistro(nombreEdicion, nombreTipoRegistro);
             float precio = tipoRegistro.getCosto();
             
@@ -238,8 +260,13 @@ public class AltaRegistro extends HttpServlet {
 			registro.setCodigo(codigoPatrocinio);
 		}
 		
-		publicar.WebServicesService service = new publicar.WebServicesService();
-		publicar.WebServices port = service.getWebServicesPort();	
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);	
 		try {
 			DtTipoRegistro tipo_registro = port.getTipoRegistro(edicion, tipoRegistro);
 			float costo = formaRegistro.equals("patrocinio") ? 0 : tipo_registro.getCosto();

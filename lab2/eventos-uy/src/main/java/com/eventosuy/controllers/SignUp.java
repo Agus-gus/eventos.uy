@@ -3,6 +3,8 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
+import java.net.MalformedURLException;
+import java.net.URL;
 
 import publicar.InstitucionNoExiste_Exception;
 import publicar.UsuarioEmailRepetido_Exception;
@@ -18,6 +20,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @SuppressWarnings("serial")
 @WebServlet("/sign-up")
@@ -52,8 +55,13 @@ public class SignUp extends HttpServlet {
 			response.sendRedirect("/eventos-uy-0.0.1-SNAPSHOT/home");
 			return;
 		}
-    	publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 		List<String> instituciones = port.listarInstituciones().getItem();
 		request.setAttribute("instituciones", instituciones);
 		
@@ -68,8 +76,13 @@ public class SignUp extends HttpServlet {
 		PrintWriter out = response.getWriter();
 		
 		try {
-			publicar.WebServicesService service = new publicar.WebServicesService();
-			publicar.WebServices port = service.getWebServicesPort();
+			String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+    		publicar.WebServices port = service.getWebServicesPort();
+    		((BindingProvider) port)
+    			.getRequestContext()
+    			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 			
 			port.getUsuario(nickname);
 			out.print("{\"available\": false}");
@@ -87,8 +100,13 @@ public class SignUp extends HttpServlet {
 		PrintWriter out = response.getWriter();
 		
 		try {
-			publicar.WebServicesService service = new publicar.WebServicesService();
-			publicar.WebServices port = service.getWebServicesPort();
+			String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+    		publicar.WebServices port = service.getWebServicesPort();
+    		((BindingProvider) port)
+    			.getRequestContext()
+    			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 			
 			port.getUsuarioEmail(email);
 			out.print("{\"available\": false}");
@@ -104,8 +122,13 @@ public class SignUp extends HttpServlet {
 			throws ServletException, IOException 
 	{
 		HttpSession session = request.getSession();
-    	publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 
 		DtUsuario usuario;
 
@@ -160,11 +183,22 @@ public class SignUp extends HttpServlet {
 	    request.setAttribute("apellido", request.getParameter("apellido"));
 	    request.setAttribute("nacimiento", request.getParameter("nacimiento"));
 	    request.setAttribute("institucion", request.getParameter("institucion"));
-    	publicar.WebServicesService service = new publicar.WebServicesService();
-		publicar.WebServices port = service.getWebServicesPort();
-	    List<String> instituciones = port.listarInstituciones().getItem();
-	    request.setAttribute("instituciones", instituciones);
-	    request.setAttribute("descripcion", request.getParameter("descripcion"));
-	    request.setAttribute("link", request.getParameter("link"));
+	    String wsUrl = getServletContext().getInitParameter("webServices.url");
+		URL wsdlUrl;
+		try {
+			wsdlUrl = new URL(wsUrl);
+			publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+			publicar.WebServices port = service.getWebServicesPort();
+			((BindingProvider) port)
+				.getRequestContext()
+				.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
+			List<String> instituciones = port.listarInstituciones().getItem();
+			request.setAttribute("instituciones", instituciones);
+			request.setAttribute("descripcion", request.getParameter("descripcion"));
+			request.setAttribute("link", request.getParameter("link"));
+		} catch (MalformedURLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 }

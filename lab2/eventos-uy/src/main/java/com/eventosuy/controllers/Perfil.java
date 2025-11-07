@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URL;
 
 import publicar.EdicionNoExiste_Exception;
 import publicar.RegistroNoExiste_Exception;
@@ -21,6 +22,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @WebServlet("/perfil")
 public class Perfil extends HttpServlet {
@@ -34,8 +36,13 @@ public class Perfil extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
 	    throws ServletException, IOException 
 	{
-    	publicar.WebServicesService service = new publicar.WebServicesService();
+    	String wsUrl = getServletContext().getInitParameter("webServices.url");
+		URL wsdlUrl = new URL(wsUrl);
+		publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 
         String nickname = request.getParameter("nickname");
         try {
@@ -113,8 +120,13 @@ public class Perfil extends HttpServlet {
         } else {
         	usuarioModificado.setImage(image);
         }
-    	publicar.WebServicesService service = new publicar.WebServicesService();
+        String wsUrl = getServletContext().getInitParameter("webServices.url");
+		URL wsdlUrl = new URL(wsUrl);
+		publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);;
         
         try {
         port.modificarUsuario(usuarioModificado);

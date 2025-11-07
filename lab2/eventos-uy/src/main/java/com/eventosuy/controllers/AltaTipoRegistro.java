@@ -3,6 +3,7 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.net.URL;
 
 import publicar.EdicionNoExiste_Exception;
 import publicar.EventoNoExiste_Exception;
@@ -17,6 +18,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.BindingProvider;
 
 @WebServlet("/altaTipoRegistro")
 public class AltaTipoRegistro extends HttpServlet {
@@ -111,8 +113,13 @@ public class AltaTipoRegistro extends HttpServlet {
             dtTipoRegistro.setEdicion(edicion);
             
             // Intentar dar de alta el tipo de registro
-            publicar.WebServicesService service = new publicar.WebServicesService();
+            String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
     		publicar.WebServices port = service.getWebServicesPort();
+    		((BindingProvider) port)
+    			.getRequestContext()
+    			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
             port.altaTipoRegistro(dtTipoRegistro);
             
             // Éxito: redirigir con mensaje
@@ -178,8 +185,13 @@ public class AltaTipoRegistro extends HttpServlet {
 		
 		HttpSession session = req.getSession();
 		String edicion = req.getParameter("edicion");
-		publicar.WebServicesService service = new publicar.WebServicesService();
+		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 		try {
 			DtEdicion dt_edicion = port.getEdicion(edicion);
 			DtEvento dt_evento = port.getEvento(dt_edicion.getEvento());

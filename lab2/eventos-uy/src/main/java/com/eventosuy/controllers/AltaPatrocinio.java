@@ -3,6 +3,7 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.net.URL;
 
 import publicar.CostoRegistrosGratuitos_Exception;
 import publicar.EdicionNoExiste_Exception;
@@ -20,6 +21,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.xml.ws.BindingProvider;
 
 @WebServlet("/altaPatrocinio")
 public class AltaPatrocinio extends HttpServlet {
@@ -33,8 +35,13 @@ public class AltaPatrocinio extends HttpServlet {
 	    throws ServletException, IOException{
       String nombreEdicion = request.getParameter("edicion");
 
-      publicar.WebServicesService service = new publicar.WebServicesService();
-	  publicar.WebServices port = service.getWebServicesPort();
+      String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+		publicar.WebServices port = service.getWebServicesPort();
+		((BindingProvider) port)
+			.getRequestContext()
+			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
       DtEdicion edicion = null;
       DtEvento evento = null;
       try {
@@ -57,8 +64,14 @@ public class AltaPatrocinio extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
       throws ServletException, IOException{
 
-        publicar.WebServicesService service = new publicar.WebServicesService();
-		publicar.WebServices port = service.getWebServicesPort();
+
+        		String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+        		publicar.WebServices port = service.getWebServicesPort();
+        		((BindingProvider) port)
+        			.getRequestContext()
+        			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
 
         String edicion = request.getParameter("edicion");
         String institucion = request.getParameter("institucion");
@@ -117,8 +130,13 @@ public class AltaPatrocinio extends HttpServlet {
     private void reenviarConDatos(HttpServletRequest request, HttpServletResponse response, DtPatrocinio patrocinio)
             throws ServletException, IOException {
       try {
-        publicar.WebServicesService service = new publicar.WebServicesService();
-		publicar.WebServices port = service.getWebServicesPort();
+    	  String wsUrl = getServletContext().getInitParameter("webServices.url");
+URL wsdlUrl = new URL(wsUrl);
+publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
+  		publicar.WebServices port = service.getWebServicesPort();
+  		((BindingProvider) port)
+  			.getRequestContext()
+  			.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, wsUrl);
         DtEdicion edicion = port.getEdicion(patrocinio.getEdicion());
         DtEvento evento = port.getEvento(edicion.getEvento());
         List<String> instituciones = port.listarInstituciones().getItem();
