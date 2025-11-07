@@ -11,4 +11,9 @@
 		<welcome-file>default.jsp</welcome-file>
 		<welcome-file>default.xhtml</welcome-file>
 	</welcome-file-list>
+	
+	 <context-param>
+        <param-name>webServices.url</param-name>
+        <param-value>http://localhost:9128/webservices?wsdl</param-value>
+    </context-param>
 </web-app>
