@@ -66,7 +66,7 @@ public class Evento {
         return this.image;
     }
 
-    public Boolean estaFinalizado() {
+    public Boolean getFinalizado() {
         return finalizado;
     }
 
@@ -94,5 +94,9 @@ public class Evento {
     
     public void addEdicion(Edicion edicion) {
     	this.ediciones.put(edicion.getNombre(), edicion);
+    }
+
+    public void setFinalizado(Boolean finalizado) {
+    	this.finalizado = finalizado;
     }
 }

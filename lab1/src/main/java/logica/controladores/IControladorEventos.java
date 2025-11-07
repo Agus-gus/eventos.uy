@@ -41,4 +41,5 @@ public interface IControladorEventos {
     public List<DTEvento> listarDTEventos();
 
 	public void setEstado(String nombre_edicion, String estado) throws EdicionNoExiste, EstadoNoExiste;
+    public void finalizarEvento(String nombre_evento) throws EventoNoExiste;
 }
