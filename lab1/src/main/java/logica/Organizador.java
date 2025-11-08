@@ -57,10 +57,20 @@ public class Organizador extends Usuario {
         String link = this.getLink();
         String password = this.getPassword();
         String image = this.getImage();
+
         List<String> ediciones = new ArrayList<>();
         for (Edicion edicion : this.getEdiciones().values()) {
             ediciones.add(edicion.getNombre());
         }
+
+        List<String> seguidores_list = new ArrayList<String>();
+        for (String seguidor : this.getSeguidores().keySet())
+        	seguidores_list.add(seguidor);
+
+        List<String> seguidos_list = new ArrayList<String>();
+        for (String seguido : this.getSiguiendo().keySet())
+        	seguidos_list.add(seguido);
+
         DTOrganizador ret = new DTOrganizador();
         ret.setNickname(nickname);
         ret.setEmail(email);
@@ -70,6 +80,8 @@ public class Organizador extends Usuario {
         ret.setLink(link);
         ret.setEdiciones(ediciones);
         ret.setImage(image);
+        ret.setSeguidores(seguidores_list);
+        ret.setSeguidos(seguidos_list);
         return ret;
     }
 

@@ -1,5 +1,11 @@
 package logica;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import excepciones.UsuarioNoExiste;
+import logica.controladores.Factory;
+import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTUsuario;
 
 public abstract class Usuario {
@@ -9,6 +15,9 @@ public abstract class Usuario {
     private String email;
     private String password;
     private String image;
+    
+    private Map<String, Usuario> seguidores;
+	private Map<String, Usuario> siguiendo;
 
     protected Usuario(DTUsuario usuario) {
         this.nickname = usuario.getNickname();
@@ -16,6 +25,9 @@ public abstract class Usuario {
         this.nombre = usuario.getNombre();
         this.password = usuario.getPassword();
         this.image = usuario.getImage();
+        
+        this.seguidores = new HashMap<String, Usuario>();
+        this.siguiendo = new HashMap<String, Usuario>();
     }
 
     public String getNickname() {
@@ -38,6 +50,14 @@ public abstract class Usuario {
         return image;
     }
 
+    public Map<String, Usuario> getSeguidores() {
+		return seguidores;
+	}
+
+	public Map<String, Usuario> getSiguiendo() {
+		return siguiendo;
+	}
+
     protected void setNombre(String nombre) {
         this.nombre = nombre;
     }
@@ -51,4 +71,32 @@ public abstract class Usuario {
     }
 
     public abstract DTUsuario getDT();
+
+    public void addSeguidor(String nickname) throws UsuarioNoExiste  {
+    	ManejadorUsuarios mUsr = ManejadorUsuarios.getInstancia();
+    	
+    	Usuario usr = mUsr.getAsistente(nickname);
+    	
+    	if (usr == null)
+    		usr = mUsr.getOrganizador(nickname);
+    	
+    	if (usr == null)
+    		throw new UsuarioNoExiste(nickname);
+
+    	this.seguidores.put(nickname, usr);
+    }
+    
+    public void addSeguiendo(String nickname) throws UsuarioNoExiste {
+    	ManejadorUsuarios mUsr = ManejadorUsuarios.getInstancia();
+    	
+    	Usuario usr = mUsr.getAsistente(nickname);
+    	
+    	if (usr == null)
+    		usr = mUsr.getOrganizador(nickname);
+    	
+    	if (usr == null)
+    		throw new UsuarioNoExiste(nickname);
+
+    	this.siguiendo.put(nickname, usr);
+    }
 }

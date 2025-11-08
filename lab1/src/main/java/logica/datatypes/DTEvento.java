@@ -18,8 +18,9 @@ public class DTEvento {
     private ArrayList<String> categorias;
     private ArrayList<String> ediciones;
     private Boolean finalizado;
+    private Integer visitas;
 
-    // Creadores
+	// Creadores
     public DTEvento() {
         // Constructor vacío
     }
@@ -57,6 +58,10 @@ public class DTEvento {
         return this.finalizado;
     }
 
+    public Integer getVisitas() {
+		return visitas;
+	}
+
     // Setters
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -93,4 +98,8 @@ public class DTEvento {
     public void setFinalizado(boolean finalizado) {
         this.finalizado = finalizado;
     }
+
+	public void setVisitas(Integer visitas) {
+		this.visitas = visitas;
+	}
 }

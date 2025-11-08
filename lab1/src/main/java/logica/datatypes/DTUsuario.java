@@ -1,5 +1,8 @@
 package logica.datatypes;
 
+import java.util.List;
+import java.util.ArrayList;
+
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlSeeAlso;
@@ -13,6 +16,9 @@ public abstract class DTUsuario{
     private String nombre;
     private String password;
     private String image;
+    
+    private ArrayList<String> seguidores;
+	private ArrayList<String> seguidos;
 
     //Creadores
 
@@ -40,8 +46,16 @@ public abstract class DTUsuario{
     public String getImage() {
         return image;
     }
-    //Setters
 
+    public List<String> getSeguidores() {
+		return seguidores;
+	}
+
+	public List<String> getSeguidos() {
+		return seguidos;
+	}
+
+    //Setters
     public void setNickname(String nickname) {
         this.nickname = nickname;
     }
@@ -61,4 +75,12 @@ public abstract class DTUsuario{
     public void setImage(String image) {
         this.image = image;
     }
+
+    public void setSeguidores(List<String> seguidores) {
+		this.seguidores = new ArrayList<>(seguidores);
+	}
+
+	public void setSeguidos(List<String> seguidos) {
+		this.seguidos = new ArrayList<>(seguidos);
+	}
 }
