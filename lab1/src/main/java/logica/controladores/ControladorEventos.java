@@ -245,4 +245,15 @@ public class ControladorEventos implements IControladorEventos {
 		
 		edicion.setEstado(estado_edicion);
 	}
+
+    public void finalizarEvento(String nombre_evento) throws EventoNoExiste {
+        ManejadorEventos manejadorEventos = ManejadorEventos.getInstancia();
+        Evento evento = manejadorEventos.getEvento(nombre_evento);
+        
+        if (evento == null) {
+            throw new EventoNoExiste(nombre_evento);
+        }
+
+        evento.setFinalizado(true);
+    }
 }

@@ -53,7 +53,7 @@ public class DTEvento {
         return this.image;
     }
 
-    public Boolean getFinalizado() {
+    public Boolean isFinalizado() {
         return this.finalizado;
     }
 

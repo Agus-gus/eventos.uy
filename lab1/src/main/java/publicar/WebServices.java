@@ -260,4 +260,10 @@ public class WebServices {
 		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
 		ICU.confirmarAsistencia(nicknameAsistente, nombre_edicion);
 	}
+
+	@WebMethod
+	public void finalizarEvento(String nombre_evento) throws EventoNoExiste {
+		IControladorEventos ICE = Factory.getIControladorEventos();
+		ICE.finalizarEvento(nombre_evento);
+	}
 }

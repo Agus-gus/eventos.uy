@@ -32,6 +32,8 @@
 				<%
 				if (eventos != null) {
 					for (DtEvento evento : eventos) {
+					if (!(action.equals("FinalizarEvento") && evento.isFinalizado())) {
+					if (!(action.equals("AltaEdicion") && evento.isFinalizado())) {
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
@@ -54,14 +56,23 @@
 									<button type="submit" class="btn btn-link"
 										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
 								</form>
+
 							<%
-							} else if(action.equals("AltaEdicion")){
+							} else if(action.equals("AltaEdicion")&&!evento.isFinalizado()){
 							%>
 								<form action="alta-edicion" method="GET">
 									<input type="hidden" name="evento"
 										value="<%=evento.getNombre()%>">
 									<button type="submit" class="btn btn-link"
 										style="text-align: left; padding-left: 0px;"><%=evento.getNombre()%></button>
+								</form>
+							<%
+							}else if(action.equals("FinalizarEvento") && !evento.isFinalizado()){	
+							%>
+								<form action="finalizarEvento" method="POST">
+									<input type="hidden" name="evento" value="<%=evento.getNombre()%>">
+									<p class="card-text"><strong><%=evento.getNombre()%></strong></p>
+									<button type="submit" class="btn btn-danger">Finalizar Evento</button>
 								</form>
 							<%
 							}
@@ -71,6 +82,7 @@
 					</div>
 				</div>
 				<%
+					}}
 					}
 				}
 				%>
