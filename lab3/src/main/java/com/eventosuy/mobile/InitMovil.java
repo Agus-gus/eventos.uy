@@ -26,7 +26,15 @@ public class InitMovil extends HttpServlet {
 			session.setAttribute("estado_sesion", EstadoSesion.NO_LOGIN);
 		}
 		
-		resp.sendRedirect(req.getContextPath() + "/mobile/home");
+		// Verificar si el usuario está logueado
+		EstadoSesion estado = (EstadoSesion) session.getAttribute("estado_sesion");
+		if (estado == EstadoSesion.LOGIN_CORRECTO) {
+			// Si ya está logueado, ir al home
+			resp.sendRedirect(req.getContextPath() + "/mobile/home");
+		} else {
+			// Si no está logueado, ir al login
+			resp.sendRedirect(req.getContextPath() + "/mobile/login");
+		}
 	}
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)

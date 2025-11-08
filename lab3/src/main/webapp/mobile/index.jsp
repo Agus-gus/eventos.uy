@@ -143,7 +143,7 @@
             DtAsistente usuarioHeader = (DtAsistente) session.getAttribute("usuario_logueado");
         %>
         <div class="welcome-header">
-            <h1><i class="bi bi-person-check"></i> Bienvenido, <%= usuarioHeader.getNombre() %>!</h1>
+            <h1><i class="bi bi-person-check"></i> Bienvenid@, <%= usuarioHeader.getNombre() %>!</h1>
             <p class="user-info mb-0">
                 <i class="bi bi-envelope"></i> <%= usuarioHeader.getEmail() %>
             </p>

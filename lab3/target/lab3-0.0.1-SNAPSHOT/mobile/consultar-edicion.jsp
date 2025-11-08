@@ -3,6 +3,7 @@
 <%@page import="publicar.DtAsistente"%>
 <%@page import="publicar.DtTipoRegistro"%>
 <%@page import="publicar.DtPatrocinio"%>
+<%@page import="publicar.DtRegistro"%>
 <%@page import="com.eventosuy.mobile.EstadoSesion"%>
 <%@ page import="java.util.List"%>
 <%@ page import="java.text.SimpleDateFormat"%>
@@ -198,44 +199,141 @@
                 <i class="bi bi-calendar-check"></i> <%= edicion.getNombre() %>
             </div>
             
-            <!-- Información General -->
-            <div class="info-grid">
-                <div class="info-item">
-                    <i class="bi bi-calendar3"></i>
-                    <div class="info-content">
-                        <div class="info-label">Fecha de Inicio</div>
-                        <div class="info-value"><%= edicion.getFechaInicio() %></div>
+            <!-- Información General con Imagen -->
+            <div class="row g-3 mb-3">
+                <!-- Columna derecha: Imagen (aparece primero en móvil con order-1 order-md-2) -->
+                <div class="col-md-4 order-1 order-md-2">
+                    <%
+                    if (edicion.getImage() != null && !edicion.getImage().equals("-")) {
+                    %>
+                    <div style="background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px;">
+                        <img src="<%= request.getContextPath() %>/resources/img/<%= edicion.getImage() %>" 
+                             alt="<%= edicion.getNombre() %>"
+                             style="width: 100%; height: auto; border-radius: 8px; display: block;"
+                             onerror="this.style.display='none'">
                     </div>
+                    <%
+                    }
+                    %>
                 </div>
-                <div class="info-item">
-                    <i class="bi bi-calendar-x"></i>
-                    <div class="info-content">
-                        <div class="info-label">Fecha de Fin</div>
-                        <div class="info-value"><%= edicion.getFechaFin() %></div>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="bi bi-geo-alt"></i>
-                    <div class="info-content">
-                        <div class="info-label">Lugar</div>
-                        <div class="info-value"><%= edicion.getCiudad() %>, <%= edicion.getPais() %></div>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="bi bi-info-circle"></i>
-                    <div class="info-content">
-                        <div class="info-label">Estado</div>
-                        <div class="info-value"><%= edicion.getEstado() %></div>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="bi bi-person-badge"></i>
-                    <div class="info-content">
-                        <div class="info-label">Organizador</div>
-                        <div class="info-value"><%= edicion.getOrganizador() %></div>
+                
+                <!-- Columna izquierda: Info (aparece segunda en móvil con order-2 order-md-1) -->
+                <div class="col-md-8 order-2 order-md-1">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="bi bi-calendar3"></i>
+                            <div class="info-content">
+                                <div class="info-label">Fecha de Inicio</div>
+                                <div class="info-value"><%= edicion.getFechaInicio() %></div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-calendar-x"></i>
+                            <div class="info-content">
+                                <div class="info-label">Fecha de Fin</div>
+                                <div class="info-value"><%= edicion.getFechaFin() %></div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <div class="info-content">
+                                <div class="info-label">Lugar</div>
+                                <div class="info-value"><%= edicion.getCiudad() %>, <%= edicion.getPais() %></div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-info-circle"></i>
+                            <div class="info-content">
+                                <div class="info-label">Estado</div>
+                                <div class="info-value"><%= edicion.getEstado() %></div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-person-badge"></i>
+                            <div class="info-content">
+                                <div class="info-label">Organizador</div>
+                                <div class="info-value"><%= edicion.getOrganizador() %></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Registro del Usuario (si está registrado) -->
+            <%
+            DtRegistro registroUsuario = (DtRegistro) request.getAttribute("registroUsuario");
+            if (registroUsuario != null) {
+            %>
+            <div class="alert alert-success" style="background: rgba(40, 167, 69, 0.1); border: 2px solid #28a745; border-radius: 10px;">
+                <div class="section-title" style="color: #28a745; margin-bottom: 15px;">
+                    <i class="bi bi-check-circle-fill"></i> Estas Registrado/a en esta Edición
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <strong>Tipo de Registro:</strong><br>
+                        <span class="text-muted"><%= registroUsuario.getTipoRegistro() %></span>
+                    </div>
+                    <div class="col-6">
+                        <strong>Costo:</strong><br>
+                        <span class="text-muted">$<%= registroUsuario.getCosto() %></span>
+                    </div>
+                    <div class="col-6">
+                        <strong>Fecha de Registro:</strong><br>
+                        <span class="text-muted"><%= registroUsuario.getFechaAlta() %></span>
+                    </div>
+                    <div class="col-6">
+                        <strong>Código:</strong><br>
+                        <span class="text-muted">
+                            <%= registroUsuario.getCodigo() != null ? registroUsuario.getCodigo() : "N/A" %>
+                        </span>
+                    </div>
+                    <% if (registroUsuario.getNombreInstitucion() != null && !registroUsuario.getNombreInstitucion().equals("-")) { %>
+                    <div class="col-12">
+                        <strong>Patrocinado por:</strong><br>
+                        <span class="text-muted"><i class="bi bi-building"></i> <%= registroUsuario.getNombreInstitucion() %></span>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+            <%
+                // Mostrar estado de asistencia o botón para confirmar
+                if (registroUsuario.isAsistencia()) {
+            %>
+            <div class="alert alert-info mt-2" style="border-radius: 10px;">
+                <i class="bi bi-check2-all"></i> <strong>Asistió a la edición</strong>
+            </div>
+            <%
+                } else {
+            %>
+            <form method="post" action="<%= request.getContextPath() %>/mobile/confirmar-asistencia">
+                <input type="hidden" name="edicion" value="<%= edicion.getNombre() %>">
+                <button type="submit" class="btn btn-primary w-100 mt-2">
+                    <i class="bi bi-door-open"></i> Marcar asistencia
+                </button>
+            </form>
+            <%
+                }
+            }
+            %>
+
+            <%-- Mostrar mensaje de resultado de la operación --%>
+            <%
+                String asistenciaParam = request.getParameter("asistencia");
+                if ("ok".equals(asistenciaParam)) {
+            %>
+            <div class="alert alert-success mt-3" style="border-radius: 10px;">
+                <i class="bi bi-check-circle"></i> Asistencia registrada correctamente.
+            </div>
+            <%
+                } else if ("err".equals(asistenciaParam)) {
+                    String msg = request.getParameter("msg");
+            %>
+            <div class="alert alert-danger mt-3" style="border-radius: 10px;">
+                <i class="bi bi-exclamation-triangle"></i> Error al registrar asistencia: <%= msg != null ? msg : "" %>
+            </div>
+            <%
+                }
+            %>
 
             <!-- Tipos de Registro -->
             <%
@@ -288,22 +386,6 @@
             </div>
             <%
                 }
-            }
-            %>
-
-            <!-- Imagen y Video -->
-            <%
-            if (edicion.getImage() != null && !edicion.getImage().equals("-")) {
-            %>
-            <div class="media-section">
-                <div class="section-title">
-                    <i class="bi bi-image"></i> Imagen
-                </div>
-                <img src="<%= request.getContextPath() %>/resources/img/<%= edicion.getImage() %>" 
-                     alt="<%= edicion.getNombre() %>"
-                     onerror="this.style.display='none'">
-            </div>
-            <%
             }
             %>
         </div>

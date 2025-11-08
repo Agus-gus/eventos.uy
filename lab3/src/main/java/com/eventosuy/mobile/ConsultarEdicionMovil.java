@@ -33,8 +33,8 @@ public class ConsultarEdicionMovil extends HttpServlet {
 		System.out.println("Evento: " + nombreEvento);
 		System.out.println("Edicion: " + nombreEdicion);
 		
-		if (nombreEvento == null || nombreEdicion == null) {
-			System.out.println("Parámetros nulos, redirigiendo al home");
+		if (nombreEdicion == null) {
+			System.out.println("Parámetro edicion nulo, redirigiendo al home");
 			resp.sendRedirect(req.getContextPath() + "/mobile/home");
 			return;
 		}
@@ -50,6 +50,12 @@ public class ConsultarEdicionMovil extends HttpServlet {
 
 			// Obtener la edición
 			DtEdicion edicion = port.getEdicion(nombreEdicion);
+			
+			// Si no viene el nombre del evento, obtenerlo de la edición
+			if (nombreEvento == null || nombreEvento.isEmpty()) {
+				nombreEvento = edicion.getEvento();
+				System.out.println("Evento obtenido de la edición: " + nombreEvento);
+			}
 			
 			// Obtener los tipos de registro completos
 			java.util.List<publicar.DtTipoRegistro> tiposRegistro = new java.util.ArrayList<>();
@@ -81,12 +87,28 @@ public class ConsultarEdicionMovil extends HttpServlet {
 			HttpSession session = req.getSession();
 			EstadoSesion estado = (EstadoSesion) session.getAttribute("estado_sesion");
 			boolean usuarioLogueado = (estado == EstadoSesion.LOGIN_CORRECTO);
+			
+			// Si está logueado, verificar si tiene registro en esta edición
+			publicar.DtRegistro registroUsuario = null;
+			if (usuarioLogueado) {
+				publicar.DtUsuario usuario = (publicar.DtUsuario) session.getAttribute("usuario_logueado");
+				if (usuario != null) {
+					try {
+						registroUsuario = port.getRegistro(usuario.getNickname(), nombreEdicion);
+						System.out.println("Usuario " + usuario.getNickname() + " tiene registro en " + nombreEdicion);
+					} catch (Exception e) {
+						// El usuario no tiene registro en esta edición
+						System.out.println("Usuario no tiene registro en esta edición");
+					}
+				}
+			}
 
 			req.setAttribute("edicion", edicion);
 			req.setAttribute("evento", nombreEvento);
 			req.setAttribute("usuarioLogueado", usuarioLogueado);
 			req.setAttribute("tiposRegistro", tiposRegistro);
 			req.setAttribute("patrocinios", patrocinios);
+			req.setAttribute("registroUsuario", registroUsuario);
 			
 			System.out.println("Forwarding a consultar-edicion.jsp");
 			req.getRequestDispatcher("/mobile/consultar-edicion.jsp").forward(req, resp);

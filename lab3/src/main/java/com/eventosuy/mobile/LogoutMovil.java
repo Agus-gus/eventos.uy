@@ -27,7 +27,7 @@ public class LogoutMovil extends HttpServlet {
 			session.invalidate();
 		}
 		
-		resp.sendRedirect(req.getContextPath() + "/mobile/init");
+		resp.sendRedirect(req.getContextPath() + "/mobile/login");
 	}
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)

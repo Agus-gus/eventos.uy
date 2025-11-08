@@ -30,6 +30,7 @@ import jakarta.xml.bind.annotation.XmlType;
  *         &lt;element name="organizador" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="evento" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="image" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="video" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="estado" type="{http://publicar/}EstadoEdicion" minOccurs="0"/&gt;
  *         &lt;element name="tiposRegistro" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
  *         &lt;element name="registros" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
@@ -54,6 +55,7 @@ import jakarta.xml.bind.annotation.XmlType;
     "organizador",
     "evento",
     "image",
+    "video",
     "estado",
     "tiposRegistro",
     "registros",
@@ -71,6 +73,7 @@ public class DtEdicion {
     protected String organizador;
     protected String evento;
     protected String image;
+    protected String video;
     @XmlSchemaType(name = "string")
     protected EstadoEdicion estado;
     @XmlElement(nillable = true)
@@ -318,6 +321,30 @@ public class DtEdicion {
      */
     public void setImage(String value) {
         this.image = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad video.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getVideo() {
+        return video;
+    }
+
+    /**
+     * Define el valor de la propiedad video.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setVideo(String value) {
+        this.video = value;
     }
 
     /**

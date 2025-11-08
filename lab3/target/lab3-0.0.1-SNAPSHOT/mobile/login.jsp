@@ -139,13 +139,9 @@
                        placeholder="Ingrese su contraseña" required>
             </div>
             
-            <button type="submit" class="btn btn-login mb-3">
+            <button type="submit" class="btn btn-login">
                 <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
             </button>
-            
-            <a href="<%= request.getContextPath() %>/mobile/home" class="btn btn-back">
-                <i class="bi bi-arrow-left"></i> Volver al Inicio
-            </a>
         </form>
     </div>
     

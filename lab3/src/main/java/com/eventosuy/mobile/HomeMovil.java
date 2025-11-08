@@ -43,6 +43,13 @@ public class HomeMovil extends HttpServlet {
 	private void processRequest(HttpServletRequest req, HttpServletResponse resp) 
 			throws ServletException, IOException {
 		initSession(req);
+		
+		// Verificar que el usuario esté logueado
+		EstadoSesion estado = getEstado(req);
+		if (estado != EstadoSesion.LOGIN_CORRECTO) {
+			resp.sendRedirect(req.getContextPath() + "/mobile/login");
+			return;
+		}
 
 		List<DtEvento> eventos = new ArrayList<>();
 		

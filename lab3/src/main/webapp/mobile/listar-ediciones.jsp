@@ -182,24 +182,44 @@
             for (DtEdicion edicion : ediciones) {
         %>
         <div class="edition-card">
-            <div class="edition-title">
-                <i class="bi bi-calendar-check"></i> <%= edicion.getNombre() %>
+            <div class="row g-3">
+                <!-- Columna izquierda: Información -->
+                <div class="col-8">
+                    <div class="edition-title">
+                        <i class="bi bi-calendar-check"></i> <%= edicion.getNombre() %>
+                    </div>
+                    <div class="edition-info">
+                        <div class="info-item">
+                            <i class="bi bi-calendar3"></i>
+                            <span>Fecha de inicio: <%= edicion.getFechaInicio() %></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-calendar-x"></i>
+                            <span>Fecha de fin: <%= edicion.getFechaFin() %></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Lugar: <%= edicion.getCiudad() %>, <%= edicion.getPais() %></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna derecha: Imagen -->
+                <div class="col-4 d-flex align-items-center justify-content-center">
+                    <%
+                    if (edicion.getImage() != null && !edicion.getImage().equals("-")) {
+                    %>
+                    <img src="<%= request.getContextPath() %>/resources/img/<%= edicion.getImage() %>" 
+                         alt="<%= edicion.getNombre() %>"
+                         style="max-width: 100%; max-height: 120px; width: auto; height: auto; object-fit: contain; border-radius: 8px;"
+                         onerror="this.style.display='none'">
+                    <%
+                    }
+                    %>
+                </div>
             </div>
-            <div class="edition-info">
-                <div class="info-item">
-                    <i class="bi bi-calendar3"></i>
-                    <span>Fecha de inicio: <%= edicion.getFechaInicio() %></span>
-                </div>
-                <div class="info-item">
-                    <i class="bi bi-calendar-x"></i>
-                    <span>Fecha de fin: <%= edicion.getFechaFin() %></span>
-                </div>
-                <div class="info-item">
-                    <i class="bi bi-geo-alt"></i>
-                    <span>Lugar: <%= edicion.getCiudad() %>, <%= edicion.getPais() %></span>
-                </div>
-            </div>
-            <form action="<%= request.getContextPath() %>/mobile/consultar-edicion" method="GET">
+            
+            <form action="<%= request.getContextPath() %>/mobile/consultar-edicion" method="GET" class="mt-3">
                 <input type="hidden" name="evento" value="<%= evento.getNombre() %>">
                 <input type="hidden" name="edicion" value="<%= edicion.getNombre() %>">
                 <button type="submit" class="btn btn-primary w-100">
