@@ -57,7 +57,7 @@ public class ConsultaEdicion extends HttpServlet {
 				}
 			}
 			
-			if (usr != null || usr instanceof DtAsistente) {
+			if (usr != null && usr instanceof DtAsistente) {
 				DtAsistente asist = (DtAsistente) usr;
 				
 				if (asist.getRegistros().contains(edicion)) {
