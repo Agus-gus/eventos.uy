@@ -49,7 +49,7 @@ publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 						for (String edicion : ediciones){
 						DtEdicion dtEdicion = port.getEdicion(edicion);
 						String nickOrg = ((DtUsuario) session.getAttribute("usuario")).getNickname();
-						if (dtEdicion.getOrganizador().equals(nickOrg)){
+						if (dtEdicion.getOrganizador().equals(nickOrg)&&(!eventos.contains(dtEvento))){
 							eventos.add(dtEvento);
 						}
 						}
