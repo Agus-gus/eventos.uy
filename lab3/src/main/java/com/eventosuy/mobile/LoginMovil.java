@@ -40,11 +40,17 @@ public class LoginMovil extends HttpServlet {
 
 				DtUsuario usuario = null;
 				try {
+					// Intentar buscar por nickname primero
 					usuario = port.getUsuario(login);
-				} catch (Exception e) {
-					request.setAttribute("error", "UsuarioNoExiste");
-					request.getRequestDispatcher("/mobile/login.jsp").forward(request, response);
-					return;
+				} catch (Exception e1) {
+					// Si falla, intentar buscar por email
+					try {
+						usuario = port.getUsuarioEmail(login);
+					} catch (Exception e2) {
+						request.setAttribute("error", "UsuarioNoExiste");
+						request.getRequestDispatcher("/mobile/login.jsp").forward(request, response);
+						return;
+					}
 				}
 
 				// Verificar que sea asistente
