@@ -82,7 +82,7 @@ publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
         String codigo = request.getParameter("codigo");
         LocalDate fechaAlta = LocalDate.now();
 
-        NivelPatrocinio nivel = NivelPatrocinio.valueOf(nivelStr);
+        NivelPatrocinio nivel = NivelPatrocinio.fromValue(nivelStr);
 
         DtPatrocinio patrocinio = new DtPatrocinio();
         patrocinio.setCodigo(codigo);

@@ -130,8 +130,14 @@ public class ControladorEventos implements IControladorEventos {
         if (costoRegistros > montoMaximo)
             throw new CostoRegistrosGratuitos(patrocinio.getMonto());
 
-        if (edicion.getPatrocinios().containsKey(patrocinio.getInstitucion()))
-        	throw new YaExistePatrocinio(edicion.getNombre());
+        // Do not allow more than one patrocinio from the same institucion for an edicion,
+        // regardless of tipoRegistro. Check existing patrocinios' institutions.
+        String institucionNombre = patrocinio.getInstitucion();
+        for (Patrocinio p : edicion.getPatrocinios().values()) {
+            if (p.getInstitucion().getNombre().equals(institucionNombre)) {
+                throw new YaExistePatrocinio(edicion.getNombre());
+            }
+        }
 
         Patrocinio patrocinio_obj = new Patrocinio(patrocinio);
         edicion.addPatricinio(patrocinio_obj);
