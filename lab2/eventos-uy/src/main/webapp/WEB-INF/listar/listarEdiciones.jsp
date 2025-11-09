@@ -124,7 +124,7 @@
 						<div class="col-md-3">
 							<img src=<%="resources/img/" + edicion.getImage()%>
 								class="img-fluid rounded-start" alt=""
-								onerror="this.src='resources/img/placeholderEdicion.jpeg';"
+								onerror="this.src='resources/img/placeholder.jpeg';"
 								style="width: 300px; height: 150px" />
 						</div>
 						<div class="col-md-8">

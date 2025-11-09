@@ -23,7 +23,7 @@
                         <div class="card-body d-flex align-items-start">
                             <img src=<%="resources/img/" + edicion.getImage()%>
 								class="img-fluid rounded-start" alt=""
-								onerror="this.src='resources/img/placeholderEdicion.jpeg';"
+								onerror="this.src='resources/img/placeholder.jpeg';"
 								style="width: 300px; height: 150px" />
                             <div class="flex-grow-1">
                                 <h5 class="card-title mb-3">
