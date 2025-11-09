@@ -32,7 +32,6 @@
 				if (eventos != null) {
 					for (DtEvento evento : eventos) {
 						//if (evento.getEdiciones().size() != 0) {
-							if (!evento.isFinalizado()){
 				%>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
@@ -64,7 +63,7 @@
 				</div>
 				<%
 						//}
-					}}
+					}
 				}
 				%>
 			</div>
