@@ -1,8 +1,12 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
+import java.io.File; //imagen
+import java.io.FileOutputStream; //imagen
+import java.io.InputStream; //imagen
 import java.io.PrintWriter;
 import java.util.List;
+import java.util.UUID; //imagen
 import java.net.MalformedURLException;
 import java.net.URL;
 
@@ -14,16 +18,25 @@ import publicar.DtAsistente;
 import publicar.DtOrganizador;
 import publicar.DtUsuario;
 
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part; //imagen
 import jakarta.xml.ws.BindingProvider;
 
 @SuppressWarnings("serial")
 @WebServlet("/sign-up")
+
+@MultipartConfig(
+	    fileSizeThreshold = 1024 * 1024,  // 1MB
+	    maxFileSize = 1024 * 1024 * 5,   // 5MB
+	    maxRequestSize = 1024 * 1024 * 15
+	)
 public class SignUp extends HttpServlet {
 
 	public SignUp() {
@@ -149,11 +162,46 @@ publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 			organizador.setLink(request.getParameter("link"));
 			usuario = organizador;
 		}
+		
+		//Manejo imagen
+		
+				Part fotoPerfil = request.getPart("imagen");
+		        String nombreArchivo = "placeholder.jpg";
+
+		        if (fotoPerfil != null && fotoPerfil.getSize() > 0) {
+		            String mime = fotoPerfil.getContentType();
+		            if (mime != null && mime.startsWith("image/")) {
+		                // Ruta física dentro del WAR (temporal)
+		                ServletContext context = getServletContext();
+		                String uploadPath = context.getRealPath("/uploads");
+
+		                File uploadDir = new File(uploadPath);
+		                if (!uploadDir.exists() && !uploadDir.mkdirs()) {
+		                    throw new ServletException("No se pudo crear el directorio de uploads");
+		                }
+
+		                // Generar nombre único
+		                String original = fotoPerfil.getSubmittedFileName();
+		                String extension = "";
+		                int dot = original.lastIndexOf('.');
+		                if (dot > 0) {
+		                    extension = original.substring(dot);
+		                }
+		                nombreArchivo = UUID.randomUUID() + extension;
+		                File destino = new File(uploadDir, nombreArchivo);
+
+		                // Guardar imagen
+		                try (InputStream in = fotoPerfil.getInputStream();
+		                     FileOutputStream out = new FileOutputStream(destino)) {
+		                    in.transferTo(out);
+		                }
+		            }
+		        }
 		usuario.setNickname(request.getParameter("nickname"));
 		usuario.setEmail(request.getParameter("email"));
 		usuario.setNombre(request.getParameter("nombre"));
 		usuario.setPassword(request.getParameter("password"));
-		usuario.setImage(request.getParameter("image"));	
+		usuario.setImage(nombreArchivo);	
 
 		try {
 			port.altaUsuario(usuario);

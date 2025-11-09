@@ -135,7 +135,7 @@ body {
                 	session.setAttribute("error", null);
                 	%>
 			
-			<form action="sign-up" method="POST" id='editProfileForm'>
+			<form action="sign-up" method="POST" id='editProfileForm' enctype="multipart/form-data">
 				<div class="mb-3">
 					<label for="nickname" class="form-label"> Nickname </label> <input
 						type="text" class="form-control" id="nickname" name="nickname"
@@ -162,7 +162,7 @@ body {
 
 				<div class="mb-3">
 					<label for="imagen" class="form-label">Imagen (opcional)</label> <input
-						class="form-control" type="file" id="imagen" accept="image/*" />
+						class="form-control" type="file" id="imagen" name="imagen" accept="image/*" />
 				</div>
 
 				<div class="mb-3">

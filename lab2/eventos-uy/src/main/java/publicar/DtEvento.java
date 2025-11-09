@@ -27,6 +27,7 @@ import jakarta.xml.bind.annotation.XmlType;
  *         &lt;element name="categorias" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
  *         &lt;element name="ediciones" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
  *         &lt;element name="finalizado" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/&gt;
+ *         &lt;element name="visitas" type="{http://www.w3.org/2001/XMLSchema}int" minOccurs="0"/&gt;
  *       &lt;/sequence&gt;
  *     &lt;/restriction&gt;
  *   &lt;/complexContent&gt;
@@ -44,7 +45,8 @@ import jakarta.xml.bind.annotation.XmlType;
     "image",
     "categorias",
     "ediciones",
-    "finalizado"
+    "finalizado",
+    "visitas"
 })
 public class DtEvento {
 
@@ -58,6 +60,7 @@ public class DtEvento {
     @XmlElement(nillable = true)
     protected List<String> ediciones;
     protected Boolean finalizado;
+    protected Integer visitas;
 
     /**
      * Gets the value of the nombre property.
@@ -259,6 +262,30 @@ public class DtEvento {
      */
     public void setFinalizado(Boolean value) {
         this.finalizado = value;
+    }
+
+    /**
+     * Gets the value of the visitas property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getVisitas() {
+        return visitas;
+    }
+
+    /**
+     * Sets the value of the visitas property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setVisitas(Integer value) {
+        this.visitas = value;
     }
 
 }

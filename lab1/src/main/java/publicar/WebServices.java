@@ -266,4 +266,16 @@ public class WebServices {
 		IControladorEventos ICE = Factory.getIControladorEventos();
 		ICE.finalizarEvento(nombre_evento);
 	}
+
+	@WebMethod
+	public void seguir(String seguidor, String seguido) throws UsuarioNoExiste {
+		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+		ICU.seguir(seguidor, seguido);
+	}
+
+	@WebMethod
+	public void dejarSeguir(String seguidor, String seguido) throws UsuarioNoExiste {
+		IControladorUsuarios ICU = Factory.getIControladorUsuarios();
+		ICU.dejarSeguir(seguidor, seguido);
+	}
 }

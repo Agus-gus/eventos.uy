@@ -40,7 +40,7 @@
 						<div class="col-md-3">
 							<img src=<%="resources/img/" + evento.getImage()%>
 								class="img-fluid rounded-start" alt=""
-								onerror="this.src='resources/img/placeholderEvento.jpeg';"
+								onerror="this.src='resources/img/placeholder.jpeg';"
 								style="width: 300px; height: 150px" />
 						</div>
 						<div class="col-md-8">

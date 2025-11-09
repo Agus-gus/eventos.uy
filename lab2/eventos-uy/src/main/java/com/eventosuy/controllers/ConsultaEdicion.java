@@ -2,6 +2,9 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 import publicar.EdicionNoExiste_Exception;
 import publicar.EventoNoExiste_Exception;
@@ -49,6 +52,18 @@ public class ConsultaEdicion extends HttpServlet {
 			DtEdicion dt_edicion = port.getEdicion(edicion);
 			DtUsuario usr = (DtUsuario) session.getAttribute("usuario");
 
+			// Registros con asistencia confirmada 
+			Map<String, Boolean> registrosConfirmados = new LinkedHashMap<>();
+            for (String nickname: dt_edicion.getRegistros()) {
+                try {
+                    DtRegistro dtRegistro = port.getRegistro(nickname, edicion);
+                    registrosConfirmados.put(nickname, dtRegistro.isAsistencia());
+                } catch (UsuarioNoExiste_Exception  e) {
+                    e.printStackTrace();
+                }
+            }
+            req.setAttribute("asistencias", registrosConfirmados);
+			
 			if (!dt_edicion.getEstado().name().equals(EstadoEdicion.ACEPTADA.name())) {
 				if (usr == null || !usr.getNickname().equals(dt_edicion.getOrganizador())) {
 					session.setAttribute("error", "EdicionNoAceptada");

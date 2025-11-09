@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+﻿<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@page import="publicar.DtEdicion"%>
 <%@page import="publicar.DtUsuario"%>
 <%@ page import="java.time.LocalDate"%>
@@ -41,10 +41,14 @@
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
 						<div class="col-md-3">
-							<img src=<%="resources/img/" + edicion.getImage()%>
-								class="img-fluid rounded-start" alt=""
-								onerror="this.src='resources/img/placeholderEdicion.jpeg';"
-								style="width: 300px; height: 150px" />
+							<img src="${pageContext.request.contextPath}/images/<%= edicion.getImage() %>"
+  								class="img-fluid rounded-start"
+  								alt=""
+  								style="width: 300px; height: 150px"
+							/>
+
+
+
 						</div>
 						<div class="col-md-8">
 							<div class="card-body">
@@ -114,13 +118,13 @@
 								<%
 								} 
 								%>
-				<%	} else if(action.equals("AltaPatrocinio")&&edicion.getEstado().equals("Aceptada")&&edicion.getFechaFin()!=null && !edicion.getFechaFin().isEmpty() && java.time.LocalDate.parse(edicion.getFechaFin()).isAfter(java.time.LocalDate.now())){ %>
+				<%	} else if(action.equals("AltaPatrocinio")){ %>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
 						<div class="col-md-3">
 							<img src=<%="resources/img/" + edicion.getImage()%>
 								class="img-fluid rounded-start" alt=""
-								onerror="this.src='resources/img/placeholderEdicion.jpeg';"
+								onerror="this.src='resources/img/placeholder.jpeg';"
 								style="width: 300px; height: 150px" />
 						</div>
 						<div class="col-md-8">

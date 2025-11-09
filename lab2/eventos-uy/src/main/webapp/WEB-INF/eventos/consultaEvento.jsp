@@ -45,9 +45,9 @@
 									alt="<%= evento.getNombre() %>" 
 									style="width: 160px; height: auto"
 									class="me-3"
-									onerror="this.src='<%=request.getContextPath()%>/resources/img/placeholderEvento.jpeg';" />
+									onerror="this.src='<%=request.getContextPath()%>/resources/img/placeholder.jpeg';" />
 							<% } else { %>
-								<img src="<%=request.getContextPath()%>/resources/img/placeholderEvento.jpeg"
+								<img src="<%=request.getContextPath()%>/resources/img/placeholder.jpeg"
 									alt="<%= evento.getNombre() %>" 
 									style="width: 160px; height: auto"
 									class="me-3" />
@@ -134,10 +134,10 @@
 										<img src="<%=request.getContextPath()%>/resources/img/<%= evt.getImage() %>"
 											class="img-fluid rounded-start" 
 											alt="<%= evt.getNombre() %>"
-											onerror="this.src='<%=request.getContextPath()%>/resources/img/placeholderEvento.jpeg';"
+											onerror="this.src='<%=request.getContextPath()%>/resources/img/placeholder.jpeg';"
 											style="width: 100%; height: 150px; object-fit: cover;" />
 									<% } else { %>
-										<img src="<%=request.getContextPath()%>/resources/img/placeholderEvento.jpeg"
+										<img src="<%=request.getContextPath()%>/resources/img/placeholder.jpeg"
 											class="img-fluid rounded-start" 
 											alt="<%= evt.getNombre() %>"
 											style="width: 100%; height: 150px; object-fit: cover;" />

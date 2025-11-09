@@ -4,8 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import excepciones.UsuarioNoExiste;
-import logica.controladores.Factory;
-import logica.controladores.IControladorUsuarios;
 import logica.datatypes.DTUsuario;
 
 public abstract class Usuario {
@@ -98,5 +96,33 @@ public abstract class Usuario {
     		throw new UsuarioNoExiste(nickname);
 
     	this.siguiendo.put(nickname, usr);
+    }
+
+    public void removeSeguidor(String nickname) throws UsuarioNoExiste  {
+    	ManejadorUsuarios mUsr = ManejadorUsuarios.getInstancia();
+    	
+    	Usuario usr = mUsr.getAsistente(nickname);
+    	
+    	if (usr == null)
+    		usr = mUsr.getOrganizador(nickname);
+    	
+    	if (usr == null)
+    		throw new UsuarioNoExiste(nickname);
+
+    	this.seguidores.remove(nickname);
+    }
+    
+    public void removeSeguiendo(String nickname) throws UsuarioNoExiste {
+    	ManejadorUsuarios mUsr = ManejadorUsuarios.getInstancia();
+    	
+    	Usuario usr = mUsr.getAsistente(nickname);
+    	
+    	if (usr == null)
+    		usr = mUsr.getOrganizador(nickname);
+    	
+    	if (usr == null)
+    		throw new UsuarioNoExiste(nickname);
+
+    	this.siguiendo.remove(nickname);
     }
 }
