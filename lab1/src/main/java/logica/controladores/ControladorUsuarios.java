@@ -335,4 +335,43 @@ public class ControladorUsuarios implements IControladorUsuarios {
         }
         registro.setAsistencia(true);
     }
+    
+    
+    public void seguir(String seguidor, String seguido) throws UsuarioNoExiste {
+    	ManejadorUsuarios mUsr = ManejadorUsuarios.getInstancia();
+    	
+    	Usuario seguidor_obj = mUsr.getAsistente(seguidor);
+    	if (seguidor_obj == null)
+			seguidor_obj = mUsr.getOrganizador(seguidor);
+    	if (seguidor_obj == null)
+    		throw new UsuarioNoExiste(seguidor);
+
+    	Usuario seguido_obj = mUsr.getAsistente(seguido);
+    	if (seguido_obj == null)
+			seguido_obj = mUsr.getOrganizador(seguido);
+    	if (seguido_obj == null)
+    		throw new UsuarioNoExiste(seguido);
+    	
+    	seguidor_obj.addSeguiendo(seguido);
+    	seguido_obj.addSeguidor(seguidor);
+    }
+    
+    public void dejarSeguir(String seguidor, String seguido) throws UsuarioNoExiste {
+    	ManejadorUsuarios mUsr = ManejadorUsuarios.getInstancia();
+    	
+    	Usuario seguidor_obj = mUsr.getAsistente(seguidor);
+    	if (seguidor_obj == null)
+			seguidor_obj = mUsr.getOrganizador(seguidor);
+    	if (seguidor_obj == null)
+    		throw new UsuarioNoExiste(seguidor);
+
+    	Usuario seguido_obj = mUsr.getAsistente(seguido);
+    	if (seguido_obj == null)
+			seguido_obj = mUsr.getOrganizador(seguido);
+    	if (seguido_obj == null)
+    		throw new UsuarioNoExiste(seguido);
+    	
+    	seguidor_obj.removeSeguiendo(seguido);
+    	seguido_obj.removeSeguidor(seguidor);
+    }
 }

@@ -124,7 +124,7 @@ class cargarDatosTest {
             String[] nombre_ev = {
                     "Conferencia de Tecnología", "Feria del Libro", "Montevideo Rock",
                     "Maratón de Montevideo", "Montevideo Comics", "Expointer Uruguay",
-                    "Montevideo Fashion Week",
+                    "Montevideo Fashion Week", "Global",
             };
 
             String[] desc_ev = {
@@ -132,16 +132,17 @@ class cargarDatosTest {
                     "Festival de rock con artistas nacionales e internacionales",
                     "Competencia deportiva anual en la capital", "Convención de historietas, cine y cultura geek",
                     "Exposición internacional agropecuaria y ganadera", "Pasarela de moda uruguaya e internacional",
+                    "Aventureros en grupo",
             };
 
             String[] sigla_ev = {
                     "CONFTEC", "FERLIB", "MONROCK", "MARATON",
-                    "COMICS", "EXPOAGRO", "MFASHION",
+                    "COMICS", "EXPOAGRO", "MFASHION", "GBL",
             };
 
             String[] alta_ev = {
                     "2025-01-10", "2025-02-01", "2023-03-15", "2022-01-01",
-                    "2024-04-10", "2024-12-12", "2025-07-20",
+                    "2024-04-10", "2024-12-12", "2025-07-20", "2025-01-01",
             };
 
             List<String> listarEventos = ICE.listarEventos();
@@ -160,42 +161,43 @@ class cargarDatosTest {
                     "Montevideo Comics 2024", "Montevideo Comics 2025",
                     "Expointer Uruguay 2025", "Tecnología Punta del Este 2026",
                     "Mobile World Congress 2025", "Web Summit 2026", "Montevideo Fashion Week 2026",
+                    "Descubre la Magia de Machu Picchu",
             };
 
             String[] sigla_ed = {
                     "MONROCK25", "MARATON25", "MARATON24", "MARATON22",
-                    "COMICS24", "COMICS25", "EXPOAGRO25",
+                    "COMICS24", "COMICS25", "EXPOAGRO25", "MAPI25",
                     "CONFTECH26", "MWC", "WS26", "MFW26",
             };
 
             String[] ciudad_ed = {
                     "Montevideo", "Montevideo", "Montevideo", "Montevideo",
-                    "Montevideo", "Montevideo", "Durazno",
+                    "Montevideo", "Montevideo", "Durazno", "Cusco",
                     "Punta del Este", "Barcelona", "Lisboa", "Nueva York"
             };
 
             String[] pais_ed = {
                     "Uruguay", "Uruguay", "Uruguay", "Uruguay",
-                    "Uruguay", "Uruguay", "Uruguay",
+                    "Uruguay", "Uruguay", "Uruguay", "Perú",
                     "Uruguay", "España", "Portugal", "Estados Unidos"
             };
 
             String[] inicio_ed = {
                     "2025-09-14", "2024-09-14", "2022-09-14", "2024-07-18",
                     "2025-08-04", "2025-09-11", "2026-04-06", "2026-02-16",
-                    "2025-12-12", "2026-01-13", "2025-11-20",
+                    "2025-12-12", "2026-01-13", "2025-11-20", "2025-11-10",
             };
 
             String[] fin_ed = {
                     "2025-11-22", "2025-09-14", "2024-09-14", "2022-09-14",
                     "2024-07-21", "2025-08-06", "2025-09-17", "2026-02-20",
-                    "2026-04-10", "2025-12-15", "2026-02-01",
+                    "2026-04-10", "2025-12-15", "2026-02-01", "2025-11-30",
             };
 
             String[] alta_ed = {
                     "2025-03-12", "2025-02-05", "2024-04-21", "2022-05-21",
                     "2024-06-20", "2025-07-04", "2025-02-01", "2025-10-02",
-                    "2025-08-01", "2025-08-21", "2025-06-04",
+                    "2025-08-01", "2025-08-21", "2025-06-04", "2025-08-07",
             };
 
             List<String> listarEdiciones = ICE.listarEdiciones();
@@ -210,21 +212,21 @@ class cargarDatosTest {
                 assertTrue(Arrays.asList(fin_ed).contains(dt_edicion.getFechaFin().toString()));
                 assertTrue(Arrays.asList(alta_ed).contains(dt_edicion.getFechaAlta().toString()));
             }
-
+	
             String[] nombre_tr = {
                     "General", "VIP", "Corredor 42K", "Corredor 21K", "Corredor 10K",
                     "Corredor 42K", "Corredor 21K", "Corredor 42K", "Corredor 21K", "Corredor 10K",
-                    "General", "Cosplayer", "General", "Cosplayer", "General",
-                    "Empresarial", "Full", "General", "Estudiante", "Full",
+                    "General", "Cosplayer", "General", "Cosplayer", "General", "plus50",
+                    "Empresarial", "Full", "General", "Estudiante", "Full", "Mayores",
                     "General", "Estudiante", "Full", "General", "Estudiante", "Visitante", "Full"
             };
 
             String[] desc_tr = {
                     "Acceso general a Montevideo Rock (2 días)", "Incluye backstage + acceso preferencial",
                     "Inscripción a la maratón completa", "Inscripción a la media maratón",
-                    "Inscripción a la carrera 10K",
+                    "Inscripción a la carrera 10K", "Viaje para personas con más de 50 años",
                     "Inscripción a la maratón completa", "Inscripción a la media maratón",
-                    "Inscripción a la maratón completa",
+                    "Inscripción a la maratón completa", "Viaje para personas mayores de 18 años",
                     "Inscripción a la media maratón", "Inscripción a la carrera 10K",
                     "Entrada para los 4 días de Montevideo Comics",
                     "Entrada especial con acreditación para concurso cosplay",
@@ -240,8 +242,8 @@ class cargarDatosTest {
             Float[] costo_tr = {
                     4000.0f, 1500.0f, 1200.0f, 800.0f, 500.0f,
                     1000.0f, 500.0f, 1100.0f, 900.0f, 650.0f,
-                    600.0f, 300.0f, 800.0f, 500.0f, 300.0f,
-                    2000.0f, 1800.0f, 1500.0f, 1000.0f, 750.0f,
+                    600.0f, 300.0f, 800.0f, 500.0f, 300.0f, 250.0f,
+                    2000.0f, 1800.0f, 1500.0f, 1000.0f, 750.0f, 300.0f,
                     500.0f, 250.0f, 650.0f, 300.0f, 900.0f, 150.0f, 450.0f,
             };
 
@@ -249,7 +251,7 @@ class cargarDatosTest {
                     2000, 200, 499, 700, 1000,
                     300, 500, 450, 750, 1400,
                     1500, 50, 1000, 100, 5000,
-                    5, 300, 500, 50, 550,
+                    5, 300, 500, 50, 550, 10, 20,
                     400, 400, 30, 5, 1, 25, 50
             };
 
