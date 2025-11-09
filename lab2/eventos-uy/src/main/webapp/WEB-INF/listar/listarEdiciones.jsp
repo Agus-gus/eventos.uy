@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+﻿<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@page import="publicar.DtEdicion"%>
 <%@page import="publicar.DtUsuario"%>
 <%@ page import="java.time.LocalDate"%>
@@ -118,7 +118,7 @@
 								<%
 								} 
 								%>
-				<%	} else if(action.equals("AltaPatrocinio")&&edicion.getEstado().equals("Aceptada")&&edicion.getFechaFin()!=null && !edicion.getFechaFin().isEmpty() && java.time.LocalDate.parse(edicion.getFechaFin()).isAfter(java.time.LocalDate.now())){ %>
+				<%	} else if(action.equals("AltaPatrocinio")){ %>
 				<div class="flight-info card mb-3">
 					<div class="row g-0">
 						<div class="col-md-3">
