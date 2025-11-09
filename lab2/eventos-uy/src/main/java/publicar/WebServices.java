@@ -108,7 +108,6 @@ public interface WebServices {
 
     /**
      * 
-     * @param arg1
      * @param arg0
      * @throws EdicionNoExiste_Exception
      * @throws UsuarioNoExiste_Exception
@@ -186,12 +185,12 @@ public interface WebServices {
     /**
      * 
      * @return
-     *     returns publicar.StringArray
+     *     returns publicar.DtEventoArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarUsuariosRequest", output = "http://publicar/WebServices/listarUsuariosResponse")
-    public StringArray listarUsuarios();
+    @Action(input = "http://publicar/WebServices/listarDTEventosRequest", output = "http://publicar/WebServices/listarDTEventosResponse")
+    public DtEventoArray listarDTEventos();
 
     /**
      * 
@@ -248,6 +247,21 @@ public interface WebServices {
 
     /**
      * 
+     * @param arg0
+     * @throws UsuarioNoExiste_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publicar/WebServices/modificarUsuarioRequest", output = "http://publicar/WebServices/modificarUsuarioResponse", fault = {
+        @FaultAction(className = UsuarioNoExiste_Exception.class, value = "http://publicar/WebServices/modificarUsuario/Fault/UsuarioNoExiste")
+    })
+    public void modificarUsuario(
+        @WebParam(name = "arg0", partName = "arg0")
+        DtUsuario arg0)
+        throws UsuarioNoExiste_Exception
+    ;
+
+    /**
+     * 
      * @param arg1
      * @param arg0
      * @return
@@ -275,13 +289,14 @@ public interface WebServices {
      * @throws UsuarioNoExiste_Exception
      */
     @WebMethod
-    @Action(input = "http://publicar/WebServices/modificarUsuarioRequest", output = "http://publicar/WebServices/modificarUsuarioResponse", fault = {
-        @FaultAction(className = UsuarioNoExiste_Exception.class, value = "http://publicar/WebServices/modificarUsuario/Fault/UsuarioNoExiste")
+    @Action(input = "http://publicar/WebServices/altaTipoRegistroRequest", output = "http://publicar/WebServices/altaTipoRegistroResponse", fault = {
+        @FaultAction(className = TipoRegistroYaExiste_Exception.class, value = "http://publicar/WebServices/altaTipoRegistro/Fault/TipoRegistroYaExiste"),
+        @FaultAction(className = EdicionNoExiste_Exception.class, value = "http://publicar/WebServices/altaTipoRegistro/Fault/EdicionNoExiste")
     })
-    public void modificarUsuario(
+    public void altaTipoRegistro(
         @WebParam(name = "arg0", partName = "arg0")
-        DtUsuario arg0)
-        throws UsuarioNoExiste_Exception
+        DtTipoRegistro arg0)
+        throws EdicionNoExiste_Exception, TipoRegistroYaExiste_Exception
     ;
 
     /**
@@ -337,8 +352,8 @@ public interface WebServices {
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publicar/WebServices/listarAsistentesRequest", output = "http://publicar/WebServices/listarAsistentesResponse")
-    public StringArray listarAsistentes();
+    @Action(input = "http://publicar/WebServices/listarUsuariosRequest", output = "http://publicar/WebServices/listarUsuariosResponse")
+    public StringArray listarUsuarios();
 
     /**
      * 

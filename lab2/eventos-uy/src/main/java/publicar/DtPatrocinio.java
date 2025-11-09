@@ -11,9 +11,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Java class for dtPatrocinio complex type.
+ * <p>Clase Java para dtPatrocinio complex type.
  * 
- * <p>The following schema fragment specifies the expected content contained within this class.
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
  * 
  * <pre>
  * &lt;complexType name="dtPatrocinio"&gt;
@@ -64,7 +64,7 @@ public class DtPatrocinio {
     protected List<DtRegistro> registros;
 
     /**
-     * Gets the value of the codigo property.
+     * Obtiene el valor de la propiedad codigo.
      * 
      * @return
      *     possible object is
@@ -76,7 +76,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the codigo property.
+     * Define el valor de la propiedad codigo.
      * 
      * @param value
      *     allowed object is
@@ -88,7 +88,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the fechaAlta property.
+     * Obtiene el valor de la propiedad fechaAlta.
      * 
      * @return
      *     possible object is
@@ -100,7 +100,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the fechaAlta property.
+     * Define el valor de la propiedad fechaAlta.
      * 
      * @param value
      *     allowed object is
@@ -112,7 +112,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the monto property.
+     * Obtiene el valor de la propiedad monto.
      * 
      */
     public float getMonto() {
@@ -120,7 +120,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the monto property.
+     * Define el valor de la propiedad monto.
      * 
      */
     public void setMonto(float value) {
@@ -128,7 +128,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the cantidadRegistros property.
+     * Obtiene el valor de la propiedad cantidadRegistros.
      * 
      */
     public int getCantidadRegistros() {
@@ -136,7 +136,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the cantidadRegistros property.
+     * Define el valor de la propiedad cantidadRegistros.
      * 
      */
     public void setCantidadRegistros(int value) {
@@ -144,7 +144,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the nivelPatrocinio property.
+     * Obtiene el valor de la propiedad nivelPatrocinio.
      * 
      * @return
      *     possible object is
@@ -156,7 +156,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the nivelPatrocinio property.
+     * Define el valor de la propiedad nivelPatrocinio.
      * 
      * @param value
      *     allowed object is
@@ -168,7 +168,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the tipoRegistro property.
+     * Obtiene el valor de la propiedad tipoRegistro.
      * 
      * @return
      *     possible object is
@@ -180,7 +180,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the tipoRegistro property.
+     * Define el valor de la propiedad tipoRegistro.
      * 
      * @param value
      *     allowed object is
@@ -192,7 +192,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the edicion property.
+     * Obtiene el valor de la propiedad edicion.
      * 
      * @return
      *     possible object is
@@ -204,7 +204,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the edicion property.
+     * Define el valor de la propiedad edicion.
      * 
      * @param value
      *     allowed object is
@@ -216,7 +216,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the institucion property.
+     * Obtiene el valor de la propiedad institucion.
      * 
      * @return
      *     possible object is
@@ -228,7 +228,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the institucion property.
+     * Define el valor de la propiedad institucion.
      * 
      * @param value
      *     allowed object is
