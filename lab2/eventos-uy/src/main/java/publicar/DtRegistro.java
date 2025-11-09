@@ -7,9 +7,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Clase Java para dtRegistro complex type.
+ * <p>Java class for dtRegistro complex type.
  * 
- * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+ * <p>The following schema fragment specifies the expected content contained within this class.
  * 
  * <pre>
  * &lt;complexType name="dtRegistro"&gt;
@@ -55,7 +55,7 @@ public class DtRegistro {
     protected boolean asistencia;
 
     /**
-     * Obtiene el valor de la propiedad fechaAlta.
+     * Gets the value of the fechaAlta property.
      * 
      * @return
      *     possible object is
@@ -67,7 +67,7 @@ public class DtRegistro {
     }
 
     /**
-     * Define el valor de la propiedad fechaAlta.
+     * Sets the value of the fechaAlta property.
      * 
      * @param value
      *     allowed object is
@@ -79,7 +79,7 @@ public class DtRegistro {
     }
 
     /**
-     * Obtiene el valor de la propiedad costo.
+     * Gets the value of the costo property.
      * 
      */
     public float getCosto() {
@@ -87,7 +87,7 @@ public class DtRegistro {
     }
 
     /**
-     * Define el valor de la propiedad costo.
+     * Sets the value of the costo property.
      * 
      */
     public void setCosto(float value) {
@@ -95,7 +95,7 @@ public class DtRegistro {
     }
 
     /**
-     * Obtiene el valor de la propiedad codigo.
+     * Gets the value of the codigo property.
      * 
      * @return
      *     possible object is
@@ -107,7 +107,7 @@ public class DtRegistro {
     }
 
     /**
-     * Define el valor de la propiedad codigo.
+     * Sets the value of the codigo property.
      * 
      * @param value
      *     allowed object is
@@ -119,7 +119,7 @@ public class DtRegistro {
     }
 
     /**
-     * Obtiene el valor de la propiedad nombreInstitucion.
+     * Gets the value of the nombreInstitucion property.
      * 
      * @return
      *     possible object is
@@ -131,7 +131,7 @@ public class DtRegistro {
     }
 
     /**
-     * Define el valor de la propiedad nombreInstitucion.
+     * Sets the value of the nombreInstitucion property.
      * 
      * @param value
      *     allowed object is
@@ -143,7 +143,7 @@ public class DtRegistro {
     }
 
     /**
-     * Obtiene el valor de la propiedad tipoRegistro.
+     * Gets the value of the tipoRegistro property.
      * 
      * @return
      *     possible object is
@@ -155,7 +155,7 @@ public class DtRegistro {
     }
 
     /**
-     * Define el valor de la propiedad tipoRegistro.
+     * Sets the value of the tipoRegistro property.
      * 
      * @param value
      *     allowed object is
@@ -167,7 +167,7 @@ public class DtRegistro {
     }
 
     /**
-     * Obtiene el valor de la propiedad asistente.
+     * Gets the value of the asistente property.
      * 
      * @return
      *     possible object is
@@ -179,7 +179,7 @@ public class DtRegistro {
     }
 
     /**
-     * Define el valor de la propiedad asistente.
+     * Sets the value of the asistente property.
      * 
      * @param value
      *     allowed object is
@@ -191,7 +191,7 @@ public class DtRegistro {
     }
 
     /**
-     * Obtiene el valor de la propiedad edicion.
+     * Gets the value of the edicion property.
      * 
      * @return
      *     possible object is
@@ -203,7 +203,7 @@ public class DtRegistro {
     }
 
     /**
-     * Define el valor de la propiedad edicion.
+     * Sets the value of the edicion property.
      * 
      * @param value
      *     allowed object is

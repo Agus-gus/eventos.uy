@@ -11,9 +11,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Clase Java para dtEdicion complex type.
+ * <p>Java class for dtEdicion complex type.
  * 
- * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+ * <p>The following schema fragment specifies the expected content contained within this class.
  * 
  * <pre>
  * &lt;complexType name="dtEdicion"&gt;
@@ -84,7 +84,7 @@ public class DtEdicion {
     protected List<String> patrocinios;
 
     /**
-     * Obtiene el valor de la propiedad nombre.
+     * Gets the value of the nombre property.
      * 
      * @return
      *     possible object is
@@ -96,7 +96,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad nombre.
+     * Sets the value of the nombre property.
      * 
      * @param value
      *     allowed object is
@@ -108,7 +108,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad sigla.
+     * Gets the value of the sigla property.
      * 
      * @return
      *     possible object is
@@ -120,7 +120,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad sigla.
+     * Sets the value of the sigla property.
      * 
      * @param value
      *     allowed object is
@@ -132,7 +132,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad fechaInicio.
+     * Gets the value of the fechaInicio property.
      * 
      * @return
      *     possible object is
@@ -144,7 +144,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad fechaInicio.
+     * Sets the value of the fechaInicio property.
      * 
      * @param value
      *     allowed object is
@@ -156,7 +156,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad fechaFin.
+     * Gets the value of the fechaFin property.
      * 
      * @return
      *     possible object is
@@ -168,7 +168,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad fechaFin.
+     * Sets the value of the fechaFin property.
      * 
      * @param value
      *     allowed object is
@@ -180,7 +180,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad fechaAlta.
+     * Gets the value of the fechaAlta property.
      * 
      * @return
      *     possible object is
@@ -192,7 +192,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad fechaAlta.
+     * Sets the value of the fechaAlta property.
      * 
      * @param value
      *     allowed object is
@@ -204,7 +204,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad ciudad.
+     * Gets the value of the ciudad property.
      * 
      * @return
      *     possible object is
@@ -216,7 +216,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad ciudad.
+     * Sets the value of the ciudad property.
      * 
      * @param value
      *     allowed object is
@@ -228,7 +228,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad pais.
+     * Gets the value of the pais property.
      * 
      * @return
      *     possible object is
@@ -240,7 +240,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad pais.
+     * Sets the value of the pais property.
      * 
      * @param value
      *     allowed object is
@@ -252,7 +252,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad organizador.
+     * Gets the value of the organizador property.
      * 
      * @return
      *     possible object is
@@ -264,7 +264,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad organizador.
+     * Sets the value of the organizador property.
      * 
      * @param value
      *     allowed object is
@@ -276,7 +276,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad evento.
+     * Gets the value of the evento property.
      * 
      * @return
      *     possible object is
@@ -288,7 +288,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad evento.
+     * Sets the value of the evento property.
      * 
      * @param value
      *     allowed object is
@@ -300,7 +300,7 @@ public class DtEdicion {
     }
 
     /**
-     * Obtiene el valor de la propiedad image.
+     * Gets the value of the image property.
      * 
      * @return
      *     possible object is
@@ -312,7 +312,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad image.
+     * Sets the value of the image property.
      * 
      * @param value
      *     allowed object is
@@ -360,7 +360,7 @@ public class DtEdicion {
     }
 
     /**
-     * Define el valor de la propiedad estado.
+     * Sets the value of the estado property.
      * 
      * @param value
      *     allowed object is
