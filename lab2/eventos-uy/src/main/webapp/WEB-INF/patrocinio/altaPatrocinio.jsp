@@ -75,12 +75,16 @@
                     <!-- Text Inputs -->
                     <div class="mb-3">
                         <label for="cantidad" class="form-label">Cantidad de Registros</label>
-                        <input type="number" class="form-control" id="cantidad" name="cantidadRegistros" placeholder="Ej: 100" required>
+                        <input type="number" class="form-control" id="cantidad" name="cantidadRegistros" 
+                        value="<%= patrocinio != null ? patrocinio.getCantidadRegistros() : "" %>"
+                        placeholder="Ej: 100" required>
                     </div>
 
                     <div class="mb-3">
                         <label for="monto" class="form-label">Monto</label>
-                        <input type="number" class="form-control" id="monto" name="monto" placeholder="Ej: 50000" required>
+                        <input type="number" class="form-control" id="monto" name="monto" 
+                        value="<%= patrocinio != null ? patrocinio.getMonto() : "" %>"
+                        placeholder="Ej: 50000" required>
                     </div>
 
                     <!-- Botones Nivel de Patrocinio -->
@@ -88,22 +92,22 @@
                         <label class="form-label">Nivel de Patrocinio</label>
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="nivelPatrocinio" id="bronce" value="Bronce"
-                            <%= patrocinio != null && patrocinio.getNivelPatrocinio().name().equals("Bronce") ? "checked" : "" %> required>
+                            <%= patrocinio != null && patrocinio.getNivelPatrocinio() != null && patrocinio.getNivelPatrocinio().value().equals("Bronce") ? "checked" : "" %> required>
                             <label class="form-check-label" for="bronce">Bronce</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="nivelPatrocinio" id="plata" value="Plata"
-                            <%= patrocinio != null && patrocinio.getNivelPatrocinio().name().equals("Plata") ? "checked" : "" %>>
+                            <%= patrocinio != null && patrocinio.getNivelPatrocinio() != null && patrocinio.getNivelPatrocinio().value().equals("Plata") ? "checked" : "" %>>
                             <label class="form-check-label" for="plata">Plata</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="nivelPatrocinio" id="oro" value="Oro"
-                            <%= patrocinio != null && patrocinio.getNivelPatrocinio().name().equals("Oro") ? "checked" : "" %> required>
+                            <%= patrocinio != null && patrocinio.getNivelPatrocinio() != null && patrocinio.getNivelPatrocinio().value().equals("Oro") ? "checked" : "" %> required>
                             <label class="form-check-label" for="oro">Oro</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="nivelPatrocinio" id="platino" value="Platino"
-                            <%= patrocinio != null && patrocinio.getNivelPatrocinio().name().equals("Platino") ? "checked" : "" %>>
+                            <%= patrocinio != null && patrocinio.getNivelPatrocinio() != null && patrocinio.getNivelPatrocinio().value().equals("Platino") ? "checked" : "" %>>
                             <label class="form-check-label" for="platino">Platino</label>
                         </div>
                     </div>

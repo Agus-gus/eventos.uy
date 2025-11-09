@@ -110,7 +110,7 @@ publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
         } catch (CostoRegistrosGratuitos_Exception e) {
           request.setAttribute("error", e.getMessage());
 
-          // Reenviar con los datos ingresados
+          // Reenviar con los datos ingresados, except monto y cantidad
           DtPatrocinio parcial = new DtPatrocinio();
           parcial.setCodigo(codigo);
           parcial.setFechaAlta(fechaAlta.toString());
@@ -123,7 +123,18 @@ publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
           reenviarConDatos(request, response, parcial);
         } catch (YaExistePatrocinio_Exception e) {
           request.setAttribute("error", "Ya existe un patrocinio de la institución para la edición " + edicion);
-          reenviarConDatos(request, response, patrocinio);
+          // Reenviar con los datos ingresados, excepto la institucion
+          DtPatrocinio parcial = new DtPatrocinio();
+          parcial.setCodigo(codigo);
+          parcial.setFechaAlta(fechaAlta.toString());
+          parcial.setMonto(monto);
+          parcial.setCantidadRegistros(cantidad);
+          parcial.setNivelPatrocinio(nivel);
+          parcial.setTipoRegistro(tipoRegistro);
+          parcial.setEdicion(edicion);
+
+          request.setAttribute("patrocinio", parcial);
+          reenviarConDatos(request, response, parcial);
         }
     }
 
@@ -154,4 +165,5 @@ publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
           request.getRequestDispatcher("/WEB-INF/patrocinio/altaPatrocinio.jsp").forward(request, response);
       }
     }
+
 }
