@@ -32,11 +32,10 @@
 
 			<div class="col-md-8">
 				<div class="card mb-3 mt-3">
-					<img
-						src="resources/img/<%= edicion.getImage() %>"
-						alt="<%= edicion.getNombre() %>" 
-						style="width: 240px; height: auto"
-						class="me-2"
+					<img src="${pageContext.request.contextPath}/images/<%= edicion.getImage() %>"
+  						class="img-fluid rounded-start"
+  						alt=""
+  						style="width: 300px; height: 150px"
 					/>
 					<div class="card-body d-flex align-items-end">
 						<h5 class="card-title mb-0"><%= edicion.getNombre() %></h5>

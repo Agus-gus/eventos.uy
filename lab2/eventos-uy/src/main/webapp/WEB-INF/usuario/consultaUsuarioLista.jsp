@@ -28,12 +28,13 @@
                             <li class="list-group-item">
                                 <div class="row align-items-center">
                                     <div class="col-md-3 text-center">
-                                        <img 
-                                            src="resources/img/<%=usuario.getImage()%>"
-                                            style="width: 200px; height: 200px"
-                                            class="me-3"
-                                            onerror="this.src='resources/img/placeholder.jpg';"
-                                        />
+                                        <img
+										  src="${pageContext.request.contextPath}/images/<%= usuario.getImage() %>"
+										  class="img-fluid rounded-start"
+										  alt=""
+										  style="width: 300px; height: 150px"
+										/>
+
                                     </div>
                                     <div class="col-md-8">
                                         <p class="card-text"> <%=usuario.getNombre()%> </p>

@@ -29,8 +29,13 @@
 				<div class="d-flex align-items-center flex-wrap">
 					<!-- Profile Image -->
 					<div class="me-4">
-						<img src="resources/img/<%=usuario.getImage()%>" alt="Profile Image"
-							class="profile-img" style="width: 150px; height: auto" />
+						<img
+						  src="${pageContext.request.contextPath}/images/<%= usuario.getImage() %>"
+						  class="img-fluid rounded-start"
+						  alt=""
+						  style="width: 300px; height: 150px"
+						/>
+
 					</div>
 
 					<!-- Profile Info -->
@@ -149,7 +154,11 @@
 								<% for (DtEdicion edicion : ediciones) { %>
 									<% if (usr != null && usuario.getNickname().equals(usr.getNickname())) { %>
 										<div class="d-flex align-items-center mb-3">
-											<img src="resources/img/<%=edicion.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
+											<img src="${pageContext.request.contextPath}/images/<%= edicion.getImage() %>"
+  												class="img-fluid rounded-start"
+				  								alt=""
+				  								style="width: 300px; height: 150px"
+											/>
 											<a href="/eventos-uy-0.0.1-SNAPSHOT/consulta-edicion?nombre_edicion=<%=edicion.getNombre() %>"  class="btn btn-link ms-3"> <%= edicion.getNombre() %> </a>
 											<span class="text-muted">(<%= edicion.getEstado() %>)</span>
 										</div>

@@ -1,10 +1,16 @@
 package com.eventosuy.controllers;
 
 import java.io.IOException;
+import java.io.File; //imagen
+import java.io.FileOutputStream; //imagen
+import java.io.InputStream; //imagen
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID; //imagen
 import java.net.URL;
 
+
+import jakarta.servlet.ServletContext; //imagen
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
@@ -12,6 +18,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part; //imagen
 import jakarta.xml.ws.BindingProvider;
 import publicar.DtEdicion;
 import publicar.DtOrganizador;
@@ -22,7 +29,12 @@ import publicar.EventoNoExiste_Exception;
 import publicar.OrganizadorNoExiste_Exception;
 
 @WebServlet("/alta-edicion")
-@MultipartConfig // para la imagen, hecho por el compa
+// para la imagen, hecho por el compa
+@MultipartConfig(
+	    fileSizeThreshold = 1024 * 1024,  // 1MB
+	    maxFileSize = 1024 * 1024 * 5,   // 5MB
+	    maxRequestSize = 1024 * 1024 * 15
+	)
 public class AltaEdicion extends HttpServlet {
 
 	private static final long serialVersionUID = 1L;
@@ -119,14 +131,40 @@ public class AltaEdicion extends HttpServlet {
 		LocalDate fechaFin = LocalDate.parse(fechaFinStr);
 		LocalDate fechaAlta = LocalDate.now();
 
-//		String imagePath = null;
-//		Part imagenPart = request.getPart("imagen");
-//		if (imagenPart != null && imagenPart.getSize() > 0) {
-//			String fileName = imagenPart.getSubmittedFileName();
-//			imagePath = "uploads/" + fileName;
-//			String uploadPath = getServletContext().getRealPath("") + "/" + imagePath;
-//			imagenPart.write(uploadPath);
-//		}
+		//Manejo imagen
+		
+		Part fotoPerfil = request.getPart("imagen");
+        String nombreArchivo = "placeholder.jpg";
+
+        if (fotoPerfil != null && fotoPerfil.getSize() > 0) {
+            String mime = fotoPerfil.getContentType();
+            if (mime != null && mime.startsWith("image/")) {
+                // Ruta física dentro del WAR (temporal)
+                ServletContext context = getServletContext();
+                String uploadPath = context.getRealPath("/uploads");
+
+                File uploadDir = new File(uploadPath);
+                if (!uploadDir.exists() && !uploadDir.mkdirs()) {
+                    throw new ServletException("No se pudo crear el directorio de uploads");
+                }
+
+                // Generar nombre único
+                String original = fotoPerfil.getSubmittedFileName();
+                String extension = "";
+                int dot = original.lastIndexOf('.');
+                if (dot > 0) {
+                    extension = original.substring(dot);
+                }
+                nombreArchivo = UUID.randomUUID() + extension;
+                File destino = new File(uploadDir, nombreArchivo);
+
+                // Guardar imagen
+                try (InputStream in = fotoPerfil.getInputStream();
+                     FileOutputStream out = new FileOutputStream(destino)) {
+                    in.transferTo(out);
+                }
+            }
+        }
 
 		DtEdicion edicion = new DtEdicion();
 		edicion.setNombre(nombre);
@@ -138,8 +176,7 @@ public class AltaEdicion extends HttpServlet {
 		edicion.setFechaInicio(fechaInicio.toString());
 		edicion.setFechaFin(fechaFin.toString());
 		edicion.setFechaAlta(fechaAlta.toString());
-		// edicion.setImage(imagePath);
-		edicion.setImage("placeholder.jpg");
+		edicion.setImage(nombreArchivo);
 		edicion.setEstado(EstadoEdicion.INGRESADA);
 
 		String wsUrl = getServletContext().getInitParameter("webServices.url");
