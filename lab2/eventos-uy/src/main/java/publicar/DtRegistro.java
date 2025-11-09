@@ -23,6 +23,7 @@ import jakarta.xml.bind.annotation.XmlType;
  *         &lt;element name="tipoRegistro" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="asistente" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="edicion" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="asistencia" type="{http://www.w3.org/2001/XMLSchema}boolean"/&gt;
  *       &lt;/sequence&gt;
  *     &lt;/restriction&gt;
  *   &lt;/complexContent&gt;
@@ -39,7 +40,8 @@ import jakarta.xml.bind.annotation.XmlType;
     "nombreInstitucion",
     "tipoRegistro",
     "asistente",
-    "edicion"
+    "edicion",
+    "asistencia"
 })
 public class DtRegistro {
 
@@ -50,6 +52,7 @@ public class DtRegistro {
     protected String tipoRegistro;
     protected String asistente;
     protected String edicion;
+    protected boolean asistencia;
 
     /**
      * Gets the value of the fechaAlta property.
@@ -209,6 +212,22 @@ public class DtRegistro {
      */
     public void setEdicion(String value) {
         this.edicion = value;
+    }
+
+    /**
+     * Gets the value of the asistencia property.
+     * 
+     */
+    public boolean isAsistencia() {
+        return asistencia;
+    }
+
+    /**
+     * Sets the value of the asistencia property.
+     * 
+     */
+    public void setAsistencia(boolean value) {
+        this.asistencia = value;
     }
 
 }

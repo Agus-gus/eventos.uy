@@ -37,6 +37,25 @@
 					<div>
 						<h2><%=usuario.getNombre()%></h2>
 						<p class="email"><%=usuario.getEmail()%></p>
+						<%
+							boolean sigue = false;
+
+							if (usr != null && !usuario.getNickname().equals(usr.getNickname())) {
+								if (usuario.getSeguidores() != null) {
+									sigue = usuario.getSeguidores().contains(usr.getNickname());
+								}
+						%>
+						<form action="<%=request.getContextPath()%>/perfil" method="post" class="mt-2">
+							<input type="hidden" name="seguido" value="<%=usuario.getNickname()%>">
+							<input type="hidden" name="seguir" value="<%=!sigue%>">
+							<input type="hidden" name="from" value="perfil">
+
+							<button type="submit" 
+									class="btn <%= sigue ? "btn-outline-danger" : "btn-primary" %>">
+								<%= sigue ? "Dejar de seguir" : "Seguir" %>
+							</button>
+						</form>
+						<%}%>
 					</div>
 				</div>
 
@@ -47,6 +66,18 @@
 							data-bs-toggle="tab" data-bs-target="#profile" type="button"
 							role="tab" aria-controls="profile" aria-selected="true">
 							Perfil</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="seguidores-tab"
+							data-bs-toggle="tab" data-bs-target="#seguidores" type="button"
+							role="tab" aria-controls="seguidores" aria-selected="false">
+							Seguidores</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="seguidos-tab"
+							data-bs-toggle="tab" data-bs-target="#seguidos" type="button"
+							role="tab" aria-controls="seguidos" aria-selected="false">
+							Seguidos</button>
 					</li>
 					<% if (usuario instanceof DtAsistente && usr != null && usr.getNickname().equals(usuario.getNickname())) { %>
 						<li class="nav-item" role="presentation">
@@ -112,6 +143,52 @@
 								</p>
 							</div>
 						<% } %>
+					</div>
+
+					<!-- Seguidores-->
+					<div class="tab-pane fade" id="seguidores" role="tabpanel" aria-labelledby="seguidores-tab">
+						<div class="row">
+							<div class="col-12">
+								<% Map<String, DtUsuario> seguidores = (Map<String, DtUsuario>) request.getAttribute("seguidores");
+								for (Map.Entry<String, DtUsuario> entry : seguidores.entrySet()) {
+									String nickname = entry.getKey();
+									DtUsuario dtUser = entry.getValue(); %>
+									<div class="d-flex align-items-center mb-3">
+										<img src="resources/img/<%=dtUser.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
+										<div class="ms-3">
+											<a href="perfil?nickname=<%=nickname%>" class="btn btn-link p-0">
+												<%= dtUser.getNombre() %>
+											</a>
+										</div>
+									</div>
+								<% } if (seguidores.isEmpty()) { %>
+									<p>No tiene seguidores.</p>
+								<% } %>
+							</div>
+						</div>
+					</div>
+
+					<!-- Seguidos-->
+					<div class="tab-pane fade" id="seguidos" role="tabpanel" aria-labelledby="seguidos-tab">
+						<div class="row">
+							<div class="col-12">
+								<% Map<String, DtUsuario> seguidos = (Map<String, DtUsuario>) request.getAttribute("seguidos");
+								for (Map.Entry<String, DtUsuario> entry : seguidos.entrySet()) {
+									String nickname = entry.getKey();
+									DtUsuario dtUser = entry.getValue(); %>
+									<div class="d-flex align-items-center mb-3">
+										<img src="resources/img/<%=dtUser.getImage()%>" class="img-fluid" alt="" style="width: 150px; height: auto" />
+										<div class="ms-3">
+											<a href="perfil?nickname=<%=nickname%>" class="btn btn-link p-0">
+												<%= dtUser.getNombre() %>
+											</a>
+										</div>
+									</div>
+								<% } if (seguidos.isEmpty()) { %>
+									<p>No tiene seguidos.</p>
+								<% } %>
+							</div>
+						</div>
 					</div>
 
 					<!-- Reservas/Registros -->
