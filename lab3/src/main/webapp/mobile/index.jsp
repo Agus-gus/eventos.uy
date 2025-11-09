@@ -176,6 +176,7 @@
             List<DtEvento> eventos = (List<DtEvento>) request.getAttribute("eventos");
             if (eventos != null && !eventos.isEmpty()) {
                 for (DtEvento evento : eventos) {
+                if (!evento.isFinalizado()){
             %>
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="event-card">
@@ -200,7 +201,7 @@
                 </div>
             </div>
             <%
-                }
+                }}
             } else {
             %>
             <div class="col-12">
