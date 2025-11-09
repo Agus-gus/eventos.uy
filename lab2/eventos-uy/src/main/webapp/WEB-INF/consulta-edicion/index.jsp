@@ -4,6 +4,7 @@
 <%@page import="publicar.DtOrganizador"%>
 <%@page import="publicar.DtUsuario"%>
 <%@page import="publicar.EstadoEdicion"%>
+<%@page import="java.util.Map"%>
 <!doctype html>
 <html>
 
@@ -16,6 +17,7 @@
 <body>
 	<%
 		DtEdicion edicion = (DtEdicion) request.getAttribute("edicion");
+		Map<String, Boolean> asistencias = (Map<String, Boolean>) request.getAttribute("asistencias");
 		DtEvento evento = (DtEvento) request.getAttribute("evento");
 		DtOrganizador organizador = (DtOrganizador) request.getAttribute("organizador_edicion");
 		DtUsuario usuario = (DtUsuario) session.getAttribute("usuario");
@@ -65,6 +67,23 @@
 							<strong>Fecha Fin:</strong> <%= edicion.getFechaFin() %><br />
 							<strong>Fecha Alta:</strong> <%= edicion.getFechaAlta() %>
 						</p>
+					</div>
+					<div class="card-body">
+						<h5 class="card-title mb-0">Asistencia</h5>
+						<p class="card-text">
+							<% 
+							for (Map.Entry<String, Boolean> entry : asistencias.entrySet()) {
+								String nickname = entry.getKey();
+								Boolean asistio = entry.getValue(); %>
+								<p>
+									<strong>Nickname:</strong> <%= nickname %> — 
+									<span style="color: <%= asistio ? "green" : "red" %>;">
+										<%= asistio ? "asistencia confirmada" : "no confirmó asistencia" %>
+									</span>
+								</p>
+						<% } if (asistencias.isEmpty()) { %>
+							<p>No existen registros.</p>
+						<% } %>
 					</div>
 				</div>
 			</div>
