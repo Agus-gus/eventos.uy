@@ -3,6 +3,7 @@
 <%@page import="publicar.DtEdicion"%>
 <%@page import="publicar.DtOrganizador"%>
 <%@page import="publicar.DtUsuario"%>
+<%@page import="publicar.DtRegistro"%>
 <%@page import="publicar.EstadoEdicion"%>
 <!doctype html>
 <html>
@@ -68,6 +69,49 @@
 						</p>
 					</div>
 				</div>
+
+				<%
+					DtRegistro registro = (DtRegistro) request.getAttribute("registro");
+				
+					if (registro != null) {
+				%>
+				<!-- Información del registro -->
+				<div class="card mb-3 mt-3">
+					<div class="card-body d-flex align-items-start">
+						<div class="flex-grow-1">
+							<h5 class="card-title mb-3">
+								Registro	
+							</h5>
+							<p class="card-text">
+								<strong>Fecha de Registro:</strong>
+								<%=registro.getFechaAlta() %><br />
+								<strong>Costo:</strong> <%=registro.getCosto() %><br />
+								<%
+								if (registro.getNombreInstitucion() == null){
+								%>
+								<strong>Patrocinador:</strong> No se utilizó
+								codigo de patrocinio.<br />
+								<strong>Código:</strong> No se utilizó
+								codigo de patrocinio.<br />
+								<%
+								} else{
+								%>
+								<strong>Patrocinador:</strong> <%=registro.getNombreInstitucion() %><br />
+								<strong>Código:</strong> <%=registro.getCodigo() %><br />
+								<%
+								}
+								%>
+								<strong>Tipo de Registro:</strong>
+								<a href="consultaTipoRegistro?edicion=<%=edicion.getNombre()%>&tipoRegistro=<%=registro.getTipoRegistro()%>">
+								<%=registro.getTipoRegistro()%></a
+								><br />
+							</p>
+						</div>
+					</div>
+				</div>
+				<%
+					}
+				%>
 			</div>
 
 			<div class="col-md-2">
