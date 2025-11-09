@@ -21,6 +21,7 @@ public class DTEdicion {
     private String organizador;
     private String evento;
     private String image;
+    private String video;
     private EstadoEdicion estado;
 
     private ArrayList<String> tiposRegistro;
@@ -85,6 +86,10 @@ public class DTEdicion {
         return this.image;
     }
     
+    public String getVideo() {
+        return video;
+    }
+
     public String getEstado() {
     	return this.estado.toString();
     }
@@ -140,6 +145,10 @@ public class DTEdicion {
 
     public void setImage(String image) {
         this.image = image;
+    }
+    
+    public void setVideo(String video) {
+        this.video = video;
     }
     
     public void setEstado(String estado) {

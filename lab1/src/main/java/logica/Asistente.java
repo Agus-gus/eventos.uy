@@ -75,8 +75,18 @@ public class Asistente extends Usuario {
         List<String> registros = new ArrayList<>();
         for (Registro registro : this.getRegistros().values())
             registros.add(registro.getNombreEdicion());
+        
+        List<String> seguidores_list = new ArrayList<String>();
+        for (String seguidor : this.getSeguidores().keySet())
+        	seguidores_list.add(seguidor);
+
+        List<String> seguidos_list = new ArrayList<String>();
+        for (String seguido : this.getSiguiendo().keySet())
+        	seguidos_list.add(seguido);
 
         DTAsistente ret = new DTAsistente();
+        ret.setSeguidores(seguidores_list);
+        ret.setSeguidos(seguidos_list);
         ret.setNickname(nickname);
         ret.setEmail(email);
         ret.setNombre(nombre);

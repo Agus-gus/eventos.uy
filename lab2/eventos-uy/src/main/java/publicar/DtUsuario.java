@@ -1,8 +1,11 @@
 
 package publicar;
 
+import java.util.ArrayList;
+import java.util.List;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlSeeAlso;
 import jakarta.xml.bind.annotation.XmlType;
 
@@ -22,6 +25,8 @@ import jakarta.xml.bind.annotation.XmlType;
  *         &lt;element name="nombre" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="password" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
  *         &lt;element name="image" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="seguidores" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="seguidos" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
  *       &lt;/sequence&gt;
  *     &lt;/restriction&gt;
  *   &lt;/complexContent&gt;
@@ -36,7 +41,9 @@ import jakarta.xml.bind.annotation.XmlType;
     "email",
     "nombre",
     "password",
-    "image"
+    "image",
+    "seguidores",
+    "seguidos"
 })
 @XmlSeeAlso({
     DtAsistente.class,
@@ -49,6 +56,10 @@ public abstract class DtUsuario {
     protected String nombre;
     protected String password;
     protected String image;
+    @XmlElement(nillable = true)
+    protected List<String> seguidores;
+    @XmlElement(nillable = true)
+    protected List<String> seguidos;
 
     /**
      * Gets the value of the nickname property.
@@ -168,6 +179,64 @@ public abstract class DtUsuario {
      */
     public void setImage(String value) {
         this.image = value;
+    }
+
+    /**
+     * Gets the value of the seguidores property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the seguidores property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getSeguidores().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getSeguidores() {
+        if (seguidores == null) {
+            seguidores = new ArrayList<String>();
+        }
+        return this.seguidores;
+    }
+
+    /**
+     * Gets the value of the seguidos property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the seguidos property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getSeguidos().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getSeguidos() {
+        if (seguidos == null) {
+            seguidos = new ArrayList<String>();
+        }
+        return this.seguidos;
     }
 
 }

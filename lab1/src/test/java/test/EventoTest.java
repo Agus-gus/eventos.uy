@@ -37,22 +37,22 @@ public class EventoTest {
 	    
 	    assertNotNull(eventos);
 	    
-	    assertEquals(7, eventos.size(), "Deberia haber exactamente 7 eventos cargados");
+	    assertEquals(8, eventos.size(), "Deberia haber exactamente 7 eventos cargados");
 	    
 	    String[] nombre_ev = {
 	        "Conferencia de Tecnología", "Feria del Libro", "Montevideo Rock",
 	        "Maratón de Montevideo", "Montevideo Comics", "Expointer Uruguay",
-	        "Montevideo Fashion Week",
+	        "Montevideo Fashion Week", "Global",
 	    };
 	    
 	    String[] sigla_ev = {
 	        "CONFTEC", "FERLIB", "MONROCK", "MARATON",
-	        "COMICS", "EXPOAGRO", "MFASHION",
+	        "COMICS", "EXPOAGRO", "MFASHION", "GBL",
 	    };
 	    
 	    String[] desc_ev = {
 	        "Evento sobre innovación tecnológica", "Encuentro anual de literatura",
-	        "Festival de rock con artistas nacionales e internacionales",
+	        "Festival de rock con artistas nacionales e internacionales", "Aventureros en grupo",
 	        "Competencia deportiva anual en la capital", "Convención de historietas, cine y cultura geek",
 	        "Exposición internacional agropecuaria y ganadera", "Pasarela de moda uruguaya e internacional",
 	    };

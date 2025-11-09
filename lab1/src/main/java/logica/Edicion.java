@@ -20,6 +20,7 @@ public class Edicion {
     private LocalDate fechaFin;
     private LocalDate fechaInicio;
     private String image;
+    private String video;
     private EstadoEdicion estado;
 
     private Evento evento;
@@ -38,6 +39,7 @@ public class Edicion {
         this.ciudad = edicion.getCiudad();
         this.pais = edicion.getPais();
         this.image = edicion.getImage();
+        this.video = edicion.getVideo();
         this.estado = EstadoEdicion.parseString(edicion.getEstado());
 
         ManejadorEventos mEventos = ManejadorEventos.getInstancia();
@@ -100,6 +102,10 @@ public class Edicion {
 
     public String getImage() {
         return this.image;
+    }
+
+    public String getVideo() {
+        return this.video;
     }
 
     public DTTipoRegistro getTipoRegistro(String tipoRegistro) {

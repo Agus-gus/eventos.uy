@@ -8,6 +8,7 @@
 <head>
 <title>Eventos.uy - Consulta de Usuario</title>
 <jsp:include page="/WEB-INF/template/head.jsp"></jsp:include>
+<% DtUsuario usr = (DtUsuario) session.getAttribute("usuario"); %>
 </head>
 
 <body>
@@ -41,6 +42,25 @@
                                         <a class="nickname" href="perfil?nickname=<%=usuario.getNickname()%>"> <%=usuario.getNickname()%> </a>
                                         <p class=" email"> <%=usuario.getEmail()%> </p>
                                     </div>
+                                    <%
+							boolean sigue = false;
+
+							if (usr != null && !usuario.getNickname().equals(usr.getNickname())) {
+								if (usuario.getSeguidores() != null) {
+									sigue = usuario.getSeguidores().contains(usr.getNickname());
+								}
+						%>
+						<form action="<%=request.getContextPath()%>/perfil" method="post" class="mt-2">
+							<input type="hidden" name="seguido" value="<%=usuario.getNickname()%>">
+							<input type="hidden" name="seguir" value="<%=!sigue%>">
+							<input type="hidden" name="from" value="lista">
+
+							<button type="submit" 
+									class="btn <%= sigue ? "btn-outline-danger" : "btn-primary" %>">
+								<%= sigue ? "Dejar de seguir" : "Seguir" %>
+							</button>
+						</form>
+						<%}%>
                                 </div>
                             </li>
                         <% } %>

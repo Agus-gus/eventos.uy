@@ -10,6 +10,7 @@ import java.util.List;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -42,10 +43,12 @@ public class ModificarEstado extends JInternalFrame {
     public ModificarEstado(IControladorEventos ICE) {
         this.controlEvt = ICE;
         
-        setTitle("Aceptar/Rechazar Edición de Evento");
-        setClosable(true);
-        setIconifiable(true);
+        setTitle("Cambiar Edición de Evento");
         setResizable(true);
+        setIconifiable(true);
+        setMaximizable(true);
+        setClosable(true);
+        setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setBounds(100, 100, 400, 188);
 
         gridBagLayout = new GridBagLayout();
@@ -177,12 +180,6 @@ public class ModificarEstado extends JInternalFrame {
     	
     	try {
 			controlEvt.setEstado(nombre_edicion, estado);
-
-			JOptionPane.showMessageDialog(
-					this,
-					"El estado de la edicion " + nombre_edicion + " fue cambiado con éxito.",
-					"Modificar Estado",
-					JOptionPane.INFORMATION_MESSAGE);
 		} catch (EdicionNoExiste | EstadoNoExiste e) {
 			JOptionPane.showMessageDialog(
 					this,

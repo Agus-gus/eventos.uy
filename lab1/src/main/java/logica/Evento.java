@@ -18,14 +18,17 @@ public class Evento {
     private List<Categoria> categorias;
     private Map<String, Edicion> ediciones;
     private Boolean finalizado;
+    private Integer visitas;
 
-    public Evento(DTEvento dtEvento) {
+	public Evento(DTEvento dtEvento) {
         ManejadorEventos MEV = ManejadorEventos.getInstancia();
         this.nombre = dtEvento.getNombre();
         this.sigla = dtEvento.getSigla();
         this.descripcion = dtEvento.getDescripcion();
         this.fechaAlta = dtEvento.getFechaAlta();
         this.categorias = new ArrayList<>();
+
+        this.visitas = dtEvento.getVisitas();
 
         if (dtEvento.getImage() != null)
 			this.image = dtEvento.getImage();
@@ -66,9 +69,13 @@ public class Evento {
         return this.image;
     }
 
-    public Boolean estaFinalizado() {
+    public Boolean getFinalizado() {
         return finalizado;
     }
+
+    public Integer getVisitas() {
+		return visitas;
+	}
 
     public DTEvento getDT() {
         DTEvento dte = new DTEvento();
@@ -95,4 +102,13 @@ public class Evento {
     public void addEdicion(Edicion edicion) {
     	this.ediciones.put(edicion.getNombre(), edicion);
     }
+
+    public void setFinalizado(Boolean finalizado) {
+    	this.finalizado = finalizado;
+    }
+    
+	public void visitar() {
+		this.visitas++;
+	}
+    
 }

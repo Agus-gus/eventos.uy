@@ -49,6 +49,12 @@ public class cargarDatos {
     // Tabla Usuarios-Organizadores
     public static final int descripcion_o = 1;
     public static final int sitioWeb_o = 2;
+    
+    // Tabla Seguidores-Seguidos
+    public static final int refSeguidor_o = 1;
+    public static final int nicknameSeguidor_o = 2;
+    public static final int refSeguido_o = 3;
+    public static final int nicknameSeguido_o = 4;
 
     // Tabla Eventos
     public static final int nombre_ev = 1;
@@ -57,6 +63,9 @@ public class cargarDatos {
     public static final int fechaAlta_ev = 4;
     public static final int categorias_ev = 5;
     public static final int imagen_ev = 6;
+    public static final int finalizado_ev = 7;
+    public static final int visitas_ev = 8;
+
 
     // Tabla Ediciones de Eventos
     public static final int evento_ed = 1;
@@ -70,6 +79,7 @@ public class cargarDatos {
     public static final int fechaAlta_ed = 9;
     public static final int estado_ed = 10;
     public static final int imagen_ed = 11;
+    public static final int video_ed = 12;
 
     // Tabla Tipos de Registro
     public static final int edicionEvento_tr = 1;
@@ -85,6 +95,7 @@ public class cargarDatos {
     public static final int fechaRegistro_re = 4;
     public static final int costo_re = 5;
     public static final int patrocinio_re = 6;
+    public static final int asiste_re = 7;
 
     // Tabla Patrocinios
     public static final int edicionEvento_p = 1;
@@ -227,6 +238,24 @@ public class cargarDatos {
                 }
             }
             
+            InputStream inputSeguidoresSeguidos = getClass()
+            		.getResourceAsStream("/datosCSV/2025SeguidoresSeguidos.csv");
+            if (inputSeguidoresSeguidos == null) {
+                System.out.println("No se encontro el archivo 2025SeguidoresSeguidos.csv");
+                return;
+            }
+            reader.setFile(inputSeguidoresSeguidos);
+            String[][] csv_seguidores = reader.loadFile(sep);
+            int seguidores_row = reader.cantLineas();
+            for (int i = 1; i < seguidores_row; ++i) {
+            	String[] line = csv_seguidores[i];
+            	
+            	String seguidor = line[nicknameSeguidor_o];
+            	String seguido = line[nicknameSeguido_o];
+            	
+            	ICU.seguir(seguidor, seguido);
+            }
+            
             InputStream inputEventos = getClass()
                     .getResourceAsStream("/datosCSV/2025Eventos.csv");
             if (inputEventos == null) {
@@ -248,6 +277,7 @@ public class cargarDatos {
 
             for (int i = 1; i < eventos_row; i++) {
                 String[] line = csv_eventos[i];
+
                 DTEvento dt_evento = new DTEvento();
 
                 dt_evento.setNombre(line[nombre_ev]);
@@ -256,6 +286,7 @@ public class cargarDatos {
                 dt_evento.setFechaAlta(stoLocalDate(line[fechaAlta_ev]));
                 String img_path = line[imagen_ev].equals("-") ? "placeholder.jpg" : line[imagen_ev];
                 dt_evento.setImage(img_path);
+                dt_evento.setVisitas(Integer.parseInt(line[visitas_ev]));
 
                 String[] ref_cats = line[categorias_ev].split(", ");
                 List<String> cats = new ArrayList<String>();
@@ -267,6 +298,9 @@ public class cargarDatos {
                 dt_evento.setCategorias(cats);
 
                 ICE.altaEvento(dt_evento);
+                
+                if (line[finalizado_ev].equals("Si"))
+                	ICE.finalizarEvento(line[nombre_ev]);
             }
 
             InputStream inputEdicion = getClass()
@@ -307,6 +341,7 @@ public class cargarDatos {
                 dt_edicion.setEstado(line[estado_ed]);
                 String img_path = line[imagen_ed].equals("-") ? "placeholder.jpg" : line[imagen_ed];
                 dt_edicion.setImage(img_path);
+                String video = line[video_ed].equals("-") ? null : line[imagen_ed];
 
                 ICE.altaEdicion(dt_edicion);
             }
@@ -417,6 +452,9 @@ public class cargarDatos {
                 }
 
                 ICU.registrarUsuarioAEvento(dt_registro);
+                
+                if (line[asiste_re].equals("S"))
+                	ICU.confirmarAsistencia(asistente, edicion);
             }
 
             inputInstituciones.close();

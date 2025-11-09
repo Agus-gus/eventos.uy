@@ -16,6 +16,8 @@ public class DTRegistro{
     private String asistente;
     private String edicion;
 
+    private boolean asistencia;
+    
     // Creadores
     public DTRegistro() {
         // Constructor vacío
@@ -50,6 +52,9 @@ public class DTRegistro{
         return edicion;
     }
 
+    public boolean getAsistencia() {
+        return asistencia;
+    }
 
     // Setters
 
@@ -81,4 +86,7 @@ public class DTRegistro{
         this.edicion = edicion;
     }
 
+    public void setAsistencia(boolean asistencia) {
+        this.asistencia = asistencia;
+    }
 }

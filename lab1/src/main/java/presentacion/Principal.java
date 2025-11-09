@@ -324,7 +324,7 @@ public class Principal {
         });
         menuEventos.add(menuItemConsultaDePatrocinio);
         
-        JMenuItem menuItemModificarDatos = new JMenuItem("Gestionar Estado de Ediciones");
+        JMenuItem menuItemModificarDatos = new JMenuItem("Cambiar Estado de Ediciones");
         menuItemModificarDatos.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		modificarEstadoInternalFrame.populateComboBoxes();

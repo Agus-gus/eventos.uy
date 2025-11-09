@@ -79,6 +79,13 @@ if (usr != null) {
 								>Consulta de Registro a Edición de Evento</a
 							>
 						</li>
+						<li
+							class="list-group-item list-group-item-action list-group-flush"
+						>
+							<a href="./listarEventos?organizador=<%=usr.getNickname()%>&action=FinalizarEvento"
+								>Finalizar Evento</a
+							>
+						</li>
 					<% }  else if (esAsistente) {%>
 						<li
 							class="list-group-item list-group-item-action list-group-flush"

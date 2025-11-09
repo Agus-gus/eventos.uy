@@ -54,7 +54,7 @@ publicar.WebServicesService service = new publicar.WebServicesService(wsdlUrl);
 							DtEdicion dtEdicion = port.getEdicion(edicion);
 							String nickOrg = ((DtUsuario) session.getAttribute("usuario")).getNickname();
 							if (dtEdicion.getOrganizador().equals(nickOrg)){
-								if (LocalDate.parse(dtEdicion.getFechaFin()).isAfter(LocalDate.now())){ //verificar que la edicion no haya finalizado
+								if (java.time.LocalDate.parse(dtEdicion.getFechaFin()).isAfter(java.time.LocalDate.now())){ //verificar que la edicion no haya finalizado
 									ediciones_str.add(edicion);
 								}
 							}
