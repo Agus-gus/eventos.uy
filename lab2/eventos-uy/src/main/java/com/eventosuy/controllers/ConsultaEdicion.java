@@ -83,10 +83,8 @@ public class ConsultaEdicion extends HttpServlet {
 			}
 
 			req.setAttribute("edicion", dt_edicion);
-			if (req.getAttribute("evento") == null) {
-				DtEvento dt_evento = port.getEvento(dt_edicion.getEvento());
-				req.setAttribute("evento", dt_evento);
-			}
+			DtEvento dt_evento = port.getEvento(dt_edicion.getEvento());
+			req.setAttribute("evento", dt_evento);
 
 			DtOrganizador organizador = port.getOrganizador(dt_edicion.getOrganizador());
 			req.setAttribute("organizador_edicion", organizador);
