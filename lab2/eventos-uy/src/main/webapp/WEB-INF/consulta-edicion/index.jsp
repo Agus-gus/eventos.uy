@@ -196,7 +196,7 @@
 							</a>
 						</li>
 					<% } %>
-					<% if (esOrganizador && !evento.isFinalizado()) { %>
+					<% if (esOrganizador) { %>
 						<li class="list-group-item list-group-item-action list-group-flush">
 							<a	
 								class="text-decoration-none text-primary"
